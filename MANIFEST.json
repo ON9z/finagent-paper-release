@@ -1,7 +1,7 @@
 {
   "package": "finagent",
   "generated_at_utc": "2026-12-31",
-  "policy": "GitHub-ready sanitized release; includes .github workflow and setup doc",
+  "policy": "GitHub-ready sanitized release; includes trilingual README, .github workflow and setup doc",
   "files": [
     {
       "path": ".env.example",
@@ -49,9 +49,19 @@
       "sha256": "3480d191121839dfd93cdcaff265edf4d2fd2b5c99c267ca3f467405563992cd"
     },
     {
+      "path": "README.ja.md",
+      "bytes": 3918,
+      "sha256": "93461f3f57c32a466804df3df2ee300218c40eb1fab43f905e53e77040e8191c"
+    },
+    {
       "path": "README.md",
-      "bytes": 916,
-      "sha256": "0ddb780ed06265bf199501b203940e1fad9892d0ce3578ef77552f3362587c41"
+      "bytes": 3297,
+      "sha256": "d3bced4595a6e46170bd93cdfce68c30a4233d1bee8091bacaba5b39c3325415"
+    },
+    {
+      "path": "README.zh.md",
+      "bytes": 2970,
+      "sha256": "0bdd9d70a4f7adcb4bbe29f9b9bec57bc1de07dd94230944240ff890915846c7"
     },
     {
       "path": "REDACTION_LOG.json",
@@ -1250,8 +1260,8 @@
     },
     {
       "path": "verify.py",
-      "bytes": 4208,
-      "sha256": "8ea1b7b4d753430b435a8208f08bd13c4c42ef9594c89af64caeb84ef056de83"
+      "bytes": 4288,
+      "sha256": "b93e3f02e3de3eb5764aac46690b5c935d5eba19d2e47f508a67ef39dcb6301a"
     },
     {
       "path": "verify_final.py",
@@ -44494,6 +44504,6 @@
       "sha256": "1893132dfdd24f1af984cf89b0fc0b15a9dd1edb52b638dd10664f506d4113ad"
     }
   ],
-  "total_files": 8898,
-  "total_bytes": 149355355
+  "total_files": 8900,
+  "total_bytes": 149364704
 }
