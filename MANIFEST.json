@@ -1,7 +1,7 @@
 {
   "package": "finagent",
   "generated_at_utc": "2026-12-31",
-  "policy": "GitHub-ready sanitized release; organized root, trilingual README, .github workflow and setup doc",
+  "policy": "sanitized paper-trading research prototype release; detailed trilingual README; includes organized layout",
   "files": [
     {
       "path": ".env.example",
@@ -25,18 +25,18 @@
     },
     {
       "path": "README.ja.md",
-      "bytes": 3923,
-      "sha256": "4a492b6ae36a6cfd644d6ea5346e71a3ab2f11423e96555b50364a6d217da1d5"
+      "bytes": 12846,
+      "sha256": "f4d97697f2561e15cedf22d7ed297337c22ce19b93b7988bed6245c8dd92017a"
     },
     {
       "path": "README.md",
-      "bytes": 3302,
-      "sha256": "9af684d44f1bda80f865872e6d78cbb1089c89b51eedf0bb246c1171db55ddaf"
+      "bytes": 11473,
+      "sha256": "335546dc3cd9ba8c449327f8f177c2b163b78716e46cedaed564d22110e56922"
     },
     {
       "path": "README.zh.md",
-      "bytes": 2975,
-      "sha256": "58cad0da7a902d54e6e488dc4df78f0130dc3c98f3d7f1f970fb5df75aedc595"
+      "bytes": 10568,
+      "sha256": "65eb56cc1c9f5b06a893835f21debaf65b015fceabd74436b081c048b4414585"
     },
     {
       "path": "pyproject.toml",
@@ -44505,5 +44505,5 @@
     }
   ],
   "total_files": 8900,
-  "total_bytes": 149364719
+  "total_bytes": 149389406
 }
