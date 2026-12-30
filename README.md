@@ -15,7 +15,7 @@ FinAgent is a research prototype for Chinese-market analysis and paper trading. 
 
 ## What is inside
 - `src/`, `tests/`, `scripts/`, `evals/` (evaluation code; market-data task sets excluded), `docs/` (research notes and ledgers), `config/` templates.
-- `PRE_RELEASE-SECURITY.md` records the old git-history credential risk. This repository is a clean tree: no old `.git` history, market data, credentials, logs, or personal data. Whether old credentials were rotated cannot be verified from here, and this repository does not claim they were revoked.
+- `docs/PRE_RELEASE-SECURITY.md` records the old git-history credential risk. This repository is a clean tree: no old `.git` history, market data, credentials, logs, or personal data. Whether old credentials were rotated cannot be verified from here, and this repository does not claim they were revoked.
 - Package check: `python -X utf8 verify.py` (Python 3.10+, standard library only) checks the manifest hashes, forbidden file types/paths, and secret/PII patterns. It prints a JSON result (`ok: true`, file count, byte count, errors). It does not recompute retrieval metrics or judge scores; the green badge means the package is intact, not that the science has been independently replicated.
 
 ## What you can and cannot reuse
