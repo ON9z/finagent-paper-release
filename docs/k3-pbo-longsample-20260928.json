@@ -1,0 +1,460 @@
+{
+  "window": [
+    "2025-09-05",
+    "2026-09-16"
+  ],
+  "n_pick": 13,
+  "horizon": 5,
+  "weights": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    -1,
+    1
+  ],
+  "components": [
+    "sector_ret",
+    "turnover_avg",
+    "vol_ratio",
+    "idio_skewness",
+    "idio_vol",
+    "roa",
+    "smart_analyst",
+    "rel_ret",
+    "moneyflow_surge",
+    "block_inst_net",
+    "dt_inst_net",
+    "analyst_rating",
+    "close_pos"
+  ],
+  "prior_increment": 0.0584,
+  "result_keys": [
+    "available_since",
+    "components",
+    "cost_model",
+    "data_contract",
+    "direction",
+    "factor",
+    "full",
+    "horizon_days",
+    "missing_audit",
+    "n_components",
+    "net_of_friction",
+    "overfit",
+    "p_value_permuted",
+    "regime_stability",
+    "selection",
+    "split_test",
+    "split_train",
+    "stability",
+    "test",
+    "train",
+    "verdict",
+    "weights"
+  ],
+  "result_full": {
+    "full": {
+      "n_dates": 53,
+      "n_eff": 35,
+      "n_stock_days": 277,
+      "excess_per_horizon": 0.010006781071265299,
+      "excess_t": 1.9518992540515983,
+      "excess_t_naive": 2.386050666053792,
+      "excess_std": 0.03053181848701834,
+      "excess_skew": 0.0582442145822834,
+      "excess_kurt": 2.5198318559767645,
+      "ic_mean": 0.06291368403976659,
+      "ic_ir": 0.339990732843504,
+      "coverage": 0.009362782019199354,
+      "win_rate": 0.5283018867924528,
+      "top_ret": -0.006570373989167147,
+      "bench_ret": -0.016577155060432443,
+      "cost_top": 0.0015369285566689168,
+      "excess_net_per_horizon": 0.008469852514596385,
+      "excess_net_t": 1.649317332339319,
+      "excess_net_t_naive": 2.020169103929925,
+      "coverage_min": 0.007258210851025223,
+      "coverage_std": 0.0015370346144801725,
+      "capacity_med_amount": 1675122503.7423584
+    },
+    "train": {
+      "n_dates": 37,
+      "n_eff": 30,
+      "n_stock_days": 191,
+      "excess_per_horizon": 0.006471746524014611,
+      "excess_t": 1.1271247683662795,
+      "excess_t_naive": 1.2298769255186113,
+      "excess_std": 0.032008159877675586,
+      "excess_skew": 0.07628230071572059,
+      "excess_kurt": 2.204966265100054,
+      "ic_mean": 0.059522255226083544,
+      "ic_ir": 0.3586670272823362,
+      "coverage": 0.00970428330593083,
+      "win_rate": 0.43243243243243246,
+      "top_ret": 0.01013966614882092,
+      "bench_ret": 0.0036679196248063125,
+      "cost_top": 0.0016903068225454288,
+      "excess_net_per_horizon": 0.004781439701469183,
+      "excess_net_t": 0.8363849796461345,
+      "excess_net_t_naive": 0.9099309068983799,
+      "coverage_min": 0.007536764705882353,
+      "coverage_std": 0.0016480370467209162,
+      "capacity_med_amount": 1187797471.6216216
+    },
+    "test": {
+      "n_dates": 16,
+      "n_eff": 9,
+      "n_stock_days": 86,
+      "excess_per_horizon": 0.018181548461782517,
+      "excess_t": 2.1685779431042596,
+      "excess_t_naive": 2.808319868659195,
+      "excess_std": 0.025896691704799454,
+      "excess_skew": 0.4773260430554944,
+      "excess_kurt": 2.8508333681514904,
+      "ic_mean": 0.07075636317140864,
+      "ic_ir": 0.30876793469322306,
+      "coverage": 0.008573060293632806,
+      "win_rate": 0.75,
+      "top_ret": -0.04521234180826455,
+      "bench_ret": -0.06339389027004706,
+      "cost_top": 0.0011822413168294833,
+      "excess_net_per_horizon": 0.016999307144953034,
+      "excess_net_t": 2.033316121890033,
+      "excess_net_t_naive": 2.633662628548837,
+      "coverage_min": 0.007258210851025223,
+      "coverage_std": 0.0008476697086422366,
+      "capacity_med_amount": 2802061640.5215626
+    },
+    "stability": {
+      "chunks": [
+        0.01898,
+        -0.00649,
+        0.0057,
+        0.021
+      ],
+      "sign_consistent_frac": 0.75
+    },
+    "split_train": 0.5,
+    "split_test": 0.7,
+    "factor": "composite",
+    "components": [
+      {
+        "factor": "sector_ret",
+        "params": {},
+        "weight": -1
+      },
+      {
+        "factor": "turnover_avg",
+        "params": {},
+        "weight": -1
+      },
+      {
+        "factor": "vol_ratio",
+        "params": {},
+        "weight": -1
+      },
+      {
+        "factor": "idio_skewness",
+        "params": {},
+        "weight": -1
+      },
+      {
+        "factor": "idio_vol",
+        "params": {},
+        "weight": -1
+      },
+      {
+        "factor": "roa",
+        "params": {},
+        "weight": 1
+      },
+      {
+        "factor": "smart_analyst",
+        "params": {},
+        "weight": 1
+      },
+      {
+        "factor": "rel_ret",
+        "params": {},
+        "weight": 1
+      },
+      {
+        "factor": "moneyflow_surge",
+        "params": {},
+        "weight": 1
+      },
+      {
+        "factor": "block_inst_net",
+        "params": {},
+        "weight": 1
+      },
+      {
+        "factor": "dt_inst_net",
+        "params": {},
+        "weight": 1
+      },
+      {
+        "factor": "analyst_rating",
+        "params": {},
+        "weight": -1
+      },
+      {
+        "factor": "close_pos",
+        "params": {},
+        "weight": 1
+      }
+    ],
+    "weights": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      -1,
+      1
+    ],
+    "direction": "high",
+    "selection": 0.1,
+    "horizon_days": 5,
+    "available_since": "2016-04-30",
+    "n_components": 13,
+    "regime_stability": {
+      "ma200": {
+        "verdict": "none",
+        "overall": {
+          "n": 53,
+          "mean": 0.010006781071265299,
+          "nw_t": 1.9518992540515983,
+          "naive_t": 2.386050666053792
+        },
+        "per_regime": [
+          {
+            "label": "<深>",
+            "n": "<深>",
+            "mean": "<深>",
+            "nw_t": "<深>",
+            "ir": "<深>",
+            "naive_t": "<深>",
+            "sign": "<深>",
+            "insufficient_data": "<深>"
+          },
+          {
+            "label": "<深>",
+            "n": "<深>",
+            "mean": "<深>",
+            "nw_t": "<深>",
+            "ir": "<深>",
+            "naive_t": "<深>",
+            "sign": "<深>",
+            "insufficient_data": "<深>"
+          }
+        ],
+        "n_insufficient": 2,
+        "min_obs": 60,
+        "lags": 5,
+        "sig_t": 2.0
+      },
+      "year": {
+        "verdict": "none",
+        "overall": {
+          "n": 53,
+          "mean": 0.010006781071265299,
+          "nw_t": 1.9518992540515983,
+          "naive_t": 2.386050666053792
+        },
+        "per_regime": [
+          {
+            "label": "<深>",
+            "n": "<深>",
+            "mean": "<深>",
+            "nw_t": "<深>",
+            "ir": "<深>",
+            "naive_t": "<深>",
+            "sign": "<深>",
+            "insufficient_data": "<深>"
+          },
+          {
+            "label": "<深>",
+            "n": "<深>",
+            "mean": "<深>",
+            "nw_t": "<深>",
+            "ir": "<深>",
+            "naive_t": "<深>",
+            "sign": "<深>",
+            "insufficient_data": "<深>"
+          },
+          {
+            "label": "<深>",
+            "n": "<深>",
+            "mean": "<深>",
+            "nw_t": "<深>",
+            "ir": "<深>",
+            "naive_t": "<深>",
+            "sign": "<深>",
+            "insufficient_data": "<深>"
+          },
+          {
+            "label": "<深>",
+            "n": "<深>",
+            "mean": "<深>",
+            "nw_t": "<深>",
+            "ir": "<深>",
+            "naive_t": "<深>",
+            "sign": "<深>",
+            "insufficient_data": "<深>"
+          },
+          {
+            "label": "<深>",
+            "n": "<深>",
+            "mean": "<深>",
+            "nw_t": "<深>",
+            "ir": "<深>",
+            "naive_t": "<深>",
+            "sign": "<深>",
+            "insufficient_data": "<深>"
+          }
+        ],
+        "n_insufficient": 5,
+        "min_obs": 60,
+        "lags": 5,
+        "sig_t": 2.0
+      },
+      "verdict": "none",
+      "worst_verdict": "none",
+      "warning": false
+    },
+    "overfit": null,
+    "p_value_permuted": 0.0819,
+    "net_of_friction": 0.0015,
+    "cost_model": {
+      "base": 0.001,
+      "illiq": 0.001,
+      "cap": 0.0075
+    },
+    "missing_audit": {
+      "size_ratio_mean": 0.5558770403764477,
+      "size_ratio_p10": 0.2742000528396648,
+      "size_ratio_p90": 0.8946982001609713,
+      "st_ratio_mean": 5.140162402193439,
+      "industry_top_missing_rate": 0.08893905875500532,
+      "industry_top": "机械设备"
+    },
+    "data_contract": {
+      "checks": [
+        {
+          "contract": "时点宇宙(无退市后残留)",
+          "pass": true,
+          "detail": "残留 0/11191176 行"
+        },
+        {
+          "contract": "价格健全(无负值/inf)",
+          "pass": true,
+          "detail": "违规 0 行"
+        },
+        {
+          "contract": "因子值有限(无inf)",
+          "pass": true,
+          "detail": "违规 0 行"
+        },
+        {
+          "contract": "单位: 价量自洽(VWAP≈close_nom)",
+          "pass": true,
+          "detail": "中位偏离 0.57%(探测单位=股), 偏离>30% 0.0% (×100/单位错→~99%)"
+        },
+        {
+          "contract": "单位: total_mv 万元量级[1e3,1e9]",
+          "pass": true,
+          "detail": "超界 0.0% (元=×1e4 爆上限, 亿元=÷1e4 破下限)"
+        },
+        {
+          "contract": "单位: 复权口径(最新日 qfq≈nom)",
+          "pass": true,
+          "detail": "最新日 qfq/nom 中位偏离 0.00% (前复权锚最新日, 应≈0)"
+        },
+        {
+          "contract": "单位: 价格量级 close_nom[0.01,5000]元",
+          "pass": true,
+          "detail": "超界 0.0%"
+        }
+      ],
+      "notes": [
+        "因子数据起点早于声明 available_since 36 行(声明可能过期, 有更多历史未用)",
+        "行业中性化用【当前快照】(无 PIT): stocks.industry_sw_l1 无生效日; 本次覆盖子集里 '未知' 桶占 0.0%"
+      ],
+      "all_pass": true,
+      "note": "硬闸=数据bug(时点宇宙/价格/因子非有限/单位标度); 覆盖类未声明缺陷由 gate8/9 测量审计兜底"
+    },
+    "verdict": {
+      "verdict": "FAIL",
+      "failed_gates": [
+        "置换p<0.05",
+        "DSR>=0.95(去膨胀,T=48)",
+        "覆盖>=20%(非覆盖子集因子)",
+        "缺失机制随机(覆盖子集无系统偏倚)"
+      ],
+      "dsr": 0.43676412824888955,
+      "trial_count": 48,
+      "gates": [
+        {
+          "gate": "test超额>0且|t|>=2",
+          "pass": true
+        },
+        {
+          "gate": "test动态成本后净超额显著为正(net_t>=2)",
+          "pass": true
+        },
+        {
+          "gate": "train/test同号",
+          "pass": true
+        },
+        {
+          "gate": "子区间符号一致>=0.75",
+          "pass": true
+        },
+        {
+          "gate": "置换p<0.05",
+          "pass": false
+        },
+        {
+          "gate": "DSR>=0.95(去膨胀,T=48)",
+          "pass": false
+        },
+        {
+          "gate": "覆盖>=20%(非覆盖子集因子)",
+          "pass": false
+        },
+        {
+          "gate": "缺失机制随机(覆盖子集无系统偏倚)",
+          "pass": false
+        },
+        {
+          "gate": "数据契约(时点宇宙/价格健全/因子有限)",
+          "pass": true
+        },
+        {
+          "gate": "容量闸门(选中股中位日成交额>=1000万)",
+          "pass": true
+        }
+      ],
+      "claim_note": "FAIL 是「本窗口/本方向/本数据源」结论, 非「已死」。下「已死」前确认: ①该因子底层数据域是否还有别的源没试(见 src/utils/negative_claim_gate.SOURCE_REGISTRY); ②是否测了多持有期多方向; ③覆盖缺口是否系统性(gate8/9 已查)。",
+      "narrow_note": null,
+      "regime_warning": false,
+      "overfit_warning": null,
+      "neutralize_warning": null
+    }
+  }
+}

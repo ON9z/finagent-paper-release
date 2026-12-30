@@ -1,0 +1,16 @@
+stem	verdict	quote	reason
+work-style-counting-guard-must-assert-its-floor	NO	⚠ **下界只对【下界固定】的量成立**（本记忆原有那半句仍有效）	明确区分静态量与向下漂移量，给出鉴别器；下界规则已双向限定。
+work-style-global-switch-first	NO	⭐ 判据：**「我 grep 了」⛔ ≠「我扫过开关了」**	自陈 grep 是名单型守卫、对运行期/外部状态结构性失明，并补第二问。
+work-style-grep-hit-may-be-a-comment	NO	⚠ 不能外推的边界：本条订正**只**作用于「无注释/散文 vs 代码二次结构」的数据型工件	顶栏显式把无条件写法收窄，并列出仍适用的反例(.md/.bat 注释)。
+work-style-log-is-not-result	NO	**库答「落盘后剩什么」，答不了「落盘前产没产」**	适用面已被 10-02 修订显式收窄：插了闸/过滤器时库答不了上游问题。
+work-style-parallel-means-table	NO	准确表述 = 「**并行命名 subagent 可用**」，**不是**「完整 agent-team 协议可用」	判定表按场景条件成立，且明确禁止把订正做过头。
+work-style-point-in-time-vs-state	NO	⭐ **凡对象是「正在跑的进程/正在涨的表」，⛔ 不得据任何一次读数写「它没有/它不会/它没碰」**	绝对句本身带对象域限定，且各形态均给出适用边界。
+work-style-probe-must-use-the-objects-own-builder	NO	本订正**不**放宽「⛔ 不手搓」—— 它只给「官方那份**确实拿不到**」与「官方那份**有两份**」两种情形指定出口	为绝对禁令补了两个具名出口，并声明不外推。
+work-style-quantized-baseline-detects-corruption	NO	下结论前**先枚举该域自己的合法离散值**，看尖峰是否**恰好落在**其中一个上	为「尖峰=第二写入路径」补上原子值例外，并要求先枚举合法离散值。
+work-style-reverify-must-not-trigger-the-ban	NO	不是「我把它打坏了」，而是「两个因叠加，而我【无法分离】它们」	当天自我收窄，撤销单因归因，并给出分离条件(非尾盘+单发)。
+work-style-select-star-positional-coupling	NO	⭐ **刷新 / 更正通路必须用 `OR REPLACE`**	顶栏为无条件的 OR IGNORE 处方补上反向半句(刷新通路)，并标注边界。
+work-style-self-proof-must-not-touch-prod	NO	**`:memory:` / tempfile / 临时目录下的库或文件，不算碰生产**	为「字面量即拒跑」补例外：先解析字面量指向再判是否生产资源。
+work-style-selfcheck-zero-findings-is-not-clean	NO	此时正确动作是**扩问题集**（把那一类补成一条问），⛔ **不是**去「修」自查通道	顶栏把「自查坏了」一分为二，补上问题集不全这一情形，并声明不外推。
+work-style-tier-not-delete	NO	⚠ **不能外推的边界：本条**只**给「必须逐次消费」这一小类开例外	明确只对逐次消费内容开例外，并禁止读成「分层有罪」或「可以放心删」。
+work-style-timestamp-each-subtask	NO	**事件时刻**（= 内容里提到的时刻）⇒ 正文可写，⚠ **但必须带来源**	三类时刻的区分给「写时刻先跑 date」划出范围，含来源要求。
+work-style-widening-a-filter-needs-blast-radius	NO	补上的例外（触发条件）：**若该闸的失败方向是「放进【未知】坏值」**	顶栏推翻黑名单无条件处方，按失败方向代价选形状，并声明原爆炸半径判据不变。

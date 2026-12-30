@@ -1,0 +1,50 @@
+# ML 特征字段配置 — 声明模型使用的特征，为 1-2 月后资金流/控盘特征接入做准备
+
+# 量价特征（已启用）
+price_volume:
+  - open
+  - high
+  - low
+  - close
+  - volume
+  - amount
+  - ret_1d          # 1日收益率
+  - ret_5d          # 5日收益率
+  - ret_20d         # 20日收益率
+  - ma_5            # 5日均线
+  - ma_10           # 10日均线
+  - ma_20           # 20日均线
+  - rsi_14          # RSI
+  - atr_14          # ATR波动率
+  - vol_ratio       # 量比
+  - price_position  # 价格位置(20日区间)
+
+# 资金流特征（1-2月后 money_flow_daily 积累足够时启用真实数据）
+# 当前用 VWAP 代理: mf_vwap_deviation, mf_large_order
+money_flow:
+  - main_net_ratio      # 主力净流入占比%
+  - super_large_ratio   # 超大单净流入%
+  - large_ratio         # 大单净流入%
+  # 代理特征（真实数据积累前的过渡）
+  - mf_vwap_deviation   # VWAP偏离度
+  - mf_large_order      # 大单代理
+
+# 控盘特征（季度数据，积累慢，预留）
+control:
+  - control_score       # 主力控盘度 0-1
+  - holder_change_pct   # 股东户数变化%
+  - institutional_hold_pct  # 机构持股占比%
+
+# 市场环境特征（已启用）
+market:
+  - mkt_regime_score    # 市场状态
+  - mkt_idx_ret         # 指数收益率
+  - margin_change_5d    # 融资余额5日变化
+  - a50_change          # A50期货隔夜涨跌
+  - cnh_change          # 离岸人民币隔夜涨跌
+  - hxc_change          # 纳斯达克金龙隔夜涨跌
+
+# 启用条件
+activation:
+  money_flow_min_days: 30   # money_flow_daily 积累>=30天才启用真实资金流
+  control_min_days: 60      # 控盘数据积累>=60天才启用

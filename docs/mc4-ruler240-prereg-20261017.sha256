@@ -1,0 +1,16 @@
+# MC-4 ruler240 (delta instrument) prereg — sha256 of ON-DISK bytes
+# frozen 2026-10-17 12:30:00 (timestamp read from 'date' in this same command, at that time)
+# NOTE: supersedes the four_arm_verdict.py hash in mc4-fourarm-reversal-prereg-20261017.sha256
+#       (this prereg adds ONLY the delta instrument path; REV_FLOOR/REV_SEED_AGREE/reversal logic unchanged AT THAT TIME)
+# NOTE: re-hashed 2026-10-17 14:24:55 (date read in this same command) after the 2026-10-17 SECOND RULING
+#       (reversal branch -> strict reversal AND 6/6 seeds; prereg section 8) landed BEFORE the four-arm run.
+#       previous verdict hash = 002d86767026d8a06b82d63e0d42ce8685256ad59c76320c60f0c1815a981637
+# NOTE: chain script re-pinned in the SAME command: the 14:05:36 edit (four_arm_aux two-file precondition,
+#       handoff 001593 S-9) had left this sidecar stale since 14:05. previous chain hash =
+#       fe44e9622115cf19bc56a892891f337ea934adbaa65549e3b66cb7bbee88cf13
+b0999d43b1c20f1292076c887b3ab4cf0e89a2ccd9290bae3af974b9a3be505f  docs/mc4-ruler240-prereg-20261017.md
+97da5f470c0f5c53cfa1be3102a8b2a1b0eec6def4f8ac2dbc6530a3f6b18308  evals/_gen_mc4_hard_ruler_v3.py
+bd5d58d187ff31d6800ca23d3adcdacd2eb5d405d7251e5da622a49a56636423  docs/marathon/four_arm_verdict.py
+73d62515918515cdaba1a24a983ede79ac35f9e1437bd9c62f6fef045e872d0d  logs/tmp/_mc4/_chain_four_arms.sh
+623f2a5ff5b033675abe97bdd3333e28ba32985393d7ad95753aa78d6a238aeb  logs/tmp/_mc4/hard_ruler_v3/tasks.jsonl
+bca99313480b6a151c90e68b7b337954a3ced813309f8c505d001bee7b5c8199  logs/tmp/_mc4/hard_ruler_v3/META.json

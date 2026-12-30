@@ -1,0 +1,485 @@
+{
+ "generated_at": "2026-11-06 02:41:09 +0800",
+ "generator": "logs/tmp/_mc4/_w57_disposition49_20261106.py",
+ "ledger_item": "W57",
+ "ledger_criterion": "② 49 条已证伪族改判为「记录·不再跟踪」",
+ "decision_sources": [
+  "用户 2026-11-05 批准（经 team-lead 转达）",
+  "用户 2026-10-06 裁决 乙：北向 7 条留 B 档「有条件活·规避过滤器」"
+ ],
+ "counts": {
+  "total": 49,
+  "no_track": 42,
+  "keep_b15": 7
+ },
+ "invariants": [
+  {
+   "name": "A 条数 = 48(普查) + 1(补漏) = 49",
+   "ok": true,
+   "detail": "普查已证伪 48 / 补漏 1 / 合计 49"
+  },
+  {
+   "name": "B 北向 7 条全部落在「保留」桶、其余 42 条在「不再跟踪」桶",
+   "ok": true,
+   "detail": "keep=7 no_track=42"
+  },
+  {
+   "name": "C 反面喂靶：挪 1 条北向项进「不再跟踪」⇒ B 必须变红",
+   "ok": true,
+   "detail": "原样=True 污染后=False"
+  },
+  {
+   "name": "D 49 条各有出处且无重复符号",
+   "ok": true,
+   "detail": "unique=49"
+  },
+  {
+   "name": "E 登记簿 B 栏与 B15 行都存在（引用不是编的）",
+   "ok": true,
+   "detail": "B栏标题=True B15行=True"
+  }
+ ],
+ "items": [
+  {
+   "symbol": "src/agent/advanced_framework.py::MultiArmedBandit.select_strategy",
+   "family": "A9",
+   "rule": "src/agent/advanced_framework\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/agent/advanced_framework.py::CoreSatellite.allocate_risk",
+   "family": "A9",
+   "rule": "src/agent/advanced_framework\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/agent/advanced_framework.py::CoreSatellite.filter_for_account",
+   "family": "A9",
+   "rule": "src/agent/advanced_framework\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/agent/advanced_framework.py::MultiArmedBandit.get_stats",
+   "family": "A9",
+   "rule": "src/agent/advanced_framework\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/agent/timing_engine.py::TimingEngine.can_add",
+   "family": "A30",
+   "rule": "src/agent/timing_engine\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/agent/timing_engine.py::TimingEngine.exit_strategy",
+   "family": "A30",
+   "rule": "src/agent/timing_engine\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/agent/timing_engine.py::TimingEngine.record_trade_outcome",
+   "family": "A30",
+   "rule": "src/agent/timing_engine\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/agent/timing_engine.py::TimingEngine.check_full_position",
+   "family": "A30",
+   "rule": "src/agent/timing_engine\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/agent/timing_engine.py::TimingEngine.set_target_achieved",
+   "family": "A30",
+   "rule": "src/agent/timing_engine\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/analysis/chart_math.py::FractalAnalyzer.curvature_at_pivot",
+   "family": "A11",
+   "rule": "src/analysis/chart_math\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/analysis/chart_math.py::TopologicalValidator.pattern_lifetime",
+   "family": "A11",
+   "rule": "src/analysis/chart_math\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/analysis/chart_math.py::TopologicalValidator.filter_by_lifetime",
+   "family": "A11",
+   "rule": "src/analysis/chart_math\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/analysis/chart_math.py::PatternQuality.score_volume",
+   "family": "A11",
+   "rule": "src/analysis/chart_math\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/analysis/chart_math.py::PatternQuality.score_symmetry",
+   "family": "A11",
+   "rule": "src/analysis/chart_math\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/analysis/chart_math.py::PatternQuality.failure_probability",
+   "family": "A11",
+   "rule": "src/analysis/chart_math\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/analysis/chart_math.py::ShuffleValidator.shuffle_test",
+   "family": "A11",
+   "rule": "src/analysis/chart_math\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/analysis/northbound_analyzer.py::analyze_northbound_stocks",
+   "family": "A19",
+   "rule": "src/(analysis/|data/).*northbound",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "keep_b15",
+   "disposition": "记录·保留（B 栏：有条件活·规避过滤器）",
+   "why": "用户 2026-10-06 裁决 乙（账本 W57 格内逐字）：北向 7 条留作 B 档「有条件活·规避过滤器」，⛔ 不随其余条目改判为「记录·不再跟踪」；`falsified-registry.md` B15 逐字：hot_north 作为正向因子已彻底证伪 → 可作拥挤规避（做多时排除被游资+北向追高的股票）"
+  },
+  {
+   "symbol": "src/analysis/northbound_analyzer.py::detect_northbound_anomaly",
+   "family": "A19",
+   "rule": "src/(analysis/|data/).*northbound",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "keep_b15",
+   "disposition": "记录·保留（B 栏：有条件活·规避过滤器）",
+   "why": "用户 2026-10-06 裁决 乙（账本 W57 格内逐字）：北向 7 条留作 B 档「有条件活·规避过滤器」，⛔ 不随其余条目改判为「记录·不再跟踪」；`falsified-registry.md` B15 逐字：hot_north 作为正向因子已彻底证伪 → 可作拥挤规避（做多时排除被游资+北向追高的股票）"
+  },
+  {
+   "symbol": "src/analysis/technical.py::compute_ema",
+   "family": "A10",
+   "rule": "src/analysis/technical\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/analysis/technical.py::compute_kdj",
+   "family": "A10",
+   "rule": "src/analysis/technical\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/analysis/technical.py::compute_bollinger",
+   "family": "A10",
+   "rule": "src/analysis/technical\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/analysis/technical.py::compute_volume_indicators",
+   "family": "A10",
+   "rule": "src/analysis/technical\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/analysis/technical.py::get_indicator_summary",
+   "family": "A10",
+   "rule": "src/analysis/technical\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/analysis/technical.py::detect_divergence",
+   "family": "A10",
+   "rule": "src/analysis/technical\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/data/northbound_fetcher.py::get_consecutive_inflow_days",
+   "family": "A19",
+   "rule": "src/(analysis/|data/).*northbound",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "keep_b15",
+   "disposition": "记录·保留（B 栏：有条件活·规避过滤器）",
+   "why": "用户 2026-10-06 裁决 乙（账本 W57 格内逐字）：北向 7 条留作 B 档「有条件活·规避过滤器」，⛔ 不随其余条目改判为「记录·不再跟踪」；`falsified-registry.md` B15 逐字：hot_north 作为正向因子已彻底证伪 → 可作拥挤规避（做多时排除被游资+北向追高的股票）"
+  },
+  {
+   "symbol": "src/data/northbound_fetcher.py::store_northbound_flow",
+   "family": "A19",
+   "rule": "src/(analysis/|data/).*northbound",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "keep_b15",
+   "disposition": "记录·保留（B 栏：有条件活·规避过滤器）",
+   "why": "用户 2026-10-06 裁决 乙（账本 W57 格内逐字）：北向 7 条留作 B 档「有条件活·规避过滤器」，⛔ 不随其余条目改判为「记录·不再跟踪」；`falsified-registry.md` B15 逐字：hot_north 作为正向因子已彻底证伪 → 可作拥挤规避（做多时排除被游资+北向追高的股票）"
+  },
+  {
+   "symbol": "src/data/shareholder.py::ShareholderMonitor.batch_check",
+   "family": "A5",
+   "rule": "src/data/shareholder\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/data/shareholder.py::get_shareholder_monitor",
+   "family": "A5",
+   "rule": "src/data/shareholder\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/ml/data_pipeline.py::MLDataPipeline.fetch_all",
+   "family": "A16",
+   "rule": "src/ml/",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/ml/data_pipeline.py::MLDataPipeline.load_training_data",
+   "family": "A16",
+   "rule": "src/ml/",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/ml/minute_collector.py::MinuteBarCollector.compact_old_data",
+   "family": "A16",
+   "rule": "src/ml/",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/ml/minute_collector.py::MinuteBarCollector.build_daily_bars",
+   "family": "A16",
+   "rule": "src/ml/",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/ml/minute_collector.py::MinuteBarCollector.get_stats",
+   "family": "A16",
+   "rule": "src/ml/",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/ml/trainer.py::FeatureEngineer.compute_time_weights",
+   "family": "A16",
+   "rule": "src/ml/",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/ml/trainer.py::ModelTrainer.predict",
+   "family": "A16",
+   "rule": "src/ml/",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/ml/trainer.py::TrainingDataPipeline.run_training",
+   "family": "A16",
+   "rule": "src/ml/",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/simulation/target_manager.py::TargetManager.quarterly_elastic",
+   "family": "A29",
+   "rule": "src/simulation/target_manager\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/simulation/target_manager.py::TargetManager.check_capability_upgrade",
+   "family": "A29",
+   "rule": "src/simulation/target_manager\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/analysis/fundamental.py::compute_valuation_score",
+   "family": "A3/A8",
+   "rule": "src/analysis/fundamental\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/analysis/fundamental.py::compute_quality_score",
+   "family": "A3/A8",
+   "rule": "src/analysis/fundamental\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/analysis/sector_rotation.py::detect_sector_rotation",
+   "family": "A25",
+   "rule": "src/analysis/sector_rotation\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/analysis/sector_rotation.py::get_sector_momentum_rank",
+   "family": "A25",
+   "rule": "src/analysis/sector_rotation\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/data/market/northbound.py::fetch_northbound_flow",
+   "family": "A19",
+   "rule": "src/(analysis/|data/).*northbound",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "keep_b15",
+   "disposition": "记录·保留（B 栏：有条件活·规避过滤器）",
+   "why": "用户 2026-10-06 裁决 乙（账本 W57 格内逐字）：北向 7 条留作 B 档「有条件活·规避过滤器」，⛔ 不随其余条目改判为「记录·不再跟踪」；`falsified-registry.md` B15 逐字：hot_north 作为正向因子已彻底证伪 → 可作拥挤规避（做多时排除被游资+北向追高的股票）"
+  },
+  {
+   "symbol": "src/data/market/northbound.py::fetch_northbound_stocks",
+   "family": "A19",
+   "rule": "src/(analysis/|data/).*northbound",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "keep_b15",
+   "disposition": "记录·保留（B 栏：有条件活·规避过滤器）",
+   "why": "用户 2026-10-06 裁决 乙（账本 W57 格内逐字）：北向 7 条留作 B 档「有条件活·规避过滤器」，⛔ 不随其余条目改判为「记录·不再跟踪」；`falsified-registry.md` B15 逐字：hot_north 作为正向因子已彻底证伪 → 可作拥挤规避（做多时排除被游资+北向追高的股票）"
+  },
+  {
+   "symbol": "src/analysis/fundamental.py",
+   "family": "A3/A8",
+   "rule": "src/analysis/fundamental\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/analysis/sector_rotation.py",
+   "family": "A25",
+   "rule": "src/analysis/sector_rotation\\.py$",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/data/market/northbound.py",
+   "family": "A19",
+   "rule": "src/(analysis/|data/).*northbound",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "keep_b15",
+   "disposition": "记录·保留（B 栏：有条件活·规避过滤器）",
+   "why": "用户 2026-10-06 裁决 乙（账本 W57 格内逐字）：北向 7 条留作 B 档「有条件活·规避过滤器」，⛔ 不随其余条目改判为「记录·不再跟踪」；`falsified-registry.md` B15 逐字：hot_north 作为正向因子已彻底证伪 → 可作拥挤规避（做多时排除被游资+北向追高的股票）"
+  },
+  {
+   "symbol": "src/ml/backtest.py",
+   "family": "A16",
+   "rule": "src/ml/",
+   "source": "P3-CENSUS.json / verdict_有意不用=已证伪",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  },
+  {
+   "symbol": "src/agent/composite_definer.py::CompositeDefiner.drop_one_marginal",
+   "family": "A9",
+   "rule": "src/agent/composite_definer\\.py$",
+   "source": "W57-FALSIFIED-FAMILY-RECOMPUTE-20261103.md §3 反向补漏",
+   "bucket": "no_track",
+   "disposition": "记录·不再跟踪",
+   "why": "`falsified-registry.md` §1 A 栏（真死）逐条命中；用户 2026-11-05 批准本条判据②（经 team-lead 转达）"
+  }
+ ]
+}

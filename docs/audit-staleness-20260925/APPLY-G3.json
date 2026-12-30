@@ -1,0 +1,129 @@
+{
+  "_meta": {
+    "shard": "G3",
+    "sections": ["SEC19", "SEC21", "SEC22", "SEC23", "SEC24", "SEC25"],
+    "assigned": 29,
+    "close": 8,
+    "keep": 21,
+    "note_id_scope": "SEC21-SEC25 的行用【各节自己的裸数字】编号。id 必须与 sec 联用定位，⛔ 不许按 id 全局 grep（work-style-id-space-collision）。",
+    "note_new_leads": "新首标记只用本账本已在用的符号；keep 行 new_lead 与 lead 相同（保持）。",
+    "note_excluded": "两处发现按队长口径【不写进本变更表】：(a) analyst_rating 17 天无新报告 (b) SEC23-ID17 的原判据建在挑出的窗口上。两者见 APPLY-G3.md 的「异常」。"
+  },
+  "rows": [
+    {"id": "T4", "sec": "SEC19", "lead": "未", "verdict": "T-真", "decision": "keep", "new_lead": "未", "k_rules": ["K6"],
+     "reason": "缺陷实测仍在：PaperPortfolio 在 sqlite3 分支 :131 return，_session 只在 :133 赋值 ⇒ daemon :1996 pf._session.commit() 必抛 AttributeError，被 :2002 except 的 logger.debug 吞掉 ⇒ :2001 _redeploy_cash 不可达。且它是 SEC34-ID87 的同一缺陷的另一编号。",
+     "evidence": "src/simulation/portfolio.py:131 vs :133；src/agent/trading_daemon.py:1996 :2001；grep -n _session src/simulation/portfolio.py ⇒ 赋值仅 :133"},
+
+    {"id": "T7", "sec": "SEC19", "lead": "未", "verdict": "T-真", "decision": "keep", "new_lead": "未", "k_rules": ["K6"],
+     "reason": "代码缺陷成立（strftime %Y%m%d 比 ISO 列 ⇒ 3 天全 0 行 ⇒ panic 锁存），但生产影响面=0（唯一调用方是手工脚本）；与 SEC34-ID89 同一缺陷两个编号。⚠ 账本正文「阻断全部交易」与 evidence 页同行的「生产影响面=0」冲突，建议改同口径。",
+     "evidence": "src/agent/risk_manager.py:369 :376 :380-386；实库 SELECT DISTINCT date FROM stock_daily ⇒ 2026-09-24/23/22（ISO），date='20260924' ⇒ 0；grep -rn check_market_breadth ⇒ 定义 + scripts/_test_lastmile.py:35；docs/evidence-20260919-defect-trading.md:25"},
+
+    {"id": "T9", "sec": "SEC19", "lead": "未", "verdict": "T-真", "decision": "keep", "new_lead": "未", "k_rules": ["K6"],
+     "reason": "daemon 豁免 T+0 ETF（511/513/518）而 sqlite 卖路径无条件卡 available_qty ⇒ 当日回转被拒，且该失败分支无 else（静默丢弃）；与 SEC34-ID91 同一缺陷两个编号。",
+     "evidence": "src/agent/trading_daemon.py:1631 :1633-1634（is_t0_etf 豁免）vs src/simulation/portfolio.py:639"},
+
+    {"id": "1", "sec": "SEC21", "lead": "🚧", "verdict": "T-真", "decision": "keep", "new_lead": "🚧", "k_rules": ["K5"],
+     "reason": "半个修复：09-16 那笔只治了标（busy_timeout，同 SEC38-ID1 的 5s→60s），治本的跨进程锁补丁文件不存在 ⇒ 09-24 当日仍 0 行、09-23 仅 8 个 factor。关掉会把「还在复发」变不可见。",
+     "evidence": "实库 observation_factor_pnl：GROUP BY date ⇒ 09-23=8 / 09-22=12；date='2026-09-24' ⇒ 0；ls src/utils/job_lock.py ⇒ No such file"},
+
+    {"id": "2", "sec": "SEC22", "lead": "开", "verdict": "T-裁", "decision": "keep", "new_lead": "开", "k_rules": ["K2", "K6"],
+     "reason": "下一步不是写代码，是从 A53 给的候选字段里【选】，账本 A54 §E 已逐字挂「用户裁决」；且与 SEC23-ID12（买不买 PandaData）是同一决策的两面。",
+     "evidence": "账本 A54 §E 逐字「#352 的 29 条字段取哪几条 ｜ 用户裁决 ｜ ⏳ 待办」；git diff HEAD -- src/agent/factor_generator.py ⇒ 空"},
+
+    {"id": "3", "sec": "SEC22", "lead": "开", "verdict": "T-幽", "decision": "close", "new_lead": "✅", "k_rules": [],
+     "reason": "活已干完（不是「前提作废」）：scheduler 两条目都已接线且在写 —— observation_ths_hot 09-24 当日 100 行；limitup_pool_mairui max 2026-09-23 = T-1 语义（A14 的验收口径逐字就是「= 前一交易日」）⇒ 无残留动作。",
+     "evidence": "src/agent/scheduler.py:72 (\"zzshare_semantic\", time(18,30)) · :81 (\"mairui_ztgc\", time(18,40))；实库 mode=ro：observation_ths_hot 1002 行 max 09-24（09-24 当日 100 行）；limitup_pool_mairui 100567 行，末四日 09-23/22/21/18；账本 A14 验收口径逐字"},
+
+    {"id": "4", "sec": "SEC22", "lead": "设", "verdict": "T-设", "decision": "keep", "new_lead": "设", "k_rules": ["K1", "K2"],
+     "reason": "设计已定（有意为之）但未部署：自动同步没做，账本自己写「需排期决定」⇒ 正中用户「设计类等没有部署的要留下」。还差 = 排期决定。",
+     "evidence": "src/agent/factor_registry.py:250 :439；module docstring 逐字「factor_registry.state 没有任何行为消费者」（自动同步只改一张无消费方的表）；账本 P0-4 自写「有意为之，但需排期决定」"},
+
+    {"id": "5", "sec": "SEC22", "lead": "开", "verdict": "T-裁", "decision": "keep", "new_lead": "开", "k_rules": ["K2"],
+     "reason": "A53 已定案「拆名」（禁止裸词「翻号」），残留一条明写待用户裁：是否把 Prob[OOS<0] 落成显式字段。",
+     "evidence": "账本 A53 逐字「禁止再用裸词「翻号」」+「①「翻号」是否按他建议落到「PBO + Prob[OOS<0]」…用户裁决」；src/agent/constraint_judge.py:500-517"},
+
+    {"id": "6", "sec": "SEC22", "lead": "开", "verdict": "T-真", "decision": "keep", "new_lead": "开", "k_rules": [],
+     "reason": "实测成立且未修：t3_band.py 全文无 INSERT（本轮复测命中数=0）⇒ 研究轨信号日志出口不存在。不命中任何 K，留是天然的（一行代码都没改）。",
+     "evidence": "grep -c \"INSERT\" src/agent/t3_band.py ⇒ 0；select_t3_candidates 定义在 :36"},
+
+    {"id": "10", "sec": "SEC23", "lead": "开", "verdict": "T-真", "decision": "keep", "new_lead": "开", "k_rules": ["K2"],
+     "reason": "实测成立（无 launcher、计划任务表无该项、preflight 跑的也不是它）；修法=新建调度入口，本仓先例 A22 逐字「别新建入口、挂到已有通道」⇒ 动它需用户点名。",
+     "evidence": "ls *.bat *.ps1 无 daily-check；schtasks //query //fo CSV 无该项；scripts/preflight_0730.bat → preflight_0730.py（grep consistency ⇒ 0）；src/agent/scheduler.py:43-94 无该项"},
+
+    {"id": "11", "sec": "SEC23", "lead": "开", "verdict": "T-幽", "decision": "close", "new_lead": "✅", "k_rules": [],
+     "reason": "活已干完 + 用户已裁：已修（挂到已有通道 check_pending.py 的 check_source_expiry），用户 2026-09-25 裁决「按实质判已解、可关」，并降级为回归锁（含防恒真自证）。本轮复跑回归锁 4 passed。",
+     "evidence": "账本 A22（docs/backlog-master-20260917.md:248）全文；scripts/check_pending.py:539 check_source_expiry() + 调用点 :839；tests/test_registry_not_scheduled.py ⇒ 本片实跑 4 passed in 0.14s"},
+
+    {"id": "12", "sec": "SEC23", "lead": "开", "verdict": "T-裁", "decision": "keep", "new_lead": "开", "k_rules": ["K2"],
+     "reason": "采购决策属用户。⚠ 行内「0 模块」的当下值未核（需登录 API）；我只核到「仓内无消费方」。",
+     "evidence": "账本 P1-3「panda_data 登录 OK 但 0 模块」+ docs/pandadata-gap-shortlist.md；grep -rn \"panda_data\" src/ 无消费方"},
+
+    {"id": "13", "sec": "SEC23", "lead": "进", "verdict": "T-幽", "decision": "close", "new_lead": "✅", "k_rules": [],
+     "reason": "活已干完：88/88 品种全部落库。本轮实时复量 56,632,579 行（与日志末行 56,633,983 差 1404 根=收尾口径，量级一致）。",
+     "evidence": "实库 mode=ro：minute_bars.db futures_minute rows=56632579 · symbols=88 · MAX(collected_at)=2026-09-19T15:50:34；scripts/_pull_all_futures_minute.log 末行「[15:50:36] 完成: 56633983 根, 耗时 167.6min」"},
+
+    {"id": "14", "sec": "SEC23", "lead": "开", "verdict": "T-裁", "decision": "keep", "new_lead": "开", "k_rules": ["K2", "K6"],
+     "reason": "是否立项=用户决策（依赖 SEC23-ID13 已完成）；建议先做最小可证伪探针（1 品种+1 日内因子+六关）再立项。⚠ 行内数字「699 万」已过时（实测 5663 万，见 ID13 行的出处）。",
+     "evidence": "grep -rn futures src/agent/factor_backtester.py ⇒ 0；factor_library/factor_env_map 无 futures 因子；行数出处同 SEC23-ID13"},
+
+    {"id": "15", "sec": "SEC23", "lead": "开", "verdict": "T-幽", "decision": "close", "new_lead": "✅", "k_rules": [],
+     "reason": "活已干完：前提「空表 0 行」已死 —— 现 2 行，写方在活调用链上。",
+     "evidence": "实库 mode=ro：observation_policy_events rows=2 · MAX(date)=2026-09-23；src/data/policy_position.py:138 INSERT OR IGNORE；src/agent/trading_daemon.py:663 get_policy_multiplier"},
+
+    {"id": "16", "sec": "SEC23", "lead": "开", "verdict": "T-真", "decision": "keep", "new_lead": "开", "k_rules": ["K5"],
+     "reason": "半个修复：账本列的 4 个数字里 3 个已追上（实测 daban/seal/sentiment/overseas 全部 09-24），只剩 plate_boom 落后（实为 −2d，账本写 −5d）⇒ 关掉会把「还剩一条」变不可见。建议把该行改写为单一对象，别再挂 4 个数字。",
+     "evidence": "实库 mode=ro：observation_plate_boom 975 行 max 2026-09-22 ｜ daban 484/09-24 ｜ seal_quality 8/09-24 ｜ sentiment 28/09-24 ｜ overseas_macro 4 行/09-24"},
+
+    {"id": "17", "sec": "SEC23", "lead": "开", "verdict": "T-幽", "decision": "keep", "new_lead": "开", "k_rules": ["K7"],
+     "reason": "判据本身可疑，两条路都不足以裁决：账本原判据建在【挑出来的窗口】（「前几日 289~553」），而我的反判据同样只有 18 个交易日（全序列 3~553）⇒ 按 K7 不闭。⚠ 本条的「窗口」发现按队长口径不写进变更表。",
+     "evidence": "实库 mode=ro：pre_gate_signals 全序列（09-01 起 18 个交易日）283·47·205·3·80·133·553·286·289·161·318·67·155·40·5·37·411·329；总 4355 行 max 2026-09-24"},
+
+    {"id": "18", "sec": "SEC23", "lead": "开", "verdict": "T-真", "decision": "keep", "new_lead": "开", "k_rules": [],
+     "reason": "实测成立且未修：标记停在 09-09，机制仍活（残留机制）。不命中任何 K，留是天然的。",
+     "evidence": "ls -la /d/FinAgentData/ 的 .pipeline_done_* 序列，末两条 Sep 9 15:06 _2026-09-09_post · Sep 9 09:22 _2026-09-09_pre；机制在 src/cli/app.py:90"},
+
+    {"id": "19", "sec": "SEC23", "lead": "开", "verdict": "T-设", "decision": "keep", "new_lead": "开", "k_rules": ["K4"],
+     "reason": "不是「落后」是「月末节奏」：写方被 _is_month_end 门控（设计如此、且已部署/在活路径上）⇒ 唯一该做的是到期核对：下一自然触发点=9 月最后一个交易日（≈2026-09-30）。⚠ 关掉=销毁提醒。",
+     "evidence": "src/agent/execution_pipeline.py:562 run_allocation_rebalance(asof) if _is_month_end(asof)；:90 _is_month_end；活调用链 src/web_server.py:2330-2331 run_daily(today)；<EXCLUDED_DATA_ROOT>/database/structural_validation_state.json（mtime Sep 7 02:16，三条目 last_date=2026-09-07，红利低波防御 consec_fail=2）"},
+
+    {"id": "24", "sec": "SEC24", "lead": "开", "verdict": "T-真", "decision": "keep", "new_lead": "开", "k_rules": [],
+     "reason": "实测成立且未修：落盘件仍 09-16 且缺 cost_model 键 ⇒ 按脚本自己的签名逻辑就是「不视为已跑、强制重跑」。",
+     "evidence": "scripts/_split07_rerun_results.jsonl（Sep 16 03:28，逐行 keys 无 cost_model）；scripts/reverify_split_0.7.py:143-152 _row_caliber_key + :228 逐字「缺口径签名…将强制重跑」"},
+
+    {"id": "25", "sec": "SEC24", "lead": "开", "verdict": "T-真", "decision": "keep", "new_lead": "开", "k_rules": ["K3"],
+     "reason": "实测成立且未修：全仓无任何权重方案代码（本轮复测 weight 只有 composite 的 ±1 分量号）。⚠ 子命题「#198 那次扫了什么」未核 ⇒ 一并记 K3，但主判类不依赖它。",
+     "evidence": "grep -n \"weight\" src/agent/factor_backtester.py ⇒ 仅 :1509-1541（composite 分量号），无市值权/逆波动率权；selection: float = 0.10 见 :1451"},
+
+    {"id": "26", "sec": "SEC24", "lead": "开", "verdict": "T-幽", "decision": "close", "new_lead": "✅", "k_rules": [],
+     "reason": "活已干完：5 个 direction 全部已登记（本轮实跑 FACTOR_DIRECTION n=44，5 个全在其中），并带完整性检查函数。",
+     "evidence": "项目 python 实跑：from src.agent import factor_library as fl; fl.FACTOR_DIRECTION ⇒ n=44，sector_ret/sector_rel_ret/block_premium/block_inst_net=high · holder_change=low；表 src/agent/factor_library.py:1085，检查器 :1121"},
+
+    {"id": "27", "sec": "SEC24", "lead": "开", "verdict": "T-真", "decision": "keep", "new_lead": "开", "k_rules": [],
+     "reason": "实测成立：无任何长跑脚本写代码版本签名（只修了「口径签名」那一半，且只在 2 个 reverify 脚本里）。",
+     "evidence": "grep -rn \"rev-parse HEAD\" src/ scripts/ ⇒ 仅 scripts/collect_evidence.py:58（取证脚本，非长跑作业）；scripts/pull_all_futures_minute.py 内 sha/signature/HEAD 命中 0；口径签名见 scripts/reverify_nw_t.py:111 + scripts/reverify_split_0.7.py:252-253"},
+
+    {"id": "28", "sec": "SEC25", "lead": "开", "verdict": "T-幽", "decision": "close", "new_lead": "✅", "k_rules": [],
+     "reason": "活已干完：「未接线」不成立 —— 主回测器已读 rating_change 造 upgrade/downgrade 因子，事件研究回测器也已存在，且是账本在册因子。⚠ 上游 analyst_rating 断供是另一条新发现（见 _meta.note_excluded），⛔ 不并入本行。",
+     "evidence": "src/agent/factor_backtester.py:576-582（SELECT … rating_change … WHERE rating_change IN ('调高','调低') → upgrade/downgrade）；scripts/backtest_rating_change.py（6776 B，Sep 15）；src/agent/factor_registry.py:98 有 rating_upgrade 的死因证据；scripts/backfill_analyst_rating_akshare.py:94"},
+
+    {"id": "29", "sec": "SEC25", "lead": "开", "verdict": "T-真", "decision": "keep", "new_lead": "开", "k_rules": [],
+     "reason": "实测成立且未修：regime.py 对 macro_data 命中 0 ⇒ 1767 行无人消费。",
+     "evidence": "grep -c \"macro_data\" src/analysis/regime.py ⇒ 0"},
+
+    {"id": "30", "sec": "SEC25", "lead": "开", "verdict": "T-幽", "decision": "close", "new_lead": "✅", "k_rules": [],
+     "reason": "活已干完：check_multiaxis 已接（判官 + env_map 两处）；「没接 factor_backtester」是它自己文档化的分层（基座模块不反向 import，避免循环导入）⇒ 不是缺口。",
+     "evidence": "src/agent/constraint_judge.py:529（_gate5_signflip 内调）· src/agent/factor_env_map.py:82；src/agent/factor_backtester.py:153-154 逐字「本模块是基座(不 import param_tuner/constraint_judge, 避免循环导入)」"},
+
+    {"id": "31", "sec": "SEC25", "lead": "开", "verdict": "T-幽", "decision": "close", "new_lead": "✅", "k_rules": [],
+     "reason": "活已干完：「只覆盖 dt_inst_net」已不成立 —— 判官本身因子无关，SWEEP_PAIRS 有 5 个异机制因子的 sweep。",
+     "evidence": "src/agent/constraint_judge.py:669 SWEEP_PAIRS（dt_inst_net · size · analyst_upside · sector_rel_ret · revenue_growth）+ :685 pairs or SWEEP_PAIRS；judge(constraint_id, factor_id=…) 泛化签名见 :584"},
+
+    {"id": "32", "sec": "SEC25", "lead": "设", "verdict": "T-设", "decision": "keep", "new_lead": "设", "k_rules": ["K1", "K8"],
+     "reason": "设计已定（有意不接）但未部署，且前置条件未做：docstring 逐字要求「接线前需回测」⇒ 同时命中 K1（没部署）与 K8（它自己声明要继续跟踪）。还差 = 先回测再决定是否挂调度。",
+     "evidence": "src/agent/memory.py:946-949 逐字「⚠️ 当前零调用者(死代码): 「遗忘曲线」实际未生效。…接线前需回测(会压低长期教训的 importance, 可能弱化已沉淀的规则), 勿在无回测下贸然挂进调度。」"},
+
+    {"id": "33", "sec": "SEC25", "lead": "开", "verdict": "T-幽", "decision": "keep", "new_lead": "开", "k_rules": ["K2", "K6"],
+     "reason": "桥已建、但活没干完：映射确实存在（判它不是缺陷的那半），可「让它真的有对象流过」没做 —— 唯一调用者是 CLI，环自 09-12 停（generation_audit.jsonl 11 行全 rejected、factor_hypotheses 17 行无 survived）⇒ 而「要不要定期跑/挂调度」账本 W28 自己写「是设计变更 ⇒ 需用户点名」。",
+     "evidence": "src/agent/factor_registry.py:357 VERDICT_TO_STATE · :375 record_verdict · :387 消费点；账本 W28（docs/backlog-master-20260917.md:4496）逐字「真正的问题是【运营/设计】…⚠ 挂调度是设计变更 ⇒ 需用户点名」"}
+  ]
+}

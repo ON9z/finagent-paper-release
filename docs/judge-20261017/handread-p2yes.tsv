@@ -1,0 +1,6 @@
+name	verdict	q1_loc	q1_leadin	exemption_kind	exemption_loc	action_caught	reading	basis	note
+work-style-vacuous-criterion-census	NO	:24（并 desc :3）	"答不出来 ⇒"／"可能"（非绝对）	无（不构成矛盾）	:38-45 + desc :3	N	判据保持 NO（手读确认）	实测	Q1 是带「可能」的问句判据；desc 与 :38-45 逐字自限「工具型断言（按参数被调用、无通过率者）不在该方法里」⇒ 无头条绝对可放宽
+work-style-external-research-source-classes	YES	desc :3 + :22-31	"派…brief 时的源清单五类"（作用域）	body	:33-36	Y	合格分层	实测	:33-36 逐字「⛔ 不是「任何调研都必须含这五类」…①② 整类不适用…按本文件 Why 的同一方法为那个域重新列类」
+work-style-collect-without-consume	YES	:42（治法 1）	"产出必须自带「⇒ 下一步」一节"	body	:49-51	Y	合格分层	实测	:51 逐字「它们不受第 1 条约束」——「第 1 条」即治法 1，与 Q1 是同一句
+work-style-defect-claim-needs-scope-and-contract	YES	:27-38	"写下任何「缺陷 / 判死 / 泄漏 / 不做」之前"	body	:42-45	Y	合格分层	实测	:42-45 逐字「① 只适用于「判死 / 泄漏 / 不做」这类会改结论的断言…对它们 ① 不适用」；① 即 :31 那条 RED「未注册约束」
+finagent-llm-researcher-phase1	YES	:49	"勿重做:"	body	:51-55	Y	合格分层	实测	:51 逐字「⛔ 不是全称否定」；:55「只对当时的那几种题面 / 那批原子因子成立；换题面、扩因子库、换执行口径后必须重测」

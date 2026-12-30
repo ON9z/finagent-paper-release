@@ -1,0 +1,13 @@
+# MC-4 four-arm reversal prereg — sha256 of ON-DISK bytes
+# regenerated 2026-10-17 14:24:37 (timestamp read from 'date' in this same command)
+# NOTE: prereg pre-erratum sha256 = 201046b407d9f2223dc0ef8e1de26c01d2d694727156d10757efb6fb3b44076a
+#       erratum changes ONLY intermediate rounding text; REV_FLOOR=0.033 / REV_SEED_AGREE was 5 at that time.
+# NOTE: four_arm_verdict.py re-hashed because 2026-10-17 item 14 added the delta instrument path
+#       (docs/mc4-ruler240-prereg-20261017.md). Previous hash = a8ba2fbb7cdf9eff78ff2cbe3c194eb6a4aae7f7016ffc392a783e43f610abba
+# NOTE: 2026-10-17 SECOND RULING landed in prereg section 8, BEFORE the four-arm GPU run:
+#       reversal branch = strict reversal AND 6/6 seed agreement; REV_SEED_AGREE 5 -> 6;
+#       REV_FLOOR = 0.033 stays in the code as a RECORD-ONLY noise baseline (no longer a gate).
+#       previous prereg hash (post-erratum, pre-section-8) = 94b75dae328ea9311a58e79897a684f9b8113f9a1f2e3d815ba24a8397e8716c
+#       previous verdict hash (post-item-14, pre-section-8) = 002d86767026d8a06b82d63e0d42ce8685256ad59c76320c60f0c1815a981637
+fb520e8631598b484ac33f0b13e885e4fb5cf1cc3bbc727e248767ac61e1bde5  docs/mc4-fourarm-reversal-prereg-20261017.md
+bd5d58d187ff31d6800ca23d3adcdacd2eb5d405d7251e5da622a49a56636423  docs/marathon/four_arm_verdict.py

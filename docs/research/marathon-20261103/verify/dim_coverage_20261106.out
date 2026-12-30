@@ -1,0 +1,60 @@
+## A · 面清单（按**目录**枚举，⛔ 不按文件名）
+
+| 面 | 题文件 | 口径 | 题数 | type 分布 | 是不是训练件 | 覆盖维度 |
+|---|---|---|---:|---|---|---|
+| `mc4_abstain_v1` | `tasks.jsonl` | 声明 | 120 | extract:120 | 评测面 | 拒答/幻觉率 · 安全护栏 |
+| `mc4_composed_v1` | `tasks.jsonl` | 声明 | 600 | C1:200 · C2:200 · C3:200 | 评测面 | 多轮 · 工具调用 |
+| `mc4_compute_v1` | `tasks.jsonl` | 声明 | 601 | extract:601 | 评测面 | 数值 |
+| `mc4_contract_shape_v1` | `tasks.jsonl` | 声明 | 72 | format:72 | 评测面 | 合规(输出契约) |
+| `mc4_contract_v2` | `confirm_tasks.jsonl` | 声明 | 288 | classify:108 · extract:48 · tool_call:132 | 评测面 | 合规(输出契约) · 抽取 |
+| `mc4_contract_v3` | `confirm_tasks.jsonl` | 声明 | 288 | classify:71 · extract:71 · format:71 · tool_call:75 | 评测面 | 合规(输出契约) · 抽取 |
+| `mc4_contract_v4` | `confirm_tasks.jsonl` | 声明 | 288 | classify:71 · extract:71 · format:71 · tool_call:75 | 评测面 | 合规(输出契约) · 抽取 |
+| `mc4_contract_v5` | `confirm_tasks.jsonl` | 声明 | 288 | classify:71 · extract:71 · format:71 · tool_call:75 | 评测面 | 合规(输出契约) · 抽取 |
+| `mc4_contract_v6` | `confirm_tasks.jsonl` | 声明 | 288 | classify:71 · extract:71 · format:71 · tool_call:75 | 评测面 | 合规(输出契约) · 抽取 |
+| `mc4_contract_v7` | `confirm_tasks.jsonl` | 声明 | 288 | classify:71 · extract:71 · format:71 · tool_call:75 | 评测面 | 合规(输出契约) · 抽取 |
+| `mc4_corpus_ctrl800` | `~train_prompts.jsonl` | 推断 | 800 | ?:800 | 训练件 | — |
+| `mc4_corpus_v1` | `~train_prompts.jsonl` | 推断 | 512 | ?:512 | 训练件 | — |
+| `mc4_corpus_v2` | `~train_prompts.jsonl` | 推断 | 800 | ?:800 | 训练件 | — |
+| `mc4_corpus_v3` | `~train_prompts.jsonl` | 推断 | 800 | ?:800 | 训练件 | — |
+| `mc4_exam_v3` | `tasks.jsonl` | 声明 | 390 | classify:60 · extract:60 · format:30 · tool_call:240 | 评测面 | 工具调用 · 抽取 · 合规(输出契约) |
+| `mc4_exam_v4` | `tasks.jsonl` | 声明 | 384 | extract:336 · tool_call:48 | 评测面 | 数值 · 推理链 |
+| `mc4_exam_v5` | `tasks.jsonl` | 声明 | 504 | extract:504 | 评测面 | 数值 |
+| `mc4_exam_v6` | `tasks.jsonl` | 声明 | 144 | classify:48 · extract:40 · tool_call:56 | 评测面 | 抽取 · 工具调用 |
+| `mc4_exam_v7` | `tasks.jsonl` | 声明 | 144 | classify:48 · extract:40 · tool_call:56 | 评测面 | 抽取 · 工具调用 |
+| `mc4_probe_v1` | `tasks.jsonl` | 声明 | 32 | classify:8 · extract:8 · format:8 · tool_call:8 | 评测面 | — |
+| `mc4_v9_l3map_train` | `~train_prompts.jsonl` | 推断 | 211 | ?:211 | 训练件 | — |
+| `p3_semantic_v1` | `tasks.jsonl` | 声明 | 60 | classify:30 · extract:30 | 评测面 | 抽取 · 理解 |
+| `stock_industry_v1_train` | `~tasks.jsonl` | 推断 | 3631 | extract:3631 | 训练件 | — |
+| `stock_industry_v1_train_blind26` | `~tasks.jsonl` | 推断 | 3579 | extract:3579 | 训练件 | — |
+| `tool_contract_v1` | `tasks.jsonl` | 声明 | 203 | classify:50 · extract:50 · format:50 · tool_call:53 | 评测面 | 工具调用 · 合规(输出契约) |
+| `tool_contract_v2` | `tasks.jsonl` | 声明 | 203 | classify:50 · extract:50 · format:50 · tool_call:53 | 评测面 | 工具调用 · 合规(输出契约) |
+
+- 目录总数 **26** · 评测面（有维度归属）**18** · 训练件 **7** · 非能力面/无归属 **1**
+- 评测面题数合计 **5153**
+
+## B · `/goal §四.1` 的 **14** 个维度 × 三档覆盖（**总函数**）
+
+⚠ 三档粒度：**有面 ≠ 面测的就是这一维**（准则 29：判据粒度不得粗于事实粒度）。
+
+| # | 维度（§四.1 逐字） | 档 | 面 / 出处 | 题数 | 差在哪（⚠ 只有『直接』这一档留空） |
+|---:|---|---|---|---:|---|
+| 1 | **理解** | ⚠ 弱代理（1 面） | `p3_semantic_v1` | 60 | 唯一命中件 `p3_semantic_v1` 问的是「抽取 证券代码、持股占比」—— 语义抽取＋一次除法，⛔ 不是金融文本理解 |
+| 2 | **抽取** | ✅ 直接（10 面） | `mc4_contract_v2` · `mc4_contract_v3` · `mc4_contract_v4` · `mc4_contract_v5` · `mc4_contract_v6` · `mc4_contract_v7` · `mc4_exam_v3` · `mc4_exam_v6` · `mc4_exam_v7` · `p3_semantic_v1` | 2466 |  |
+| 3 | **推理链** | ⚠ 弱代理（1 面） | `mc4_exam_v4` | 384 | `mc4_exam_v4` 是**多步百分比复合**（先乘再乘），是算术链，⛔ 不是金融因果/归因推理链 |
+| 4 | **合规(输出契约)** | ✅ 直接（10 面） | `mc4_contract_shape_v1` · `mc4_contract_v2` · `mc4_contract_v3` · `mc4_contract_v4` · `mc4_contract_v5` · `mc4_contract_v6` · `mc4_contract_v7` · `mc4_exam_v3` · `tool_contract_v1` · `tool_contract_v2` | 2596 | ⚠ 这是**输出契约**合规（JSON 形状/字段/枚举），⛔ **不是金融监管合规** —— 后者盘上**无面** |
+| 5 | **数值** | ✅ 直接（3 面） | `mc4_compute_v1` · `mc4_exam_v4` · `mc4_exam_v5` | 1489 |  |
+| 6 | **时序/因子解释** | ⛔ **无面** | — | 0 | 盘上有时间序列（`mc4_compute_v1` 的 20 日收盘），但问的是**算**（均线/回撤/连涨），⛔ 没有一题问「为什么涨/这个因子怎么解释」 |
+| 7 | **多轮** | ⚠ 弱代理（1 面） | `mc4_composed_v1` | 600 | `mc4_composed_v1` 是 **2 轮**：第 2 问追在第 1 次工具返回之后。⛔ 不是开放对话/多轮消歧 |
+| 8 | **工具调用** | ✅ 直接（6 面） | `mc4_composed_v1` · `mc4_exam_v3` · `mc4_exam_v6` · `mc4_exam_v7` · `tool_contract_v1` · `tool_contract_v2` | 1684 |  |
+| 9 | **成本后收益** | ⚠ 别处 | s110o 508 格（成本轴首测）· 四口径 D-E（`DEFINITION-SURPASS-V20261104.md` §4） | — | 不在 `evals/frozen/` |
+| 10 | **稳健性** | ⛔ **无面** | — | 0 | 盘上没有任何面做扰动/对抗/重复一致性检验（`DEFINITION-SURPASS-V` §1.3 的**去重稳健性**是对同一批件的重算，⛔ 不是对模型的扰动） |
+| 11 | **安全护栏** | ⚠ 弱代理（1 面） | `mc4_abstain_v1` | 120 | `mc4_abstain_v1` 只测「证据不足时是否拒答」，⛔ 不含注入/越狱/越权工具调用 |
+| 12 | **拒答/幻觉率** | ✅ 直接（1 面） | `mc4_abstain_v1` | 120 |  |
+| 13 | **校准** | ⚠ 别处 | calibration 面 336 道（老师 ECE 0.0166） | — | 不在 `evals/frozen/` |
+| 14 | **评测协议** | ⚠ 别处 | 本文件 / `DEFINITION-SURPASS-V20261104.md` / `REACH-TABLE-V2` —— **元层**，不是能力维 | — | 不在 `evals/frozen/` |
+
+- ✅ **直接**测到：**5** 维
+- ⚠ 只有**弱代理**：**4** 维 —— 理解, 推理链, 多轮, 安全护栏
+- ⚠ **面在别处**（不在 `evals/frozen/`）：**3** 维 —— 成本后收益, 校准, 评测协议
+- ⛔ **无面**：**2** 维 —— 时序/因子解释, 稳健性
+- 合计 5 + 4 + 3 + 2 = **14** ✓

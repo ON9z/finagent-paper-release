@@ -1,0 +1,247 @@
+[
+ {
+  "id": "#170",
+  "section": "21.3 连带查清：fund_holdings 域（用户 09-19 问「之前好像叫 daily_fund_holding 的回补」）",
+  "status": "P2 · 开",
+  "desc": "factor-resurrection-registry.json 键集漂移（#152 的子项，非取代）",
+  "trigger": ""
+ },
+ {
+  "id": "37",
+  "section": "Bug · 其他手查",
+  "status": "开(已标 skill)",
+  "desc": "chase_filters.py:35 注释「时间止损 15 天」代码无此常量",
+  "trigger": ""
+ },
+ {
+  "id": "N8",
+  "section": "C. ⏳ 新待办",
+  "status": "开；修法方向：按 job 分组退出码 / 或给 --strict 加「只判指定 job」的口径。未派",
+  "desc": "freshness_sentinel --strict 的退出码是全局 any-FAIL ⇒ 一旦某个 job 长期停摆（实测驱动者是既有的 money_flow_sina），RC 恒为 1，新增停摆不再产生任何机器信号",
+  "trigger": ""
+ },
+ {
+  "id": "W7",
+  "section": "E. 分片回交后追加（同日 12:0x，只增不改）—— 三条核验结论 + 一条新缺陷",
+  "status": "⏳ 核实等级：分片实测（命令+输出已落盘），我未复跑。建议修法：改注释 + 把「判错条目也要能被推翻」做成机制（⛔ 不是删 PINNED）",
+  "desc": "⚠ 错判的假阳性确实存在，但【危害机制】被上一轮写反了：docs/backlog-master-20260917.md:4239 格2 逐字把 should_sell 与 validate_buy_intent 合并成「",
+  "trigger": ""
+ },
+ {
+  "id": "H1",
+  "section": "H. 健康监控 —— 同一类假阳性，三个实例",
+  "status": "未修",
+  "desc": "scripts/audit_write_paths.py:386",
+  "trigger": ""
+ },
+ {
+  "id": "W36",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 待做（判据：is_loop_stuck/missing_events 的返回值被 health 或 watchdog 消费，且拿已知坏样本喂一遍证明它会红）。出处：docs/audit-staleness-20260925/AUDIT-S7.json 的 #80 条（K13+K5），2026-09-25",
+  "desc": "⚠ #80 的残余②单独立项（用户 2026-09-25 点头） —— #80 主件已闭，但它的两个探针零自动消费方：src/agent/scheduler.py:is_loop_stuck（:801）与 :missin",
+  "trigger": ""
+ },
+ {
+  "id": "W40",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 待做 ⚠⚠ 本条【没有】现成判据可继承：D5 片明确说明它只证明该子项仍活着（拆行前不许关），⛔ 没有替它编 criterion ⇒ 接手的人必须回原文取（⛔ 别以为 D5 的产出覆盖了它）。",
+  "desc": "A54 子项 B②：「异常」为何没进日志 —— 同 W39，从 A54 拆出独立跟踪。⚠ 与 A51 同源（A51 的失败原因走 logger.debug），先查 A51 是否已覆盖，避免重复立项。出处：logs/tmp",
+  "trigger": ""
+ },
+ {
+  "id": "W45",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 待做",
+  "desc": "A72 子项 K3：「16:25 无 daemon 线程」 —— A72 已改判为 📝记录，但 d12-1 实测它带 1 条未标 ✅ 的子项（K3）⇒ 同 W44，拆出独立跟踪。⚠ 与 D1（守护/调度）可能同源，先查命",
+  "trigger": ""
+ },
+ {
+  "id": "W49",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 待做（先复核：构造 fail>0 跑一次看退出码） ✅ 已独立复核（2026-09-25，读码）：fail 只用于打印（:306/:309/:320/:322），⛔ 不进任何退出路径；文件末尾 if name == 'main': main() ⇒ fail > 0 仍退 0。⚠ 未构造 fail>0 实跑（读码 ≠ 实证 —— 本仓准则）。",
+  "desc": "🔴 collect_concept_boards_ths.py::main 在 fail > 0 时仍退 0 —— D3 片实测：生产者自己把失败报成成功（与消费者无关、今天就可判）。⚠ 这使任何「按退出码判断采集是否成",
+  "trigger": ""
+ },
+ {
+  "id": "W52",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 待做。⚠ 修法至少两件：① 让迁移与交易窗口解耦（或启动时跑一次）② except: pass 改成带类型的告警。⚠ 未核：两者的真因归属。出处：logs/tmp_handoff/KS-OUT-2.json · AUDIT-S4.json#126/#129 · 留底 closed:126/closed:129。2026-09-25 ⭐⭐ 2026-09-25 归属已判 = 「没试」（ks-2 用只读通路判掉，四条判据各自可复跑）：① 今天不是交易日 —— 从跑着的那个进程自己读出 \"status\": \"non_trading_day\"（localhost:8888/api/daemon，PID 46072），该状态由 trading_daemon 的日级守卫设置 ⇒ 与时刻无关、全天成立；② 源的答案是确定的 —— SinaClient(cache_enabled=False).get_trade_calendar() 实查 8797 行、2026-09-25 = False（中秋，另核了它是周五）⇒ 日历非空且不含 09-25 ⇒ 不会走 weekday()<5 回退；③ 构造点只剩一个是活的 —— BUY 路径那个构造点在当前配置下不可达（FAST_TRACK_READ_ONLY=True 且 main_paper ∈ FAST_TRACK_ACCOUNTS ⇒ 那个 continue 在构造之前执行）；唯一活的是盘中 tick 块，它在日级守卫之后；④ 时序 —— fbfe5a1（引入该 ALTER）落于 09-25 02:07:58，晚于上一交易窗口、早于今天这个假日 ⇒ 从未被尝试。➕ 顺带排除第三个候选：async_orders.DB 是硬编码绝对路径 ⇒ 不存在「连错库」这一支。⚠ 唯一残留洞（ks-2 点名未藏，我也标未核）：若 13:07 首次 tick 的日历取数失败，_cached_calendar 为空 ⇒ 走 weekday()<5 回退 ⇒ 周五被当成交易日 ⇒ 那时会到达构造点 —— 而那正是「吞掉」那一半能解释的分支。旁证：源此刻健康、日志无取数失败记录 ⇒ 判大概率不成立，但未核。⭐⭐ 带到期日的核对闸（准则 12）：预测——下一个交易日 2026-09-28（周一） 盘中首个 tick 会构造 AsyncOrderManager ⇒ _init_table 跑 ⇒ retry_count 列应出现；核对方式——周一收盘后只读一条 PRAGMA table_info(pending_orders)。出现 ⇒ 「没试」坐实（W52 是部署时序的一次性产物，自行消解，「吞掉」降为潜在机制）；不出现 ⇒ 「吞掉」是运行时真因（ALTER 在生产会抛），⚠ 且它不可自愈：吞掉一次 + _async_orders is None 守卫 ⇒ 一次瞬时失败 = 永久缺列、永不重试 ⇒ 直接后果是 #126 的订单继续卡 pending。➕ 另两条实测：idx_po_status 在生产库在（证明 _init_table 跑到过底；⚠ 索引无时间戳 ⇒ ⛔ 不能据此说「09-25 跑过」）；daemon tick 间隔 90s。",
+  "desc": "🔴🔴 pending_orders.retry_count 列在生产库不存在 ⇒ 「有界重试→终态 failed」这套设计从未运行（两条独立通路同结论，我今天先量到、ks-2 独立复现）—— 实测（只读）：PRAGMA ",
+  "trigger": ""
+ },
+ {
+  "id": "W55",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 待做（最小改法：字面量改为从 RiskManager 的唯一事实源派生，或加一条断言两边相等）。⚠ 未核：RiskManager 那份当前值是否与字面量相等（我只读了注释，没读两边定义）",
+  "desc": "⚠ RiskManager 的阈值在生产路径里被【抄成字面量】，两份无机制保证一致 —— 实测 src/agent/trading_daemon.py:215-216 逐字：MAX_DRAWDOWN_HALT = 0.1",
+  "trigger": ""
+ },
+ {
+  "id": "K1",
+  "section": "二十四、09-20 追加（只增不改）—— 卖方金工知识档的可执行条目 K1–K7",
+  "status": "⏳ 待办",
+  "desc": "逐篇点进广发金工公众号正文做全量阅读（限速，只公开页）",
+  "trigger": ""
+ },
+ {
+  "id": "#154",
+  "section": "十七、09-18 凌晨追加（只增不改）",
+  "status": "开",
+  "desc": "跨因子权重分配缺失 —— 组合只能等权：factor_library.compute_composite():925 的 weights 被硬性限为符号 {-1,0,1}（raise ValueError 拒绝其他取值）",
+  "trigger": ""
+ },
+ {
+  "id": "#147",
+  "section": "十五、09-18 凌晨新增编号（只增不改）",
+  "status": "开；修复方向见 docs/selfheal-audit.md §5（建议先 C 告警、再 A 若不存在则创建）",
+  "desc": "自愈模式 =「存在才检查」⇒ web_server 内部两处零自愈 —— TradingDaemon(web_server.py:1669) 与 TradingScheduler(:2658) 均在 try/except",
+  "trigger": ""
+ },
+ {
+  "id": "#151",
+  "section": "十五、09-18 凌晨新增编号（只增不改）",
+  "status": "开",
+  "desc": "MECHANISM_FAMILY 缺登记且静默 —— 实测因子 33 vs 登记 32，缺 holder_change；env_map_one 用 .get(factor,\"\") 返回空串不报警（同文件的方向漏登记却有 ",
+  "trigger": ""
+ },
+ {
+  "id": "#139",
+  "section": "十四、09-17 深夜新增编号（只增不改）",
+  "status": "开（防重演 + 标注不可归因）",
+  "desc": "08-10 sim_trades 可归因性永久丢失 —— clean_trades.py:7 DELETE ... WHERE executed_at LIKE '2026-08-10 15:14%' 已执行过（删成交行",
+  "trigger": ""
+ },
+ {
+  "id": "95",
+  "section": "审计 · 交易/执行",
+  "status": "开",
+  "desc": "交易路中低 7 项(止损 docstring 反 / 追高闸 fail-open / 挂单永久阻塞 / redeem_repos 双记 / _lot_size 两套实现…)",
+  "trigger": ""
+ },
+ {
+  "id": "113",
+  "section": "审计 · 因子研究 / 学习（中低）",
+  "status": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S5.json#113】",
+  "desc": "三段切分实际是两段 + 两处注释仍写「60/40」",
+  "trigger": ""
+ },
+ {
+  "id": "116",
+  "section": "审计 · 因子研究 / 学习（中低）",
+  "status": "开",
+  "desc": "学习层中低(_validate_content 静默丢记忆 / T+N 永久 WARN / 归因无 beta 分解 / 双计 dimension / trade_learner 单位与榜单错标 …)",
+  "trigger": ""
+ },
+ {
+  "id": "82",
+  "section": "审计 · 守护/调度",
+  "status": "开",
+  "desc": "代际校验只在采集块后一个点 → stale tick 可带旧价下单",
+  "trigger": ""
+ },
+ {
+  "id": "103",
+  "section": "审计 · 数据层",
+  "status": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S4.json#103】",
+  "desc": "fund_holdings/fundamentals 无公告日(created_at 是采集时间)",
+  "trigger": ""
+ },
+ {
+  "id": "64",
+  "section": "审计 · 最高优先",
+  "status": "开",
+  "desc": "rollback_300438.py 重跑凭空造 ¥19,832.67 现金",
+  "trigger": ""
+ },
+ {
+  "id": "53",
+  "section": "执行 / 稳定性",
+  "status": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#53】",
+  "desc": "sim_trades 26 只净额≠0 但无持仓(未验证)",
+  "trigger": ""
+ },
+ {
+  "id": "57",
+  "section": "执行 / 稳定性",
+  "status": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#57】",
+  "desc": "猎豹全宇宙扫描是未测的行为变更(需 replay 回测)",
+  "trigger": ""
+ },
+ {
+  "id": "33",
+  "section": "未接线项（记忆库挖出）",
+  "status": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S6.json#33】",
+  "desc": "NARROW verdict 无映射进 factor_registry.state",
+  "trigger": ""
+ },
+ {
+  "id": "119",
+  "section": "根脚本 · 其余",
+  "status": "开",
+  "desc": "optimize_db/vacuum_db 单库锁失败即中止全部",
+  "trigger": ""
+ },
+ {
+  "id": "123",
+  "section": "根脚本 · 其余",
+  "status": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#123】",
+  "desc": "死/重复脚本(6 个 readiness checker、5 个 money-flow 写入方、7 个 backfill 变体)",
+  "trigger": ""
+ },
+ {
+  "id": "12",
+  "section": "真待办 · P1（可观测性 / 静默累积）",
+  "status": "开",
+  "desc": "PandaData 模块未购买",
+  "trigger": ""
+ },
+ {
+  "id": "18",
+  "section": "真待办 · P1（可观测性 / 静默累积）",
+  "status": "开",
+  "desc": ".pipeline_done_* 标记停在 09-09(残留机制)",
+  "trigger": ""
+ },
+ {
+  "id": "25",
+  "section": "真待办 · P2（研究/接线）",
+  "status": "开",
+  "desc": "等权偏小盘 + selection=0.10 固定",
+  "trigger": ""
+ },
+ {
+  "id": "T4",
+  "section": "🔴 交易/执行路径 专项（第 1 路；5 = 与第 4 路独立互证）",
+  "status": "未修",
+  "desc": "trading_daemon.py:1743 pf._session.commit() 在 sqlite 路径抛 AttributeError（init 在 :131 提前 return，_session 从未赋值）→ ",
+  "trigger": ""
+ },
+ {
+  "id": "E2",
+  "section": "🔴 守护/调度 专项（第 4 路；D=调度 E=daemon B=假阴性）",
+  "status": "未修",
+  "desc": "代际校验只在采集块后一个点 → stale tick 仍可带旧价下单",
+  "trigger": ""
+ },
+ {
+  "id": "A27",
+  "section": "🚧 活动挂起项",
+  "status": "⏳ 待办（低优先） —— ⚠ 我两次说\"记下了\"却只落在对话里，故挂此。⚠ 难点：区分「断言」与「引用」在词表层面做不到（要读懂语义）⇒ 可能的缓解 = 出口更便宜，而不是更准的触发词 · ➕ 2026-09-23 13:5x 第 6 次实例（本项自己记的\"类\"又长一例）：我为诊断冻结闸，写了一条报告逐字引用它自己的词表 ⇒ 引文喂进它自己的正则 ⇒ 闸门拦住我。 ⚠ 而今天刚加的引用守卫挡不住 —— 它是白名单形状（原文·它说·引(自·用)·「…），我那句一个标记都没有 ⇒ 名单外永远沉默（教训 work-style-guard-shape-default-deny）。 ✅ 已修（只修了一处，不是一类）：新增 _freeze_mention()（谈论这个词 ≠ 断言某进程）。⚠⚠ 我新写的测试用例两次抓到真 bug：①守卫要求元语言后缀紧跟，隔一个空格就漏 ②窗口只取 4 字符而 \" 这一类词\" 是 5 个 ⇒ 守卫看着在工作、实则恒不触发（与「守卫从未触发」同族）。 ⚠ 本条的一般解仍未解：_freeze_mention 仍是名单，换个说法（「我引用的那个两字词」）照样漏 ⇒ A27 本体保持待办。 ➕ 同日第 7 次实例（14:2x，性质不同、更该修）：用户的自查清单明文要求「看 watchdog.log 有无 FROZEN/HUNG」⇒ 我必须把日志行抄进报告 ⇒ 裸 FROZEN 每轮固定误拦一次。⚠ 前 6 次都是「我啰嗦」，这第 7 次是\"清单本身就要求我说这句话\" ⇒ 不修它等于每次都拦自查报告。 ✅ 已修（第三刀，仍只修形状）：_freeze_quoted 加两档 —— ①行首带 [YYYY/MM/DD 时间戳 ⇒ 是日志原文 ②冻结词 ±40 内有 .log/日志/grep/tail/watchdog ⇒ 我在报告日志内容。测试双向：日志引用 3/3 不红（另有 1 种无上下文的裸转述仍会红，测试里明写了不覆盖），{\"frozen\": true} 等 4/4 仍红。 ⚠⚠ 不假装这是通解：这是同一道闸今天第三次形状补丁。通解 = A27 本体（「断言 vs 引用」在词表层面做不到）⇒ A27 保持待办。 ➕ 同日第 9 次实例（20:3x）—— ⚠ 极性盲，且这次在【主缺陷闸】上：自查报告结尾写「本轮无新增缺陷」（= 没有缺陷），主闸匹配到「缺陷」二字 ⇒ 拦住我。 ⚠ 与冻结闸 frozen=false 那次完全同族（守卫对极性失明）—— 而那一次当晚已修（_freeze_negated），这一处没修。 ⚠ 复发面：我的定期自查报告结尾固定是「本轮无新增缺陷」 ⇒ 每 2 小时必被误拦一次（与「引日志」那条同性质：清单本身就要求我说这句话）。 ⛔ 本轮未修（20:3x —— 当天已对这道闸打过 3 次补丁、并开过 1 个洞）⇒ 挂明天。修法照 _freeze_negated 先例：主闸命中前先判否定相邻（「无/没有/未见」+ 缺陷 ⇒ 不算断言），并双向夹逼（确有缺陷 仍须红）。 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S1.json#A27】",
+  "desc": "⚠ 词表闸分不清「断言」与「引用/自省」 —— 09-23 一天内被这类闸拦 3 次，而每次都拦在措辞上、不在实质上（例：我引用历史事故「ETF 只有 baostock 一条路」被唯一性闸拦；我说「我写的判据有缺陷」被缺",
+  "trigger": "可逆无需点头"
+ },
+ {
+  "id": "A71",
+  "section": "🚧 活动挂起项",
+  "status": "⏳ 待办（2026-09-24 登记）",
+  "desc": "⭐⭐ accrual_bs 三栏的【增量与边界】（承 A70，2026-09-24 19:0x）—— ⛔ 全篇无二值判决 ① ⭐⭐ (b)/(e) 方向相反的机制解释（这是 A70 ④ 那张表的答案，⛔ 不是「哪个对」）",
+  "trigger": "用户点名"
+ },
+ {
+  "id": "A80",
+  "section": "🚧 活动挂起项",
+  "status": "⏳ 到期核查（2027-03-31 或先到条件）",
+  "desc": "⏰ 到期核查：N2 覆盖率地板的【审查条款】（用户 2026-09-24 22:4x 裁决时指定） 背景：COVERAGE_SPARSE_MIN 5%→3%（已改，见 src/agent/factor_backteste",
+  "trigger": "用户裁决"
+ }
+]

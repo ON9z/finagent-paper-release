@@ -1,0 +1,128 @@
+{
+ "A131": {
+  "kind": "sql_ro",
+  "cmd": "llm_call_log",
+  "out": "ERROR no such column: origin",
+  "satisfied": null,
+  "note": ""
+ },
+ "106": {
+  "kind": "sql_ro",
+  "cmd": "daily_basic_monthly ts_code LIKE '920%' / code LIKE '92%' / exec_positions symbol LIKE '92%'",
+  "out": "920% = 12670（应 12670） · code 列 = OperationalError: no such column: code · exec_positions 92% = 0（应 0）",
+  "satisfied": true,
+  "note": "三条全对才算满足"
+ },
+ "W59": {
+  "kind": "sql_ro",
+  "cmd": "exec_fills 行数 / slippage_bps 非空行数",
+  "out": "总行 = 0 · slippage 非空 = 0（重开要求两者 ≥ 200）",
+  "satisfied": false,
+  "note": "重开条件，不是收口条件"
+ },
+ "W41": {
+  "kind": "grep",
+  "cmd": "grep -rn \"list_score_available_before\" src/ scripts/",
+  "out": "命中文件数 = 0 · 明细 = []（判据要求 > 0）",
+  "satisfied": false,
+  "note": "命中 = 旁路已进实施"
+ },
+ "A26": {
+  "kind": "grep",
+  "cmd": "grep -n \"^AI_SELECT_ENABLED\" src/agent/orchestrator.py",
+  "out": "AI_SELECT_ENABLED = True（判据要求 True）",
+  "satisfied": true,
+  "note": "另两条件（.env key / 猎豹账户行）未核"
+ },
+ "27": {
+  "kind": "ast",
+  "cmd": "ast: scheduler.py",
+  "out": "解析形状不符：SCHEDULE=<class 'NoneType'> BUDGET=<class 'dict'>",
+  "satisfied": null,
+  "note": ""
+ },
+ "A153": {
+  "kind": "ast",
+  "cmd": "CONFIGS",
+  "out": "ERROR 'NoneType' object is not subscriptable",
+  "satisfied": null,
+  "note": ""
+ },
+ "52": {
+  "kind": "pytest",
+  "cmd": "python -m pytest -q tests/test_pending_orders_have_age_visibility.py",
+  "out": "rc=0 · 末行 = 2 passed in 0.37s",
+  "satisfied": true,
+  "note": "另一条件是 pending 超一天行数 = 0（盘上无该表）"
+ },
+ "53": {
+  "kind": "script_ro",
+  "cmd": "python -X utf8 logs/tmp/_53_criterion.py",
+  "out": "rc=3 · \n\n=== ① 正向：有交易、净额≠0、且无持仓 ===\n  命中 = 0 []\n\n=== ② 反向：有持仓、但无交易 ===\n  命中 = 0 []\n\n=== 参照：数量口径下的净额分布（⚠ 复算账本那句『75 个符号净额全为 0』）===\n  符号数 = 75 · 净额=0 的 = 75 · 净额≠0 的 = 0\n\n==================================================================\n判决：【无对象】—— sim_positions 0 行 ⇒ 方向①「有交易无持仓」的补集是全集，\n      该判据连同它的反向臂都作用在空集上 ⇒ ⛔ 这不是通过，是**判据未生效**。\n      激活前提：sim_positions 出现行（写者 src/simulation/portfolio.py::save_position 等，\n      当前被 src/simulation/paper_broker.py::FAST_TRACK_READ_ONLY=True 长期挡住）。\nRC=3  （无对象 · ⛔ 读成 0=通过）",
+  "satisfied": false,
+  "note": "rc=3 = 无对象（⛔ 不是通过）；本条 K11 ⛔ 不 close"
+ },
+ "45": {
+  "kind": "not_run_write",
+  "cmd": "python -X utf8 scripts/pead_check_closure.py",
+  "out": "⛔ 不重跑：该脚本会写 docs/pead-residual-20261004/check_closure_audit.json。现有读数（2026-11-02 01:07 那次，跑前已备份、跑后逐字节相同）：rc=0 · closure_verdict = blocked · Q3d not_computable",
+  "satisfied": false,
+  "note": "判据含写操作 ⇒ 按规矩列出不跑；结论仍 = 未满足"
+ },
+ "24": {
+  "kind": "read_json",
+  "cmd": "read scripts/_cost_rerun_results.json → downstream_gate_W59",
+  "out": "state = False · false_due_to = ['capacity_min_amount_falsified(C13)']",
+  "satisfied": false,
+  "note": "mtime 2026-10-05 22:28（28 天未刷新）"
+ },
+ "A139": {
+  "kind": "read_json",
+  "cmd": "遍历 <EXCLUDED_DATA_ROOT>\\_mc4_archive_20261101\\_ruler_runs 的 *.json，数「kind 为串且无 engine_label_warning」",
+  "out": "文件 = 136 · 命中 = 0",
+  "satisfied": true,
+  "note": "判据要求「下一批产物」= 0；现存归档件仍 104 级"
+ },
+ "A141": {
+  "kind": "grep",
+  "cmd": "扫 docs/src/scripts，排除 audit/账本/anchor-handoff/本线工作件：['−12|(?<![\\\\d.])-12(?![\\\\d.])']",
+  "out": "命中文件 266 个 · 合计命中 678 次 · 前 5 = [('docs/ARCHITECTURE.md', 1), ('docs/distill-capability-external-loop-20261022.md', 2), ('docs/distill-capability-question-register-20261022.md', 1), ('docs/falsified-registry.md', 2), ('docs/futures-cup-APPENDIX-W2HE-20261015.md', 6)]",
+  "satisfied": null,
+  "note": "粗 grep 只产候选集；判据要求「不带含口径罚分定语」= 0"
+ },
+ "A143": {
+  "kind": "grep",
+  "cmd": "扫 docs/src/scripts，排除 audit/账本/anchor-handoff/本线工作件：['K-906 *过|F-fin *过']",
+  "out": "命中文件 0 个 · 合计命中 0 次 · 前 5 = []",
+  "satisfied": true,
+  "note": "需逐句看同句有无 margin/σ"
+ },
+ "A145": {
+  "kind": "grep",
+  "cmd": "扫 docs/src/scripts，排除 audit/账本/anchor-handoff/本线工作件：['不存在']",
+  "out": "命中文件 1004 个 · 合计命中 2456 次 · 前 5 = [('docs/ACTIONABLE-CROSSCHECK-20260930.md', 1), ('docs/advisor7-format-first-proposal-20261021.md', 3), ('docs/allocation-engine-backtest-plan.md', 1), ('docs/analysis-arm-prereg-20261022.md', 7), ('docs/analysis-arm-teacher-reference-20261022.md', 1)]",
+  "satisfied": null,
+  "note": "需逐条人读；判据要求带「单 seed、单量级」定语"
+ },
+ "A146": {
+  "kind": "grep",
+  "cmd": "扫 docs/src/scripts，排除 audit/账本/anchor-handoff/本线工作件：['906|837']",
+  "out": "命中文件 195 个 · 合计命中 866 次 · 前 5 = [('docs/allocation-backtest-report-p5a.md', 1), ('docs/allocation-backtest-report.md', 1), ('docs/allocation-engine-riskbudget-report.md', 1), ('docs/AUTONOMOUS-BRIEF-20260926.md', 3), ('docs/capability-map.md', 5)]",
+  "satisfied": null,
+  "note": "需看是否三数并报"
+ },
+ "A154": {
+  "kind": "grep",
+  "cmd": "扫 docs/src/scripts，排除 audit/账本/anchor-handoff/本线工作件：['68\\\\.9%']",
+  "out": "命中文件 1 个 · 合计命中 4 次 · 前 5 = [('docs/futures-cup-STRATEGY-v14-20261009.md', 4)]",
+  "satisfied": null,
+  "note": "⚠ team-lead 已裁定：裸串数永远到不了 0（20 个文件，含期货线另一量）"
+ },
+ "W62": {
+  "kind": "script",
+  "cmd": "python -X utf8 scripts/mechanism_self_service.py",
+  "out": "rc=0 ·  10-09 14:10  v9加作废头注(交割月与品种数两处错);建下午盘开盘前检查清单\n        · 10-09 14:02  进场时刻扫描:21点进场正确,且2026年独立验证t=+14.78。\n        · 10-09 13:59  外部维度穷尽式测试:找到了5个可用源但全部不成立。\n\n  ⭐ 判据（⚠ 本器是【下界】，见 docstring 校准披露）：\n     · ⛔ 本次比值【无效】（见上）⇒ ⛔ 本行不印判决 —— ⭐ 避免「不参与决策」与一条带颜色的判决并列 ✓\n     · ⭐⭐ **alpha 类提交 = 14**（本窗口 60 笔）⇒ ⚠ 14 笔【标题含 alpha 词】—— ⛔ 含 ≠ 产出，需逐条看\n     · ⭐⭐ **账本 #210 ③ 二值判据「TASK 笔数 >= MECH 笔数」⇒ 成立 ✓**（TASK 15 vs MECH 12）",
+  "satisfied": null,
+  "note": "判据要求复量 + 读面被量过一次（读面本笔未量）"
+ }
+}

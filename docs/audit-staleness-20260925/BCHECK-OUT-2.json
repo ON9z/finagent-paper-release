@@ -1,0 +1,119 @@
+[
+  {
+    "b_id": "B15",
+    "factor": "hot_north(游资+北向拥挤) — 拥挤规避过滤器",
+    "verdict": "CONSISTENT",
+    "death_claim": "docs/falsified-registry.md:75 A19「龙虎榜「对手盘结构」三席位是负向拥挤」：hot_north(游资+北向) test 超额 −0.315% t=−5.49 6闸门全崩 DSR≈0；同格影响面逐字「留口子=拥挤规避过滤器(B14)」。docs/audit-staleness-20260925/P3-CENSUS.md:80「B15/A19：游资+北向作为正向因子已彻底证伪」。（均读于 2026-09-25）",
+    "b_usage": "docs/falsified-registry.md:122 B15「可作拥挤规避: 做多时排除被游资+北向追高的股票」；原始出处 memory/finagent-seat-structure-5d-alpha.md:35「唯一留的口子(后续可验, 非正向因子)」。",
+    "why": "三处死判决都自带「正向」修饰语（A19 标题「负向拥挤」/P3-CENSUS「作为正向因子」/影响面「留口子=拥挤规避过滤器」）⇒ 口径只覆盖正向选股，未吞 B 用法。但两处缺陷：①A19 影响面指路写 B14（应为 B15），沿指针查到的是「市场宽度」，carve-out 不可达；②该过滤器在 src/** 零命中（grep -rn hot_north src/ 无），factor_graveyard.py:60-61 只删掉「北向共振 confidence 乘数」这一正向用法 ⇒ 状态是「未落地」，非「被误杀」。",
+    "searched": "grep -rn 'hot_north|北向拥挤|拥挤' 于 src/** docs/** scripts/** memory/**(410 文件)；逐条过 62 条『拥挤』命中与 7 条『hot_north』命中；另 grep 'northbound|北向' src/**；读 factor_graveyard.py 全文；查 DB factor_registry 表 46 行"
+  },
+  {
+    "b_id": "B16",
+    "factor": "gap 开盘跳空 — 低开=排除过滤器",
+    "verdict": "MIS_KILL",
+    "death_claim": "src/agent/factor_registry.py DEAD_EVIDENCE['gap'](读于 2026-09-25)「开盘跳空低吸=落刀(接飞刀, 无 alpha)。见 [[finagent-gap-factor-dead]]。」+ 库表 factor_registry 行 gap state='dead'(<EXCLUDED_DATA_ROOT>\\database\\market_data.db, 读于 2026-09-25, 全表 46 行)。下游无 carve-out 复述：docs/factor-33-inventory-20260916.md:22「| gap | low | dead |」· docs/module-factor-grid-report.md:69「ret / gap / main_net_flow … 死（无 edge，干预救不了）」· docs/factor-secular-trajectory.md:26「已死(当前转负)」· docs/dead-factor-regime-symmetry.md:24「| gap | dead | -4.72 | ✅ 一致负(对称)」· docs/factor-library-oos-audit.md:52「(死=落刀)」",
+    "b_usage": "docs/falsified-registry.md:123 B16「gap 双向都无α(A12), 但『低开=排除』是唯一活口」；原始出处 memory/finagent-gap-factor-dead.md:20「低吸(方向B)证伪 … 唯一活口=『低开=排除过滤器』(同 debt_to_asset 高杠杆当过滤器)」。",
+    "why": "死判决措辞只覆盖「低吸(long)」，一字未提排除项，而同表 debt_to_asset(factor_registry.py:93-94)与 sector_rel_ret(:107-109)的 DEAD_EVIDENCE 都显式写了「只能当过滤器/排除项」「价值=负向过滤器」⇒ 同表内不对称。下游 5 份文档复述 gap 为 dead 时同样无 carve-out（对照：factor-library-oos-audit.md:72 debt_to_asset 写了「(死→高杠杆过滤器)」）⇒ state=dead 被读成全死，B 用法被吞。",
+    "searched": "grep 'gap|低开|跳空' 于 src/** docs/** scripts/** memory/**；读 factor_library.py gap 定义(719-725, 无任何证伪标记)；读四个下游表(factor-33-inventory / module-factor-grid-report / factor-secular-trajectory / dead-factor-regime-symmetry / factor-library-oos-audit)；读 memory/finagent-gap-factor-dead.md 全文；查 DB factor_registry"
+  },
+  {
+    "b_id": "B17",
+    "factor": "debt_to_asset 高杠杆 — 排除过滤器",
+    "verdict": "CONSISTENT",
+    "death_claim": "src/agent/factor_registry.py DEAD_EVIDENCE['debt_to_asset'](读于 2026-09-25)「做多低杠杆仅 +0.1% 无 alpha; 高杠杆 h20 -0.82% t=-4.76 只能当过滤器/排除项, 不是信号(desc 08-31)。」+ 库表 state='dead'。",
+    "b_usage": "docs/falsified-registry.md:124 B17「高杠杆显著跑输(h20 −0.82% t=−4.76) ⇒ 排除项用法」；同句已内嵌于死判决原文。",
+    "why": "死判决口径逐字只否掉「做多低杠杆=信号」，并逐字保留「只能当过滤器/排除项」⇒ 与 B 的排除用法不冲突。同向旁证：docs/factor-library-oos-audit.md:72「(死→高杠杆过滤器)」· src/agent/red_flag_guard.py:6「已定性 debt_to_asset=过滤器」· src/agent/factor_library.py debt_to_asset desc「可做过滤器/排除项」。⚠ 缺口是「未落地」不是误杀：docs/_recon/factor-layer-repair-plan.md:376 已登记「原文已经写对了，但没有任何机制承载『排除项』」。",
+    "searched": "grep 'debt_to_asset|高杠杆|杠杆' 于 src/** docs/** scripts/** memory/**；读 factor_registry.py:60-115 全段 DEAD_EVIDENCE；读 red_flag_guard.py 全文；读 factor-library-oos-audit.md:72、factor-33-inventory-20260916.md:39、dead-factor-regime-symmetry.md:41、factor-secular-trajectory.md:36"
+  },
+  {
+    "b_id": "B18",
+    "factor": "super_large 净流出 — 规避过滤器",
+    "verdict": "MIS_KILL",
+    "death_claim": "src/agent/factor_registry.py DEAD_EVIDENCE['super_large_flow'](读于 2026-09-25)「超大单净流入同族, 资金流死。见 [[finagent-moneyflow-factor-dead]]。」；同族 main_net_flow「主力净流入水平=追高马甲, 无 alpha」。库表 state='dead'。下游复述：docs/module-factor-grid-report.md:69(main_net_flow 同列「死」)· docs/factor-33-inventory-20260916.md:33「| super_large_flow | high | dead |」· docs/dead-factor-regime-symmetry.md:35「| super_large_flow | dead | -9.23 |」",
+    "b_usage": "docs/falsified-registry.md:125 B18「super_large 净流出 t=−3.15 可做『规避重仓流出』」· B5(:112)「负α『唯一用法=排除项』已由 [[finagent-chase-tail-filters]]/#30 落地计价」。",
+    "why": "把「显著负α」写成「资金流死/无 alpha」，方向性信息被格式化成空结论，回避侧价值一并埋掉。此结论非我推出，是仓库既有的一手发现：docs/_recon/factor-layer-repair-plan.md:378-389(§4.3)逐字「DEAD_EVIDENCE['main_net_flow']『无 alpha』、DEAD_EVIDENCE['super_large_flow']『同族, 资金流死』。而证据(reverify_factors.json, h=20)是 ex −0.75%/t −3.56 与 ex −0.83%/t −3.63 —— 不是『无 alpha』，是『显著负 alpha』… 把方向性发现格式化成空结论，于是回避价值被一起埋掉」。行为侧尚有 src/analysis/chase_filters.py #27(主力净流出 <-15% → 否决)，但那是 main_net 口径另一端，不覆盖 super_large 规避用法，且 registry 文字层无 carve-out。",
+    "searched": "grep 'super_large|净流出|main_net' 于 src/** docs/** scripts/** memory/**；读 chase_filters.py(含 #27/#30 实现) · factor-layer-repair-plan.md:355-405 · factor_library.py:840-860(super_large_flow desc 无证伪标记) · memory/finagent-moneyflow-factor-dead.md 全文 · memory/finagent-chase-tail-filters.md；查 DB factor_registry"
+  },
+  {
+    "b_id": "B19",
+    "factor": "现金管理/逆回购 — 唯一真确定性",
+    "verdict": "CONSISTENT",
+    "death_claim": "无死亡判决（零命中）。搜索面：grep '逆回购|现金管理|repo' 于 src/** docs/** memory/**（『逆回购』176 命中），逐条过与「死|证伪|dead|不存在」同行的 9 条 —— 全部是「死钱(闲置现金 2% flat)」或「vol targeting 证伪」或正面引用，无一条把逆回购本身判死。",
+    "b_usage": "docs/falsified-registry.md:126 B19「双账户闲置 ¥528,713 裸躺 → 逆回购 1.8%/年白丢 ¥9,517/年」；原始出处 memory/finagent-nonquant-research-20260903.md:76。",
+    "why": "无任何下游把它当死 ⇒ 无口径可吞。且已落地：src/agent/cash_manager.py（①现金管理落地）· src/agent/allocation_backtester.py 有「逆回购年化」/cash_yield 参数 · docs/factor-to-decision-gap.md:90 把它列进「真正有价值的部分」。唯一含「死」的搭配是「死钱」= 闲置现金的口语描述，修饰对象是现金不是逆回购。",
+    "searched": "grep '逆回购|现金管理|repo|cash_manager' 于 src/** docs/** scripts/** memory/**；逐条过 176 条『逆回购』命中；grep 'cash_manager' 全部 6 命中；读 cash_manager.py 引用点、allocation_backtester.py:590-600 参数表、docs/factor-to-decision-gap.md:90"
+  },
+  {
+    "b_id": "B20",
+    "factor": "排雷护栏(红旗) — 潜伏件非信号",
+    "verdict": "CONSISTENT",
+    "death_claim": "无「把它当死」的判决；存在同段落的「非 alpha」定性：src/agent/red_flag_guard.py:8-10「所以这不是 alpha(不预测涨跌), 是『不输给市场』的护栏…避开 -30% 暴雷」（读于 2026-09-25）。",
+    "b_usage": "docs/falsified-registry.md:127 B20「定位=护栏非选股(**非 alpha 是其设计而非缺陷**)」；原始出处 memory/finagent-nonquant-research-20260903.md:78「护栏是潜伏件非每日活跃信号(符合预期：护栏非 alpha)」。",
+    "why": "被怀疑对象自己声明的规矩就把「非 alpha」写成设计：red_flag_guard.py:1-15 docstring 逐字「09-03 把 LLM 从『选股打分器』降级为『排雷护栏』」「规则全是现有 fundamental_indicators 结构化字段」。按『先读对象自己声明的规矩』⇒ 判**设计如此**，不报误杀。且已接线：src/agent/dividend_lowvol_selector.py:198 调 red_flags()。",
+    "searched": "grep '排雷|护栏|红旗|red_flag' 于 src/** docs/** scripts/** memory/**；读 red_flag_guard.py 全文(160 行)；grep -rn 'red_flag' src/ 排除自身文件 ⇒ 唯一消费者 dividend_lowvol_selector.py:198-199"
+  },
+  {
+    "b_id": "B21",
+    "factor": "涨停/封板家族 — 反向规避信号",
+    "verdict": "CONSISTENT",
+    "death_claim": "docs/falsified-registry.md:74 A18「**涨停次日追入死**」，其影响面逐字「已落地『涨停次日不追』硬过滤(超级牛市豁免), **回测坐实拦对了**」；:73 A17「事件驱动『次日延续』三条路全证伪」（口径=次日追入）；:148 C5「trading_daemon.py:1098 涨停次日不追过滤器**是对的、应保留**」。唯一无修饰语写法：docs/evidence-20260919-futures-cup.md:236「**已死清单（不重复）**：**追涨**/打板/连板、…」（读于 2026-09-25）",
+    "b_usage": "docs/falsified-registry.md:128 B21「封板强度→次日高开**别追**(可复用负信号); 炸板+0.39% / 连板炸板+1.54%(断板反包=抄底)」；原始出处 memory/finagent-limitup-no-chase.md:38。",
+    "why": "死判决主体全是「次日**追入**」，B21 的活用法恰是「**别追**」= 同一发现的反面计价 ⇒ 不冲突，且已硬编码落地（A18 影响面）。futures-cup:236 是速记清单，紧邻的 :237 自己把 A 股打板之死归因于「买不到」的不可交易性（与 B21 回避用法同向）⇒ 不构成吞掉 B 用法的判决。",
+    "searched": "grep '炸板|封板|连板' 于 src/** docs/** scripts/** memory/**（与死语同行 67 条逐条过）；读 A17/A18/C3/C5 四行全文；读 evidence-20260919-futures-cup.md:226-248；读 memory/finagent-limitup-no-chase.md / finagent-seal-time-backtest.md"
+  },
+  {
+    "b_id": "B22",
+    "factor": "打板收益区间 [+0.80%, +5.67%] 视排板能力",
+    "verdict": "MIS_KILL",
+    "death_claim": "docs/evidence-20260919-futures-cup.md:236「> **已死清单（不重复）**：追涨/**打板**/连板、资金流、龙虎榜/大宗交易…」（读于 2026-09-25）——整族无修饰语。相关（口径不同）：src/analysis/short_term_sentiment.py:425「打板变现被『排板成交率』卡死」· docs/d5-execution-gate-spec.md:102「D5 会系统性拒绝打板族（其信号集中在封死涨停日，参与率上限必然超限）」。",
+    "b_usage": "docs/falsified-registry.md:129 B22「『龙头封死买不到』是过度悲观: 一字板仅 7.3%, 非一字板 92.7% … 厚封单 +4.11% 难排 / 薄封单 +0.80% 易排; 秒板+厚封单 +5.67%; 封单厚度 t=85.84」；原始出处 memory/finagent-seal-executability.md。",
+    "why": "速记清单口径是一整族「打板」，而 B22 讲的是**按排板能力分档的收益区间**（封单厚度为轴）⇒ 口径不覆盖。⚠ 严重度低于 B16/B18：唯一吞掉它的是**速记清单**，非逐条判决；同仓的逐条产物反而是收紧的——memory/finagent-daban-buy-end.md:19「盘中**真实打板**被三堵墙证死」已把死亡限定在「实时执行」，同一记忆 :33-44 还把封单厚度/连板/封板时间写成**活纪律**。",
+    "searched": "grep '排板|封单|打板|daban' 于 src/** docs/** scripts/** memory/**(与死语同行 36 条逐条过)；读 memory/finagent-daban-buy-end.md 全文 · memory/finagent-seal-executability.md · docs/d5-execution-gate-spec.md:95-110 · docs/_recon/factor-layer-repair-plan.md:395-400"
+  },
+  {
+    "b_id": "B23",
+    "factor": "打板 3板+ 次日卖 = 7 年全正净期望",
+    "verdict": "MIS_KILL",
+    "death_claim": "docs/evidence-20260919-futures-cup.md:236「**已死清单（不重复）**：追涨/**打板**/连板…」（读于 2026-09-25）；同类口径另见 memory/finagent-daban-strategy.md 所承接的 A17「事件驱动『次日延续』三条路全证伪」（那条口径是『次日追入』，非 T 日打板）。",
+    "b_usage": "docs/falsified-registry.md:130 B23「3板+ 打板开盘卖净每年 >+3.6%(2020 +5.83% → 2026 +3.80%); 分年**非 regime 依赖**；caveat=可成交率是上界」；原始出处 memory/finagent-daban-strategy.md。",
+    "why": "与 B22 同一条速记清单，口径「打板」整族 vs B23「T 日打板口径 + 3板以上 + 次日卖」⇒ 不覆盖。B23 自带 caveat（可成交率上界/30%低开/2026 衰减）说明它是条件化净期望，不是无条件主张 ⇒ 被整族「已死」吞掉。⚠ 严重度同上：逐条产物（daban-buy-end 三堵墙）已限定在「盘中真实打板」。",
+    "searched": "grep '打板|3板|daban' 于 src/** docs/** scripts/** memory/**；读 docs/falsified-registry.md:129-131 · docs/evidence-20260919-futures-cup.md:226-248 · memory/finagent-daban-strategy.md:70-90 · memory/finagent-theme-engine-leader-dead.md:38-44"
+  },
+  {
+    "b_id": "B24",
+    "factor": "封板质量/打板机会清单 = 理解层变现",
+    "verdict": "CONSISTENT",
+    "death_claim": "docs/falsified-registry.md:146 C3「盘中真实打板被三堵墙证死」——**C 栏=证据不足，非死**；src/agent/factor_researcher.py:431「record-only 观察层, **非信号**(排板成交率卡死, 见 #295)。与封板质量(聚合)互补」；src/analysis/short_term_sentiment.py:425「**仅观察层语义**, 不是交易信号」（均读于 2026-09-25）",
+    "b_usage": "docs/falsified-registry.md:131 B24「已落地 seal_quality() + daban_opportunity() record-only 观察层」；原始出处 memory/finagent-daban-strategy.md:82 · memory/finagent-daban-buy-end.md:24。",
+    "why": "被怀疑对象自己声明是 record-only 观察层（不是「死」），而 B24 的用法**就是**理解层变现 ⇒ 口径一致。且已接线有真实消费者：factor_researcher.py:422 调 seal_quality() / :434 调 daban_opportunity()；docs/backlog-master-20260917.md:3789 实测「★4 封板时序 | seal_quality 有 src 消费者 | ✅」。按『先读对象自己声明的规矩』= 设计如此。",
+    "searched": "grep 'seal_quality|daban_opportunity|record-only|record_only' 于 src/** docs/** memory/**；grep -rn 'seal_quality(|daban_opportunity(' src/**；读 short_term_sentiment.py:415-435/:613-620 · factor_researcher.py:420-440 · docs/backlog-master-20260917.md:3782-3793"
+  },
+  {
+    "b_id": "B25",
+    "factor": "LOF 折价收敛 = 留口待验(非死)",
+    "verdict": "MIS_KILL",
+    "death_claim": "memory/finagent-nonquant-research-20260903.md 文件头 description(:3)「折价收敛被数据卡死(**载体消亡**)」· 同文件收尾 meta 结论(:84)「**套利收敛类**(可转债双低/**LOF折价**/封闭式基金折价)在免费层被**数据墙卡死**(限频/无历史NAV/无溢价率)」· 索引 memory/MEMORY-FULL-INDEX.md:289 复述「折价收敛被数据卡死(**载体消亡**)」（三处均无 LOF 例外，读于 2026-09-25）",
+    "b_usage": "docs/falsified-registry.md:132 B25「『折价收敛载体已消亡』**对封闭式基金对, 对 LOF 是错的**… 留口待验」；原始出处同一记忆 :47「**09-03 补正(重要)**：上述『折价收敛载体(LOF/封闭式基金)已消亡』**对 LOF 是错的**… **留口待验**：东财限频缓解后重试 fund_lof_hist_em」。",
+    "why": "**同一记忆文件里补正(:47)在前，收尾总结(:84)又退回无修饰语整族写法**，而文件头 description（recall/索引唯一可见的那行）也是无修饰语版，MEMORY-FULL-INDEX.md:289 只抄 description ⇒ 检索这一族时先看到的是「载体消亡」，B25 的 LOF 例外不可达。⇒ 口径（整族「折价收敛被数据卡死」）覆盖并吞掉 B 用法（LOF 是另一类活跃载体、只是东财限频、待缓解后重测）。⭐ 对照：本仓 docs/falsified-registry.md:95 A39 标题**已**写「折价收敛(**封闭式基金**)载体已消亡」——标题层做对了，误杀只在记忆层与其索引。",
+    "searched": "grep 'LOF|lof|折价|fund_lof_hist_em|fund_lof_spot_em' 于 src/** docs/** scripts/** memory/**（LOF 33 命中 / fund_lof_hist_em 2 命中 / fund_lof_spot_em 1 命中，全部读完）；读 memory/finagent-nonquant-research-20260903.md:30-90 全文 · A39 行 · MEMORY-FULL-INDEX.md:289"
+  },
+  {
+    "b_id": "B26",
+    "factor": "分钟线近端单日缺口可补",
+    "verdict": "CONSISTENT",
+    "death_claim": "memory/finagent-minute-data-infeasible.md:11「2026-09-02 分钟线历史回补定案: 免费**深历史**分钟线不存在, 已搁置」· :24「**深历史**免费源不存在, 别再浪费时间排查 baostock/akshare/新浪/腾讯」· description(:3)「免费**深历史**分钟线不存在」（读于 2026-09-25）",
+    "b_usage": "docs/falsified-registry.md:133 B26「『深历史免费源不存在』只针对 2016 起年际回补; 近端 ~35 天缺口完全可补(Sina getKLineData scale=5 datalen=1023)」；原始出处同一记忆 :26-34「## ⚠️ 但近期单日缺口能补(09-07 纠正)——**深历史≠近端缺口**」。",
+    "why": "死判决三处**都带「深历史」修饰语**，且同一文件内已把 carve-out 写成独立小节（含 scripts/backfill_minute.py 与 getKLineData(scale=5, datalen=1023)≈35 天路径，及「表里 5.7M 行就是它 + live 采写混写」的实测证据）⇒ 口径不含近端缺口，不冲突。⚠ 阅读注意：:24「别再浪费时间排查…新浪」与 :28 用 Sina 端点的 carve-out 同文件并存，须按 :26 的修饰语限定范围。",
+    "searched": "grep '分钟线|深历史|datalen|getKLineData|minute_bar' 于 src/** docs/** scripts/** memory/**（datalen 51 / getKLineData 21 命中）；读 memory/finagent-minute-data-infeasible.md 全文 35 行 · docs/falsified-registry.md:133 与 §6 元教训 4(:230)"
+  },
+  {
+    "b_id": "B27",
+    "factor": "ETF/国债 sleeve 升级 = 小但真的免费午餐",
+    "verdict": "CONSISTENT",
+    "death_claim": "无死亡判决（零命中）。搜索面：grep '511010|国债ETF' 于 src/** docs/** scripts/** memory/**（511010 32 命中 / 国债ETF 21 命中），与「死|证伪|dead|不存在」同行的只有 docs/allocation-engine-backtest-plan.md:562「落地决策：默认把 20% 现金逆回购换成国债ETF（确定性 +0.6pp/年、零回撤代价）」与 memory/finagent-multiasset-riskparity.md:28「(P5a待测…)」，均非死亡判决。",
+    "b_usage": "docs/falsified-registry.md:134 B27「20% 现金(2% flat) → 511010 国债ETF: 全收益口径白捡 +0.62pp 年化(S2 +7pp)」；原始出处 memory/finagent-allocation-engine-p2.md:34。",
+    "why": "无任何下游把它当死 ⇒ 无口径可吞；且已落地多处：src/agent/allocation_backtester.py BOND_ETF='511010'/BOND_WEIGHT=0.20/BOND_DIV_YIELD=0.025 · src/agent/allocation_rebalance.py:23「国债ETF(唯一已证负相关的结构分散器)」· src/agent/execution_pipeline.py 国债 sleeve 有买卖指令文本 · docs/live-trading-manual.md:76「3.4 国债 ETF（511010，防御 sleeve）」。B27 自述的唯一限定「不解决崩盘回撤」是它自己的 caveat，非死判决。",
+    "searched": "grep '511010|国债ETF|sleeve' 于 src/** docs/** scripts/** memory/**；读 allocation-engine-backtest-plan.md:490-570 · allocation-backtest-report-p5a.md:1-45 · docs/live-trading-manual.md:76-92 · memory/finagent-allocation-engine-p2.md:34 · src/agent/allocation_backtester.py:40-60"
+  }
+]

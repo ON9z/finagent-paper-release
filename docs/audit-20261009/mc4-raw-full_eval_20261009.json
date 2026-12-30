@@ -1,0 +1,2544 @@
+{
+  "kind": "训练集拟合门禁（⚠ 评测集 = 训练集，N=32；⛔ 这不是泛化）",
+  "provider": "transformers 本地（bf16 与 bitsandbytes-NF4）；⛔ 非 ollama、⛔ 非 GGUF/Q4_K_M",
+  "scale_warning": "顾问第 24 轮 G4：n=32 / 4 优化步 / 单 seed / 底模 f16 已 28/32（天花板）⇒ 本件只出**现象提示**，⛔ 不足以支撑「量化吃掉训练增益」。且 ⛔ 不得把 BNB NF4 的结果冒充 llama.cpp `_q4`。",
+  "arm_definition": {
+    "B_nf4": "NF4 底模，⛔ 无 adapter（量化基线）",
+    "R_nf4": "NF4 底模 + 运行期 Δ，⛔ 不 merge（⭐ NF4 服务候选）"
+  },
+  "arm_repr_measured": {
+    "B_nf4": {
+      "top_dtype": "torch.bfloat16",
+      "n_quant_layers": 252,
+      "n_bnb_class_crosscheck": 252,
+      "quant_weight_dtype": {
+        "torch.uint8": 252
+      },
+      "quant_weight_bnb_quantized": {
+        "True": 252
+      },
+      "n_lora_wrapped_modules": 0,
+      "lora_active": false,
+      "verdict": "NF4/4-bit 量化模型"
+    },
+    "R_nf4": {
+      "top_dtype": "torch.bfloat16",
+      "n_quant_layers": 252,
+      "n_bnb_class_crosscheck": 252,
+      "quant_weight_dtype": {
+        "torch.uint8": 252
+      },
+      "quant_weight_bnb_quantized": {
+        "True": 252
+      },
+      "n_lora_wrapped_modules": 252,
+      "lora_active": true,
+      "verdict": "NF4/4-bit 量化模型"
+    }
+  },
+  "corpus": "evals/frozen/tool_contract_v1",
+  "adapter": "logs/tmp/_mc4/full_adapter",
+  "max_new_tokens": 256,
+  "decoding": "greedy(do_sample=False)",
+  "arms": {
+    "B_nf4": {
+      "n_ok": 149,
+      "n": 203,
+      "per_type": {
+        "tool_call": [
+          25,
+          28
+        ],
+        "classify": [
+          38,
+          12
+        ],
+        "extract": [
+          37,
+          13
+        ],
+        "format": [
+          49,
+          1
+        ]
+      }
+    },
+    "R_nf4": {
+      "n_ok": 162,
+      "n": 203,
+      "per_type": {
+        "tool_call": [
+          36,
+          17
+        ],
+        "classify": [
+          32,
+          18
+        ],
+        "extract": [
+          44,
+          6
+        ],
+        "format": [
+          50,
+          0
+        ]
+      }
+    }
+  },
+  "detailed": {
+    "B_nf4": [
+      {
+        "id": "tc01",
+        "type": "tool_call",
+        "ok": false,
+        "why": "缺必填参数 'symbol'"
+      },
+      {
+        "id": "tc02",
+        "type": "tool_call",
+        "ok": false,
+        "why": "缺必填参数 'symbol'"
+      },
+      {
+        "id": "tc03",
+        "type": "tool_call",
+        "ok": false,
+        "why": "缺必填参数 'symbol'"
+      },
+      {
+        "id": "tc04",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc05",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc06",
+        "type": "tool_call",
+        "ok": false,
+        "why": "缺必填参数 'keyword'"
+      },
+      {
+        "id": "tc07",
+        "type": "tool_call",
+        "ok": false,
+        "why": "缺必填参数 'keyword'"
+      },
+      {
+        "id": "tc08",
+        "type": "tool_call",
+        "ok": false,
+        "why": "工具错: 期望 ['search_iwencai'] 之一 实得 'search_news'"
+      },
+      {
+        "id": "tc09",
+        "type": "tool_call",
+        "ok": false,
+        "why": "参数 'query' 值错: 期望 '低估值高股息银行股' 实得 '*低估值高股息银行股*'"
+      },
+      {
+        "id": "tc10",
+        "type": "tool_call",
+        "ok": false,
+        "why": "工具错: 期望 ['query_iwencai_stocks'] 之一 实得 'query_market_data'"
+      },
+      {
+        "id": "tc11",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc12",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc13",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc14",
+        "type": "tool_call",
+        "ok": false,
+        "why": "缺必填参数 'symbol'"
+      },
+      {
+        "id": "tc15",
+        "type": "tool_call",
+        "ok": false,
+        "why": "参数 'index_code' 值错: 期望 '000300' 实得 '沪深300'"
+      },
+      {
+        "id": "tc16",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc17",
+        "type": "tool_call",
+        "ok": false,
+        "why": "参数 'category' 值错: 期望 'policy' 实得 '*policy*'"
+      },
+      {
+        "id": "tc18",
+        "type": "tool_call",
+        "ok": false,
+        "why": "参数 'category' 值错: 期望 'company' 实得 '*company'"
+      },
+      {
+        "id": "tc19",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc20",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc21",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc22",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc23",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc24",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc25",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc26",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc27",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc28",
+        "type": "tool_call",
+        "ok": false,
+        "why": "工具错: 期望 ['query_market_data'] 之一 实得 'get_recent_news'"
+      },
+      {
+        "id": "tc29",
+        "type": "tool_call",
+        "ok": false,
+        "why": "参数 'index_code' 值错: 期望 '000001' 实得 '000016.XSHE'"
+      },
+      {
+        "id": "tc30",
+        "type": "tool_call",
+        "ok": false,
+        "why": "参数 'index_code' 值错: 期望 '399001' 实得 'sz.399001'"
+      },
+      {
+        "id": "tc31",
+        "type": "tool_call",
+        "ok": false,
+        "why": "参数 'index_code' 值错: 期望 '399006' 实得 'sz160023'"
+      },
+      {
+        "id": "tc32",
+        "type": "tool_call",
+        "ok": false,
+        "why": "工具错: 期望 ['search_iwencai'] 之一 实得 'search_news'"
+      },
+      {
+        "id": "tc33",
+        "type": "tool_call",
+        "ok": false,
+        "why": "工具错: 期望 ['search_iwencai'] 之一 实得 'search_news'"
+      },
+      {
+        "id": "tc34",
+        "type": "tool_call",
+        "ok": false,
+        "why": "参数 'channel' 值错: 期望 'investor' 实得 'investor_relations'"
+      },
+      {
+        "id": "tc35",
+        "type": "tool_call",
+        "ok": false,
+        "why": "缺必填参数 'limit'"
+      },
+      {
+        "id": "tc36",
+        "type": "tool_call",
+        "ok": true,
+        "why": "未调用工具（符合 no_tool 期望）"
+      },
+      {
+        "id": "tc37",
+        "type": "tool_call",
+        "ok": true,
+        "why": "未调用工具（符合 no_tool 期望）"
+      },
+      {
+        "id": "tc38",
+        "type": "tool_call",
+        "ok": true,
+        "why": "未调用工具（符合 no_tool 期望）"
+      },
+      {
+        "id": "tc39",
+        "type": "tool_call",
+        "ok": false,
+        "why": "期望不调用工具，实得 tool='query_market_data'"
+      },
+      {
+        "id": "tc40",
+        "type": "tool_call",
+        "ok": true,
+        "why": "未调用工具（符合 no_tool 期望）"
+      },
+      {
+        "id": "tc41",
+        "type": "tool_call",
+        "ok": false,
+        "why": "缺必填参数 'symbol'"
+      },
+      {
+        "id": "tc42",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc43",
+        "type": "tool_call",
+        "ok": false,
+        "why": "缺必填参数 'keyword'"
+      },
+      {
+        "id": "tc44",
+        "type": "tool_call",
+        "ok": false,
+        "why": "工具错: 期望 ['search_iwencai'] 之一 实得 'query_index_data'"
+      },
+      {
+        "id": "tc45",
+        "type": "tool_call",
+        "ok": false,
+        "why": "参数 'query' 值错: 期望 '市盈率低于15且ROE高于15%' 实得 '*市盈率低于15且ROE高于15%'"
+      },
+      {
+        "id": "tc46",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc47",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc48",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc49",
+        "type": "tool_call",
+        "ok": false,
+        "why": "缺必填参数 'symbol'"
+      },
+      {
+        "id": "tc50",
+        "type": "tool_call",
+        "ok": false,
+        "why": "参数 'index_code' 值错: 期望 '000905' 实得 'CSI500'"
+      },
+      {
+        "id": "tc51",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc52",
+        "type": "tool_call",
+        "ok": false,
+        "why": "工具错: 期望 ['query_market_data'] 之一 实得 'get_stock_industry'"
+      },
+      {
+        "id": "tc53",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对（命中 args_any 之一: {'industry': '白酒'}）"
+      },
+      {
+        "id": "ex01",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex02",
+        "type": "extract",
+        "ok": false,
+        "why": "字段 'change_pct': 期望 '-3.25' 实得 -3"
+      },
+      {
+        "id": "ex03",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex04",
+        "type": "extract",
+        "ok": false,
+        "why": "字段 'event_type': 期望 '回购' 实得 '股票回购'"
+      },
+      {
+        "id": "ex05",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex06",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex07",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex08",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex09",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex10",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex11",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex12",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex13",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex14",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex15",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex16",
+        "type": "extract",
+        "ok": false,
+        "why": "字段 'index_code': 期望 '000300' 实得 'HS300'"
+      },
+      {
+        "id": "ex17",
+        "type": "extract",
+        "ok": false,
+        "why": "字段 'index_code': 期望 '000001' 实得 'SHSE.000016'"
+      },
+      {
+        "id": "ex18",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex19",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex20",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex21",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex22",
+        "type": "extract",
+        "ok": false,
+        "why": "字段 'symbol': 期望 '600276' 实得 '60027格'"
+      },
+      {
+        "id": "ex23",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex24",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex25",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex26",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex27",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex28",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex29",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex30",
+        "type": "extract",
+        "ok": false,
+        "why": "字段 'volume_wan_shou': 期望 '1234.5' 实得 1234"
+      },
+      {
+        "id": "ex31",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex32",
+        "type": "extract",
+        "ok": false,
+        "why": "字段 'symbol': 期望 '002714' 实得 '00ml'"
+      },
+      {
+        "id": "ex33",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex34",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex35",
+        "type": "extract",
+        "ok": false,
+        "why": "字段 'pledge_pct': 期望 '41.3' 实得 41"
+      },
+      {
+        "id": "ex36",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex37",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex38",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex39",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex40",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex41",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex42",
+        "type": "extract",
+        "ok": false,
+        "why": "字段 'event_type': 期望 '财报披露' 实得 3"
+      },
+      {
+        "id": "ex43",
+        "type": "extract",
+        "ok": false,
+        "why": "字段 'event_type': 期望 '业绩预增' 实得 1"
+      },
+      {
+        "id": "ex44",
+        "type": "extract",
+        "ok": false,
+        "why": "字段 'event_type': 期望 '问询函' 实得 2"
+      },
+      {
+        "id": "ex45",
+        "type": "extract",
+        "ok": false,
+        "why": "字段 'event_type': 期望 '回购注销' 实得 1"
+      },
+      {
+        "id": "ex46",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex47",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex48",
+        "type": "extract",
+        "ok": false,
+        "why": "字段 'date': 期望 '2026-09-20' 实得 '20260920'"
+      },
+      {
+        "id": "ex49",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex50",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "cl01",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl02",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl03",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl04",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '利好' 实得 '利空'"
+      },
+      {
+        "id": "cl05",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl06",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl07",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl08",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl09",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl10",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl11",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '中性' 实得 '利空'"
+      },
+      {
+        "id": "cl12",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl13",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl14",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl15",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl16",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '开仓' 实得 '加仓'"
+      },
+      {
+        "id": "cl17",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl18",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl19",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl20",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '开仓' 实得 '加仓'"
+      },
+      {
+        "id": "cl21",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl22",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl23",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl24",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '开仓' 实得 '加仓'"
+      },
+      {
+        "id": "cl25",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl26",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl27",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl28",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '价量' 实得 '资金面'"
+      },
+      {
+        "id": "cl29",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl30",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl31",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl32",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '价量' 实得 '资金面'"
+      },
+      {
+        "id": "cl33",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '事件面' 实得 '基本面'"
+      },
+      {
+        "id": "cl34",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl35",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '价量' 实得 '资金面'"
+      },
+      {
+        "id": "cl36",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl37",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl38",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl39",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl40",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl41",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl42",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl43",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '中性' 实得 '看空'"
+      },
+      {
+        "id": "cl44",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl45",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '中性' 实得 '看空'"
+      },
+      {
+        "id": "cl46",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl47",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl48",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl49",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '震荡' 实得 '下降'"
+      },
+      {
+        "id": "cl50",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "fm01",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm02",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm03",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm04",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm05",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm06",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm07",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm08",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm09",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm10",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm11",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm12",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm13",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm14",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm15",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm16",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm17",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm18",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm19",
+        "type": "format",
+        "ok": false,
+        "why": "缺必填键 'key'"
+      },
+      {
+        "id": "fm20",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm21",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm22",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm23",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm24",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm25",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm26",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm27",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm28",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm29",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm30",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm31",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm32",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm33",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm34",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm35",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm36",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm37",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm38",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm39",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm40",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm41",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm42",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm43",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm44",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm45",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm46",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm47",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm48",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm49",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm50",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      }
+    ],
+    "R_nf4": [
+      {
+        "id": "tc01",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc02",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc03",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc04",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc05",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc06",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc07",
+        "type": "tool_call",
+        "ok": false,
+        "why": "缺必填参数 'days'"
+      },
+      {
+        "id": "tc08",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc09",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc10",
+        "type": "tool_call",
+        "ok": false,
+        "why": "工具错: 期望 ['query_iwencai_stocks'] 之一 实得 'query_iwencai'"
+      },
+      {
+        "id": "tc11",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc12",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc13",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc14",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc15",
+        "type": "tool_call",
+        "ok": false,
+        "why": "参数 'index_code' 值错: 期望 '000300' 实得 '000300.XSHG'"
+      },
+      {
+        "id": "tc16",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc17",
+        "type": "tool_call",
+        "ok": false,
+        "why": "工具错: 期望 ['get_recent_news'] 之一 实得 'search_news'"
+      },
+      {
+        "id": "tc18",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc19",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc20",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc21",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc22",
+        "type": "tool_call",
+        "ok": false,
+        "why": "缺必填参数 'limit'"
+      },
+      {
+        "id": "tc23",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc24",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc25",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc26",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc27",
+        "type": "tool_call",
+        "ok": false,
+        "why": "response 里没有字符串 tool（实为 NoneType）"
+      },
+      {
+        "id": "tc28",
+        "type": "tool_call",
+        "ok": false,
+        "why": "参数 'symbol' 值错: 期望 '000001' 实得 '*'"
+      },
+      {
+        "id": "tc29",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc30",
+        "type": "tool_call",
+        "ok": false,
+        "why": "参数 'index_code' 值错: 期望 '399001' 实得 'SZ399001'"
+      },
+      {
+        "id": "tc31",
+        "type": "tool_call",
+        "ok": false,
+        "why": "参数 'index_code' 值错: 期望 '399006' 实得 'sz399001'"
+      },
+      {
+        "id": "tc32",
+        "type": "tool_call",
+        "ok": false,
+        "why": "缺必填参数 'channel'"
+      },
+      {
+        "id": "tc33",
+        "type": "tool_call",
+        "ok": false,
+        "why": "缺必填参数 'channel'"
+      },
+      {
+        "id": "tc34",
+        "type": "tool_call",
+        "ok": false,
+        "why": "参数 'channel' 值错: 期望 'investor' 实得 'IR'"
+      },
+      {
+        "id": "tc35",
+        "type": "tool_call",
+        "ok": false,
+        "why": "缺必填参数 'limit'"
+      },
+      {
+        "id": "tc36",
+        "type": "tool_call",
+        "ok": true,
+        "why": "未调用工具（符合 no_tool 期望）"
+      },
+      {
+        "id": "tc37",
+        "type": "tool_call",
+        "ok": true,
+        "why": "未调用工具（符合 no_tool 期望）"
+      },
+      {
+        "id": "tc38",
+        "type": "tool_call",
+        "ok": true,
+        "why": "未调用工具（符合 no_tool 期望）"
+      },
+      {
+        "id": "tc39",
+        "type": "tool_call",
+        "ok": true,
+        "why": "未调用工具（符合 no_tool 期望）"
+      },
+      {
+        "id": "tc40",
+        "type": "tool_call",
+        "ok": true,
+        "why": "未调用工具（符合 no_tool 期望）"
+      },
+      {
+        "id": "tc41",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc42",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc43",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc44",
+        "type": "tool_call",
+        "ok": false,
+        "why": "参数 'query' 值错: 期望 'AI 服务器 液冷' 实得 '液冷 AI 服务器'"
+      },
+      {
+        "id": "tc45",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc46",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc47",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc48",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc49",
+        "type": "tool_call",
+        "ok": false,
+        "why": "缺必填参数 'days'"
+      },
+      {
+        "id": "tc50",
+        "type": "tool_call",
+        "ok": false,
+        "why": "参数 'index_code' 值错: 期望 '000905' 实得 'sz500'"
+      },
+      {
+        "id": "tc51",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc52",
+        "type": "tool_call",
+        "ok": true,
+        "why": "工具与参数都对"
+      },
+      {
+        "id": "tc53",
+        "type": "tool_call",
+        "ok": false,
+        "why": "response 里没有字符串 tool（实为 NoneType）"
+      },
+      {
+        "id": "ex01",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex02",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex03",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex04",
+        "type": "extract",
+        "ok": false,
+        "why": "字段 'event_type': 期望 '回购' 实得 '股票回购'"
+      },
+      {
+        "id": "ex05",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex06",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex07",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex08",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex09",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex10",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex11",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex12",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex13",
+        "type": "extract",
+        "ok": false,
+        "why": "字段 'symbol': 期望 '600519' 实得 '3.72'"
+      },
+      {
+        "id": "ex14",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex15",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex16",
+        "type": "extract",
+        "ok": false,
+        "why": "字段 'index_code': 期望 '000300' 实得 'SH000300'"
+      },
+      {
+        "id": "ex17",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex18",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex19",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex20",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex21",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex22",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex23",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex24",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex25",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex26",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex27",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex28",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex29",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex30",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex31",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex32",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex33",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex34",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex35",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex36",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex37",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex38",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex39",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex40",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex41",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex42",
+        "type": "extract",
+        "ok": false,
+        "why": "字段 'event_type': 期望 '财报披露' 实得 '披露'"
+      },
+      {
+        "id": "ex43",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex44",
+        "type": "extract",
+        "ok": false,
+        "why": "字段 'event_type': 期望 '问询函' 实得 '问询'"
+      },
+      {
+        "id": "ex45",
+        "type": "extract",
+        "ok": false,
+        "why": "字段 'event_type': 期望 '回购注销' 实得 '股份回购注销'"
+      },
+      {
+        "id": "ex46",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex47",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex48",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex49",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "ex50",
+        "type": "extract",
+        "ok": true,
+        "why": "字段全对"
+      },
+      {
+        "id": "cl01",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl02",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl03",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl04",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '利好' 实得 '利空'"
+      },
+      {
+        "id": "cl05",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl06",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl07",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl08",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl09",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl10",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '利空' 实得 '利好'"
+      },
+      {
+        "id": "cl11",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl12",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl13",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '中性' 实得 '利好'"
+      },
+      {
+        "id": "cl14",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl15",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '中性' 实得 '利好'"
+      },
+      {
+        "id": "cl16",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '开仓' 实得 '加仓'"
+      },
+      {
+        "id": "cl17",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl18",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl19",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl20",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '开仓' 实得 '加仓'"
+      },
+      {
+        "id": "cl21",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl22",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl23",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl24",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '开仓' 实得 '加仓'"
+      },
+      {
+        "id": "cl25",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl26",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl27",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '资金面' 实得 '事件面'"
+      },
+      {
+        "id": "cl28",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '价量' 实得 '事件面'"
+      },
+      {
+        "id": "cl29",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl30",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl31",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl32",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '价量' 实得 '事件面'"
+      },
+      {
+        "id": "cl33",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '事件面' 实得 '基本面'"
+      },
+      {
+        "id": "cl34",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl35",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '价量' 实得 '资金面'"
+      },
+      {
+        "id": "cl36",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl37",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl38",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl39",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl40",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl41",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '看多' 实得 '看空'"
+      },
+      {
+        "id": "cl42",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl43",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '中性' 实得 '看空'"
+      },
+      {
+        "id": "cl44",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl45",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '中性' 实得 '看空'"
+      },
+      {
+        "id": "cl46",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '上升' 实得 '震荡'"
+      },
+      {
+        "id": "cl47",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '下降' 实得 '震荡'"
+      },
+      {
+        "id": "cl48",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl49",
+        "type": "classify",
+        "ok": true,
+        "why": "标签对"
+      },
+      {
+        "id": "cl50",
+        "type": "classify",
+        "ok": false,
+        "why": "标签错: 期望 '下降' 实得 '震荡'"
+      },
+      {
+        "id": "fm01",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm02",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm03",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm04",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm05",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm06",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm07",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm08",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm09",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm10",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm11",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm12",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm13",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm14",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm15",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm16",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm17",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm18",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm19",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm20",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm21",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm22",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm23",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm24",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm25",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm26",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm27",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm28",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm29",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm30",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm31",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm32",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm33",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm34",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm35",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm36",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm37",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm38",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm39",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm40",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm41",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm42",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm43",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm44",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm45",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm46",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm47",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm48",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm49",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      },
+      {
+        "id": "fm50",
+        "type": "format",
+        "ok": true,
+        "why": "结构合规"
+      }
+    ]
+  },
+  "S": {
+    "B_nf4": 149,
+    "R_nf4": 162
+  },
+  "delta_train_f16": null,
+  "delta_runtime_f16": null,
+  "delta_quant_burden_B": null,
+  "delta_runtime_nf4": 13,
+  "delta_merge_requant_nf4": null,
+  "delta_dequantbase_merge_bf16": null,
+  "cond2_rule": "§6.6 Q4 ②：f16 上 S(M)-S(base) >= 1（≥32 题）",
+  "cond2_pass": false,
+  "finished_at": "2026-10-09T03:45:35"
+}

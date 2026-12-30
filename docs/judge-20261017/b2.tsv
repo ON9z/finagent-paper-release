@@ -1,0 +1,13 @@
+stem	verdict	quote	reason
+decided-but-still-flagged-pending	否	✅ **找得到**（代码注释 / 提交信息 / 决策页）⇒ 那句 `⏳` 是**漏同步** ⇒ **同步它**	判据自带 ✅同步/⛔不动两支，非一刀切禁改
+count-claims	否	⭐ **「行数」用 `splitlines()` 或 `wc -l` 或数 `\n`**	给出三条等价读法替代被禁写法，属封闭技术域
+attribution-needs-the-owner-file	否	⚠ **同一批里「有人做过」不等于「他做过」**	只禁「凭批次印象推归属」，未禁一切转述
+guard-face-vs-guarded-class	否	✅ 处置（两条独立通路）	全文是诊断问句+处置替代路径，非禁止式规则
+mechanism-must-be-measured	否	机制没量过就写「机制未核（候选：X / Y）」	允许标未核，只禁把未核写成实测
+external-research-source-classes	是	派 agent 做「外部学习/取精华」时，源清单必须含	五类源写成硬性清单，主题无关时无豁免
+obvious-vs-must-ask	否	**显然题自己判 ≠ 什么都能自己判。**	边界节列四类仍必须问用户，有 ✅ 半
+caliber-vs-consumer-domain	否	除非有实测「**整类不在**」	给出实测例外，非一律降级为口径未裁
+obligation-claimed-by-two-rows	否	要**显式对账**（把处置写进另一格）	以显式对账为替代动作，只禁静默采纳一边
+forward-looking	否	**「考虑未来」≠「提前建造」**	反面节明写勿过度并要求停止条件
+authority-is-the-fed-full-round-not-the-latest	否	若落在**没被喂**的域 ⇒ 标【欠喂产物】	给出欠喂标记与改查被喂全那轮的通路
+fed-target-must-isolate-the-assertion	否	为它单独构造一个**只让它能红**的输入	给出隔离喂靶的达成路径，非无条件禁止

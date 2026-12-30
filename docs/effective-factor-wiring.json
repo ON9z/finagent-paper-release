@@ -1,0 +1,59 @@
+{
+  "asof": "2026-09-07",
+  "question": "哪些「已证明有效」的因子能作为信号源接入决策链? (docs/factor-to-decision-gap.md 路线C)",
+  "conclusion": "截面 alpha 信号源: 无。时机信号: 仅 panic_extreme。其余(size/红利低波/analyst_upside/dt_inst_net)是 β/防御/覆盖陷阱, 不是信号, 不接信号槽。09-07 NW-t 重验(显著性换 Newey-West t, 裸 t 因重叠窗口自相关夸大 2~4x): 三活因子无一诚实显著存活 —— size h10/h20 net_t 3.31/7.20→1.19/1.82、analyst_upside h20 4.35→1.24 双双翻号 FAIL; dt_inst_net NW-t 虽仍 3.42 但 DSR去膨胀<0.95 + 覆盖<20% 双闸 FAIL。",
+  "rule": "只有过了 factor_backtester 10 闸门(净 alpha 显著, 且 NW-t>=2 而非裸 t)的才允许进信号源; 不过闸门的宁缺毋滥, 把「空」本身写成结论, 不塞 β/死因子自欺。",
+  "candidates": [
+    {
+      "factor": "size",
+      "kind": "cross_sectional",
+      "claim": "小市值溢价 — 唯一双 regime 稳健的因子",
+      "verdict_10gate": "09-07 NW-t 重验后: FAIL@h5/h10/h20 (净超额 -0.09%/+0.35%/+1.32%; NW net_t -0.67/+1.19/+1.82 vs 裸 t -1.30/+3.31/+7.20 —— 裸 t 因重叠窗口自相关夸大 ~2.8x/3.9x, h10/h20 双双翻号 FAIL)",
+      "honest_class": "β 非 α — 小盘溢价是经典因子溢价, 不是选股 alpha; 过闸门的是「风险溢价 β」不是「信息 alpha」。h5 净超额仍为负(-0.09%)。09-07 NW-t 重验后 h10/h20 也翻号 FAIL, 连 β 都不够诚实显著, 降级为死。",
+      "wiring": "不接信号槽(value_investing/mean_reversion)。最多作风格暴露/防御配置 —— 但若真接入, 接的是 β 不是 α, 必须诚实标注。",
+      "evidence": "reverify_factors.json(09-05 新成本模型): size FAIL/PASS/PASS(h5净负, h10/h20净+0.35%/+1.31%); finagent-cost-model-correction(成本高估~2×已修, 复活 size h10/h20 β非α); 09-07 NW-t 重验(reverify_nw_t.py --only live): h10 3.31→1.19 / h20 7.20→1.82 翻号 FAIL"
+    },
+    {
+      "factor": "analyst_upside",
+      "kind": "cross_sectional",
+      "claim": "分析师盈利上调 — 曾 h20 活(净+0.44%/裸t4.35)",
+      "verdict_10gate": "09-07 NW-t 重验后: FAIL@h5/h10/h20 (h20 NW net_t 4.35→1.24 翻号 FAIL; h10 净≈0 且 regime_warning; h5 净为负 -0.21%)",
+      "honest_class": "覆盖陷阱 + β 马甲 — 偏小盘 0.53x / 偏 ST 3.0x(中性化审计), 零售不可执行; NW-t 后唯一过闸的 h20 也翻号(regime sign_flip)。",
+      "wiring": "不接信号槽。",
+      "evidence": "finagent-analyst-upside-coverage(复权口径错配已修+零售可执行性证伪→无选股α); finagent-factor-backtester-audit-neutralize(偏小盘0.53x/偏ST3.0x); factor_library.py analyst_upside 已降级为死"
+    },
+    {
+      "factor": "dt_inst_net",
+      "kind": "event",
+      "claim": "机构资金净流入 — 稀疏事件, NW-t 仍显著(h5/10/20=3.81/3.42/2.09)",
+      "verdict_10gate": "FAIL: NW-t 存活但 DSR去膨胀<0.95(T=134~142) + 覆盖<20% 双闸 FAIL",
+      "honest_class": "唯一 NW-t 存活的候选信号, 但覆盖<20%(非覆盖子集)+ DSR 去膨胀后<0.95 → 显著性存疑, 不 ship; 待 money_flow 回补 2016 后重验。",
+      "wiring": "不接信号槽(双闸未过); 保留作观察项。09-07 自动调参(param_tuner.py)发现 ma_filter(115)×kelly(0.05) 叠加把回测 maxDD 0.406→0.077/sharpe 0.375→0.572, 已冻结为观察层配置。09-08 起由日频追踪器 factor_pnl_tracker.py 每交易日 16:05 盘后全量重算 5 观察因子(配置 docs/observation-tracker-config.json), 独立子进程隔离 OOM, record-only 未接线。",
+      "evidence": "finagent-nw-t-regime-harness(dt_inst_net NW-t 3.42 存活但 DSR<0.95+覆盖<20%); finagent-coverage-vs-completeness(money_flow 回补 2016 已反转)"
+    },
+    {
+      "factor": "dividend_lowvol",
+      "kind": "portfolio_config",
+      "claim": "红利低波防御底仓 (Sharpe 0.62 vs 0.48)",
+      "verdict": "防御 β, 无 alpha",
+      "honest_class": "跑赢靠降低波动 + 股息 carry, 不是选股 edge; 真防御工具, 非信号",
+      "wiring": "不接信号。已在执行轨(日历触发, 红利底仓季度主调仓+月度硬触发), 位置正确, 保持不动。",
+      "evidence": "finagent-dividend-lowvol-defensive(Sharpe0.62 vs 0.48); dividend_lowvol_selector.py"
+    },
+    {
+      "factor": "panic_extreme",
+      "kind": "market_timing",
+      "claim": "恐慌极值反向 — 恐慌后 20 日 +1.33%(4×基线)",
+      "verdict": "唯一正向期望时机信号(买恐慌 > 空亢奋)",
+      "honest_class": "市场级择时信号, 不是截面选股因子; 已证伪「亢奋做空」方向",
+      "wiring": "已接线(C2, 09-06): 篮子=510300 沪深300ETF(最忠实「指数反弹」口径), 仓位=可用现金20%上限, 买入后持20交易日无条件卖, 不设止盈止损(项目三次证伪「卖太早」)。账户=execution_track, 由 panic_rebalance.run_panic 在 run_daily(15:05)触发, 与红利底仓/打新/逆回购同轨。完全隔离不碰鳄鱼/猎豹; 研究轨 orchestrator 仍保留提醒级喂 LLM 作人工参考。",
+      "evidence": "finagent-sentiment-extreme(恐慌反弹成立 vs 亢奋顶证伪); src/analysis/panic_extreme.py; sentiment_extreme_backtester.py; src/agent/panic_rebalance.py(C2)"
+    }
+  ],
+  "sources": [
+    "reverify_factors.json (42 条 10 闸门判定, 09-05 新成本模型)",
+    "scripts/reverify_nw_t.py --only live (09-07 NW-t 重验, 9 行 → scripts/_nw_t_rerun_results.jsonl)",
+    "src/agent/factor_library.py FACTORS descriptions",
+    "src/agent/factor_backtester.py (10 闸门: 时点宇宙/覆盖/可执行/对齐/无泄露/出场可执行/动态成本/切分/覆盖率哨兵/缺失审计/中性化)"
+  ]
+}

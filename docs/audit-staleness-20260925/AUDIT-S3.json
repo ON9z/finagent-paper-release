@@ -1,0 +1,385 @@
+[
+ {
+  "id": "A16",
+  "sec": "🚧 活动挂起项",
+  "cell_claim": "🚧 部分完成 —— ①已修「无 handler 分支」…主症状【已修】(judge_outcome 默认拒绝)…残留「选项①②③仍需你定口径」…⚠ 未覆盖边界：①empty/unverified 未接 /api/health ②子进程 rc==0 但一行没写仍会是 ok ④没重启任何进程（产出 docs/_digest/A16-fix.md）",
+  "probe": "grep judge_outcome/OUTCOME_NO_COUNT/unwired/empty_today src/ ; sed -n '2148,2160p' src/web_server.py ; wmic process where \"name='python.exe'\" get CreationDate,CommandLine ; ls docs/_digest ; ls C:/Users/<USER>/.claude/projects/C--Users-<USER>/digest-20260923/ ; sed -n '250,254p' docs/backlog-master-20260917.md(A84 行)",
+  "probe_out": "scheduler.py:185 judge_outcome ✔ / :182 OUTCOME_NO_COUNT ✔ / :753 \"unwired\" ✔ / tests/test_schedule_dispatch_coverage.py 9737B ✔；web_server.py 无 empty_today/unverified_today（边界①仍成立）；:2153 `OUTCOME_NO_COUNT if _rc == 0 else 0` + :2154 硬编码 note 串（边界②仍成立，且 note 是自由文本 ⇒ 可空满足）；web_server PID 46072 起于 20260925130630（晚于 scheduler.py 全部提交）；**docs/_digest 不存在**，A16-fix.md 在 digest-20260923/（18 文件）；A84① 逐字「`docs/_digest/` 整个目录不在仓里 ⇒ 账本里每一条引用现在都是死路径」",
+  "class": [
+   "D1",
+   "D6",
+   "D7",
+   "D9",
+   "D11",
+   "D13"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K5",
+   "K8"
+  ],
+  "action": "update_cell",
+  "why": "D1：边界④「没重启」已过期（新版已加载）。D6：格内「选项①②③仍需你定口径」未标作废，而实际口径是第四种（默认拒绝+显式产出声明）。D7↔A84：同一对象 docs/_digest/A16-fix.md 被 A84 断言「死路径」、被本条当证据物。D9①：no-count 的判据是「非空 note」，而 note 是自由文本 ⇒ 任何 handler 抄一句即通过。D11：「events_status 对 0 产出报 ok」已不成立。D13：所引报告已移出仓。K5（②未堵）⇒ 不许 close。",
+  "evidence": "src/agent/scheduler.py:judge_outcome ; src/web_server.py:on_schedule_event ; wmic CreationDate=20260925130630 ; docs/backlog-master-20260917.md:252(A84①)",
+  "d7_partner": "A84"
+ },
+ {
+  "id": "A53",
+  "sec": "🚧 活动挂起项",
+  "cell_claim": "🚧 主体已定案（拆名）；残留 ①后半·②③ —— 时序维已被 PBO 吸收、干预轴维走 _gate5_signflip；⛔「是否把 Prob[OOS<0] 落成显式量」仍未定；②#352 的 29 条字段哪些进下一步挖掘 ③记忆合并。报告 docs/_digest/learn-quant-factor.md（39KB）",
+  "probe": "grep -n '_gate5_signflip' src/agent/constraint_judge.py ; ls docs/_digest ; ls digest-20260923/ ; 外部：web search(PBO) + fetch davidhbailey.com/dhbpapers/overfit.pdf",
+  "probe_out": "constraint_judge.py:522 `_gate5_signflip` ✔ :523 docstring 逐字「关 5: 跨环境不 sign-flip（F×C 在 4 干预轴上不 sign_flip）」✔ :545/:555 fail-closed ✔；**docs/_digest 不存在** ⇒ 所引 learn-quant-factor.md 是死路径，原件在 digest-20260923/；外部 PBO 原文：search 通路降级（engine_pool degraded / bing dedup_kept=0 / 多家 breaker_open / semantic-scholar 429）+ 猜测 URL 404 ⇒ **未取得**（⛔ 不记「不存在」）",
+  "class": [
+   "D7",
+   "D13"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K2",
+   "K8"
+  ],
+  "action": "keep",
+  "why": "拆名的两条取证逐条复现 ⇒ 格与事实一致（verdict ok）。D7↔A84：同一对象 docs/_digest/learn-quant-factor.md 被 A84① 断言「死路径」、被本条当唯一证据物。D13：该报告已移出仓（A84① 判 (b) 设计如此，真问题只是指针断了）。残留 ①②③ 无产物 + 自声明继续跟踪 ⇒ 不许 close。⚠ 本条的外部部分（⑤ 反例/反-反）我**未能复拉**，标未核。",
+  "evidence": "src/agent/constraint_judge.py:_gate5_signflip ; docs/backlog-master-20260917.md:252(A84①)",
+  "d7_partner": "A84"
+ },
+ {
+  "id": "A51",
+  "sec": "🚧 活动挂起项",
+  "cell_claim": "🚧 已订正 —— 真待办 = 查「`异常` 行为何没进日志」…⚠⚠ 我的决定：停止追这一条…⇒ failed 计数的来源仍未确认。已确认两条：10002007 是已知源抖动 · 失败容忍是设计（backfill_valuation_universe.py:10）",
+  "probe": "sed -n '115,145p' backfill_valuation_universe.py ; grep -n 'logger.debug|return pd.DataFrame' src/data/sources/baostock_client.py ; sed -n '265,280p' src/data/sources/baostock_client.py ; ls backfill_valuation_universe.py scripts/backfill_valuation_universe.py",
+  "probe_out": "仓根 backfill_valuation_universe.py:10 逐字「退市票 baostock 可能无数据 → 记 failed(不影响继续)」✔ :143 `print(f\"  {sym['code']}: 异常 {e}\", flush=True)` ✔ :142 rollback ✔；**:123-124 逐字 `if df is None or len(df) == 0: failed += 1`** ← 计数来源；baostock_client.py:583 `logger.debug(\"baostock 估值查询失败或错位 …\")` 紧跟 `return pd.DataFrame(columns=_DAILY_COLS)` ⇒ **异常在 get_valuation_history 内被吞、永不传到 :143**；⚠ 该 `logger.debug` 同分支还有 `_record_failure()` 注释「网络错误计入熔断, 防 baostock 宕机/封禁时批量回补连打上千次」",
+  "class": [
+   "D6",
+   "D12"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K3",
+   "K5"
+  ],
+  "action": "keep",
+  "why": "D6：条目写「停止追 / failed 计数来源仍未确认」，而**现码三行内就是答案** —— `baostock_client.py:583` 吞掉异常并 `return` 空 DataFrame ⇒ `backfill_valuation_universe.py:124` 的 `len(df)==0` 分支 `failed += 1`（**该分支不打印任何东西**，所以「异常 行 0 命中」是必然）。条目放弃的那条路已被「读那三行」取代。D12（部分）：`failed` 来源与「停止追」这半边无任何完成判据。⚠ 残留③（失败原因走 debug 级）实测仍在。K3/K5 ⇒ 不许 close。⚠ 本节 D8 我**判不命中**：该 debug 分支是熔断器输入（高频、预期内），条目③自己也已限定「只对首次/去重」⇒ 与写者自声明的设计不冲突。",
+  "evidence": "backfill_valuation_universe.py:print(异常)/:124 len(df)==0 ; src/data/sources/baostock_client.py:583 吞异常+return 空 DF"
+ },
+ {
+  "id": "A52",
+  "sec": "🚧 活动挂起项",
+  "cell_claim": "🚧 已裁待执行 —— Step 0–3.5 可做；⚠ Step 4（把 AI_SELECT_ENABLED 置为真）是交易路径 ⇒ 需你点名…Step 2：干掉 0.5 常量；判据 = 不同 prompt 必须产出不同的分数向量。报告 docs/_digest/learn-agent-architecture.md",
+  "probe": "sed -n '55,64p' src/agent/orchestrator.py ; sed -n '1160,1170p' src/agent/orchestrator.py ; grep -n AI_SELECT_ENABLED src/agent/orchestrator.py ; head -12 evals/README.md ; wc -l evals/tasks.jsonl ; grep -n 'C7.1' docs/backlog-master-20260917.md ; ls docs/_digest",
+  "probe_out": "orchestrator.py:AI_SELECT_ENABLED=False ✔（仍关）· :84 AI_SELECT_FALLBACK_SCORE=0.5 + :85 AI_SELECT_FALLBACK_TAG（新）· :1165 `\"combined_score\": AI_SELECT_FALLBACK_SCORE` + `\"score_source\"` ⇒ 0.5 已具名+标源但**仍是常量**；⚠ :60-63 **自声明前提逐字**「要重新启用必须改代码，并在改之前**先补上 L0 评估集与双账户审计**（见 evals/ 与总账 C7.1）」；evals/README.md 首行「L0 评估集 —— 判据在前，模型在后」· tasks.jsonl 40 行 · 总账 :3483「### C7.1 ✅ L0 评估集首版已建（2026-09-21）」⇒ **L0 已建**，**双账户审计未见**；**docs/_digest 不存在** ⇒ 所引报告是死路径（A84① 已判）",
+  "class": [
+   "D1",
+   "D6",
+   "D7",
+   "D8",
+   "D11",
+   "D13"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K1",
+   "K2",
+   "K5"
+  ],
+  "action": "update_cell",
+  "why": "D1/D11：格说「已裁待执行」，而 Step 2 已做**最小改正**（具名+标源），但 Step 2 自己的判据「不同 prompt ⇒ 不同分数向量」**未过** ⇒ 仍不达判据。D6：「干掉 0.5 常量」这条路已被「具名+标源、常量保留」取代而未标作废。D8：Step 4 只写「开开关」，**漏了模块自己声明的开闸前置**（L0 评估集 ✅已建 / 双账户审计 ❌未见）。D7↔A84、D13：所引 docs/_digest/learn-agent-architecture.md 已移出仓。K1/K2/K5 ⇒ 不许 close。",
+  "evidence": "src/agent/orchestrator.py:AI_SELECT_ENABLED/AI_SELECT_FALLBACK_SCORE/_stage_ai_select ; evals/README.md ; docs/backlog-master-20260917.md:3483(C7.1)/:252(A84①)",
+  "d7_partner": "A84"
+ },
+ {
+  "id": "A11",
+  "sec": "🚧 活动挂起项",
+  "cell_claim": "🚧 进行中（2026-09-23 12:0x 诊断完成 + 已挂执行）…②源侧完好：直接探 600000 的 2016-01-04~01-15 ⇒ 10 行 ⇒ 所以是管道没跑完，不是源没有。用户已裁决 = (B) 先补沪市历史再跑",
+  "probe": "sqlite3 ro: valuation_baostock_hist group by substr(symbol,1,1),substr(date,1,4) ; tail logs/valuation_sse_backfill.log ; grep -n valuation_baostock src/agent/factor_library.py ; sed -n '244 段(A53 例①)' docs/backlog-master-20260917.md",
+  "probe_out": "表 11,270,883 行 · 2016-01-04→2026-09-23 · 沪市 6* 每年都有（2016=269,465 行）· ps_ttm/pcf_ncf 非空 11,270,883（100%）· 600000 2016-01-04 ps_ttm=2.337594；日志末 `完成: 386610 行 / 失败 938 / 跳过 5925 (共 8079 只, 23min)` + `[EXIT] code=0 2026/09/24 12:34`；⚠ factor_library.py:AVAILABLE_SINCE 仍是 `\"valuation_baostock\": \"2025-08-01\"` 且注释逐字「ps_ttm/pcf_ncf 仍只 1 年, value 已证伪」；A53 格内例①逐字「20:33 的沪市回补启动器 ceba237c 未触发…回补没发生…处置：20:2x 手动分离启动 + CronDelete ceba237c」",
+  "class": [
+   "D1",
+   "D3",
+   "D6",
+   "D7"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K1",
+   "K9"
+  ],
+  "action": "update_cell",
+  "why": "D1：「已挂执行」已脱节 —— 回补 09-24 12:34 以 code=0 跑完、数据已齐。D3/K9：代码里被推翻的前提仍活着（AVAILABLE_SINCE=2025-08-01 + 注释「仍只 1 年」），任何读它的逻辑仍按 1 年行事。D6：条目说的做法是「**已挂（cron 排程）**」，实际路径是「排程未触发 → 人工分离启动 → CronDelete」（A53 例① 逐字记录），条目未更新。D7↔A53：同一对象（沪市回补的执行方式）被 A11 说「已挂执行」、被 A53 说「未触发/人工启动」⇒ 不相容。K1（裁决后半「再跑」未做）+ K9 ⇒ 不许 close。",
+  "evidence": "<EXCLUDED_DATA_ROOT>/database/market_data.db:valuation_baostock_hist（只读）; logs/valuation_sse_backfill.log 末 2 行; src/agent/factor_library.py:AVAILABLE_SINCE ; docs/backlog-master-20260917.md:244(A53 例①)",
+  "d7_partner": "A53"
+ },
+ {
+  "id": "A43",
+  "sec": "🚧 活动挂起项",
+  "cell_claim": "⏳ 待裁 —— 我不动分支…实测：当前分支 = nightly/20260922-fixes · master..nightly = 169 · nightly..master = 0 · 分叉点 = master 的头 262596f（2026-09-21 23:40）",
+  "probe": "git rev-parse --abbrev-ref HEAD ; git rev-list --count master..HEAD ; git rev-list --count HEAD..master ; git log -1 --format='%h %ad %s' --date=short master",
+  "probe_out": "HEAD=nightly/20260922-fixes（仍是）· master..HEAD = **231**（格写 169）· HEAD..master = 0（仍纯线性、可 ff）· master 头仍是 262596f 2026-09-21（格写 09-21 23:40 ✔）",
+  "class": [
+   "D3"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K2"
+  ],
+  "action": "update_cell",
+  "why": "结构结论全成立（无分叉 / 可 fast-forward / master 头未动），但落后计数被实测推翻：169→231，「落后两整天」→ 已 4 天。分支约定仍待用户裁 ⇒ 不许 close。",
+  "evidence": "git rev-list --count master..HEAD = 231 ; git log master = 262596f"
+ },
+ {
+  "id": "A31",
+  "sec": "🚧 活动挂起项",
+  "cell_claim": "⏳ 待裁 —— 不擅自「把 181 个塞回索引」…实测：记忆文件 370 个 · MEMORY.md 只链接 188 个 ⇒ 孤儿 181（09-19 记录是 163/325）",
+  "probe": "python scripts/gen_memory_index.py --check（权威产生器，非自编正则）",
+  "probe_out": "记忆文件 400 个 / MEMORY.md 点名 218 / **未点名 182**",
+  "class": [
+   "D3"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K2",
+   "K9"
+  ],
+  "action": "update_cell",
+  "why": "三项读数全被权威脚本推翻：370→400、188→218、孤儿 181→182。结论（孤儿仍在、不擅自塞回）不变，但格内数字是冒充当前值的旧快照 ⇒ 改成由 gen_memory_index.py --check 现算。仍待用户裁 ⇒ 不许 close。",
+  "evidence": "scripts/gen_memory_index.py --check（输出 400 / 218 / 182）"
+ },
+ {
+  "id": "A36",
+  "sec": "🚧 活动挂起项",
+  "cell_claim": "⏳ 待裁 —— 扫描器明说\"挂不挂你定\"。⚠ 我的判断：#11（退市收益回填）最实；#8/#10 是方法学加固，价值取决于是否要再跑因子",
+  "probe": "ls docs/mfast-protocol-vs-project-20260923.md ; grep -n 'firm-day|退市收益回填' docs/mfast-protocol-vs-project-20260923.md ; grep -n 'A36' docs/decision-sheet-20260924.md ; ls memory/ | grep surviv",
+  "probe_out": "docs/mfast-protocol-vs-project-20260923.md 在 ✔ :29 firm-day 聚合 · :47 表格第 8 行「同日多文→firm-day 聚合｜⚠ 未找到对应物（≠不存在）」逐字在 ✔；decision-sheet-20260924.md:80-81 已把 A36 写进待裁清单（推荐只挂 #11）✔；所引记忆 finagent-survivorship-bse-backfill.md 存在 ✔",
+  "class": [
+   "none"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K2"
+  ],
+  "action": "keep",
+  "why": "引用文档、记忆、#8/#10/#11 三条缺口的表述全部在位，格与事实一致。是否挂 #11 仍未点名 ⇒ 不许 close。 ⚠ §8 第二遍：D6–D13 逐条过 ⇒ **全不命中**（所引文档与记忆都在＝D13 排除；#8 那行逐字仍「未找到(≠不存在)」＝D6 排除；判据「挂/不挂 #11」是可验证动作＝D12 排除）。",
+  "evidence": "docs/mfast-protocol-vs-project-20260923.md:47 ; docs/decision-sheet-20260924.md:80"
+ },
+ {
+  "id": "A24",
+  "sec": "🚧 活动挂起项",
+  "cell_claim": "⏳ 待裁 —— 我倾向\"不加\"…⚠ 09-23 实测：v1.1.0/v1.2.0/v1.3.0/v1.3.1 都已有 Release（v1.3.1 由用户手动建，name 为空），但那是我主动去 GitHub API 查才知道的 —— 仓库自己没有这一条",
+  "probe": "grep -n selfcheck D:/opensource-agent-lessons/install/core.py ; sed -n '1105,1140p' 同文件 ; git -C D:/opensource-agent-lessons remote -v ; git -C … tag ; grep -n VERSION 同仓 install/core.py ; **wigolo fetch https://api.github.com/repos/<GITHUB_USER>/hoh-lun-ong-gow/releases**（官方仓库 REST API）",
+  "probe_out": "本仓内 selfcheck 不存在；它在**另一个仓** D:/opensource-agent-lessons/install/core.py:1111 逐字 `print(\"[6] 当前 VERSION 有没有同名 tag（**只提示，不阻断**）\")`，函数体只跑两次 `git tag -l` ⇒ **确实只查 tag、无 Release 检查** ✔（:1114-1116 注释自述「不能做成红…只报告，不阻断」）；⚠⚠ **外部漂移**：该仓 `install/core.py:47 VERSION = \"1.3.5\"`，本地 tag 已到 **v1.3.5**，**GitHub Releases API 实测最新 = v1.3.5，published 2026-09-24T06:38:17Z**（次新 v1.3.4），而 v1.3.5 的 release body 自己写着「selfcheck [7] was too narrow…the changelog guard asked only whether an entry exists」⇒ 该仓在 09-23 之后又推了 **4 个版本**（1.3.2→1.3.5）",
+  "class": [
+   "D10"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K2"
+  ],
+  "action": "update_cell",
+  "why": "D10（外部世界漂移）：条目的判据证据清单停在 v1.3.1，而外部仓已到 **v1.3.5**（Release published 2026-09-24）⇒ 格内「v1.1.0/v1.2.0/v1.3.0/v1.3.1」是 09-23 的快照，已过期 4 个版本。⚠ 但**结论不变**：[6] 至今只查 tag、无 Release 检查（我在 1.3.5 的现码上复核过）。加不加仍待用户裁 ⇒ 不许 close。⚠ 建议格内补上该脚本的**真实位置（另一个仓）**，否则下一个审计者会在本仓 grep 到空。",
+  "evidence": "D:/opensource-agent-lessons/install/core.py:1111(selfcheck [6])/:47(VERSION=1.3.5) ; https://api.github.com/repos/<GITHUB_USER>/hoh-lun-ong-gow/releases（官方仓库 API，latest=v1.3.5 @2026-09-24T06:38:17Z）"
+ },
+ {
+  "id": "A21",
+  "sec": "🚧 活动挂起项",
+  "cell_claim": "⏳ 待办 —— 必须逐条读代码，不许凭印象填。六条证据条件逐条对本项目是否满足 —— 【未核】。来源：2609.04917 收尾开出的清单：PIT 数据与模型 · 决策对齐的目标 · 组合-执行联合评估 · 受控自适应 · 前瞻性检验 · 权限匹配的治理",
+  "probe": "ls evals/ ; grep -rn '组合-执行联合评估|受控自适应|前瞻性检验' src/ ; **wigolo fetch https://arxiv.org/abs/2609.04917**",
+  "probe_out": "evals/ 在（README/run.py/tasks.jsonl 40 行/replays）；三条中文词在 src/ 0 命中（0 命中 ≠ 不对应）；**外部实测（arXiv 官方页）**：2609.04917 = 《Artificial Intelligence in Equity and Crypto Markets…》(Zhu, Cai, v1)，摘要逐字「public research available through 31 August 2026」+「point-in-time information must yield a stable signal, feasible positions, executable orders, and risk-adjusted returns after costs」⇒ 综述与本条引的六条清单同源同在、**未被取代**",
+  "class": [
+   "none"
+  ],
+  "verdict": "unverifiable",
+  "k_rules": [
+   "K3"
+  ],
+  "action": "keep",
+  "why": "六条条件是【必须逐条读代码】的判据，本片给不起足够预算；我只跑到「载体存在 + 某些词 0 命中」= 代理量，不构成证据 ⇒ 按作业单写 unverifiable（⛔ 不写 ok）。外部前提经 arXiv 官方页核过、**D10 不命中**。格自标【未核】与事实一致 ⇒ 保留。 ⚠ §8 第二遍：D6–D13 逐条过 ⇒ **D10 不命中**（外部前提经 arXiv 官方页核过、未被取代）；⚠ **六条判据本身我判不了** ⇒ verdict 保持 unverifiable，⛔ 不写 ok。",
+  "evidence": "ls evals/ ; https://arxiv.org/abs/2609.04917（arXiv 官方页）"
+ },
+ {
+  "id": "A62",
+  "sec": "🚧 活动挂起项",
+  "cell_claim": "⏳ 待办（低优先）—— sigma_eta 大概率长期无值；⚠ 而 ④ 那条值得单独立项。③ 实测构成：总 924 · REJECTED 588 · FILLED 336 · 有 fill_price 的只有 129 · 82 只标的 · ④ FILLED 336 笔而 fill_price 只有 129 ⇒ 207 笔「已成交」没有成交价",
+  "probe": "sqlite3 ro sim_orders: group by status + count(fill_price) ; count(distinct symbol) where FILLED ; min/max(placed_at)",
+  "probe_out": "总 924 ✔ · FILLED 336 ✔ · REJECTED 588 ✔ · FILLED 中有 fill_price = **123**（格写 129）· FILLED distinct symbol = **75**（格写 82）· 跨度 2026-07-28 11:57 → 2026-09-14 09:31 ✔ · 因此「已成交无成交价」= **213**（格写 207，缺口变大）",
+  "class": [
+   "D3",
+   "D9",
+   "D12"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K2",
+   "K3"
+  ],
+  "action": "update_cell",
+  "why": "D3：三个计数已漂（129→123 / 82→75 / 207→213，方向是缺口变大），主结论仍成立。D9②：「sigma_eta 大概率长期无值」这一半的判据**不可证伪**（无任何输入能让它变假）⇒ 判据自败。D12（部分）：sigma_eta 这半边**没有任何完成判据** ⇒ 结构性不可闭；④ 那半边有判据（查 213 笔缺价根因）。K2/K3 ⇒ 不许 close ⇒ 建议 split（把 ④ 独立立项）。",
+  "evidence": "<EXCLUDED_DATA_ROOT>/database/market_data.db:sim_orders（只读 group by / count distinct）"
+ },
+ {
+  "id": "A20",
+  "sec": "🚧 活动挂起项",
+  "cell_claim": "⏳ 待裁 —— ③ 的治根不是\"加配额恢复\"，而是换判据形状（按\"同一论断重复\"去重）。②存在性否定不在触发表：缺失/缺/没有/不存在/死亡 实测 4/4 不命中。③MAX_FIRES_PER_SESSION=3 用尽后本会话余下全程静默",
+  "probe": "python 加载 scripts/defect_claim_gate.py 后逐词喂 `_absence_claim('实测 src/ 里这个字段<词>')`（不进 Stop 钩子、不碰生产状态文件）; sed -n '465,520p' 同文件 ; sed -n '20,32p' 同文件 ; 读文档行 233(A23)",
+  "probe_out": "_absence_claim：'缺失'→[] '缺'→[] '没有'→[] **'不存在'→['不存在']** **'死亡'→['死亡']**（2/5）；:478 MAX_FIRES_PER_SESSION=3；**计数键实测 = `session + \":\" + 子闸名`（:freeze/:uniq/:absence）+ 主缺陷闸用裸 session ⇒ 共 4 个键、每个 3 次 ⇒ 上限 12**（文件 :28-30 逐字，且它自己写着「总账 A23 当时写『三个子闸合起来最多 9 次』—— 它漏了第 4 个（裸 session）」）；A23 状态格已是订正后文本「全闸共 4 个子闸 ⇒ 上限 12 次」；tests/test_defect_claim_gate.py 17375B 在 ✔",
+  "class": [
+   "D1",
+   "D7",
+   "D9",
+   "D11",
+   "D12"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K5",
+   "K13"
+  ],
+  "action": "update_cell",
+  "why": "D1/D11：格内 ② 已过期（不存在/死亡 现在会命中，2/5），① 已订正为已建。D7↔A23：同一对象（该闸的配额粒度）被 A20 断言「MAX_FIRES_PER_SESSION=3 用尽后**本会话余下全程静默**」、被 A23 断言「**按 (session,子闸)** 计数、全闸上限 12」⇒ 不相容；**代码判 A23 对**（4 个计数键，:28-30 逐字），故 A20 该句错。D9③：`_CLAIM_ABSENCE_RE` 是**白名单** ⇒ 对名单外的说法（缺失/缺/没有…）永远沉默 = 单向守卫；且格内「5 个词实测 **4/4**」本身计数自败。D12（部分）：③ 只有方向（换判据形状）无目标判据。K5/K13 ⇒ 不许 close。",
+  "evidence": "scripts/defect_claim_gate.py:_absence_claim/_CLAIM_ABSENCE_RE/:478/:28-30 ; docs/backlog-master-20260917.md:233(A23)",
+  "d7_partner": "A23"
+ },
+ {
+  "id": "A80",
+  "sec": "🚧 活动挂起项",
+  "cell_claim": "⏳ 到期核查（2027-03-31 或先到条件）—— COVERAGE_SPARSE_MIN 5%→3%（已改）…核对日（先到者）：2027-03-31 · 或下一个 NARROW 因子通过时间门禁 · 或 3–5% 区间出现第二个显著因子…⚠ 告警带原式退化成恒空 ⇒ 已改为 cov < COVERAGE_SPARSE_MIN",
+  "probe": "grep -rn COVERAGE_SPARSE_MIN src/ scripts/ ; ls scripts/_probe_coverage_distribution.py ; sed -n '140,152p' src/agent/factor_backtester.py ; sed -n '1040,1052p' 同文件 ; sed -n '366,372p' src/agent/factor_registry.py",
+  "probe_out": "factor_backtester.py:150 `COVERAGE_SPARSE_MIN = 0.03` ✔ · :1046 `if (cov is not None and cov < COVERAGE_SPARSE_MIN …)`（0.03 下界已去掉，旧恒空式不在）✔ · :140-149 是裁决记录 + 审查条款；scripts/_probe_coverage_distribution.py 7535B 在 ✔；factor_registry.py:369 另有 09-25 订正注记确认 `fbfe5a1` 落地、有效期 2027-03-31 ✔",
+  "class": [
+   "none"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K4",
+   "K14"
+  ],
+  "action": "keep",
+  "why": "格内每一项（常量 0.03 / 告警式已改 / 核对脚本 / 决策页 / 到期日 2027-03-31）逐条复现。到期日在未来 ⇒ 关掉=销毁提醒 ⇒ K4/K14 硬保留。 ⚠ §8 第二遍：D6–D13 逐条过 ⇒ **全不命中**（常量/告警式/核对脚本三项全在＝D6 排除；自带「不成立意味着什么」(退回5%或重标定)＝双向判据，非单向/恒真＝D9 排除）。",
+  "evidence": "src/agent/factor_backtester.py:COVERAGE_SPARSE_MIN/:1046 ; src/agent/factor_registry.py:369"
+ },
+ {
+  "id": "A79",
+  "sec": "🚧 活动挂起项",
+  "cell_claim": "⏳ 待办 —— ①我把【一个筛选口径】叫成「全集」②我的枚举 glob 用了 docs/decision-*.md（单数）⇒ 整个漏掉 decisions-pending-*.md（复数）两页…⇒ 判据（可复跑）：跑 ls docs，人工看 decision* / pending* / 待* 三类，取并集",
+  "probe": "ls docs/ | grep -iE '^decision|^pending|待'",
+  "probe_out": "decision-*.md 单数 7 个（5a-reject-tagging / capacity-floor / coverage-floor / llm-distillation / qfq-repair-order / row-of-survived / sheet-20260924）+ **decisions-pending-20260919.md / decisions-pending-20260922.md（复数 2 个）** + **pending-decisions-20260925.md**（第三种命名）⇒ 混名空间仍在且**又长出一页**",
+  "class": [
+   "none"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K2",
+   "K8"
+  ],
+  "action": "keep",
+  "why": "该条批的正是「单数 glob 会漏」；实测复数两页在、且多出第三种命名（pending-decisions-*）⇒ 结论成立且更严重。并集动作无产物 ⇒ 不许 close。⚠ D12 我**判不命中**：本条给出了可复跑程序（ls docs 人工看三类）且交付物（并集清单）明确 ⇒ 有完成判据。 ⚠ §8 第二遍：D6–D13 逐条过 ⇒ **全不命中**（判据=ls docs 人工看三类取并集，可复跑且交付物明确＝D12 排除；实测混名空间仍在且多长出一页＝结论更严重、未被取代＝D6 排除）。",
+  "evidence": "ls docs/（7 单数 + 2 复数 + 1 第三种命名）"
+ },
+ {
+  "id": "A72",
+  "sec": "🚧 活动挂起项",
+  "cell_claim": "⏳ 待办（2026-09-24 自查登记）——(c) 单向否定…反例就在项目自己的文档里：src/agent/factor_backtester.py:208-210 逐字「DSR 从不是任何已测判决的唯一失败闸门」…(d) 拿代理量当锚点…➕ 本轮一条【新的】测量修正：16:25 那一刻没有 daemon 线程（原因【未核】）；20:23 有",
+  "probe": "grep -rn '唯一失败闸门' src/agent/factor_backtester.py",
+  "probe_out": "factor_backtester.py:**:221** 逐字「② **DSR 从不是任何已测判决的唯一失败闸门** —— docs/evidence-20260919-p08.md:209-214 实测: #366 的 99 行里…= 0」+ :224（smart_analyst high h=5 的唯一失败门是覆盖率）⇒ 引文在，行号 208-210 漂到 221-224（按作业单不计 D3）",
+  "class": [
+   "D12"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K3"
+  ],
+  "action": "keep",
+  "why": "格内引用逐字在位 ⇒ 与事实一致。D12（**全命中**）：本条是**自查登记册** —— 通篇记录 3 处违反 + 1 处测量修正，其中 (a)(b)(c)(d) 均已「✅ 已修正落盘」，但**没有任何一句回答「做到什么程度算做完」** ⇒ 结构性不可闭，注定永久躺在未收口里。K3（「16:25 无 daemon 线程」的原因仍未核）⇒ 不许 close。",
+  "evidence": "src/agent/factor_backtester.py:221/:224"
+ },
+ {
+  "id": "A77",
+  "sec": "🚧 活动挂起项",
+  "cell_claim": "⏳ 待办 —— ④ 建议挂进已有的 scripts/check_pending.py 通道…判据 = 提交信息若以 fix(/feat( 开头且点名某编号，则该编号的状态格不得仍是「开」…⚠ 需你点名。⭐⭐ 2026-09-25 01:4x 又两个【当场实例】…同一条缺陷有三个 ID（E1/T5/#73），E1/T5 两行已关而 #73 漏关",
+  "probe": "grep -n 'def ' scripts/check_pending.py ; grep -n '#73' docs/backlog-master-20260917.md ; ls docs/backlog-dupe-map-20260924.md",
+  "probe_out": "check_pending.py 函数只有 _pid_alive/load_block/gate/check_llm_calls/check_trading_path_review/…/check_source_expiry/main ⇒ **无 fix-ID vs 账本状态闸**（gate() 是「PID 已退出但状态仍 ⏳」闸）；docs/backlog-dupe-map-20260924.md 在 ✔；**#73 行（:2309）现为 `✅ 已修（幽灵，2026-09-25 01:3x 补关）`**",
+  "class": [
+   "D6",
+   "D9",
+   "D11"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K2",
+   "K8"
+  ],
+  "action": "update_cell",
+  "why": "D11/D6：格内用作**活体证据**的「`#73` 漏关」已补关（现码/现账本是 `✅ 已修`）⇒ 该实例从「活缺口」降为「机制证据」，条目未更新。D9①：④ 提的判据**可被空满足** —— 若没有任何提交点名 ID，闸恒绿；⚠ 条目自己已预警（⑤ 引 `A76`「--check 恒为 0」的反面教材）⇒ 属已知风险，但形状未改。K2（行为变更待点名）+ K8（别名表须从 dupe-map 派生，该文件已在）⇒ 不许 close。",
+  "evidence": "scripts/check_pending.py:gate/check_* ; docs/backlog-master-20260917.md:2309(#73 已补关) ; docs/backlog-dupe-map-20260924.md"
+ },
+ {
+  "id": "A71",
+  "sec": "🚧 活动挂起项",
+  "cell_claim": "⏳ 待办 —— accrual_bs 三栏的【增量与边界】…③ ①(d) 已独立复核、复现：另开 scripts/_verify_accrual_bs_neutralized.py（走 backtest_generated）…⑤ 未核最重的一条：vs_best_single 增量【未完成】（backtest_generated 那条路 OOM）⇒ 不得读成「无增量」",
+  "probe": "ls -la scripts/_verify_accrual_bs_neutralized.py ; python -c 'from src.agent.factor_library import FACTORS; print(\"accrual_bs\" in FACTORS)' ; grep -rn backtest_generated src/ --include=*.py -l",
+  "probe_out": "scripts/_verify_accrual_bs_neutralized.py 在（4948B, 09-24 19:13）✔；**`accrual_bs` 不在 FACTORS**（实测 False，与格内「不在 FACTORS 里 ⇒ 永远测不到它」一致）✔；`backtest_generated` 仍在 factor_backtester.py / factor_generator.py / factor_library.py ✔",
+  "class": [
+   "none"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K8"
+  ],
+  "action": "keep",
+  "why": "格内点名的复核脚本、`accrual_bs ∉ FACTORS` 的判据、`backtest_generated` 通路三项逐个复现 ⇒ 一致。⑤ 自标「未完成、⛔ 不得读成无增量」⇒ 自声明继续跟踪（K8）⇒ 不许 close。 ⚠ §8 第二遍：D6–D13 逐条过 ⇒ **全不命中**（复核脚本在＝D13 排除；实测 accrual_bs ∉ FACTORS 与格一致＝D6/D11 排除；⑤ 自标「未完成、不得读成无增量」＝有判据＝D12 排除）。",
+  "evidence": "scripts/_verify_accrual_bs_neutralized.py ; src/agent/factor_library.py:FACTORS(accrual_bs ∉)"
+ },
+ {
+  "id": "A66",
+  "sec": "🚧 活动挂起项",
+  "cell_claim": "⏳ 待办（2026-09-24 登记）—— 共 25 项 / 五类…⚠ sim_trades 自 09-14 起 10 天零成交（任意方向）⇒ 使 §C-P1 预测空满足…清单全文：docs/session-findings-20260924.md（含机械核对表 + 6 处自纠）",
+  "probe": "ls -la docs/session-findings-20260924.md ; sqlite3 ro: select count(*),min(executed_at),max(executed_at) from sim_trades",
+  "probe_out": "docs/session-findings-20260924.md 在（27861B, 09-24 19:27）✔；sim_trades 342 行 · min 2026-07-28 11:57:35 · **max 2026-09-14T09:31:05**（末 5 笔全为 09-11/09-14 的 SELL）⇒ 零成交窗口 = 09-14→09-25 = **11 天**（格写 10 天）",
+  "class": [
+   "D3",
+   "D12"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K2",
+   "K8"
+  ],
+  "action": "update_cell",
+  "why": "D3：清单文件与主体结论成立，只有窗口天数从 10 漂到 11（仍无新成交）⇒ 数字应改成现算或改成「自 09-14 起」。D12（部分）：25 项里多数未处置，而条目**没有任何一句给出「这 25 项算什么状态才叫做完」**（是全部挂进待办？还是全部处置？）⇒ 这半边不可闭。K2/K8 ⇒ 不许 close。",
+  "evidence": "docs/session-findings-20260924.md ; <EXCLUDED_DATA_ROOT>/database/market_data.db:sim_trades(max executed_at=2026-09-14T09:31:05)"
+ },
+ {
+  "id": "A13",
+  "sec": "🚧 活动挂起项",
+  "cell_claim": "⏳ 待裁（page 待建）—— 竞赛池 4/5 因子不在 FACTORS…⚠ 2026-09-24 订正：实测 len(FACTORS)=44 且 DSR_N_TRIALS=44 已同步，并已由 tests/test_dsr_trial_count.py 锁死…⇒「连带改全局口径」这个副作用已被闸门接管，该顾虑【作废】；剩下的只有「要不要把 4 个竞赛池因子补进 FACTORS」本身",
+  "probe": "python -c 'from src.agent.factor_library import FACTORS; …' ; grep -n DSR_N_TRIALS src/agent/factor_backtester.py ; ls tests/test_dsr_trial_count.py ; sed -n '205,212p' src/agent/factor_backtester.py",
+  "probe_out": "len(FACTORS) = **44** ✔ · v_bm_ttm/v_sp_ttm/v_ev_ebit_lyr/v_bm_lf **均 False** ✔ · size True ✔ · factor_backtester.py:228 `DSR_N_TRIALS = 44` ✔ · :207 注释逐字「该值必须与 factor_library.FACTORS 同步 —— 有回归测试守着（tests/test_dsr_trial_count.py::test_constant_matches_library）」✔ · 该测试文件在 ✔",
+  "class": [
+   "none"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K2",
+   "K11"
+  ],
+  "action": "keep",
+  "why": "订正后的四项读数逐个复现，与格完全一致。⚠ D6 我**判不命中**：原路线（单独立项改 DSR_N_TRIALS）的作废**已写在同一格里**（订正段），属已更新。剩余问题纯属用户裁决 ⇒ 不许 close；属零对象类（K11）。 ⚠ §8 第二遍：D6–D13 逐条过 ⇒ **D6 不命中**：原路线(单独立项改 DSR_N_TRIALS)的作废**已写在同一格里**＋测试锁死 ⇒ 属「条目已更新」。",
+  "evidence": "src/agent/factor_library.py:FACTORS(44，4 因子不在) ; src/agent/factor_backtester.py:228/:207 ; tests/test_dsr_trial_count.py"
+ },
+ {
+  "id": "A3",
+  "sec": "🚧 活动挂起项",
+  "cell_claim": "⛔ 未授权 —— #103 接线（步骤 2-3：建 PIT 表 + 重跑基本面因子）—— 等用户明确点头再动",
+  "probe": "sqlite3 ro 列 market_data.db/minute_bars.db 全表名筛 pit ; grep -rn 'pit_' src/ --include=*.py -l ; grep -n '#103' docs/backlog-master-20260917.md",
+  "probe_out": "market_data.db 有 valuation_baostock_daily/hist · valuation_daily · fundamental_indicators · exec_orders · sim_orders/sim_trades 等，**无 finance_pit（亦无任何 pit_* 表）**；`grep -rn 'pit_' src/*.py` **0 命中**；账本 :2521 / :2547 逐字把 #103 与 PIT 缺口绑定（「fund_holdings/fundamentals 缺公告日…⇒ PIT 缺陷」）",
+  "class": [
+   "none"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K2"
+  ],
+  "action": "keep",
+  "why": "PIT 表确实不存在、代码里也没有 pit_ 通路 ⇒ 步骤 2-3 未动，与「未授权」一致。触发条件是用户点头 ⇒ K2 硬保留（本片 K2 首例）。⚠ D13 不命中：要建的对象是**尚未存在**（K11 族），不是曾经存在后消失。 ⚠ §8 第二遍：D6–D13 逐条过 ⇒ **D13 不命中**：要建的 PIT 表**从未存在**(sqlite_master 无 finance_pit、grep pit_ src/ 0 命中) ⇒ 属 K11「尚未出现」，⛔ 不是 D13「曾经存在后消失」。",
+  "evidence": "sqlite_master 全表名（无 finance_pit）; src/ grep 0 命中; docs/backlog-master-20260917.md:2521/:2547"
+ }
+]

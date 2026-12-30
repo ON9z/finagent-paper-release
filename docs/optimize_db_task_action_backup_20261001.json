@@ -1,0 +1,7 @@
+{
+ "TaskName": "FinAgent-DB-Optimize",
+ "Execute": "C:/Users/<USER>\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+ "Arguments": "C:/Users/<USER>\\finagent\\scripts\\optimize_db.py",
+ "WorkingDirectory": "",
+ "Note": "2026-10-01 改 --apply --analyze-only 之前的值（回滚用）"
+}

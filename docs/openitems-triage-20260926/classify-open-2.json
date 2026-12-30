@@ -1,0 +1,497 @@
+{
+ "shard": "2",
+ "generated": "2026-09-26",
+ "coverage": {
+  "covered": 54,
+  "assigned": 57,
+  "note": "负责「后一半」：按队长脚本口径 rows[len(rows)//2:]（排除 🚧活动挂起项 / H.分片第三轮 / 📌2026-09-22深夜 三节）共得 56 项。按指令跳过三片已覆盖的 uid ⇒ 实做 53 项（跳过的 3 项：审计 · 交易/执行#125 · 🔴 P0-G-1…#W58 · ⭐ §5④…#W59）。⚠⚠ 取数后解析器被改（`_is_done` 规则④ 收窄，我实跑两版对比：未收口 195 → 199，+4）⇒ 新后一半 57 项；多出的唯一一项 `##140` 我一并分类（否则留洞），故实做 54 项。⚠ 队长脚本给的 56 项与 triage-{A,W,U} 的 52 项有 3 项重叠 ⇒ 那三片的 uid 命名空间不止各自那三节。⚠⚠ 判据来源披露：条目正文我只读原始行（docs/backlog-master-20260917.md 逐行，非 parse() 输出）；同时发现本仓已存在一套完整的逐条分类与复核 —— docs/audit-staleness-20260925/ 的 TRIAGE-G1..G7.md（233 项 → 6 类 T-*，每项带现码/现库实测）与 AUDIT-S1..S8.json（233 项 → 13 类 D-* 性质）。我这 53 项里的 51 项已被那套覆盖（只有两条 #163 未被覆盖）。⇒ 我的 class 一律锚定在那套的一手实测上，不另起炉灶；凡两套仪器打架处，我在 note 里并列并（能一手复算的就）复算。⭐ 一条重要提醒：D-* 分类的定义文档 logs/tmp_handoff/AUDIT_BRIEF.md 未被 git 跟踪（git ls-files --error-unmatch 报 pathspec 不匹配）⇒ 该判据目前只活在 ignore 目录里。"
+ },
+ "per_item": [
+  {
+   "uid": "审计 · 交易/执行#87",
+   "id": "87",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2356 逐字】正文逐字「`_redeploy_cash` 是不可达死代码(`_session` 从未赋值)」; APPLY-G5: `src/simulation/portfolio.py:131` 的 `return` 早于 `:133` 的 `self._session=...` ⇒ `pf._session.commit()` 必抛 AttributeError 且被 except 吞成 debug",
+   "note": "与 §九 专项表 T4 是【同一对象、两份编号】（APPLY-G3 的 T4 同根：`portfolio.py:131` return 早于 `:133` 赋值）。（⚠ 本条正文只有一行式描述 + 状态「开」，其后无独立复核；我按该行自述的性质归类。）"
+  },
+  {
+   "uid": "审计 · 交易/执行#89",
+   "id": "89",
+   "class": "stale",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2358 逐字】正文逐字「`risk_manager` 宽度恐慌恒触发并锁存 → 阻断全部交易」; APPLY-G5 复现 `risk_manager.py:369` 用 `%Y%m%d` 查 ISO 列恒 0 行 ⇒ panic=True 无复位; AUDIT-S4 判 stale/update_cell「『→ 阻断全部交易』是【假】」（09-19 已点名别写）",
+   "note": "⚠ 两仪器对同一对象的读数相反：APPLY-G5 说消费点 `trading_daemon.py:729` 真活、return ⇒ 整 tick 阻断；APPLY-G2 的 U2 与 AUDIT-S4 都说 `check_market_breadth` 生产调用者=0（唯一调用 `scripts/_test_lastmile.py:35`）⇒ panic_mode 在生产从未被置 True、影响面=0。二者不可同真。"
+  },
+  {
+   "uid": "审计 · 交易/执行#91",
+   "id": "91",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2360 逐字】正文逐字「T+0 ETF 的 T+1 豁免是死的」; APPLY-G5: `trading_daemon.py:1629-1634` 豁免在，但 `portfolio.py:638-644` 无条件用 available_qty 卡 ⇒ SELL 被拒（两套实现不收敛）",
+   "note": "（⚠ 本条正文只有一行式描述 + 状态「开」，其后无独立复核；我按该行自述的性质归类。）"
+  },
+  {
+   "uid": "审计 · 交易/执行#95",
+   "id": "95",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2364 逐字】正文逐字「交易路中低 7 项(止损 docstring 反 / 追高闸 fail-open / 挂单永久阻塞 / redeem_repos 双记 / `_lot_size` 两套实现…)」; APPLY-G5「7 项里 1 项已完成、6 项仍在 ⇒ 半个修复」",
+   "note": ""
+  },
+  {
+   "uid": "审计 · 交易/执行#126",
+   "id": "126",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2366 逐字】正文逐字「`failed` 终态【没有任何清理路径】⇒ 单调累积」+「全仓唯一的清理脚本 `clean_test_orders.py:10` … 只扫 `pending`」; AUDIT-S4 补测：库内 failed=0（累积当前未发生，被「ALTER 未生效」这个默认值挡着，准则20）",
+   "note": ""
+  },
+  {
+   "uid": "审计 · 交易/执行#127",
+   "id": "127",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2367 逐字】正文逐字「『读状态失败 ⇒ 静默返回默认值』这一类只修了 2 处」; AUDIT-S4 判 ok/keep：类未治，src/+scripts/ 内仍有 ≥14 处",
+   "note": ""
+  },
+  {
+   "uid": "审计 · 交易/执行#128",
+   "id": "128",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2368 逐字】正文逐字「一批阻塞闸门用 `abs(价 - 涨跌停) < 容差` … 对【越过】涨跌停的价为假 ⇒ 放行」+「本轮只登记不修改」; 8 个行位点落在 3 个函数（orchestrator._stage_act / paper_broker._validate_order_for_execution / backtester.run）",
+   "note": "⚠ 本条逐字含「本轮只登记不修改」，但这不是「按构造不可闭」——闸门已落地（`tests/test_t10_check_price_eq_order_price.py`，新增第 9 处会红），8 个行位点仍待改（改阻塞语义超出原授权面）。"
+  },
+  {
+   "uid": "审计 · 交易/执行#129",
+   "id": "129",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2369 逐字】正文逐字「`SELECT *` + 位置解包 = 加列即线上崩」+ 状态格逐字「本处已修，但该类未普查」; APPLY-G5 实跑 grep 仍 18 行 SELECT *; AUDIT-S4 判 stale：格内「生产必然命中」被实测推翻（ALTER 从未落地），但按列名取值仍是对的加固",
+   "note": ""
+  },
+  {
+   "uid": "审计 · 数据层#98",
+   "id": "98",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2377 逐字】正文逐字「复权口径在 fallback 链/缓存键/原始表里混用(污染未证实)」; APPLY-G5「『可观测』那半已做；『混用』本身仍在」; AUDIT-S4 逐字「f1ea685 的提交信息 … 修「可观测」，不声称污染」",
+   "note": ""
+  },
+  {
+   "uid": "审计 · 数据层#99",
+   "id": "99",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2378 逐字】正文逐字「Sina 限流 per-instance → 全市场回补实际无节流」; APPLY-G5: `_last_request_time = 0.0` + 循环内新建 client ⇒ 首次 elapsed 巨大 ⇒ 不 sleep",
+   "note": "（⚠ 本条正文只有一行式描述 + 状态「开」，其后无独立复核；我按该行自述的性质归类。）"
+  },
+  {
+   "uid": "审计 · 数据层#100",
+   "id": "100",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2379 逐字】正文逐字「`get_daily_by_date(limit=5000)` 静默截断市场 + 用 `date.today()`」; APPLY-G5 判 T-设「设计已定（保留本方法、不要再用于估值/市值类筛选）但部署只落在消费侧；本行点名的两处行为原样未动」",
+   "note": "APPLY-G5 判 T-设（设计已定），但 AUDIT-S4 判 stale/update_cell「格说开而事实半闭」——两仪器对「是否已收口」不同。残余=未部署的运行时闸/测试锁。"
+  },
+  {
+   "uid": "审计 · 数据层#101",
+   "id": "101",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2380 逐字】正文逐字「`add_trading_days` 可永久自旋(日历只到 2026-12-31)」; APPLY-G5: `while remaining > 0` 无上界，日历 max=2026-12-31 且无 horizon 过期判据 ⇒ 永不自愈",
+   "note": "（⚠ 本条正文只有一行式描述 + 状态「开」，其后无独立复核；我按该行自述的性质归类。）"
+  },
+  {
+   "uid": "审计 · 数据层#102",
+   "id": "102",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2381 逐字】正文逐字「`_parse_pct` ×100 边界错」; APPLY-G5: `abs(v) > 1` 启发式原样在，原始值 1（应为 0.01%）被返回成 1.0",
+   "note": "（⚠ 本条正文只有一行式描述 + 状态「开」，其后无独立复核；我按该行自述的性质归类。）"
+  },
+  {
+   "uid": "审计 · 数据层#103",
+   "id": "103",
+   "class": "stale",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2382 逐字】正文逐字「`fund_holdings`/`fundamentals` 无公告日(created_at 是采集时间)」; ⭐我本轮只读实跑（mode=ro PRAGMA）：`fundamental_indicators` 有 `pub_date`（179,330/211,842 非空）· `fund_holdings` 无公告日（只有 quarter/created_at）⇒ 前半成立、后半被推翻",
+   "note": "⚠ 我本轮一手复算推翻了正文的一半（`fundamental_indicators.pub_date` 实在，179,330 非空）⇒ 后一仪器（AUDIT-S4）胜出，前一仪器（APPLY-G5「fundamentals 半未核」）已被实测取代。fund_holdings 那半成立且已由 `consensus_pool` 按法定披露截止日保守对齐缓解。"
+  },
+  {
+   "uid": "审计 · 数据层#105",
+   "id": "105",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2384 逐字】正文逐字「单位哨兵只看今天 + 5 只 canary，历史污染不可见」; APPLY-G5 判 T-幽「本行点名的哨兵原样未动」(`pipeline.py:706` 只查 600519 最新一行 · `_CANARY_CODES` 5 只); AUDIT-S4 判 stale：「历史污染不可见」半已由另一个仪器 `data_integrity_sentinel.py --full-history`(f1ea685) 覆盖",
+   "note": "两仪器对「已闭多少」不同：AUDIT-S4 判 stale（后半由另一个仪器 `data_integrity_sentinel --full-history` 覆盖）；APPLY-G5 判 T-幽。两仪器都确认本行点名的哨兵（`pipeline.py`）原样未动。"
+  },
+  {
+   "uid": "审计 · 数据层#106",
+   "id": "106",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2385 逐字】正文逐字「数据路中低 6 项(`datalen=500` 静默截断 / cache 淘汰算错 / itick `min(t)` / 残bar 缓存 / 北交所地址错 / akshare 列契约)」; APPLY-G5「6 项里 1 项已修、5 项仍在 ⇒ 半个修复」",
+   "note": "（⚠ 本条正文只有一行式描述 + 状态「开」，其后无独立复核；我按该行自述的性质归类。）"
+  },
+  {
+   "uid": "审计 · 因子研究 / 学习（中低）#112",
+   "id": "112",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2396 逐字】正文逐字「PIT 泄漏两处(行业分类用当前快照；ST 用今天的名字判历史)」; APPLY-G6「行业分类仍读当前快照（无行业日期列）⇒ 与 #148 同根」",
+   "note": "⚠ 与 #148 是同一对象（行业分类无 PIT）的两条断言 ⇒ D7 条目间矛盾，APPLY-G6 逐字「与 #112 第一半同根同处」。（⚠ 本条正文只有一行式描述 + 状态「开」，其后无独立复核；我按该行自述的性质归类。）"
+  },
+  {
+   "uid": "审计 · 因子研究 / 学习（中低）#113",
+   "id": "113",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2397 逐字】正文逐字「三段切分实际是两段 + 两处注释仍写「60/40」」; APPLY-G6 判 T-闭「注释与机器可读字段已补，但第三段仍未部署：代码自述 [50%,70%) tune 段『无任何消费者』」; AUDIT-S4 判 stale：`backtest_overfit.py` docstring/自测用例 2 处仍逐字「60/40」且 git log -S 证明从未被改",
+   "note": "⚠ AUDIT-S4 与 APPLY-G6 对「注释改没改」结论不同：G6 判 T-闭；S4 逐字「`backtest_overfit.py` 的 docstring(:9) 与自测用例(:155) 仍逐字写「单次 60/40」，且 `git log -S 60/40` 对这两行只有基线 commit ⇒ 从未被改」。另 §四 专项已裁「#113 与 #22 重复，并入 #22」，而两条仍并列在册 ⇒ 又一组 D7。"
+  },
+  {
+   "uid": "审计 · 因子研究 / 学习（中低）#114",
+   "id": "114",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2398 逐字】正文逐字「`_screening` 对组合不跑新颖性闸门；批内不去重」; APPLY-G6「组合分支仍在相关级多样性闸门之前 `return True, \"\"`…批内 past 不去重」",
+   "note": "（⚠ 本条正文只有一行式描述 + 状态「开」，其后无独立复核；我按该行自述的性质归类。）"
+  },
+  {
+   "uid": "审计 · 因子研究 / 学习（中低）#115",
+   "id": "115",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2399 逐字】正文逐字「阈值漂移同族(`_UTIL_TOL`/`COOLDOWN`/…)需回归样例」; APPLY-G6 判 T-闭「域内 3 条阈值已改派生 + 加回归样例，但测试文件自述域外同类项未动且『登记在 #115 名下』：`trading_daemon.RESTART_COOLDOWN`（交易路径禁改 ⇒ 需裁决）…」",
+   "note": "⚠ 残余含一项需点名：`trading_daemon.RESTART_COOLDOWN` 位于交易路径（禁改）⇒ APPLY-G6 逐字「（交易路径禁改 ⇒ 需裁决）」。但本条完成条件不止于一次点头（域外同类还要回归样例）⇒ 按「完成条件=一条用户点头」的严格定义仍归 gap。"
+  },
+  {
+   "uid": "审计 · 因子研究 / 学习（中低）#116",
+   "id": "116",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2400 逐字】正文逐字「学习层中低(`_validate_content` 静默丢记忆 / T+N 永久 WARN / 归因无 beta 分解 / 双计 dimension / `trade_learner` 单位与榜单错标 …)」; APPLY-G6「5 子项打包行，只抽核 3 项…另 2 项未核、判不了」",
+   "note": "（⚠ 本条正文只有一行式描述 + 状态「开」，其后无独立复核；我按该行自述的性质归类。）"
+  },
+  {
+   "uid": "根脚本 · 其余#117",
+   "id": "117",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2406 逐字】正文逐字「`weekend_pipeline` 无 timeout + 交易日 fallback 过弱 + 按端口杀进程」; APPLY-G6「仅 (a) 成立：4 处 subprocess.run 无一传 timeout=；(b)(c) 已被裁「设计如此」⇒ 只许动 (a)」",
+   "note": "（⚠ 本条正文只有一行式描述 + 状态「开」，其后无独立复核；我按该行自述的性质归类。）"
+  },
+  {
+   "uid": "根脚本 · 其余#118",
+   "id": "118",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2407 逐字】正文逐字「`migrate_cache` 在弱校验下删源 JSON」; AUDIT-S8 逐字「校验 = `if imported > 0 and stats[entry_count] >= imported:`; 通过后 `for f in json_files: f.unlink()` —— 删的是全部扫到的 json 文件」",
+   "note": ""
+  },
+  {
+   "uid": "根脚本 · 其余#119",
+   "id": "119",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2408 逐字】正文逐字「`optimize_db`/`vacuum_db` 单库锁失败即中止全部」; APPLY-G6「半个成立：`optimize_db.py` 主循环无 per-db except ⇒ 单库锁失败中止全轮（vacuum_db 侧不成立）」",
+   "note": "（⚠ 本条正文只有一行式描述 + 状态「开」，其后无独立复核；我按该行自述的性质归类。）"
+  },
+  {
+   "uid": "根脚本 · 其余#120",
+   "id": "120",
+   "class": "stale",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2409 逐字】正文逐字「`backfill_task.bat` 每日跑无交易日守卫 + 名实不符」; AUDIT-S8 实测「没有任何消费者：372 条计划任务里无 backfill_task … 且无任何 .bat/.py 调它 ⇒ 『每日跑』这个前提实测不成立」",
+   "note": "与 W3 同源（同一份 AUDIT-S8 发现：文档/文件头在声称一个不存在的调度）。本条侧重 .bat 无交易日守卫，W3 侧重文档声明不符。"
+  },
+  {
+   "uid": "根脚本 · 其余#121",
+   "id": "121",
+   "class": "stale",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2410 逐字】正文逐字「`launch_backfills.py` 硬编码 PID 等待(Windows 会复用 PID)」; AUDIT-S8「`WAIT_PIDS = [27416, 2516]` 写死 … D13：要等的两个对象【已消失】（tasklist 对两个 PID 均无匹配）⇒ 条目指向空处」",
+   "note": "⚠ 口径提示：若按兄弟分片 `classify-open-nature` 的边界（「还有要动手的活 ⇒ 归残余动作」），本条可归 gap（处置=删死脚本/修判据，需点名）；我按「条目指向空处、前提已变」归 stale，请按需改键。"
+  },
+  {
+   "uid": "根脚本 · 其余#122",
+   "id": "122",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2411 逐字】正文逐字「`check_fetch_status.py` 对生产库取 `BEGIN IMMEDIATE` 写锁」; APPLY-G6「只读检查器仍对生产库取写锁」",
+   "note": "（⚠ 本条正文只有一行式描述 + 状态「开」，其后无独立复核；我按该行自述的性质归类。）"
+  },
+  {
+   "uid": "根脚本 · 其余#123",
+   "id": "123",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2412 逐字】正文逐字「死/重复脚本(6 个 readiness checker、5 个 money-flow 写入方、7 个 backfill 变体)」; AUDIT-S8 现算：实为 38/7/12（低估）⇒「人手维护的数必然腐烂」",
+   "note": "AUDIT-S8 记 D12「『6 个 / 5 个 / 7 个』一个名字都没点 ⇒ 无法判定删干净了没有 ⇒ 永不可闭」；S8 建议把判据换成带口径的派生命令。"
+  },
+  {
+   "uid": "十四、09-17 深夜新增编号（只增不改）##139",
+   "id": "139",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2729 逐字】正文逐字「08-10 `sim_trades` 可归因性永久丢失」+ 状态「开（防重演 + 标注不可归因）」; APPLY-G6「防重演半已达成（手动脚本 + FINAGENT_SCHEDULED 守卫）；『标注不可归因』半在代码里无任何机器可读标记。还差：UNATTRIBUTABLE_DATES 常量 + 一个消费方据此告警」",
+   "note": "AUDIT-S8 记其 D13 形态：08-10 那次删除已执行过，损失不可逆；本条能做的只剩「防重演 + 标注」。（⚠ 本条正文只有一行式描述 + 状态「开」，其后无独立复核；我按该行自述的性质归类。）"
+  },
+  {
+   "uid": "十五、09-18 凌晨新增编号（只增不改）##147",
+   "id": "147",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2755 逐字】正文逐字「自愈模式 =「存在才检查」⇒ web_server 内部两处零自愈」; APPLY-G6「半个修复：daemon 半已修；scheduler 半一行未动（仍单次创建 + except: print）」",
+   "note": "本条位于「只增不改」节 ⇒ APPLY-G6 只提议在 W 节追加点名，不改既有行。"
+  },
+  {
+   "uid": "十五、09-18 凌晨新增编号（只增不改）##148",
+   "id": "148",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2756 逐字】正文逐字「`sector_ret`/`sector_rel_ret` 的行业分类无 PIT ⇒ look-ahead」; APPLY-G6「与 #112 第一半同根同处」",
+   "note": ""
+  },
+  {
+   "uid": "十五、09-18 凌晨新增编号（只增不改）##150",
+   "id": "150",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2758 逐字】正文逐字「纯标志无超时清除」; APPLY-G6「仍裸布尔 + 无界忙等，无超时强清；09-19 那份补丁（`_post_market_since`）仍未落盘」",
+   "note": ""
+  },
+  {
+   "uid": "十五、09-18 凌晨新增编号（只增不改）##151",
+   "id": "151",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2759 逐字】正文逐字「`MECHANISM_FAMILY` 缺登记且静默」; APPLY-G6「账本判据本身已腐烂：账本记「33 vs 32，缺 1（holder_change）」，13:44 复量 = FACTORS 44 / MECH 32 / 缺 12」",
+   "note": "APPLY-G6 指出要改的是判据（改写成派生命令），不是 close；缺登记的实际规模（缺 12）大于账本记的（缺 1）。"
+  },
+  {
+   "uid": "十五、09-18 凌晨新增编号（只增不改）##152",
+   "id": "152",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2760 逐字】正文逐字「死因子记录三处不一致」; APPLY-G6「三处计数与键集与 09-18 记录逐位相同 ⇒ 09-18 之后零动作」",
+   "note": "与 #170 是父子（账本逐字「#152 的子项，非取代」）⇒ 两条都报、单闭其一即假收口。"
+  },
+  {
+   "uid": "十七、09-18 凌晨追加（只增不改）##154",
+   "id": "154",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2767 逐字】正文逐字「跨因子权重分配缺失 —— 组合只能等权」+「grep `risk_parity`/`inv_vol`/`ic_weight` 全库零实现」; APPLY-G6「组合权重仍被硬限为 {-1,0,1}，`raise ValueError` 在」",
+   "note": "正文逐字「与「组合权重」是同一处（不是并列两个环节）」⇒ 勿与新编号重复立项。（⚠ 本条正文只有一行式描述 + 状态「开」，其后无独立复核；我按该行自述的性质归类。）"
+  },
+  {
+   "uid": "十七、09-18 凌晨追加（只增不改）##158",
+   "id": "158",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2771 逐字】正文逐字「盘前简报正文被「LLM 空返回」吞掉」+「修法（1 行）：`if not body or len(body) < 20: body = None`」; APPLY-G6「晨报仍只在 body is None 兜底（兜不住空串）；且代码注释自认未修」",
+   "note": "（⚠ 本条正文只有一行式描述 + 状态「开」，其后无独立复核；我按该行自述的性质归类。）"
+  },
+  {
+   "uid": "十七、09-18 凌晨追加（只增不改）##159",
+   "id": "159",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2772 逐字】正文逐字「`ALLOCATION_FORWARD_RISK` 每天原样重发」; APPLY-G6「前向风险段仍是硬编码常量并无条件拼进每天晨报」",
+   "note": "（⚠ 本条正文只有一行式描述 + 状态「开」，其后无独立复核；我按该行自述的性质归类。）"
+  },
+  {
+   "uid": "十七、09-18 凌晨追加（只增不改）##160",
+   "id": "160",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2773 逐字】正文逐字「新闻/消息学习链路价值评估（用户 09-18 定调）」+「(a) 盘点 … (c) 结论倾向「降级为只读参考，不喂学习层」——但须先证伪「无价值」」; APPLY-G6「新闻链路价值评估未做（13:44 ls docs/ 无对应产出）」",
+   "note": "残余 = (a) 盘点未做 + (c) 结论待定；账本自陈「须先证伪「无价值」」（见记忆 negative-claim-gate）⇒ 这是评估缺口，不是缺陷。W9 的修复正被本条口径阻塞。"
+  },
+  {
+   "uid": "十七、09-18 凌晨追加（只增不改）##163",
+   "id": "163",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2776 逐字】正文逐字「`_llm.chat` 在简报路径高频失败（33%）」+「✅ 2026-09-22 已查明（根因） … 仅修了一处 —— 全仓另有 15+ 个调用点 `max_tokens` 在 200~600」; ⚠ 本条未被任何一道既有分类仪器覆盖（APPLY-G5/G6/G7 与 AUDIT-S1..S8 均无此 id）",
+   "note": "⚠ 账本里是两条同 id 条目（§十七 与 §十八 各一条），账本自述「【同题重复，见 §7h(2)，按设计保留；本轮不合并。】」⇒ 收口时两条要一起改。本条亦是我这一片里唯一未被任何既有分类仪器覆盖的 id（APPLY-G5/6/7 与 AUDIT-S1..S8 均无）。（本 uuid 是 §十七 那一条）"
+  },
+  {
+   "uid": "十八、09-18 下午追加（只增不改）##163",
+   "id": "163",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2809 逐字】正文逐字「`_llm.chat` 在简报路径高频失败（33%）」+「✅ 2026-09-22 已查明（根因） … 仅修了一处 —— 全仓另有 15+ 个调用点 `max_tokens` 在 200~600」; ⚠ 本条未被任何一道既有分类仪器覆盖（APPLY-G5/G6/G7 与 AUDIT-S1..S8 均无此 id）",
+   "note": "⚠ 账本里是两条同 id 条目（§十七 与 §十八 各一条），账本自述「【同题重复，见 §7h(2)，按设计保留；本轮不合并。】」⇒ 收口时两条要一起改。本条亦是我这一片里唯一未被任何既有分类仪器覆盖的 id（APPLY-G5/6/7 与 AUDIT-S1..S8 均无）。（本 uuid 是 §十八 那一条，两行正文逐字相同、仅首标记多了「P1 · 」）"
+  },
+  {
+   "uid": "十八、09-18 下午追加（只增不改）##169",
+   "id": "169",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2810 逐字】正文逐字「`_record_trade_memory` 失败静默（`try/except: pass`）」; APPLY-G7「裸 `except Exception: pass` 原样在（本轮重读）；同源实现只改了一处 ⇒ 半个修复」",
+   "note": ""
+  },
+  {
+   "uid": "21.2 用户批准立项（09-19 11:4x「都要」）##199",
+   "id": "199",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2951 逐字】正文逐字「多 watchdog 并存 ⇒ 推断的重启风暴」+「修法（未做，需设计 + 喂靶）」+「我没有 trace，不当定案」; APPLY-G7「单实例守卫仍是心跳新鲜度启发式（无 PID 归属）⇒ 并存后永不退出原样在」",
+   "note": "本条在「21.2 用户批准立项（09-19 11:4x「都要」）」节 ⇒ 立项已获点头，未做的是修法本身（需设计 + 喂靶）。因果「重启风暴」账本自标不当定案（无 trace）⇒ 缺陷成立、因果未定案。"
+  },
+  {
+   "uid": "21.3 连带查清：fund_holdings 域（用户 09-19 问「之前好像叫 daily_fund_holding 的回补」）##170",
+   "id": "170",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2976 逐字】正文逐字「`factor-resurrection-registry.json` 键集漂移」（#152 的子项，非取代）; APPLY-G7「漂移逐字复现（JSON 减 DEAD = 5 · DEAD 减 JSON = 1）零收敛」",
+   "note": ""
+  },
+  {
+   "uid": "二十四、09-20 追加（只增不改）—— 卖方金工知识档的可执行条目 K1–K7#K1",
+   "id": "K1",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:3089 逐字】正文逐字「逐篇点进广发金工公众号正文做全量阅读」+ 判据「至少覆盖「Alpha 因子月报 / Level-2 系列 / CogAlpha」三类正文」; APPLY-G7「阅读进度仍 2/6，该条自己的判据一条未达成」· docs/knowledge-gf-quant-sources.md 进度表",
+   "note": "完成条件是产出物（覆盖三类正文），APPLY-G7 判 T-真 且 docs/knowledge-gf-quant-sources.md 的进度表自设进度 ⇒ 可闭。"
+  },
+  {
+   "uid": "二十四、09-20 追加（只增不改）—— 卖方金工知识档的可执行条目 K1–K7#K2",
+   "id": "K2",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:3090 逐字】正文逐字「用它的滞后期规则当外部对照，逐条核对我们的慢因子 `available_since`」+ 判据「出对照表」; APPLY-G7「全仓无 PIT 对照表」",
+   "note": "APPLY-G7 逐字「它与 S5 是同一件事的两条登记 ⇒ 单闭其一 = 假收口」。"
+  },
+  {
+   "uid": "二十四、09-20 追加（只增不改）—— 卖方金工知识档的可执行条目 K1–K7#K3",
+   "id": "K3",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:3091 逐字】正文逐字「「滚动优选 + 众数投票」在横截面上是否有增量 —— 候选，先检验」; APPLY-G7「零实现、零检验」",
+   "note": "账本自己框为「候选，先检验」⇒ 检验做完即可闭，非 bug。"
+  },
+  {
+   "uid": "G. ⏳ 待用户（累计）#C8",
+   "id": "C8",
+   "class": "decision",
+   "waiting_on": "用户授权补写 09-15/09-16 观察行（= 写生产库；队员已被权限分类器正当拦下，未绕）",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:3312 逐字】正文逐字「授权补 09-15/09-16 观察行」+「队员被权限分类器拦下（理由：队友消息不是用户授权），没绕。只读预演已完成」; APPLY-G7 判 T-裁「只有用户能解：补观察行 = 写生产库 ⇒ 未授权 ≠ 已闭」",
+   "note": ""
+  },
+  {
+   "uid": "C. ⏳ 新待办#N8",
+   "id": "N8",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:3365 逐字】正文逐字「`freshness_sentinel --strict` 的退出码是全局 any-FAIL ⇒ 一旦某个 job 长期停摆…RC 恒为 1，新增停摆不再产生任何机器信号」+「未派」",
+   "note": "账本自标「未派」。"
+  },
+  {
+   "uid": "C. 新待办（W 系列）#W2",
+   "id": "W2",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:4468 逐字】正文逐字「另 7 张 ORM 表的同类（`default=` 无 `server_default=` 的 `NOT NULL` 列）—— 目前没有被手写 INSERT 漏点名 ⇒ 属潜伏」+「建议登记为类别（不逐个改代码）；或加一道只读巡检」; APPLY-G7 判 T-闭 并自述改判理由「普查给的是一次性证据、不是常设守卫 … W2 自提的『登记为类别 / 只读巡检』未部署」",
+   "note": "APPLY-G7 自述其判类本轮由 close 改判为 keep（原判 close）⇒ 该类的判定本身有争议，我按「残余=常设守卫未部署」归 gap。"
+  },
+  {
+   "uid": "C. 新待办（W 系列）#W3",
+   "id": "W3",
+   "class": "stale",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:4469 逐字】正文逐字「文档声明与实际不符：`backfill_money_standalone.py` 文件头自称『Run daily at 08:30 via Windows Task Scheduler』，`.claude/skills/data-pipeline.md:95` 也写…而实测全任务搜 `backfill_task` / `backfill_money` 零命中」+「是否有非计划任务的入口我未核 ⇒ 标未核」; APPLY-G7 判 T-真「订正前必须先补那条通路」",
+   "note": "与 #120 同源。APPLY-G7 判 T-真（不是 stale），差别在：我按「文档在声称一个不存在的调度 ⇒ 该订正但没改」归 stale。"
+  },
+  {
+   "uid": "E. 分片回交后追加（同日 12:0x，只增不改）—— 三条核验结论 + 一条新缺陷#W7",
+   "id": "W7",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:4490 逐字】正文逐字「真实危害不是「红得挡住你」，而是【静默全绿】」+「PINNED 那条 tuple 本身必须留着（删了才真会红），错的是它的注释」+「建议修法：改注释 + 把「判错条目也要能被推翻」做成机制」; APPLY-G7「注释已订正（W11），但…机制未做」",
+   "note": "残余 = 把「判错条目也要能被推翻」做成机制（未做）⇒ 缺口，非缺陷。"
+  },
+  {
+   "uid": "E. 分片回交后追加（同日 12:0x，只增不改）—— 三条核验结论 + 一条新缺陷#W9",
+   "id": "W9",
+   "class": "decision",
+   "waiting_on": "用户对 #160 新闻链路「是否降级为只读参考、不喂学习层」的口径裁决",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:4492 逐字】正文逐字「`is_analyzed` 这个列在另一条写者上已经坏了 … `src/data/pipeline.py:1037` 的 `article.is_analyzed = True` 打在一个从未 `session.add()` 的游离 ORM 对象上」+「先别修，等 `#160` 的口径定了再动」; APPLY-G7 判 T-裁「『先别修』是等用户裁决，不是技术阻塞」",
+   "note": "缺陷真实且指纹复现，但账本显式把它归属进 #160 的口径范围 ⇒ 完成条件首先是一次用户口径裁决。"
+  },
+  {
+   "uid": "F. 分片第二轮回交后的追加（同日 12:2x，只增不改）—— 已动手的、更正的、与一条新隐患#W10",
+   "id": "W10",
+   "class": "decision",
+   "waiting_on": "用户对 .env 的处置决定（移出仓库 / 存进密码管理器；⛔ 不建文件副本）",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:4503 逐字】正文逐字「`git clean -X` 一条命令会删掉 `.env` … 实测 dry-run：会移除 334 项，其中含 `.env`」+「处置归用户：建议移出仓库或存进密码管理器」; APPLY-G7 判 T-裁「处置归用户 … 复制密钥 = 扩大暴露面」",
+   "note": ".env 未跟踪且被忽略（`.gitignore:61`），故本仓无任何机制阻止 `git clean -X` 删它；⛔ 我做的是 dry-run（无副作用），未复制、未移动。"
+  },
+  {
+   "uid": "十四、09-17 深夜新增编号（只增不改）##140",
+   "id": "140",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "【账本原始行 docs/backlog-master-20260917.md:2730 逐字】正文逐字「`sim_trades.executed_at` 取 wall-clock ⇒ post_market 跨时段/跨午夜运行时（实测 08-13 00:05，另 07-28 15:05–16:40、08-25 19:21）成交时间戳落在非交易时段/次日 ⇒ (a) `num_trades_today` 归属错位 (b) 日频现金对账错配」+ 状态「**开**；方案见 `docs/fix-plan-140-executed-at.md`（**订正**：链路已完整，只需 `portfolio.py` 4 行）」; 该方案文件在位（9,259 B / 09-17 22:09）。⚠ 与两条 `#163` 一样，本条也未被 APPLY-G*/AUDIT-S* 任一仪器覆盖。",
+   "note": "与 #139 同节（十四、09-17 深夜新增编号），但两条无重叠：`#139` 是已发生、不可逆的数据丢失；本条是可修的代码缺陷且已有 4 行方案。"
+  }
+ ],
+ "summary": {
+  "bug": 34,
+  "decision": 3,
+  "record": 0,
+  "gap": 12,
+  "stale": 5,
+  "timer": 0,
+  "uncertain": 0
+ },
+ "constructed_unclosable": {
+  "count": 0,
+  "classes": [
+   "record",
+   "timer"
+  ],
+  "note": "按队长的构造性定义（record / timer）本片为 0。⭐ 但同批的 AUDIT-S*.json 另有一台仪器测了同族概念 D12「无判据 ⇒ 永不可闭」，本片 53 项里命中 19 项：95 · 98 · N8 · W2 · W3 · W7 · 102 · 115 · 116 · 123 · 127 · 139 · 147 · 148 · 151 · 152 · 154 · 159 · 160（口径见 logs/tmp_handoff/AUDIT_BRIEF.md:127，⚠ 该文件未被 git 跟踪）。该口径宽于「按构造不可闭」，两者不可相减。"
+ },
+ "cross_tab": {
+  "my_class_x_prior_T": {
+   "bug": {
+    "T-真": 31,
+    "—": 3
+   },
+   "stale": {
+    "T-真": 5
+   },
+   "gap": {
+    "T-设": 1,
+    "T-幽": 1,
+    "T-闭": 3,
+    "T-真": 7
+   },
+   "decision": {
+    "T-裁": 3
+   }
+  },
+  "my_class_x_D12": {
+   "bug": {
+    "no-D12": 22,
+    "D12": 12
+   },
+   "stale": {
+    "no-D12": 4,
+    "D12": 1
+   },
+   "gap": {
+    "no-D12": 6,
+    "D12": 6
+   },
+   "decision": {
+    "no-D12": 3
+   }
+  }
+ }
+}

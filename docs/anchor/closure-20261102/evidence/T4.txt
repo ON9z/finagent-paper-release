@@ -1,0 +1,7 @@
+COMMAND:
+grep FAST_TRACK_READ_ONLY / self._session 赋值 / return（portfolio.py 前 200 行）
+
+OUTPUT:
+paper_broker.py:27: FAST_TRACK_READ_ONLY = True
+portfolio.py:131:             return
+portfolio.py:133:         self._session: Session = get_session()

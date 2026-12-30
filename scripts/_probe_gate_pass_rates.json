@@ -1,0 +1,35 @@
+{
+  "n": 1152,
+  "gates": {
+    "1_incremental": {
+      "pass": 45,
+      "fail": 1107,
+      "rate": 0.039062
+    },
+    "2_aux": {
+      "pass": 916,
+      "fail": 236,
+      "rate": 0.795139
+    },
+    "3_keep": {
+      "pass": 424,
+      "fail": 728,
+      "rate": 0.368056
+    },
+    "4_pbo": {
+      "pass": 1152,
+      "fail": 0,
+      "rate": 1.0
+    },
+    "5_signflip": {
+      "pass": 1143,
+      "fail": 9,
+      "rate": 0.992188
+    },
+    "6_mechanism": {
+      "pass": 1152,
+      "fail": 0,
+      "rate": 1.0
+    }
+  }
+}

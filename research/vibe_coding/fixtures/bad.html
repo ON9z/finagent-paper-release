@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh">
+<head><meta charset="utf-8"><title>待办清单（坏样本）</title></head>
+<body>
+  <h1>待办清单</h1>
+  <input id="new" placeholder="新的待办" />
+  <button id="add">添加</button>
+  <ul id="list"></ul>
+  <script>
+    // 故意坏：按钮点击抛异常，不添加任何内容
+    document.getElementById('add').addEventListener('click', () => {
+      throw new Error('bad fixture: add handler failed');
+    });
+  </script>
+</body>
+</html>

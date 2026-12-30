@@ -1,0 +1,772 @@
+[
+ {
+  "id": "A135",
+  "lead": "⏳",
+  "len": 1264,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "🚧 活动挂起项"
+ },
+ {
+  "id": "A109",
+  "lead": "⏳",
+  "len": 5085,
+  "mine": false,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "🚧 活动挂起项"
+ },
+ {
+  "id": "A56",
+  "lead": "⏳",
+  "len": 2325,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "🚧 活动挂起项"
+ },
+ {
+  "id": "A20",
+  "lead": "⏳",
+  "len": 4659,
+  "mine": false,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "🚧 活动挂起项"
+ },
+ {
+  "id": "A41",
+  "lead": "🚧",
+  "len": 11083,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "🚧 活动挂起项"
+ },
+ {
+  "id": "A134",
+  "lead": "⏳",
+  "len": 2236,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "🚧 活动挂起项"
+ },
+ {
+  "id": "A38",
+  "lead": "⏳",
+  "len": 2383,
+  "mine": false,
+  "prem": false,
+  "who": true,
+  "crit": false,
+  "title": "🚧 活动挂起项"
+ },
+ {
+  "id": "A26",
+  "lead": "⏳",
+  "len": 3036,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "🚧 活动挂起项"
+ },
+ {
+  "id": "A27",
+  "lead": "⏳",
+  "len": 15529,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "🚧 活动挂起项"
+ },
+ {
+  "id": "A62",
+  "lead": "⏳",
+  "len": 3628,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "🚧 活动挂起项"
+ },
+ {
+  "id": "A80",
+  "lead": "⏳",
+  "len": 7287,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "🚧 活动挂起项"
+ },
+ {
+  "id": "A137",
+  "lead": "本",
+  "len": 5690,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "🚧 活动挂起项"
+ },
+ {
+  "id": "A95",
+  "lead": "⏳",
+  "len": 6636,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "🚧 活动挂起项"
+ },
+ {
+  "id": "A87",
+  "lead": "⏳",
+  "len": 8709,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "🚧 活动挂起项"
+ },
+ {
+  "id": "A71",
+  "lead": "⏳",
+  "len": 7624,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "🚧 活动挂起项"
+ },
+ {
+  "id": "A70",
+  "lead": "⏳",
+  "len": 2174,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "🚧 活动挂起项"
+ },
+ {
+  "id": "A68",
+  "lead": "⏳",
+  "len": 663,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "🚧 活动挂起项"
+ },
+ {
+  "id": "A66",
+  "lead": "⏳",
+  "len": 1146,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "🚧 活动挂起项"
+ },
+ {
+  "id": "A114",
+  "lead": "⏳",
+  "len": 3094,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "🚧 活动挂起项"
+ },
+ {
+  "id": "A118",
+  "lead": "⏳",
+  "len": 10009,
+  "mine": false,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "🚧 活动挂起项"
+ },
+ {
+  "id": "N5",
+  "lead": "⏳",
+  "len": 2810,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "09-19 新发现的缺陷（未处置，见下）"
+ },
+ {
+  "id": "N6",
+  "lead": "⏳",
+  "len": 2279,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "09-19 新发现的缺陷（未处置，见下）"
+ },
+ {
+  "id": "O4",
+  "lead": "未",
+  "len": 4886,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "O. 其他"
+ },
+ {
+  "id": "T4",
+  "lead": "未",
+  "len": 7981,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "🔴 交易/执行路径 专项（第 1 路；5 = 与第 4 路独立互证）"
+ },
+ {
+  "id": "1",
+  "lead": "🚧",
+  "len": 6532,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "真待办 · P0（污染结论 — 判据：会让「系统存下来的结论/证据」失真）"
+ },
+ {
+  "id": "4",
+  "lead": "设",
+  "len": 843,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "真待办 · P1〔研究/开发 — 原 P0 下移〕"
+ },
+ {
+  "id": "14",
+  "lead": "开",
+  "len": 1326,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "真待办 · P1（可观测性 / 静默累积）"
+ },
+ {
+  "id": "16",
+  "lead": "开",
+  "len": 6698,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "真待办 · P1（可观测性 / 静默累积）"
+ },
+ {
+  "id": "17",
+  "lead": "开",
+  "len": 6784,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "真待办 · P1（可观测性 / 静默累积）"
+ },
+ {
+  "id": "24",
+  "lead": "开",
+  "len": 5383,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "真待办 · P2（研究/接线）"
+ },
+ {
+  "id": "27",
+  "lead": "开",
+  "len": 5913,
+  "mine": false,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "真待办 · P2（研究/接线）"
+ },
+ {
+  "id": "40",
+  "lead": "开",
+  "len": 3836,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "Bug · 其他手查"
+ },
+ {
+  "id": "45",
+  "lead": "开",
+  "len": 16046,
+  "mine": false,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "数据 / 回补"
+ },
+ {
+  "id": "52",
+  "lead": "开",
+  "len": 4342,
+  "mine": false,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "执行 / 稳定性"
+ },
+ {
+  "id": "53",
+  "lead": "开",
+  "len": 5549,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "执行 / 稳定性"
+ },
+ {
+  "id": "55",
+  "lead": "开",
+  "len": 4312,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "执行 / 稳定性"
+ },
+ {
+  "id": "56",
+  "lead": "开",
+  "len": 2800,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "执行 / 稳定性"
+ },
+ {
+  "id": "57",
+  "lead": "开",
+  "len": 4434,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "执行 / 稳定性"
+ },
+ {
+  "id": "60",
+  "lead": "开",
+  "len": 3092,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "环境"
+ },
+ {
+  "id": "95",
+  "lead": "开",
+  "len": 4053,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "审计 · 交易/执行"
+ },
+ {
+  "id": "127",
+  "lead": "⏳",
+  "len": 18491,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "审计 · 交易/执行"
+ },
+ {
+  "id": "106",
+  "lead": "开",
+  "len": 53494,
+  "mine": false,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "审计 · 数据层"
+ },
+ {
+  "id": "115",
+  "lead": "🚧",
+  "len": 6535,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "审计 · 因子研究 / 学习（中低）"
+ },
+ {
+  "id": "123",
+  "lead": "开",
+  "len": 3518,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "根脚本 · 其余"
+ },
+ {
+  "id": "A131",
+  "lead": "⏳",
+  "len": 22518,
+  "mine": false,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "十七、09-18 凌晨追加（只增不改）"
+ },
+ {
+  "id": "A133",
+  "lead": "🚧",
+  "len": 3709,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "十七、09-18 凌晨追加（只增不改）"
+ },
+ {
+  "id": "A139",
+  "lead": "⏳",
+  "len": 2394,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "十七、09-18 凌晨追加（只增不改）"
+ },
+ {
+  "id": "A140",
+  "lead": "⏳",
+  "len": 2908,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "十七、09-18 凌晨追加（只增不改）"
+ },
+ {
+  "id": "A141",
+  "lead": "⏳",
+  "len": 1305,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "十七、09-18 凌晨追加（只增不改）"
+ },
+ {
+  "id": "A142",
+  "lead": "⏳",
+  "len": 1314,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "十七、09-18 凌晨追加（只增不改）"
+ },
+ {
+  "id": "A143",
+  "lead": "⏳",
+  "len": 1231,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "十七、09-18 凌晨追加（只增不改）"
+ },
+ {
+  "id": "A144",
+  "lead": "⏳",
+  "len": 1256,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "十七、09-18 凌晨追加（只增不改）"
+ },
+ {
+  "id": "A145",
+  "lead": "⏳",
+  "len": 1251,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "十七、09-18 凌晨追加（只增不改）"
+ },
+ {
+  "id": "A146",
+  "lead": "⏳",
+  "len": 1234,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "十七、09-18 凌晨追加（只增不改）"
+ },
+ {
+  "id": "A147",
+  "lead": "⏳",
+  "len": 1209,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "十七、09-18 凌晨追加（只增不改）"
+ },
+ {
+  "id": "A148",
+  "lead": "⏳",
+  "len": 10319,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "十七、09-18 凌晨追加（只增不改）"
+ },
+ {
+  "id": "A149",
+  "lead": "⏳",
+  "len": 1204,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "十七、09-18 凌晨追加（只增不改）"
+ },
+ {
+  "id": "A153",
+  "lead": "⏳",
+  "len": 3846,
+  "mine": false,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "十七、09-18 凌晨追加（只增不改）"
+ },
+ {
+  "id": "A154",
+  "lead": "⏳",
+  "len": 1860,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "十七、09-18 凌晨追加（只增不改）"
+ },
+ {
+  "id": "A157",
+  "lead": "⏳",
+  "len": 1218,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "十七、09-18 凌晨追加（只增不改）"
+ },
+ {
+  "id": "A158",
+  "lead": "⏳",
+  "len": 1235,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "十七、09-18 凌晨追加（只增不改）"
+ },
+ {
+  "id": "A159",
+  "lead": "⏳",
+  "len": 1271,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "十七、09-18 凌晨追加（只增不改）"
+ },
+ {
+  "id": "A160",
+  "lead": "⏳",
+  "len": 1295,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "十七、09-18 凌晨追加（只增不改）"
+ },
+ {
+  "id": "A161",
+  "lead": "⏳",
+  "len": 1264,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "十七、09-18 凌晨追加（只增不改）"
+ },
+ {
+  "id": "A177",
+  "lead": "⏳",
+  "len": 391,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "十七、09-18 凌晨追加（只增不改）"
+ },
+ {
+  "id": "A178",
+  "lead": "⏳",
+  "len": 416,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "十七、09-18 凌晨追加（只增不改）"
+ },
+ {
+  "id": "#80",
+  "lead": "⬜",
+  "len": 11269,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "十八、09-18 下午追加（只增不改）"
+ },
+ {
+  "id": "K3",
+  "lead": "⏳",
+  "len": 2337,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "二十四、09-20 追加（只增不改）—— 卖方金工知识档的可执行条目 K1–K7"
+ },
+ {
+  "id": "W59",
+  "lead": "🚧",
+  "len": 4502,
+  "mine": false,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "⭐ §5④ 成本/容量附条件 —— 机制已建，但两个前提当前均不可用（2026-09-25）"
+ },
+ {
+  "id": "W9",
+  "lead": "⏳",
+  "len": 2501,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "E. 分片回交后追加（同日 12:0x，只增不改）—— 三条核验结论 + 一条新缺陷"
+ },
+ {
+  "id": "W10",
+  "lead": "⏳",
+  "len": 7556,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "F. 分片第二轮回交后的追加（同日 12:2x，只增不改）—— 已动手的、更正的、与一条新隐患"
+ },
+ {
+  "id": "W29",
+  "lead": "我",
+  "len": 23132,
+  "mine": false,
+  "prem": false,
+  "who": true,
+  "crit": true,
+  "title": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染"
+ },
+ {
+  "id": "W26",
+  "lead": "核",
+  "len": 2998,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染"
+ },
+ {
+  "id": "W41",
+  "lead": "⏳",
+  "len": 3816,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染"
+ },
+ {
+  "id": "W57",
+  "lead": "⏳",
+  "len": 4862,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染"
+ },
+ {
+  "id": "W62",
+  "lead": "⏳",
+  "len": 966,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染"
+ },
+ {
+  "id": "W72",
+  "lead": "⚠",
+  "len": 3450,
+  "mine": true,
+  "prem": true,
+  "who": true,
+  "crit": true,
+  "title": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染"
+ }
+]

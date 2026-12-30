@@ -1,0 +1,651 @@
+[
+ {
+  "id": "#139",
+  "sec": "十四、09-17 深夜新增编号（只增不改）",
+  "cell_claim": "08-10 sim_trades 可归因性永久丢失 —— clean_trades.py:7 DELETE ... WHERE executed_at LIKE '2026-08-10 15:14%' 已执行过（删成交行）/ 状态：开（防重演 + 标注不可归因）",
+  "probe": "cat clean_trades.py（全文 20 行）· grep -rn '2026-08-10' --include=*.py src/ scripts/ · git log --oneline -- clean_trades.py",
+  "probe_out": "脚本仍在（根目录 clean_trades.py，747 B，mtime 09-20）：:10/:12 两条硬编码 DELETE 原样；:1 docstring「⚠ 禁止接入调度(.bat/计划任务), 手动运行」+:5-6 FINAGENT_SCHEDULED=1 即 SystemExit ⇒「防重演」半已落地。「标注不可归因」半：src/ scripts/ 下 grep '2026-08-10' = 0 处相关命中（只在 docs 散文里）",
+  "class": [
+   "D6",
+   "D12"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K5"
+  ],
+  "action": "keep",
+  "why": "格内两半并列（防重演 + 标注）但**进度不同**：防重演＝已成（docstring 禁调度 + 环境守卫），标注＝未做（无机器可读清单）。格整体仍属实（确有一半没做完）⇒ 不判 stale；但「并列写法掩盖了进度差」。建议改格为「防重演 ✅（clean_trades.py:1+:5-6）/ 标注 ⛔ 未做（期望 src/ 下机器可读的不可归因日清单 + 一个消费方）」。⚠ 本节只增不改 ⇒ 落库时只进『已闭留底』节，⛔ 不动原行  【D6–D13】D6=「防重演」这条路已达成（clean_trades.py:1 docstring 禁调度 + :5-6 FINAGENT_SCHEDULED 守卫），条目未更新；D12=「标注不可归因」无做完判据（期望什么形状、谁消费都没写）⇒ 8 天不可闭。",
+  "evidence": "clean_trades.py:10/12（DELETE 仍在）· clean_trades.py:1/:5-6（防重演守卫）· `grep -rn \"2026-08-10\" src/ scripts/ --include=*.py` → 0 处 · `git log -- clean_trades.py` → 3f1a328/35e969c/4686b76"
+ },
+ {
+  "id": "#145",
+  "sec": "十四、09-17 深夜新增编号（只增不改）",
+  "cell_claim": "stock_daily_qfq.total_mv 缺口：09-15 仅 1,492/6,868（21.7%）、09-16 仅 6/6,873（0.1%）… 状态：开（需补 09-15/09-16）",
+  "probe": "只读库：select date,count(*),sum(total_mv>0) from stock_daily_qfq where date in ('2026-09-15','2026-09-16')；再按 code 前缀排除 15%/16%/5% 段复算非ETF覆盖",
+  "probe_out": "09-15 = 5,205/6,868 有市值（册写 1,492）；09-16 = 5,206/6,873（册写 6）⇒ 册内两个数**均被实测推翻**。非ETF 段：09-15 = 5,205/5,205（100.0%）、09-16 = 5,206/5,206（100.0%）；ET F 段 1,663/1,667 行有市值 = 0（与格内「缺的 24% 主要是 ETF」一致）",
+  "class": [
+   "D1",
+   "D3",
+   "D6",
+   "D11"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K9"
+  ],
+  "action": "close",
+  "why": "「需补 09-15/09-16」这个工作**已完成**，且册内引用的 21.7%/0.1% 两个数字已被实测推翻 ⇒ D1（做完了格还开着）+ D3（判据腐烂）。剩余缺口 100% 落在 ETF 段（本无总市值概念）⇒ 无剩余工作。⛔ 落库时只进『已闭留底』节，⛔ 不动原行；留底须带**订正后的数字**，否则下一个人照旧判据再查一遍。⚠ 本节只增不改 ⇒ 落库时只进『已闭留底』节，⛔ 不动原行  【D6–D13】D6=「需补 09-15/09-16」这条路线已被绕过（工作已由别的回补完成）；D11=断言 21.7%/0.1%，现状 75.8%/75.7% ⇒ 行为/数值现状矛盾。 || ⚠ **D10 = unverifiable（未核）**：本条的**外部前提**（市值数据源(baostock/tushare)的当期口径与限流）我**没有**去查官方页/原文 ⇒ ⛔ 不写成「无漂移」。",
+  "evidence": "只读 SQL（stock_daily_qfq, mode=ro）：09-15 (6868,5205) / 09-16 (6873,5206) / 09-18 (6882,5209)；非ETF (5205,5205)/(5206,5206)；ETF 段 (1663,0)/(1667,0)"
+ },
+ {
+  "id": "#147",
+  "sec": "十五、09-18 凌晨新增编号（只增不改）",
+  "cell_claim": "自愈模式 =「存在才检查」⇒ web_server 内部两处零自愈 —— TradingDaemon(web_server.py:1669) 与 TradingScheduler(:2658) 均在 try/except 内一次性创建 / 状态：开",
+  "probe": "读 src/web_server.py:20-80（_spawn_daemon）、:1510-1580（_health_monitor）；grep -n '_spawn_scheduler|_scheduler_instance = TradingScheduler' src/web_server.py",
+  "probe_out": "Daemon 侧**已修**（注释自陈 #74，2026-09-19）：新增唯一创建点 `_spawn_daemon()`（含 `_state_lock` 防双实例 + 连续失败 3 次退避 600s + 失败写 `_health_status['daemon_spawn']`），`_health_monitor` 里 `if _daemon_instance is None: _spawn_daemon()` ⇒ 有重建分支。Scheduler 侧**仍未修**：`_spawn_scheduler` grep = **0 命中**；`_scheduler_instance = TradingScheduler()` 只在 :3050 出现一次；`_health_monitor` 仍是 `if _scheduler_instance is not None:` —— **无 else、无重建**",
+  "class": [
+   "D1",
+   "D6",
+   "D7",
+   "D11",
+   "D12"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K5"
+  ],
+  "action": "keep",
+  "why": "「两处零自愈」现在是**一处**：Daemon 半已闭（#74），Scheduler 半原样 ⇒ K5 半个修复。⛔ 不能整条 close（另半仍真）。格应改成：「Daemon ✅ 已修（`_spawn_daemon` 唯一创建点 + 退避 + 告警，∈HEAD）/ Scheduler ⛔ 仍零自愈 —— `_health_monitor` 的 `if _scheduler_instance is not None:` 无 else 重建，构造抛异常则永久无调度且静默」。⚠ 本节只增不改 ⇒ 落库时只进『已闭留底』节，⛔ 不动原行  【D6–D13】D6=selfheal-audit §5 的路线（「先 C 告警、再 A」）已被 `_spawn_daemon`（A+C 合并 + 退避）取代（09-19）；D7=与「审计·守护/调度」表 #74 行对**同一对象**（web_server 的 daemon 自愈）断言不相容（#74 ✅已修 vs #147 零自愈）；D11=断言 daemon「在 try/except 内一次性创建」，现为 `_spawn_daemon`；D12=Scheduler 半只给了「修复方向」无判据。",
+  "evidence": "src/web_server.py:_spawn_daemon（L38-75）· src/web_server.py:_health_monitor（L1510-1580，daemon 重建分支 L1525-1531）· `grep -n _spawn_scheduler src/web_server.py` → 0 · src/web_server.py:78 `_scheduler_instance = None` / :3050 唯一创建点"
+ },
+ {
+  "id": "#148",
+  "sec": "十五、09-18 凌晨新增编号（只增不改）",
+  "cell_claim": "sector_ret/sector_rel_ret 的行业分类无 PIT ⇒ look-ahead —— factor_backtester._load_industry():543 读 stocks.industry_ / 状态：开（优先级高于 D1/D2/D3）",
+  "probe": "读 src/agent/factor_backtester.py:_load_industry；只读库 PRAGMA table_info(stocks) + sqlite_master 查表名含 industr",
+  "probe_out": "`_load_industry(c)` 逐字 `SELECT code, industry_sw_l1 FROM stocks`（**当前快照**，无任何日期列）。`stocks` 列 = code,name,market,industry_sw_l1/l2/l3,list_date,delist_date,is_st,total_shares,float_shares,updated_at,area ⇒ **无行业生效日期列**。库内表名含 'industr' 的表 = **0 张**。消费者仍在：`_load_industry` 被 factor_backtester.py:1139 调用",
+  "class": [
+   "D6",
+   "D7",
+   "D12"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "-"
+  ],
+  "action": "keep",
+  "why": "判据（当前快照冒充历史分类）+ 两个事实（0 张历史表、stocks 无日期列）**全部复现**，无漂移。属真缺陷、仍开。⚠ 未核（未超本片范围）：申万一级变更频率低 ⇒ 幅度仍未定量——格自己也这么写 ⇒ 与格一致。已逐条过 K1–K14，无一命中  【D6–D13】D7=与 #152 对**同一对象**不相容：`sector_ret`/`sector_rel_ret` **在 `DEAD_EVIDENCE` 里**（各带「回测 09-10 FAIL」死因），而 #148 断言其 DEAD 证据被 look-ahead 动摇 ⇒ 两条都报 id；D12=无判据（只有「优先级高于 D1/D2/D3」+「幅度待定量」）。 || 【二遍补 D6（弱）】「把该事实显式声明」这半**后来已落地**：`src/agent/factor_library.py:34`（注释「stocks.industry_sw_l1(申万一级, **当前快照无历史PIT**)」）· `:70` · `:657` · `src/agent/preregistry.py:32`（`--data-check` 的 `assumptions` 里逐字「industry_sw_l1为当前快照无PIT」）⇒ 条目未更新；⚠ 但**缺陷本身（look-ahead）未修** ⇒ D6 只覆盖「声明」这一半。 || ⚠ **D10 = unverifiable（未核）**：本条的**外部前提**（申万行业分类的发布节奏与历史可得性）我**没有**去查官方页/原文 ⇒ ⛔ 不写成「无漂移」。",
+  "evidence": "src/agent/factor_backtester.py:_load_industry（`SELECT code, industry_sw_l1 FROM stocks`）· 只读 `PRAGMA table_info(stocks)` · `sqlite_master` 查 '%industr%' = 空"
+ },
+ {
+  "id": "#150",
+  "sec": "十五、09-18 凌晨新增编号（只增不改）",
+  "cell_claim": "纯标志无超时清除 —— _post_market_running(web_server.py:1317) / _factor_pnl_running(:1321) 为裸布尔；复位仅在事件自身 finally / 状态：开（建议加 >4h 超时强制 False + 告警）",
+  "probe": "grep -n '_post_market_running|_factor_pnl_running' src/web_server.py；读 :1391-1412、:2708-2732、:2790-2800、:3040-3050；grep 4h/14400 超时守卫",
+  "probe_out": "两者仍是裸布尔（:1394 `_post_market_running = False` / :1398 `_factor_pnl_running = False`）。写 True：:2251（post_market handler）/ :2725（factor_pnl handler）；复位：:3048（仅 event_name=='post_market' 的 finally）/ :2797（factor_pnl 的 finally）。**全文件无任何 >4h 超时强制 False 分支**（14400 仅见于 :1687 的不相关 baostock 子进程超时）",
+  "class": [
+   "D9"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "-"
+  ],
+  "action": "keep",
+  "why": "格与代码逐点一致，缺陷仍真。⚠ 具体危害点已定位（格未写）：factor_pnl handler 里 `while _post_market_running: time.sleep(30)`（:2719）—— 该标志若卡 True，这**不是**「重活被阻塞」而是**该线程无限等待**（无 timeout 参数）。已逐条过 K1–K14，无一命中  【D6–D13】D9③=条目建议的修法（>4h 强制 False + 告警）**只守「卡 True」一个方向**；而同文件注释自记 09-09 有过**反方向**实伤（并发事件 finally 误清 post_market ⇒ health 提前重启 daemon(gen=5) + qfq_daily 撞库）⇒ 该判据对放松方向失明。",
+  "evidence": "src/web_server.py:1394/:1398（裸布尔）· :2251/:2725（置 True）· :2797/:3048（finally 复位）· :2719 无限 while · grep '14400' → 仅 :1687 无关子进程超时"
+ },
+ {
+  "id": "#151",
+  "sec": "十五、09-18 凌晨新增编号（只增不改）",
+  "cell_claim": "MECHANISM_FAMILY 缺登记且静默 —— 实测因子 33 vs 登记 32，缺 holder_change；env_map_one 用 .get(factor,\"\") 返回空串不报警 / 状态：开",
+  "probe": "python -c：len(FACTORS) / len(MECHANISM_FAMILY) / 集合差；读 src/agent/factor_env_map.py 文件头 docstring + :75 env_map_one；grep family_defaulted",
+  "probe_out": "`FACTORS`（src/agent/factor_library.py）= **44**；`MECHANISM_FAMILY`（src/agent/factor_env_map.py）= **32**；`F - M` = **12 个**（accrual_proxy, amihud_illiq, asset_growth, current_ratio, equity_growth, **holder_change**, idio_skewness, idio_vol, max_ret_20, operating_margin, quick_ratio, updown_vol_ratio）；`M - F` = 0。仍 `MECHANISM_FAMILY.get(factor, \"\")`（:75）。`direction_defaulted` 确实有（:74），但**没有** family 侧的对应标记（grep family_defaulted = 0）。⚠ 该模块自带 docstring 逐字声明「**32 因子**」（:7 与 :17 两处）",
+  "class": [
+   "D3",
+   "D8",
+   "D11",
+   "D12"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K9",
+   "K3"
+  ],
+  "action": "keep",
+  "why": "册内「33 vs 32、缺 1 个」**已被实测推翻**：现为「44 vs 32、缺 **12** 个」，holder_change 仍在缺名单里 ⇒ 缺口**扩大 12 倍**且判据腐烂（K9）。⚠ 但**不能据此判缺陷**：该模块 docstring 自陈范围是「32 因子」（`run` 也写「全铺 32 因子」）⇒ 「缺登记是不是缺陷」取决于**它到底该覆盖 44 还是 32** ⇒ 这是未核的口径问题（K3），⛔ 我不下结论。修法方向：先把 docstring 的 32 与 FACTORS 的 44 对齐（或声明「只覆盖有环境分解能力的子集」），再决定是否加 family 侧 defaulted 标记 + 告警。⚠ 本节只增不改 ⇒ 落库时只进『已闭留底』节，⛔ 不动原行  【D6–D13】D8=**命中**：`factor_env_map` 自己的 docstring 逐字声明范围是「**32 因子**」（:7 与 :17 两处）⇒ 条目要求「把所有因子登记进去」与**它自己声明的设计**冲突（准则19）；D11=断言 33vs32/缺1，现状 44vs32/缺12；D12=判据的「目标集合」从未定义（该覆盖 44 还是 32？）。",
+  "evidence": "`len(FACTORS)`=44（src/agent/factor_library.py:FACTORS）· `len(MECHANISM_FAMILY)`=32（src/agent/factor_env_map.py:MECHANISM_FAMILY）· 集合差 12 项含 holder_change · src/agent/factor_env_map.py:75 `.get(factor, \"\")` · 同文件 :7/:17 docstring 自陈 32"
+ },
+ {
+  "id": "#152",
+  "sec": "十五、09-18 凌晨新增编号（只增不改）",
+  "cell_claim": "死因子记录三处不一致 —— factor_registry.DEAD_EVIDENCE(28条) / factor_graveyard.DEAD_BUY_SOURCES(6 源名) / factor_resurrection_registry(6 类, JSON 32 条)：语义层级不同、无同步、无一致性校验 / 状态：开",
+  "probe": "python -c 逐模块取 len：DEAD_EVIDENCE / DEAD_BUY_SOURCES / factor_resurrection_registry（DEATH_CATEGORIES / REGISTRY_PATH / JSON factors 条数）；读 scripts/check_summary_consistency.py 文件头四条不变量",
+  "probe_out": "DEAD_EVIDENCE = **28**（同册）；DEAD_BUY_SOURCES = **6**（anomaly, chart_math, ml_daily, ml_minute, ml_model, momentum）；DEATH_CATEGORIES = **6**；registry JSON（docs/factor-resurrection-registry.json）= `factors` **32** 条。对账脚本只有不变量 3 是「dead == DEAD_EVIDENCE」⇒ **只覆盖三处中的一处**，另两处无校验",
+  "class": [
+   "D7",
+   "D12"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "-"
+  ],
+  "action": "keep",
+  "why": "三个数（28/6/32）与册**逐位一致**，无漂移；语义层级不同 + 无校验这一点也复现（check_summary_consistency 只对账前两处之一）。真缺陷、仍开。已逐条过 K1–K14，无一命中  【D6–D13】D7=同 #148（**两条都报 id**）；D12=「三处一致」无定义目标——条目自陈「语义层级不同」，而「一致」在语义层级不同时不可判定 ⇒ 谁也没法关。",
+  "evidence": "`len(DEAD_EVIDENCE)`=28 · `len(DEAD_BUY_SOURCES)`=6 · docs/factor-resurrection-registry.json['factors']=32 · scripts/check_summary_consistency.py 不变量 3（只比值 dead 与 DEAD_EVIDENCE）"
+ },
+ {
+  "id": "#154",
+  "sec": "十七、09-18 凌晨追加（只增不改）",
+  "cell_claim": "跨因子权重分配缺失 —— 组合只能等权：factor_library.compute_composite():925 的 weights 被硬性限为符号 {-1,0,1}（raise ValueError 拒绝其他取值）/ 状态：开",
+  "probe": "读 src/agent/factor_library.py:compute_composite 全函数",
+  "probe_out": "`def compute_composite(df, components, weights, nan_zero=False)`（现 :1275）：:1293-1294 逐字 `if w not in (-1, 1): raise ValueError(f\"权重必须 ∈ {{-1,0,1}}, 得 {w}\")`；:1299 `parts.append(w * zs)`；:1300 `return sum(parts)` ⇒ 各分量等权。符号未消失、逻辑未变（行号已漂 +350，符号名一致）",
+  "class": [
+   "D12"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "-"
+  ],
+  "action": "keep",
+  "why": "判据（weights 硬限 {-1,0,1} ⇒ 等权）**逐字复现**，未变。⚠ 未复核（非本片范围）：册内另写「grep risk_parity/inv_vol/ic_weight 全库零实现」— 我**没有**重跑该 grep ⇒ 该半句标未核（不据此判）。已逐条过 K1–K14，无一命中  【D6–D13】D12=「开」无任何判据。⚠ **D9④ 未命中（本例是换通路复核的正面样本）**：册据「grep risk_parity/inv_vol/ic_weight 全库零实现」——我换通路复跑（增补 `equal_weight`/`inverse_vol`/`weight_alloc`/`allocate_weight`/`weight_alloc`，范围 src/+scripts/）**仍 0 命中** ⇒ 「零实现」在第二条通路上成立。",
+  "evidence": "src/agent/factor_library.py:compute_composite（:1293-1294 raise ValueError、:1299 w*zs、:1300 sum）"
+ },
+ {
+  "id": "#158",
+  "sec": "十七、09-18 凌晨追加（只增不改）",
+  "cell_claim": "🔴 盘前简报正文被「LLM 空返回」吞掉 —— briefing.py:434-445 只兜异常（except: body = None），兜不住「LLM 返回空串/极短串」⇒ 不走 fallback / 状态：开（用户可见）",
+  "probe": "读 src/agent/briefing.py:generate_morning_briefing 全段（:445-495）与 generate_midday_briefing 的兜底段（:515-545）；grep 'len(body)|not body'",
+  "probe_out": "晨报路径 `body = self._llm.chat(..., max_tokens=2000)` → `except Exception: body = None` → `if body is None: <data-only fallback>` → `return body + ALLOCATION_FORWARD_RISK + _announcements_section()`。**无任何 `len(body)`/空串判据**（:529 的 `len(body) if body else 0` 只在午间路径）。⚠ 同文件 :517-518 注释逐字自陈：「兄弟方法 generate_morning_briefing(:440) 有 if body is None 兜底，**但那是另一个函数** … 且 morning 的 is None 本身也兜不住空串（那也是 #158 的洞，另行处理）」",
+  "class": [
+   "D6",
+   "D9"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K5"
+  ],
+  "action": "keep",
+  "why": "缺陷**仍在且仍在同一行**：LLM 返回 `\"\"` ⇒ body=`\"\"` ⇒ 不是 None ⇒ 跳过 fallback ⇒ 简报只剩固定风险段（正是用户 09-18 报的「飞书盘前简报消失」）。而同型缺陷在午间路径**已修**（#167b 的 `if body and len(body.strip()) >= 20: return body`）⇒ K5 半个修复：兄弟函数修了、本函数没修。修法仍是一行。已逐条过 K1–K14，K5 命中 ⇒ keep  【D6–D13】D6=册给的「1 行修法 `if not body or len(body) < 20`」已被**后来实际采用的形状**取代（兄弟函数 #167b：`if body and len(body.strip()) >= 20: return body` + `logger.warning`）；D9③=该阈值判据**单向** —— 09-22 注释自记「`len>=20` 拦不住**残缺半句**」⇒ 只挡「空/极短」，对「截在半句」失明。",
+  "evidence": "src/agent/briefing.py:generate_morning_briefing（except→body=None；`if body is None` 兜底；无 len 判据）· 同文件 :525-530 午间路径已有 `if body and len(body.strip()) >= 20` · 同文件 :517-518 注释自陈本条未修"
+ },
+ {
+  "id": "#159",
+  "sec": "十七、09-18 凌晨追加（只增不改）",
+  "cell_claim": "ALLOCATION_FORWARD_RISK 每天原样重发 —— briefing.py:119 是硬编码常量，:454 无条件拼进每一天的盘前简报 ⇒ 内容完全一样 / 状态：开",
+  "probe": "grep -n ALLOCATION_FORWARD_RISK src/agent/briefing.py；读 generate_morning_briefing 的 return 行",
+  "probe_out": "常量定义仍在（现 :155）；`return body + ALLOCATION_FORWARD_RISK + _announcements_section()`（现 :494）**无条件拼接**，无「首日/变更时」判据、无状态文件",
+  "class": [
+   "D12"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "-"
+  ],
+  "action": "keep",
+  "why": "判据逐字复现（硬编码常量 + 无条件拼接）。行号漂 119→155 / 454→494，按本仓规矩**行号漂移不算脱节**。已逐条过 K1–K14，无一命中  【D6–D13】D12=两条路线（「改为首日/变更时发一次」vs「移出简报、单独成文」）未选，且「首日/变更」缺状态位设计 ⇒ 判据不可直接执行。⚠ **D8 未命中且已读它自己的规矩**：briefing.py:491-493 注释逐字「系统固化, 非 LLM, 不进 fact_checker 核查」说的是**不进核查链**，**不含**「必须每天发」⇒ 与条目的要求不冲突。",
+  "evidence": "src/agent/briefing.py:ALLOCATION_FORWARD_RISK（:155）· :494 无条件 `body + ALLOCATION_FORWARD_RISK + _announcements_section()`"
+ },
+ {
+  "id": "#160",
+  "sec": "十七、09-18 凌晨追加（只增不改）",
+  "cell_claim": "新闻/消息学习链路价值评估（用户 09-18 定调）—— 待办：(a) 盘点现有新闻链路实际被谁消费、产出过什么可验证信号；(b) 与 finagent-news-position-fork 合并评估；(c) 结论倾向「降级为只读参考，不喂学习层」但须先证伪 / 状态：开（需评估）",
+  "probe": "只读库 count(news_articles/news_sentiments)；ls docs/ | grep -i news；grep -rn '新闻链路' docs/*.md（排除账本）",
+  "probe_out": "news_articles = **2,711** 行（册写 2,224）、news_sentiments = **2,711** 行；news_articles 列含 is_analyzed，分布 **{0: 972, 1: 1739}**。docs/ 下**无任何新闻链路盘点产物**（无 news-*.md）；`grep -rn 新闻链路 docs/*.md` 只命中账本自身与 pending-decisions 的转述",
+  "class": [
+   "D11",
+   "D12"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K2",
+   "K6"
+  ],
+  "action": "keep",
+  "why": "(a) 盘点**未做**（无产物）；(b) 合并评估**未做**；(c) 结论未定。格准确 ⇒ 不判 stale。⚠ 册内 2,224 已过期（现 2,711）—— 属数字腐烂但**不影响定性**，故记 D3 之外的备注而非判 stale（避免把「快照过期」当「结论被推翻」）。K2 命中：口径须用户裁（「降级为只读参考」是用户 09-18 的倾向，尚非裁决）；K6 命中：`W9` 明确挂在它的口径之下（`is_analyzed` 先别修）  【D6–D13】D11=断言两张表「各 2,224 行」，现测各 **2,711**；D12=「需评估」无二元判据，(c) 还写着「结论倾向…但须先证伪」⇒ 正反都不构成「做完」。 || ⚠ **D10 = unverifiable（未核）**：本条的**外部前提**（新闻源主体的条款/可得性）我**没有**去查官方页/原文 ⇒ ⛔ 不写成「无漂移」。",
+  "evidence": "只读 SQL：news_articles (2711) / news_sentiments (2711) · is_analyzed 分布 {0:972, 1:1739} · `ls docs/ | grep -i news` → 空 · grep '新闻链路' 仅命中账本与 docs/pending-decisions-20260925.md:442"
+ },
+ {
+  "id": "#162",
+  "sec": "十七、09-18 凌晨追加（只增不改）",
+  "cell_claim": "itick 在拉「index_daily 已有且更全」的 A股指数 —— 7 个重复劳动 ≈ 7×12min = 84 分钟；排除规则 = 「index_daily 已有且覆盖更全的代码」（动态判断）/ 状态：开",
+  "probe": "读 scripts/pull_itick_all.py:_already_in_index_daily + 其调用点；`git show HEAD:scripts/pull_itick_all.py | grep _already_in_index_daily`；只读库对照 itick_daily vs index_daily 各代码行数；读该脚本文件头 2026-09-23 订正段",
+  "probe_out": "**排除规则已实现且在 HEAD**：`_already_in_index_daily(product, code)`（:106-124，逐字「不能按纯数字一刀切」+ 查 `SELECT COUNT(*) FROM index_daily WHERE code=?`），调用点 :341-342、:358。行数对照（实测）：000001 itick **439** vs index_daily **8,733**；000300 439 vs 6,000；000852 2,901 vs 2,906；399001 439 vs 8,641；399006 439 vs 3,965；**000680 itick 独有 149 / index_daily 无** ⇒ 动态判断的形状正确。⚠ 该脚本文件头 2026-09-23 订正自陈：token 09-19 到期（HTTP 401），**已无法再拉数**；用户裁决「接口等相关留着，不用管」",
+  "class": [
+   "D1",
+   "D6",
+   "D7",
+   "D11"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K2"
+  ],
+  "action": "close",
+  "why": "册要求的「动态排除规则」**已落地并 ∈HEAD** ⇒ D1 虚高（做完了格还开着）。且该通道自 09-19 起不再产出（库内 collected_at 上限 = 2026-09-19T11:29），用户明确裁「留着不用管」⇒ 无剩余工作、也不该留成待办。⛔ 落库时只进『已闭留底』节，⛔ 不动原行；留底须写明「规则已实现（`_already_in_index_daily`）」这条**正面事实**，否则下一个人会重做排除规则。⚠⚠ **外部查证纠正一处仓内措辞**：iTick 官方定价页（2026-09-25 fetch）显示 **Free 套餐仍在售**（$0/月，REST 5 次/分，含「历史数据」）⇒ 死的是**我们的 key/订阅**，**不是这个数据源**；仓内「itick 不过期」那条错声明已被 09-23 订正，⛔ 但别把它反向写成「源已死」。⇒ 若用户续订，本通道可复活（K11 意义上的激活条件）  【D6–D13】D6=排除规则这条路线已落地；且**「已闭留底」已有 `closed:#162` 行**（`344de98`）⇒ 我这条 close 是**重复**（同结论独立复现）；D7=原节首标记仍「开」vs 已闭留底 `closed:#162` ⇒ 双真相源；D11=断言「itick 在拉 index_daily 已有的 A股指数」，现已被 `_already_in_index_daily` 排除。",
+  "evidence": "scripts/pull_itick_all.py:_already_in_index_daily（:106-124）· 调用点 :341/:358 · `git show HEAD:scripts/pull_itick_all.py | grep -n _already_in_index_daily` → 106/341/358（∈HEAD）· 只读 SQL 行数对照 · 库内 itick_daily 最大 collected_at = 2026-09-19T11:29:02 · 外部：`fetch https://itick.io/zh-cn/pricing`（http 200）→ Free 套餐仍在售"
+ },
+ {
+  "id": "#169",
+  "sec": "十八、09-18 下午追加（只增不改）",
+  "cell_claim": "_record_trade_memory 失败静默（try/except: pass）—— trading_daemon.py:2155-2191 整体包在 try/except: pass 里 ⇒ 成交记忆写失败无任何告警 / 状态：开",
+  "probe": "读 src/agent/trading_daemon.py:_record_trade_memory 全函数（def 在 :2394）",
+  "probe_out": "`def _record_trade_memory(self, symbol, direction, strategy, reason, price, quantity, portfolio_name=\"\", order_id=None)`：docstring 记着 08-27 修的三处（去重键加账户+order_id / 取真实成交价 / 带账户标签）；函数体仍整体 `try: ... except Exception: pass`（末尾两行逐字 `except Exception:` / `pass`）。内部 `agentmemory.smart_remember(...)` 的返回值**从未被检查**",
+  "class": [
+   "none"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "-"
+  ],
+  "action": "keep",
+  "why": "判据逐字复现：「写失败静默」这一层未修（08-27 修的是另外三个成因，与格内所述一致）。行号由 2155-2191 漂到 2394+，按本仓规矩不算脱节。已逐条过 K1–K14，无一命中  【D6–D13】D6–D13 逐条过，**无一命中**：路线（「与 #167b 同款治标」）未过时；断言的 `except Exception: pass` 现仍逐字在；判据（失败要留痕）可用；对象在。",
+  "evidence": "src/agent/trading_daemon.py:_record_trade_memory（def :2394；函数体 try/…except Exception: pass 在末尾）"
+ },
+ {
+  "id": "#80",
+  "sec": "十八、09-18 下午追加（只增不改）",
+  "cell_claim": "scheduler 缺存活探针 —— ⚠ 与 #156 的关系已澄清。#80 是另一件事：没有任何机制检查「事件整体是否还在推进」。09-18 新增的 24h 尘封上界意味着事件若真卡死 >24h，本条不报 ⇒ 该情形目前无检测 / 状态：开",
+  "probe": "grep -n 'backlog #80|missing_events|loop_stuck|heartbeat' src/agent/scheduler.py；`git show HEAD:src/agent/scheduler.py | grep -n 'missing_events|loop_stuck'`；读本账本「审计 · 守护/调度」表 #80 行；读 scheduler.py:795-830",
+  "probe_out": "**探针已建且 ∈HEAD**：`is_loop_stuck(threshold_sec=SCHEDULER_HEARTBEAT_STALE_SEC)`（:801，docstring 自陈「与 is_running/thread.is_alive() 的区别是本质的」）、`missing_events(now=None, grace_min=10)`（:811，判「压根没启动」）、心跳写在 tick **之后**（:572）、`get_status()` 暴露 `loop_stuck`/`missing_today`（:974-976）；`grep 'backlog #80'` 命中 8 处。⚠ 另：**同一 #80 在「审计 · 守护/调度」表里已标 `✅✅ 已核可关（2026-09-25 02:2x，vf-A）`**，并如实记两条残余：①「事件真卡死 >24h」仍无检测（账本 :2778 自认）②`loop_stuck`/`missing_today` **零自动消费方**（health 只读 failed_today/stuck_today，watchdog.bat 不读 /api/scheduler）",
+  "class": [
+   "D1",
+   "D6",
+   "D7",
+   "D8",
+   "D11"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K13",
+   "K5"
+  ],
+  "action": "keep",
+  "why": "主件已闭（探针 + 缺跑检测都在，∈HEAD），而本节的格仍写「开」⇒ D1。⛔ 但不许 close：**K13 命中** —— 守卫是**单向的/无人消费**的（`loop_stuck`/`missing_today` 只出现在 `/api/scheduler` 的 JSON 里，health 与 watchdog 都不读）⇒ 名义已建、实际盲（本项目实测过的 wired-but-never-seen 形状）；另 K5 命中（>24h 真卡死那一半**已被裁「不做」**，不是修好）。⇒ 建议把本节格改写成：「主件 ✅（`is_loop_stuck`/`missing_events` ∈HEAD；另一编号空间 09-25 02:2x 已核可关）/ 残余二：①>24h 卡死无检测（已裁不做）②两探针零自动消费方（**新，未被那条裁决覆盖**）」⚠ 本节只增不改 ⇒ 落库时只进『已闭留底』节，⛔ 不动原行  【D6–D13】D6=已闭留底已有 `closed:#80`（`344de98`）；D7=**三处不相容**（§十八「开」/ 审计·守护调度表 `✅✅ 已核可关` / 已闭留底 `closed:#80`）——本片最重的一处；D8=§十八 要求「>24h 真卡死要有检测」，而该情形**已被裁「不做」**（账本 :3114）⇒ 与已裁决设计相反；D11=断言「没有任何机制检查事件整体是否还在推进」，而 `is_loop_stuck`/`missing_events` 已在 HEAD。",
+  "evidence": "src/agent/scheduler.py:is_loop_stuck（:801）· :missing_events（:811）· :572 心跳写在 tick 之后 · :974-976 get_status 暴露 · `git show HEAD:src/agent/scheduler.py | grep -n 'missing_events|loop_stuck'` → 801/811/971/974/976（∈HEAD）· 账本「审计 · 守护/调度」#80 行自陈两条残余"
+ },
+ {
+  "id": "K1",
+  "sec": "二十四、09-20 追加（只增不改）—— 卖方金工知识档的可执行条目 K1–K7",
+  "cell_claim": "逐篇点进广发金工公众号正文做全量阅读（限速，只公开页）| 判据：至少覆盖「Alpha 因子月报 / Level-2 系列 / CogAlpha」三类正文 | ⏳ 待办",
+  "probe": "ls -la docs/ 查产物；head/tail docs/knowledge-gf-quant-sources.md（读其自陈边界）；grep -n 'Alpha 因子月报|Level-2|CogAlpha' docs/external-research-20260923.md docs/knowledge-gf-quant-sources.md",
+  "probe_out": "**有产物但未达判据**：`docs/knowledge-gf-quant-sources.md`（2026-09-20，26,725 B）打通了「百度跳转包装 → 真实 URL」并定死读序，含 6 条真 URL；但该文件自己的「五、⚠️ 边界与未做」逐字写「**只验了 2/6 条可读性**（S2 ✓ / S1 ⚠️）；**S3–S6 未验**」「本文不改任何代码、不落库」。`docs/external-research-20260923.md` 是另一主题（LLM/agent 论文）。三类正文（Alpha 因子月报 / Level-2 系列 / CogAlpha）**在 docs/ 下无阅读产物**",
+  "class": [
+   "D1",
+   "D6"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K3",
+   "K8"
+  ],
+  "action": "keep",
+  "why": "D1 只命中**前半**：「拿不到 URL」这个阻塞已解（读序 + 6 条真 URL + 跳转打通法）⇒ 格写「⏳ 待办」漏记了这一半进展。但判据本身（覆盖三类正文）**远未达成**，且该清单自陈「只验 2/6」「本文不改任何代码、不落库」⇒ 属 K3（未核，是否还有别的入口）不，实为「执行未开始」。⛔ 不 close。⚠ 「读序已定死」这一半建议在格内补记，否则下一个人会重做「拿 URL」这一步  【D6–D13】D6=条目成立的**前提**（「K1 此前卡在拿不到 URL」）已被 `docs/knowledge-gf-quant-sources.md`（09-20）绕过/取代 —— 跳转打通 + 读序定死 + 6 条真 URL，而条目本身一字未更。⚠ **D10 未命中（已上网）**：我 fetch 了读序里的 S5（`baijiahao.baidu.com/s?id=1863774055556603653`）⇒ **HTTP 200 且正文全文可达**（广发金工·资金面利率择时），与 09-20 记录一致 ⇒ 外部世界未漂移。 ⚠ 保留原判 D1（「拿 URL 的阻塞」这半已有产出物，而判据未达成）——不因改类而删。",
+  "evidence": "docs/knowledge-gf-quant-sources.md 全文（:1-8 存在理由 + 五、⚠️ 边界与未做「只验了 2/6 条可读性」）· ls docs/ 无三类正文阅读产物 · docs/external-research-20260923.md 头 30 行（另一主题）"
+ },
+ {
+  "id": "K2",
+  "sec": "二十四、09-20 追加（只增不改）—— 卖方金工知识档的可执行条目 K1–K7",
+  "cell_claim": "用它的滞后期规则当外部对照，逐条核对我们的慢因子 available_since | 判据：出对照表；凡我们不比它保守的都要说明理由 | ⏳ 待办",
+  "probe": "grep -rn 'available_since' --include=*.md docs/（排除账本）+ grep -rln '滞后期|众数投票' 全仓",
+  "probe_out": "`grep -rn available_since docs/*.md` 的命中**全是别的用途**（`docs/evidence-20260919-factor-l01.md` 讨论「声明可能过期」、`docs/dt_inst_net-manager-report.md` 提到 asof）—— **无对照表产物**、无「T 月末取 T-1/T-2 差分」对照记录",
+  "class": [
+   "none"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "-"
+  ],
+  "action": "keep",
+  "why": "判据（出对照表）未达成、无产物 ⇒ 格准确、真待办。已逐条过 K1–K14，无一命中  【D6–D13】D6–D13 逐条过，无一命中（判据「出对照表」明确且可验；对照源仍是固定文章，无外部漂移）。 || ⚠ **D10 = unverifiable（未核）**：本条的**外部前提**（卖方金工原文的滞后期规则是否仍为该版本）我**没有**去查官方页/原文 ⇒ ⛔ 不写成「无漂移」。",
+  "evidence": "`grep -rn available_since --include=*.md docs/` → 仅 evidence-20260919-factor-l01.md 与 dt_inst_net-manager-report.md 的其他用途 · 全仓无「滞后期对照表」产物"
+ },
+ {
+  "id": "K3",
+  "sec": "二十四、09-20 追加（只增不改）—— 卖方金工知识档的可执行条目 K1–K7",
+  "cell_claim": "「滚动优选 + 众数投票」在横截面上是否有增量 —— 候选，先检验 | 判据：有增量则进组合层；且必须过我们现有 PBO/置换闸 | ⏳ 候选",
+  "probe": "grep -rln '众数投票|滚动优选' .（全仓）",
+  "probe_out": "命中仅 4 类载体：本账本、`docs/knowledge-sellside-quant-20260920.md`（知识档本身）、handoff 的 DIGEST 转述、`logs/tmp_cells_*`（账本快照副本）。**无任何实现或检验产物**（src/ 与 scripts/ 零命中）",
+  "class": [
+   "none"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "-"
+  ],
+  "action": "keep",
+  "why": "候选未检验、无产物 ⇒ 格准确。⚠ 格内自带的前置条件（「必须过我们现有 PBO/置换闸」）属**方法要求**，不是到期日 ⇒ 不构成 K4。已逐条过 K1–K14，无一命中  【D6–D13】D6–D13 逐条过，无一命中。⚠ D12 也**不**命中：判据含「必须过我们现有 PBO/置换闸」这一具体闸门 ⇒ 可验；唯一缺口是「有增量」未量化（记为备注，不升为 D12）。 || ⚠ **D10 = unverifiable（未核）**：本条的**外部前提**（同上（同一来源族））我**没有**去查官方页/原文 ⇒ ⛔ 不写成「无漂移」。",
+  "evidence": "`grep -rln '众数投票|滚动优选' .` → 账本 / knowledge-sellside-quant-20260920.md / handoff DIGEST / logs/tmp_cells_*（副本）；src/ 与 scripts/ 零命中"
+ },
+ {
+  "id": "K4",
+  "sec": "二十四、09-20 追加（只增不改）—— 卖方金工知识档的可执行条目 K1–K7",
+  "cell_claim": "工具层摩擦（ETF 跟踪误差/申赎费/成分调整）| 现在只标注缺口，不盲加；走 ETF 落地时才加一层成本 | ⏳ 登记",
+  "probe": "读格内自陈（「只标注，不盲加」= 显式无动作）；对照 K5「✅ 已结」的写法",
+  "probe_out": "格内**自己声明了当前不产生动作**（「现在只标注缺口，不盲加」），且触发条件明确（「走 ETF 落地时才加一层成本」）⇒ 这是**登记/记录类**，不是待办。同节 K5 已被标「✅ 已结」正是「记录类被单独收口」的写法",
+  "class": [
+   "D12"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K11"
+  ],
+  "action": "keep",
+  "why": "无脱节（格与事实一致、且事实就是「无动作」）。⚠ 但它暴露本仓一条**结构性口径问题**（`W30②`）：`⏳ 登记` 与 `⏳ 待办` 共用一个标记 ⇒ 它会被自动汇总计入「未收口」，**结构上必然虚高**。K11 命中：触发条件（ETF 落地）一出现即激活 ⇒ 不能闭。建议按 `W35①` 的方案把它移入新的「`🧊 已裁决（设计如此；未部署部分另立）`」或「登记」标记，⛔ 不是删掉  【D6–D13】D12=**显式无动作**（「现在只标注缺口，不盲加；走 ETF 落地时才加一层成本」）⇒ 不存在任何「做完判据」⇒ 结构上注定永不可闭。⚠ 非 D13：ETF 落地是**尚未出现**（K11），不是曾经存在后消失。",
+  "evidence": "账本 §24 K4 行（「现在只标注缺口，不盲加；走 ETF 落地时才加一层成本」）· 同节 K5 已标 ✅ 已结（记录类的另一种收口写法）· `W30②`/`W35①`"
+ },
+ {
+  "id": "K6",
+  "sec": "二十四、09-20 追加（只增不改）—— 卖方金工知识档的可执行条目 K1–K7",
+  "cell_claim": "Level-2 逐笔数据 = 数据层硬缺口 | 记为能力边界；无数据源则不立项 | ⏳ 边界",
+  "probe": "读格内自陈（「无数据源则不立项」= 条件性无动作）",
+  "probe_out": "格内自陈为**能力边界**且给了明确的不立项条件（「无数据源则不立项」）⇒ 无「执行」可做，只有「等数据源出现」这个触发条件",
+  "class": [
+   "D12"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K11"
+  ],
+  "action": "keep",
+  "why": "无脱节。K11 命中：这是典型「零对象」类 —— Level-2 数据源一出现就激活 ⇒ 闭合会让「激活时无人知」。⚠ 同 K4：`⏳ 边界` 与 `⏳ 待办` 共用标记 ⇒ 被计入未收口。⛔ 不删，建议改用登记标记  【D6–D13】D12=「记为能力边界；无数据源则不立项」⇒ 无判据、无动作、无 owner ⇒ 永不可闭。",
+  "evidence": "账本 §24 K6 行（「记为能力边界；无数据源则不立项」）"
+ },
+ {
+  "id": "K7",
+  "sec": "二十四、09-20 追加（只增不改）—— 卖方金工知识档的可执行条目 K1–K7",
+  "cell_claim": "财务附注层 = 维度缺口 | 只登记，不立项（非结构化，采集成本高）| ⏳ 登记",
+  "probe": "读格内自陈（「只登记，不立项」）",
+  "probe_out": "格内逐字「**只登记，不立项**」⇒ 显式声明无动作，且给了理由（非结构化 / 采集成本高）",
+  "class": [
+   "D12"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K11"
+  ],
+  "action": "keep",
+  "why": "无脱节（自陈即无动作）。K11 命中（触发条件出现即激活）。⚠ 与 K4/K6 同属 `W30②` 的结构性虚高：`⏳ 登记` 被计入未收口。⛔ 不删  【D6–D13】D12=「只登记，不立项」⇒ 同 K6，永不可闭。",
+  "evidence": "账本 §24 K7 行（「只登记，不立项」）"
+ },
+ {
+  "id": "W7",
+  "sec": "E. 分片回交后追加（同日 12:0x，只增不改）—— 三条核验结论 + 一条新缺陷",
+  "cell_claim": "错判的假阳性确实存在，但【危害机制】被上一轮写反了：… 已被 PINNED 进 tests/test_tick_path_network_registry.py。真实危害是【静默全绿】… 建议修法：改注释 + 把「判错条目也要能被推翻」做成机制（⛔ 不是删 PINNED）| ⏳ 核实等级：分片实测，我未复跑",
+  "probe": "读 tests/test_tick_path_network_registry.py:47-100（PINNED 段全文）",
+  "probe_out": "**「改注释」半已完成**：:79-87 新增 2026-09-25 订正段，逐字「原注释写 `# FP: 体内无网络` —— **那是错的**… **真·未修**（总账 `W8`）… ⚠ 它**必须留在 PINNED 里**（删了才会红）；要改的是**这条注释**，不是那个 tuple」，并把 tuple 自己的尾注改成「# **真**：未修（总账 W8；原写 FP 是错的）」。**「把判错条目也要能被推翻做成机制」半未做**：只加了一条「⚠ 未量提示… 核验分片**没有逐条复核这 19 条注释** ⇒ ⛔ 别把它们当已核」—— 那是一句**免责声明**，不是机制",
+  "class": [
+   "D1",
+   "D6",
+   "D11",
+   "D12"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K5"
+  ],
+  "action": "keep",
+  "why": "格写「建议修法：改注释 + 做成机制」像是两件都没做，实际**前半已落地**（2026-09-25 订正段已进文件）⇒ D1。⛔ 不 close：K5 命中 —— 后半「判错条目也要能被推翻」的机制仍缺，而且**同一批 19 条注释里还剩 `validate_buy_intent` 等**未复核（文件自陈）。⚠ 本节只增不改 ⇒ 落库时只进『已闭留底』节，⛔ 不动原行  【D6–D13】D6=「改注释」这条路已被绕过（09-25 订正段已进文件）；D11=条目引的「原注释写 `# FP: 体内无网络`」现已不存在（注释已订正）；D12=「做成机制」无判据（什么算「能被推翻」？谁验？）。⚠ D7 未命中：与 `closed:W11` 相容（W11 明确把 19 条未核注释**留给 W7** 承载）。 ⚠ 保留原判 D1（「改注释」这半已有产出物，而机制半未做）——不因改类而删。",
+  "evidence": "tests/test_tick_path_network_registry.py:79-87（2026-09-25 订正段 + tuple 尾注）· :88-90（「未量提示…没有逐条复核这 19 条注释」）"
+ },
+ {
+  "id": "W9",
+  "sec": "E. 分片回交后追加（同日 12:0x，只增不改）—— 三条核验结论 + 一条新缺陷",
+  "cell_claim": "新缺陷：is_analyzed 这个列在另一条写者上已经坏了 —— pipeline.py:1037 的 article.is_analyzed = True 打在一个从未 session.add() 的游离 ORM 对象上；真正落库的那份 dict 硬编码 \"is_analyzed\": False … 实证：≤2026-09-10 全为 1、≥2026-09-11 全为 0（972 行）| ⏳ ⛔ 先别修，等 #160",
+  "probe": "只读库 select is_analyzed,count(*) from news_articles group by 1；grep -n is_analyzed src/data/pipeline.py；grep -n 'add_all|session.add' src/data/pipeline.py",
+  "probe_out": "库实测 is_analyzed 分布 = **{0: 972, 1: 1739}** —— 与格内「≥09-11 全为 0（**972** 行）」**逐位一致**。pipeline.py 仍：:978 `is_analyzed=False`、:991 `\"is_analyzed\": False`、:1037 `article.is_analyzed = True`；落库点是 :1059 `session.add(policy)` 与 :1066 `session.add_all(sentiment_batch)` ⇒ :1037 那个对象确实**从未被 add**",
+  "class": [
+   "none"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K6"
+  ],
+  "action": "keep",
+  "why": "判据（游离 ORM 对象 + 硬编码 False + 972 行日期边界）**三项全复现**，无漂移 ⇒ 真缺陷、仍开。K6 命中：格内已明确「先别修，等 #160 的口径定了再动」，而 #160 仍开（我已单独审）⇒ 依赖成立。已逐条过 K1–K14，K6 命中外无其他  【D6–D13】D6–D13 逐条过，无一命中（依赖 #160 属 K6，非 D 类；断言的三处代码逐字复现；对象在）。",
+  "evidence": "只读 SQL：news_articles is_analyzed = {0:972, 1:1739} · src/data/pipeline.py:978 / :991（两处硬编码 False）· :1037（`article.is_analyzed = True`）· :1059 session.add(policy) / :1066 add_all(sentiment_batch)（无 article）"
+ },
+ {
+  "id": "W10",
+  "sec": "F. 分片第二轮回交后的追加（同日 12:2x，只增不改）—— 已动手的、更正的、与一条新隐患",
+  "cell_claim": "新隐患：git clean -X 一条命令会删掉 .env —— git check-ignore -v .env ⇒ .gitignore:61:.env（未跟踪且被忽略）… 实测 dry-run：会移除 334 项，其中含 .env（1831 B / 25 个键）… ⛔ 任何人别在这个仓跑 git clean -X | ⏳ 实测。处置归用户",
+  "probe": "git check-ignore -v .env；git clean -Xdn | wc -l；git clean -Xdn | grep -c '\\.env$'",
+  "probe_out": "`git check-ignore -v .env` → `.gitignore:61:.env\t.env`（完全一致）；`git clean -Xdn` → **334 项**（与册逐位一致），其中含 **1 个 .env**。（按本仓规矩只报位置与计数，**未打印任何键值**）",
+  "class": [
+   "none"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K2"
+  ],
+  "action": "keep",
+  "why": "两项实测与册**逐位一致**（.gitignore:61 / 334 项 / 含 .env）⇒ 真隐患、仍开。K2 命中：格内已定「处置归用户：建议移出仓库或存进密码管理器，⛔ 不要用文件副本」⇒ 待用户点名，⛔ 我不自行处置（更不复制密钥）。已逐条过 K1–K14，K2 命中外无其他  【D6–D13】D6–D13 逐条过，无一命中（处置权在用户，不是「无人能闭」；实测 334 项/.env 逐位复现）。",
+  "evidence": "`git check-ignore -v .env` → `.gitignore:61:.env` · `git clean -Xdn | wc -l` → 334 · `git clean -Xdn | grep -c '\\.env$'` → 1"
+ },
+ {
+  "id": "W2",
+  "sec": "C. 新待办（W 系列）",
+  "cell_claim": "另 7 张 ORM 表的同类（default= 无 server_default= 的 NOT NULL 列）—— 目前没有被手写 INSERT 漏点名 ⇒ 属潜伏 | ⏳ 建议登记为类别（⛔ 不逐个改代码）；或加一道只读巡检…形状须与 A86 一致：只看新增行",
+  "probe": "python：扫 src/data/storage/models.py，取 `Mapped[非 Optional]`（⇒ NOT NULL）+ `default=` + 无 `server_default=` + 非主键的 mapped_column，按 __tablename__ 归组",
+  "probe_out": "**7 张表 / 17 列**，与册内「另 7 张 ORM 表」**数目一致**。7 表 = agent_memories, news_articles, policy_events, sim_daily_snapshots, sim_portfolios, sim_positions, strategy_signals。含 `news_articles.is_analyzed`（`Integer, default=0`，正是 W1 那条）。⚠ 全仓无 `family_defaulted` 式巡检，也无「手写 INSERT 点名列 ⊇ NOT NULL 且无默认列」的检查",
+  "class": [
+   "D6",
+   "D12"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K5",
+   "K12"
+  ],
+  "action": "keep",
+  "why": "数目（7 张）与机制（潜伏、无巡检）**复现**，无漂移 ⇒ 真隐患、仍开。K5 命中：W1 已修**一处**（`backfill_money_standalone.py` 的 `news_articles` 写入），而**类**未登记 → 半个修复（准则17）。K12 命中：这些列之所以至今没爆，全靠「目前没有被手写 INSERT 漏点名」**这一个事实**挡着 ⇒ 默认值一变（新增一个手写 INSERT 点）就爆。⛔ 不 close；建议按 A86 形状（**只看新增行**）落成只读巡检，否则一上线红一片  【D6–D13】D6=**「或加一道只读巡检」这条路已被执行**：`docs/handoff-20260925/DIGEST/CENSUS-ORM-DEFAULTS.md`（26,307 B）实测——28 张 ORM 表全量枚举 + 54 处写入点，**P1=0 / P2=0** ⇒ 条目未更新（我已自读该报告，非转述）；D12=剩下的「登记为类别」无判据。",
+  "evidence": "src/data/storage/models.py（28 个 __tablename__；扫出 7 表 17 列）· news_articles.is_analyzed：`Integer, default=0, comment=\"Whether sentiment analysis is done\"` · 全仓无该形状巡检（grep `family_defaulted` 之外的同类检查 = 0）"
+ },
+ {
+  "id": "W3",
+  "sec": "C. 新待办（W 系列）",
+  "cell_claim": "文档声明与实际不符：backfill_money_standalone.py 文件头自称「Run daily at 08:30 via Windows Task Scheduler」… 实测全任务搜 backfill_task / backfill_money 零命中 … ⚠ 是否有非计划任务的入口我未核 ⇒ 标未核 | ⏳ 建议订正文档，或补上真调度",
+  "probe": "head -20 backfill_money_standalone.py；powershell Get-ScheduledTask | Where TaskName -like '*FinAgent*'（⚠ schtasks 在本仓 bash 里整体失效，见异常段）",
+  "probe_out": "文件头仍逐字「Standalone backfill: Eastmoney northbound + Sina margin/dragontiger. **Run daily at 08:30 via Windows Task Scheduler or manually.**」。20 个 FinAgent 计划任务全列：FinAgent-DB-Optimize / _0730_preflight / _0800_restart / _0800_restart_daily / _0805_itick / _0830_fixverify / _1456_e1verify / _BackfillIdle / _Backup / _ConceptBoard / _EveningCollect / _FundHoldings / _IC_Eval / _LogArchive / _NightLearn(Disabled) / _PostMarket(Disabled) / _PreMarket(Disabled) / _Replay / _Watchdog(Running) / _Weekend ⇒ **无任何 backfill_money / backfill_task 任务**（FinAgent_BackfillIdle 是另一个名字）",
+  "class": [
+   "D8",
+   "D12"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K3"
+  ],
+  "action": "keep",
+  "why": "文档声明与实测不符**仍成立**（文件头原样 + 无同名计划任务）⇒ 格准确、真待办。行号未引用（符号名核对）。K3 命中：格内自陈「是否有**非计划任务**的入口我未核 ⇒ 标未核」⇒ 我也未核（未去查 .bat 链外的其它入口），⛔ 不写成「不存在」。⚠ 仪器提示：`schtasks` 在本仓 bash 里**整体失效**（见异常段），要用 PowerShell 通路；「零命中」若只跑过 schtasks 则是仪器故障不是事实  【D6–D13】D8=**命中**：第二条路线「**补上真调度**（Windows Task Scheduler）」与**已裁决的设计**相反 —— 项目现状是「三个 CLI 计划任务全 Disabled，日常调度在进程内 `TradingScheduler`」（CLAUDE.md 逐字）⇒ 该路线等于把已废弃的调度形态装回来；D12=两条路线未选 ⇒ 无判据。",
+  "evidence": "backfill_money_standalone.py 文件头第 2 行（原文原样）· `Get-ScheduledTask | ? TaskName -like '*FinAgent*'` → 20 项，无 backfill_money/backfill_task · ⚠ schtasks 通路失效记录见本片 .md 异常段"
+ },
+ {
+  "id": "N8",
+  "sec": "C. ⏳ 新待办",
+  "cell_claim": "freshness_sentinel --strict 的退出码是全局 any-FAIL ⇒ 一旦某个 job 长期停摆（实测驱动者是既有的 money_flow_sina），RC 恒为 1，新增停摆不再产生任何机器信号 | 开；修法方向：按 job 分组退出码 / 或给 --strict 加「只判指定 job」的口径。未派",
+  "probe": "grep -n 'def main|stalled|sys.exit|return ' scripts/longrun_sentinel.py；读 :428-461",
+  "probe_out": "`def main() -> int:`（:428）… 末行逐字 `return 1 if (a.strict and res[\"stalled\"]) else 0`（:457），`sys.exit(main())`（:461）。`res[\"stalled\"]` 是**整个集合**（:367 `stalled.append(j[\"name\"])`；:374 汇总成 `\"stalled\": stalled`）⇒ **全局 any-FAIL**，与格内「精确机制」逐字一致。无按 job 分组、无 `--job` 口径",
+  "class": [
+   "D9",
+   "D11",
+   "D12"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "-"
+  ],
+  "action": "keep",
+  "why": "判据（`return 1 if (a.strict and res[\"stalled\"]) else 0` = 对整集合取布尔）**逐字复现**，无漂移 ⇒ 真缺陷、仍开、未派。已逐条过 K1–K14，无一命中  【D6–D13】⚠⚠ **D11 是最重的一条（本片新增实测）**：条目前提**已不复现** —— 现测 `python scripts/longrun_sentinel.py --strict` **rc=0**（册写「RC 恒为 1」），输出 `!!ST 0 个**确定的**中途停摆: 无` 且 `[OK ] money_flow_sina`（册写「今天 money_flow_sina 就是那个钉子」）⇒ 钉子今天已拔；D9②=判据「RC 反映新增停摆」被**单品停摆钉死** ⇒ 有钉时看起来在工作、无钉时看起来正常，**两个方向都测不出**该缺陷；D12=两条修法路线未选。",
+  "evidence": "scripts/longrun_sentinel.py:main（:428）· :457 `return 1 if (a.strict and res[\"stalled\"]) else 0` · :367/:374 stalled 汇总为整集合"
+ },
+ {
+  "id": "C8",
+  "sec": "G. ⏳ 待用户（累计）",
+  "cell_claim": "授权补 09-15/09-16 观察行 | ⏳ 队员被权限分类器拦下（理由：队友消息不是用户授权），没绕。只读预演已完成",
+  "probe": "只读库：对全部 observation_* 表逐表 select count(*) where date in ('2026-09-15','2026-09-16')",
+  "probe_out": "**仍未补**。有 date 列的 11 张 observation_* 表中，**6 张仍缺**：observation_seal_quality（09-15=0, 09-16=0）· observation_daban_opportunity（0, 0）· observation_policy_events（0, 0）· observation_overseas_macro（0, 0）· observation_plate_boom（0, 2）· observation_sentiment（09-16=0）。另有 5 张已齐（factor_pnl 12/12 · auction 4300/5500 · uplimit_reason 33/89 · ths_hot 100/100 · plate_rank 15/15）",
+  "class": [
+   "D6"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K2"
+  ],
+  "action": "keep",
+  "why": "动作**确未执行**（6 张表 09-15/09-16 仍缺行）⇒ 格准确、真待用户。K2 命中：写生产库需用户点名（格内已记「队员被权限分类器拦下，理由：队友消息不是用户授权，没绕」）⇒ ⛔ 我不自行补、也不绕。⚠ 附实测：账本 §26.B 已记「裁决：批准补 09-15/09-16」，但那是**账本里的转述**，不构成我这条会话的授权（准则11）⇒ 仍按待用户处理  【D6–D13】D6=「补 09-15/09-16」这条路线已被**写入侧修复**绕过：`9c97a7c`（日期取「今天」而非源表 MAX + 写失败上抛）+ `79427fe`（宇宙完整性闸门）⇒ **新日期不再丢**，剩余范围从「治一类」收窄为「补 2 个历史日」。",
+  "evidence": "只读 SQL 逐表 count（11 张有 date 列的 observation_*）：seal_quality/daban_opportunity/policy_events/overseas_macro = (0,0)、sentiment 09-16=0、plate_boom (0,2)；已齐 5 张 · 账本 §26.B「裁决：批准补 09-15/09-16」（转述，非本会话授权）"
+ },
+ {
+  "id": "C6",
+  "sec": "G. ⏳ 待用户（累计）",
+  "cell_claim": "minute_bars.db 10.26 GB 从未备份；下次机会 09-25 周五 | ⏳",
+  "probe": "ls -la <EXCLUDED_DATA_ROOT>/backup/；grep -n 'minute_bars|Weekly|Friday' backup_task.bat；powershell Get-ScheduledTask -TaskName FinAgent_Backup 取 Triggers",
+  "probe_out": "`<EXCLUDED_DATA_ROOT>/backup/` 只有 3 个 09-24 的 rollback tsv（rollback_turnover_* / rollback_nullresidual_*），**无任何 .db 或 minute_bars 副本**。`backup_task.bat` 自陈「**Weekly full backup on Friday (includes minute_bars + VACUUM)**」（:102）。`FinAgent_Backup` 触发器 = StartBoundary 2026-08-22T15:30 / Daily / DaysInterval 1 ⇒ **今天 09-25 恰是周五，15:30 那个窗口尚未到**（本片实测时刻 ~14:0x）",
+  "class": [
+   "none"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K4"
+  ],
+  "action": "keep",
+  "why": "「从未备份」仍成立（备份目录无 minute_bars 副本）⇒ 格准确。⚠ **D5 时效判据恰好命中并被格自己覆盖**：格写「下次机会 09-25 周五」—— 今天就是 09-25 且是周五，而 15:30 的窗口**尚未到**⇒ 本条**此刻正处于可执行窗口内**。K4 命中：关掉＝销毁这个到期提醒 ⇒ ⛔ 绝不可 close。⚠ 核对方式（写给下一轮）：`ls <EXCLUDED_DATA_ROOT>/backup/` 里应出现 minute_bars 副本 + backup_log 的「Weekly」段 rc=0  【D6–D13】D6–D13 逐条过，无一命中（路线未被取代：`backup_task.bat:102`「Weekly full backup on Friday (includes minute_bars + VACUUM)」仍逐字在；判据可验；对象在）。",
+  "evidence": "`ls -la <EXCLUDED_DATA_ROOT>/backup/` → 仅 3 个 rollback_*.tsv（09-24）· backup_task.bat:102「Weekly full backup on Friday (includes minute_bars + VACUUM)」· `Get-ScheduledTask -TaskName FinAgent_Backup` → StartBoundary 2026-08-22T15:30, DaysInterval 1"
+ },
+ {
+  "id": "W25",
+  "sec": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "cell_claim": "W24 的残留风险 + 一条【反向优化陷阱】：我复用的 #2（TradingScheduler._is_trading_day）在日历取不到时会退回「只认周几」… ⛔⛔ 但换成 #1 是错的… 判据：这类告警必须键在与「采集该不该发生」同一个判据上 ⚠ 未核：JSON 缓存是否与 akshare 当期日历逐日一致（mtime 2026-08-13）· #2 与 #1 在当前有多少天会分歧 | ⏳ 实测",
+  "probe": "ls -la <EXCLUDED_DATA_ROOT>/trading_calendar.json；读 src/agent/scheduler.py:_is_trading_day 的退避段（:755-795）",
+  "probe_out": "`trading_calendar.json` = **123,169 B / mtime 2026-08-13 23:21** —— 与格内两个数**逐位一致**。`_is_trading_day` 的周几兜底仍在：:763 docstring「退避期内直接走「周一到周五」兜底(本函数原有行为)」、:767 注释、:771 `return d.weekday() < 5`、:789 `logger.warning(\"Trading calendar unavailable -> weekday fallback\")`、:791 `return d.weekday() < 5`",
+  "class": [
+   "D12"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K3"
+  ],
+  "action": "keep",
+  "why": "两处实测（JSON 大小/mtime + 周几兜底两行）**逐位复现**，无漂移 ⇒ 格准确、真待核。K3 命中：格内自己标的两条未核（JSON 缓存是否与 akshare 当期日历逐日一致；#2 与 #1 分歧天数）我**也未核** ⇒ 不写成「一致」或「不一致」。⚠ 格内那句「⛔⛔ 但那是错的」（把 #2 换成 #1）是**反向优化陷阱的正确框定**，属该条的方法资产，⛔ 落库时不许丢  【D6–D13】D12=条目是**残留风险记录**：「建议单独立项普查」+ 两条自标未核 ⇒ 无「做完判据」。⚠ **D8 未命中且条目自己已处理**：它**主动**警告「别顺手优化成 #1」（那会推翻已裁决的 `#117(b)`）⇒ 与设计**一致**（那次 D8 是它已撤回的主张）。",
+  "evidence": "`ls -la <EXCLUDED_DATA_ROOT>/trading_calendar.json` → 123169 B / 2026-08-13 23:21 · src/agent/scheduler.py:_is_trading_day（:763 docstring / :771 / :789 / :791 周几兜底）"
+ },
+ {
+  "id": "H1",
+  "sec": "H. 健康监控 —— 同一类假阳性，三个实例",
+  "cell_claim": "H1 | scripts/audit_write_paths.py:386 | pre-commit 死锁：钩子用 git show HEAD:<snapshot> 取基准 → 刷新快照的那次提交永远过不了。其自身打印的恢复步骤走不通。建议 _load_prev() 优先读 staged 版本（git show :path） | 未修",
+  "probe": "读 scripts/audit_write_paths.py:_load_prev（:496-516）全文；grep -n '_load_prev|git show|HEAD|staged' scripts/audit_write_paths.py",
+  "probe_out": "`_load_prev()` 仍只有一条通路：`subprocess.run([\"git\", \"show\", f\"HEAD:{SNAPSHOT.relative_to(ROOT).as_posix()}\"], ...)`（:503）→ 成功即 `json.loads(out.stdout)`。**无任何 staged 回退**（grep `git show` 该文件仅此 1 处；无 `:path` 形式；无 staged/index 读法）。docstring 反而把「只读 HEAD」固化成设计：「⚠ 绝不回退工作区文件…diff 恒空=自欺(假阴性)」",
+  "class": [
+   "none"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "-"
+  ],
+  "action": "keep",
+  "why": "判据逐字复现：`_load_prev` 仍以 HEAD 为唯一基准，无 staged 回退 ⇒ 「刷新快照的那次提交永远过不了」的死锁仍在。真缺陷、仍开。⭐ **应合并：#34 与 H1 是同一缺陷**（同一文件同一函数，两个编号空间各记一份，见本片 .md）。已逐条过 K1–K14，无一命中  【D6–D13】D6–D13 逐条过，无一命中。⚠ 两条**主动排除**：D7 **不**命中（H1 与 #34 断言的是**同一状态**（未修）⇒ 属重复 ID，非不相容）；D8 **不**命中 —— `_load_prev` docstring 禁的是「回退**工作区**文件」，而条目要求的是读 **staged**（index），两者不是同一对象（准则19：读了它自己的规矩才敢这么说）。",
+  "evidence": "scripts/audit_write_paths.py:_load_prev（:496-516，:503 `git show HEAD:<snapshot>`）· docstring :499「⚠ 绝不回退工作区文件」· grep `git show` 该文件 = 1 处"
+ },
+ {
+  "id": "H2",
+  "sec": "H. 健康监控 —— 同一类假阳性，三个实例",
+  "cell_claim": "H2 | web_server.py:1191 | 守护未扫描：daemon 刚切 trading 时 last_scan 必为 None（只在扫描完成时更新）→ 每个交易日开盘瞬间固定扣 15 分 | 未修",
+  "probe": "grep -n '守护未扫描|last_scan' src/web_server.py；读 :1235-1255；对照 src/agent/trading_daemon.py 的 last_scan 更新点与 status 置 trading 点",
+  "probe_out": "扣分那行**原样仍在**（现 :1241）：`elif d.get(\"last_scan\") is None and d.get(\"status\") == \"trading\": score -= 15; issues.append(\"守护未扫描\")`。三行注释仍是「last_scan 仅盘中扫描时更新; market_closed/午休/未开盘时 None 属正常, 只有 trading 状态该扫未扫才算异常」—— **仍无任何时长维度**。⭐ 2026-09-20 在它下方新增的是**另一条** elif（`FinAgentAPI.get_liveness().get(\"frozen\")` → −30，修的是 #78），**没有动本条**。daemon 侧事实一致：`_status` 初值 `{\"status\":\"idle\", \"last_scan\": None}`（trading_daemon.py:285），`status=\"trading\"` 置在 :619，而 `last_scan` 只在扫描完成时写（:1034）",
+  "class": [
+   "D9"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "-"
+  ],
+  "action": "keep",
+  "why": "判据（`last_scan is None` + `status=='trading'` 无时长维度 ⇒ 瞬态正常态被当成异常）**逐字复现**，且 daemon 侧两个写入点证实了「trading 先于 last_scan」⇒ 开盘瞬间必扣 15。⛔ 2026-09-20 新增的 frozen 分支（修 #78）**不是**本条的修（它挡的是「last_scan 陈旧」那半，本条挡的是「last_scan 为 None」那半）⇒ ⚠ 别把 #78 的修读成 #35 的修。⭐ **应合并：#35 与 H2 是同一缺陷**。已逐条过 K1–K14，无一命中  【D6–D13】D9③=−15 判据**单向**：它只能「扣分」，无法区分「该扫未扫」与「刚切到 trading」⇒ 对「放松」方向（漏判真停摆）完全失明，且这条判据**只可能产生假阳性**。",
+  "evidence": "src/web_server.py:1241（−15 行原样）· :1240 注释（无时长维度）· :1246-1253（另一条 frozen elif，修的是 #78）· src/agent/trading_daemon.py:285（初值 None）/ :619（status=trading）/ :1034（last_scan 只在扫描完成时写）"
+ },
+ {
+  "id": "37",
+  "sec": "Bug · 其他手查",
+  "cell_claim": "chase_filters.py:35 注释「时间止损 15 天」代码无此常量 | 开(已标 skill)",
+  "probe": "grep -n '止损|15' src/analysis/chase_filters.py",
+  "probe_out": ":35-36 注释原样仍在：「# 回测: 「5日>15% & 20日>30%」强势尾段 5日前向 -0.29%; 鳄鱼多日持仓(时间止损 / # 最长15天), 5日反转吃掉次日溢价」。文件内**无任何 15 天常量**（grep 出的 15 全是阈值：:6/:9/:36 的 15%、:49 `_tr5 >= 0.15`、:100 `_mf5 < -15.0`）",
+  "class": [
+   "D6"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "-"
+  ],
+  "action": "keep",
+  "why": "判据逐字复现：注释里的「最长15天」在代码中无对应常量 ⇒ 注释与代码不符，仍开。⚠ 未复核（非本片范围）：格内提到的对照物（`trading_daemon.py` 的「持>10日且盈亏<3%」与 `intelligent_sell.py` 的「持>5d且盈利<2%」）我没有重跑 ⇒ 该半句标未核，不据此判。已逐条过 K1–K14，无一命中  【D6–D13】D6=条目所述处置「已标 skill」**已被绕过/推进**：`.claude/skills/chase-filter.md:47` 已重写为「早期版本此处写『时间止损 15 天』——该数字来自 `chase_filters.py:35` 的**注释**，非强制常量」并指向 `_check_stop_loss_portfolio_sqlite`（按**符号名**，自注「行号会漂」）⇒ skill 侧已自行订正，而**代码注释一字未改**。",
+  "evidence": "src/analysis/chase_filters.py:35-36（注释原文）· 同文件 grep '15' 全部命中为阈值（:6/:9/:36/:49/:100）"
+ },
+ {
+  "id": "38",
+  "sec": "Bug · 其他手查",
+  "cell_claim": "概念板块锁是裸 PID 文件 → PID 复用会静默跳过采集 | 开",
+  "probe": "读 collect_concept_boards_ths.py:_pid_running / _acquire_lock / _release_lock",
+  "probe_out": "`_acquire_lock()`（:176）逐字：读 `LOCK_FILE`（`<EXCLUDED_DATA_ROOT>\\database\\_concept_board_backfill.lock`，:57）→ `_pid_running(pid)` → 真则打印「已有回补进程 PID={pid} 在跑, 本次退出。」并 `return False`。`_pid_running`（:~165-173）逐字 `subprocess.run('tasklist /FI \"PID eq {pid}\" /NH', ...)` + `return str(pid) in r.stdout` ⇒ **只判「该 PID 是否存在」，无任何进程身份校验**（无命令行匹配、无启动时刻比对）",
+  "class": [
+   "none"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "-"
+  ],
+  "action": "keep",
+  "why": "判据逐字复现：裸 PID 文件 + 仅存在性判定 ⇒ PID 复用（Windows PID 会回收）时会把「别的进程」认成「自己」，当日采集**静默跳过**（只有一行 print，无告警、无退出码非 0）。真缺陷、仍开。已逐条过 K1–K14，无一命中  【D6–D13】D6–D13 逐条过，无一命中。⚠ D8 **不**命中：脚本头 :13 只声明 PID 锁的**用途**（「配 cron 周期重拉 + PID 锁防并发双跑」），**未**声明「裸 PID 已足够」⇒ 条目要求加身份校验不与之冲突。",
+  "evidence": "collect_concept_boards_ths.py:_acquire_lock（:176-193）· :_pid_running（`tasklist /FI \"PID eq {pid}\"` + `str(pid) in r.stdout`）· LOCK_FILE（:57）"
+ },
+ {
+  "id": "40",
+  "sec": "Bug · 其他手查",
+  "cell_claim": "概念采集被打断却记 LastTaskResult=0 | 开",
+  "probe": "powershell Get-ScheduledTask -TaskName FinAgent_ConceptBoard | Get-ScheduledTaskInfo；grep -rn 'LastTaskResult|schtasks' --include=*.py --include=*.bat .",
+  "probe_out": "`FinAgent_ConceptBoard`：LastRunTime = 2026/9/24 23:30:30、**LastTaskResult = 0**、NumberOfMissedRuns = 0。全仓 grep `LastTaskResult` **只命中 3 处注释**（backup_task.bat:8 与 mairui_task.bat:8 的「backup chain (FinAgent_Backup LastTaskResult=255)」+ audit_write_paths.py 的泛指）—— **无任何消费者读它做完成判定**",
+  "class": [
+   "D9",
+   "D12"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K12"
+  ],
+  "action": "keep",
+  "why": "机制仍真（schtasks 的 rc 语义与「任务是否跑完」不等价）⇒ 格准确。K12 命中：**至今没出事全靠「下游没有任何消费者读 LastTaskResult」这一个事实挡着** —— 我实测全仓只有 3 处注释、零读取点 ⇒ 一旦有人写出「看返回码判采集完成」的逻辑就立刻误判（这正是格内写的危害）。据实测应把格补成：「当前无消费方 ⇒ 潜伏；一旦新增消费者即爆」，但⛔ 不 close（默认值一变就爆）。已逐条过 K1–K14，K12 命中外无其他  【D6–D13】D9①=**可被空满足**：条目的危害句是条件句（「若下游有『看返回码判完成』逻辑会误判」），而实测**全仓零消费者**（`grep -rn LastTaskResult` 仅 3 处注释、0 处读取）⇒ 该判据在**零对象**下也「通过」；D12=无任何做完判据。 || 【二遍复核 D6】**不适用** —— 条目**未给任何做法/路线**（只陈述「被打断却记 rc=0」），故不存在「被后来工作取代」可言。⚠ 但记一条新事实（供 update_cell）：任务状态的**判据路线**后来确实建立过 —— `scripts/check_pending.py` 的「死任务普查」改用 `Get-ScheduledTask*` + `$_.State` + `$i.NextRunTime`（docstring 逐字「判据是 `Next` 是否为空（+ 状态是否 Disabled），不是 `Enabled`」），而它读的是 **NextRunTime，不是 LastTaskResult** ⇒ 本条的要害（返回码被误当完成信号）**仍无消费者、仍潜伏**。",
+  "evidence": "`Get-ScheduledTask -TaskName FinAgent_ConceptBoard | Get-ScheduledTaskInfo` → LastTaskResult 0 / LastRunTime 2026/9/24 23:30:30 · `grep -rn LastTaskResult` 仅 backup_task.bat:8、mairui_task.bat:8（注释）+ scripts/audit_write_paths.py（泛指）"
+ },
+ {
+  "id": "34",
+  "sec": "Bug · 健康监控（同一类假阳性）",
+  "cell_claim": "34 | pre-commit 钩子死锁（audit_write_paths.py:386 用 HEAD 作基准） | 开",
+  "probe": "读 scripts/audit_write_paths.py:_load_prev（:496-516）全文；grep -n '_load_prev|git show' scripts/audit_write_paths.py",
+  "probe_out": "与 H1 同一处、同一结论：`_load_prev()` 仍只用 `git show HEAD:{path}`（:503），**无 staged 回退**；grep `git show` 该文件 = 1 处。⚠ 另一个同名段（本片顺手核到）：同文件 :378-389 `place_order` 那条 4 行顺序断言（def<gate<buy/sell）与 :386 无关 —— :386 落在 `_find_scope` 附近，是**哨兵读错行**留下的歧义",
+  "class": [
+   "none"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "-"
+  ],
+  "action": "keep",
+  "why": "与 H1 判定相同：死锁仍在。⭐ **应合并：#34 与 H1 是同一缺陷**（同一文件同一函数 `_load_prev`），两个编号空间各记一份 ⇒ 正是 `W32` 的结构性根因②「同一批缺陷在两个编号空间各记一份、只回写一侧」。⛔ 落库建议：只留一个 ID 继续跟踪、另一处标别名指向（⛔ 不各维护一份）。已逐条过 K1–K14，无一命中  【D6–D13】D6–D13 逐条过，无一命中。⭐ **应合并：`#34` 与 `H1` 是同一缺陷的两个编号**（同一文件同一函数 `_load_prev`）⇒ ⛔ **非 D7**：D7 要求两条断言**不相容**，而这两条断言的是**同一状态**（未修）⇒ 属 W32 根因②的「重复登记」，不是矛盾。",
+  "evidence": "scripts/audit_write_paths.py:_load_prev（:496-516，:503 `git show HEAD:`）· 与 H1 的 probe 同源；:378-389 为另一段（place_order 顺序断言），与 :386 报的位置无关"
+ },
+ {
+  "id": "35",
+  "sec": "Bug · 健康监控（同一类假阳性）",
+  "cell_claim": "35 | 守护未扫描(web_server.py:1191，开盘瞬间固定 −15) | 开",
+  "probe": "grep -n '守护未扫描|last_scan' src/web_server.py；读 :1235-1255；对照 trading_daemon.py 的两个写入点",
+  "probe_out": "与 H2 同一处、同一结论：`elif d.get(\"last_scan\") is None and d.get(\"status\") == \"trading\": score -= 15; issues.append(\"守护未扫描\")` 原样在（现 :1241，行号漂 +50）。daemon 侧：`last_scan` 初值 None（:285）、`status=\"trading\"` 在 :619、`last_scan` 只在扫描完成时写（:1034）⇒ 开盘瞬间必扣 15",
+  "class": [
+   "D9"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "-"
+  ],
+  "action": "keep",
+  "why": "与 H2 判定相同：缺口原样、无时长维度、2026-09-20 新增的 frozen 分支（修 #78）挡的是另一半。⭐ **应合并：#35 与 H2 是同一缺陷**（两个编号空间各记一份）。已逐条过 K1–K14，无一命中  【D6–D13】D9③=与 `H2` 同因：−15 判据单向（只能扣分、对漏判失明）。⭐ **应合并：`#35` 与 `H2` 是同一缺陷的两个编号** ⇒ ⛔ 非 D7（断言同一状态）。",
+  "evidence": "src/web_server.py:1241（−15 行）· src/agent/trading_daemon.py:285/:619/:1034 · 与 H2 的 probe 同源"
+ }
+]

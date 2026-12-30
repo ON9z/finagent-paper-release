@@ -1,0 +1,16 @@
+--- a/src/agent/trading_daemon.py
++++ b/src/agent/trading_daemon.py
+@@ -2208,7 +2208,12 @@
+                         except Exception:
+                             continue
+
+-                    pf._session.commit()
++                    # T4: sqlite 分支在 Portfolio.__init__ 里提前 return，从不建 _session
++                    # （portfolio.py 的 use_sqlite3 分支）；原写法只对 ORM 路径成立。
++                    if getattr(pf, "_use_sqlite3", False):
++                        pf._conn.commit()
++                    else:
++                        pf._session.commit()
+
+                     # ── Troop Redeployment ──
+                     total_value = pf.total_value

@@ -1,0 +1,180 @@
+{
+  "sites": [
+    {
+      "id": "src/agent/agent_paper_broker.py:place_order:place_order:1",
+      "file": "src/agent/agent_paper_broker.py",
+      "line": 30,
+      "function": "place_order",
+      "call": "place_order",
+      "role": "gateway"
+    },
+    {
+      "id": "src/agent/orchestrator.py:_stage_act:place_order:1",
+      "file": "src/agent/orchestrator.py",
+      "line": 2025,
+      "function": "_stage_act",
+      "call": "place_order",
+      "role": "legacy"
+    },
+    {
+      "id": "src/agent/orchestrator.py:_stage_act_safe_only:place_order:1",
+      "file": "src/agent/orchestrator.py",
+      "line": 1777,
+      "function": "_stage_act_safe_only",
+      "call": "place_order",
+      "role": "legacy"
+    },
+    {
+      "id": "src/agent/orchestrator.py:_stage_act:place_order:2",
+      "file": "src/agent/orchestrator.py",
+      "line": 2128,
+      "function": "_stage_act",
+      "call": "place_order",
+      "role": "legacy"
+    },
+    {
+      "id": "src/agent/order_gateway.py:submit:place_order:1",
+      "file": "src/agent/order_gateway.py",
+      "line": 172,
+      "function": "submit",
+      "call": "place_order",
+      "role": "gateway"
+    },
+    {
+      "id": "src/agent/trading_daemon.py:_redeploy_cash:place_order:1",
+      "file": "src/agent/trading_daemon.py",
+      "line": 2360,
+      "function": "_redeploy_cash",
+      "call": "place_order",
+      "role": "legacy"
+    },
+    {
+      "id": "src/agent/trading_daemon.py:_reduce_unlock_risk:place_order:1",
+      "file": "src/agent/trading_daemon.py",
+      "line": 3236,
+      "function": "_reduce_unlock_risk",
+      "call": "place_order",
+      "role": "legacy"
+    },
+    {
+      "id": "src/agent/trading_daemon.py:_clear_reduction_risk:place_order:1",
+      "file": "src/agent/trading_daemon.py",
+      "line": 3268,
+      "function": "_clear_reduction_risk",
+      "call": "place_order",
+      "role": "legacy"
+    },
+    {
+      "id": "src/agent/trading_daemon.py:_execute_trading_cycle:place_order:1",
+      "file": "src/agent/trading_daemon.py",
+      "line": 2121,
+      "function": "_execute_trading_cycle",
+      "call": "place_order",
+      "role": "legacy"
+    },
+    {
+      "id": "src/agent/trading_daemon.py:_force_liquidate_hunter:place_order:1",
+      "file": "src/agent/trading_daemon.py",
+      "line": 2533,
+      "function": "_force_liquidate_hunter",
+      "call": "place_order",
+      "role": "legacy"
+    },
+    {
+      "id": "src/agent/trading_daemon.py:_check_stop_loss:place_order:1",
+      "file": "src/agent/trading_daemon.py",
+      "line": 3643,
+      "function": "_check_stop_loss",
+      "call": "place_order",
+      "role": "legacy"
+    },
+    {
+      "id": "src/agent/trading_daemon.py:_execute_trading_cycle:place_limit_order:1",
+      "file": "src/agent/trading_daemon.py",
+      "line": 2105,
+      "function": "_execute_trading_cycle",
+      "call": "place_limit_order",
+      "role": "legacy"
+    },
+    {
+      "id": "src/agent/trading_daemon.py:_execute_trading_cycle:place_batch_orders:1",
+      "file": "src/agent/trading_daemon.py",
+      "line": 2111,
+      "function": "_execute_trading_cycle",
+      "call": "place_batch_orders",
+      "role": "legacy"
+    },
+    {
+      "id": "src/agent/trading_daemon.py:_check_stop_loss:place_order:2",
+      "file": "src/agent/trading_daemon.py",
+      "line": 3665,
+      "function": "_check_stop_loss",
+      "call": "place_order",
+      "role": "legacy"
+    },
+    {
+      "id": "src/agent/trading_daemon.py:_auto_prune_positions:place_order:1",
+      "file": "src/agent/trading_daemon.py",
+      "line": 2224,
+      "function": "_auto_prune_positions",
+      "call": "place_order",
+      "role": "legacy"
+    },
+    {
+      "id": "src/agent/trading_daemon.py:_tick:place_order:1",
+      "file": "src/agent/trading_daemon.py",
+      "line": 914,
+      "function": "_tick",
+      "call": "place_order",
+      "role": "legacy"
+    },
+    {
+      "id": "src/replay/driver.py:_exec_one:place_order:1",
+      "file": "src/replay/driver.py",
+      "line": 451,
+      "function": "_exec_one",
+      "call": "place_order",
+      "role": "legacy"
+    },
+    {
+      "id": "src/replay/driver.py:_exec_one:place_order:2",
+      "file": "src/replay/driver.py",
+      "line": 464,
+      "function": "_exec_one",
+      "call": "place_order",
+      "role": "legacy"
+    },
+    {
+      "id": "src/replay/driver.py:_execute:place_order:1",
+      "file": "src/replay/driver.py",
+      "line": 283,
+      "function": "_execute",
+      "call": "place_order",
+      "role": "legacy"
+    },
+    {
+      "id": "src/replay/driver.py:_execute:place_order:2",
+      "file": "src/replay/driver.py",
+      "line": 293,
+      "function": "_execute",
+      "call": "place_order",
+      "role": "legacy"
+    },
+    {
+      "id": "src/simulation/async_orders.py:_execute_order:place_order:1",
+      "file": "src/simulation/async_orders.py",
+      "line": 404,
+      "function": "_execute_order",
+      "call": "place_order",
+      "role": "legacy"
+    },
+    {
+      "id": "src/simulation/async_orders.py:_execute_order:place_order:2",
+      "file": "src/simulation/async_orders.py",
+      "line": 408,
+      "function": "_execute_order",
+      "call": "place_order",
+      "role": "legacy"
+    }
+  ]
+}

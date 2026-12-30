@@ -1,0 +1,2624 @@
+{
+  "ret": {
+    "baseline_sharpe": -0.4024,
+    "baseline_max_dd": 0.8436,
+    "iv": {
+      "dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.02,
+        "dsharpe": 0.279,
+        "sharpe": -0.1234,
+        "keep": 0.145,
+        "max_dd": 0.0678,
+        "plateau_frac": 0.111
+      },
+      "de_risk": {
+        "verdict": "boundary",
+        "tuned": 12.0,
+        "dsharpe": 0.247,
+        "sharpe": -0.1554,
+        "keep": 0.41,
+        "max_dd": 0.3456,
+        "plateau_frac": 0.111
+      },
+      "ma_filter": {
+        "verdict": "plateau",
+        "tuned": 257.5,
+        "dsharpe": 0.1413,
+        "sharpe": -0.2611,
+        "keep": 0.561,
+        "max_dd": 0.5026,
+        "plateau_frac": 0.667
+      },
+      "vol_target": {
+        "verdict": "plateau",
+        "tuned": 0.05,
+        "dsharpe": 0.0433,
+        "sharpe": -0.3591,
+        "keep": 1.0,
+        "max_dd": 0.3854,
+        "plateau_frac": 1.0
+      },
+      "vol_band": {
+        "verdict": "boundary",
+        "tuned": 0.1,
+        "dsharpe": 0.1088,
+        "sharpe": -0.2936,
+        "keep": 0.07,
+        "max_dd": 0.1161,
+        "plateau_frac": 0.222
+      },
+      "kelly": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.5458,
+        "sharpe": 0.1434,
+        "keep": 0.116,
+        "max_dd": 0.0289,
+        "plateau_frac": 0.111
+      },
+      "own_vol_target": {
+        "verdict": "plateau",
+        "tuned": 0.05,
+        "dsharpe": -0.0063,
+        "sharpe": -0.4087,
+        "keep": 0.992,
+        "max_dd": 0.9319,
+        "plateau_frac": 1.0
+      },
+      "own_dd_off": {
+        "verdict": "peak",
+        "tuned": 0.05,
+        "dsharpe": 1.0819,
+        "sharpe": 0.6795,
+        "keep": 0.046,
+        "max_dd": 0.0,
+        "plateau_frac": 0.111
+      },
+      "own_ma": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.2885,
+        "sharpe": -0.1139,
+        "keep": 0.48,
+        "max_dd": 0.2322,
+        "plateau_frac": 0.333
+      },
+      "ema_filter": {
+        "verdict": "boundary",
+        "tuned": 250.0,
+        "dsharpe": 0.1373,
+        "sharpe": -0.2651,
+        "keep": 0.551,
+        "max_dd": 0.6113,
+        "plateau_frac": 0.556
+      },
+      "state_switch": {
+        "verdict": "boundary",
+        "tuned": 250.0,
+        "dsharpe": 0.1938,
+        "sharpe": -0.2086,
+        "keep": 0.486,
+        "max_dd": 0.4339,
+        "plateau_frac": 0.222
+      },
+      "shrink_kelly": {
+        "verdict": "boundary",
+        "tuned": 0.0,
+        "dsharpe": 0.3277,
+        "sharpe": -0.0747,
+        "keep": 0.116,
+        "max_dd": 0.1654,
+        "plateau_frac": 0.778
+      }
+    }
+  },
+  "rel_ret": {
+    "baseline_sharpe": -0.4029,
+    "baseline_max_dd": 0.8384,
+    "iv": {
+      "dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.02,
+        "dsharpe": 0.3271,
+        "sharpe": -0.0758,
+        "keep": 0.145,
+        "max_dd": 0.1211,
+        "plateau_frac": 0.111
+      },
+      "de_risk": {
+        "verdict": "boundary",
+        "tuned": 12.0,
+        "dsharpe": 0.2693,
+        "sharpe": -0.1336,
+        "keep": 0.411,
+        "max_dd": 0.2909,
+        "plateau_frac": 0.111
+      },
+      "ma_filter": {
+        "verdict": "boundary",
+        "tuned": 400.0,
+        "dsharpe": 0.146,
+        "sharpe": -0.2569,
+        "keep": 0.564,
+        "max_dd": 0.5979,
+        "plateau_frac": 0.556
+      },
+      "vol_target": {
+        "verdict": "plateau",
+        "tuned": 0.05,
+        "dsharpe": 0.045,
+        "sharpe": -0.3579,
+        "keep": 1.0,
+        "max_dd": 0.4299,
+        "plateau_frac": 0.889
+      },
+      "vol_band": {
+        "verdict": "boundary",
+        "tuned": 0.1,
+        "dsharpe": 0.1134,
+        "sharpe": -0.2895,
+        "keep": 0.071,
+        "max_dd": 0.1186,
+        "plateau_frac": 0.222
+      },
+      "kelly": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.5864,
+        "sharpe": 0.1835,
+        "keep": 0.136,
+        "max_dd": 0.0446,
+        "plateau_frac": 0.111
+      },
+      "own_vol_target": {
+        "verdict": "plateau",
+        "tuned": 0.1375,
+        "dsharpe": 0.0041,
+        "sharpe": -0.3988,
+        "keep": 0.992,
+        "max_dd": 0.9752,
+        "plateau_frac": 1.0
+      },
+      "own_dd_off": {
+        "verdict": "peak",
+        "tuned": 0.0688,
+        "dsharpe": 1.1868,
+        "sharpe": 0.7839,
+        "keep": 0.05,
+        "max_dd": 0.0,
+        "plateau_frac": 0.222
+      },
+      "own_ma": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.3387,
+        "sharpe": -0.0642,
+        "keep": 0.484,
+        "max_dd": 0.3209,
+        "plateau_frac": 0.111
+      },
+      "ema_filter": {
+        "verdict": "boundary",
+        "tuned": 250.0,
+        "dsharpe": 0.1508,
+        "sharpe": -0.2521,
+        "keep": 0.552,
+        "max_dd": 0.6124,
+        "plateau_frac": 0.556
+      },
+      "state_switch": {
+        "verdict": "boundary",
+        "tuned": 250.0,
+        "dsharpe": 0.2139,
+        "sharpe": -0.189,
+        "keep": 0.487,
+        "max_dd": 0.4154,
+        "plateau_frac": 0.222
+      },
+      "shrink_kelly": {
+        "verdict": "boundary",
+        "tuned": 0.0,
+        "dsharpe": 0.3539,
+        "sharpe": -0.049,
+        "keep": 0.136,
+        "max_dd": 0.5008,
+        "plateau_frac": 1.0
+      }
+    }
+  },
+  "turnover_avg": {
+    "baseline_sharpe": -0.5029,
+    "baseline_max_dd": 0.9422,
+    "iv": {
+      "dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.02,
+        "dsharpe": -0.0809,
+        "sharpe": -0.5838,
+        "keep": 0.145,
+        "max_dd": 0.3577,
+        "plateau_frac": 0.111
+      },
+      "de_risk": {
+        "verdict": "peak",
+        "tuned": 12.0,
+        "dsharpe": 0.0603,
+        "sharpe": -0.4426,
+        "keep": 0.41,
+        "max_dd": 0.5083,
+        "plateau_frac": 0.222
+      },
+      "ma_filter": {
+        "verdict": "boundary",
+        "tuned": 400.0,
+        "dsharpe": 0.0301,
+        "sharpe": -0.4728,
+        "keep": 0.562,
+        "max_dd": 0.7933,
+        "plateau_frac": 0.556
+      },
+      "vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.051,
+        "sharpe": -0.4519,
+        "keep": 1.0,
+        "max_dd": 0.5877,
+        "plateau_frac": 0.667
+      },
+      "vol_band": {
+        "verdict": "plateau",
+        "tuned": 0.1536,
+        "dsharpe": 0.0247,
+        "sharpe": -0.4782,
+        "keep": 0.411,
+        "max_dd": 0.5826,
+        "plateau_frac": 0.778
+      },
+      "kelly": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.5334,
+        "sharpe": 0.0305,
+        "keep": 0.113,
+        "max_dd": 0.1531,
+        "plateau_frac": 0.111
+      },
+      "own_vol_target": {
+        "verdict": "plateau",
+        "tuned": 0.1375,
+        "dsharpe": -0.0037,
+        "sharpe": -0.5066,
+        "keep": 0.992,
+        "max_dd": 0.9975,
+        "plateau_frac": 1.0
+      },
+      "own_dd_off": {
+        "verdict": "peak",
+        "tuned": 0.1813,
+        "dsharpe": 0.874,
+        "sharpe": 0.3711,
+        "keep": 0.07,
+        "max_dd": 0.0169,
+        "plateau_frac": 0.333
+      },
+      "own_ma": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.3747,
+        "sharpe": -0.1282,
+        "keep": 0.487,
+        "max_dd": 0.3733,
+        "plateau_frac": 0.111
+      },
+      "ema_filter": {
+        "verdict": "boundary",
+        "tuned": 250.0,
+        "dsharpe": 0.0097,
+        "sharpe": -0.4932,
+        "keep": 0.55,
+        "max_dd": 0.8004,
+        "plateau_frac": 0.556
+      },
+      "state_switch": {
+        "verdict": "boundary",
+        "tuned": 250.0,
+        "dsharpe": 0.0712,
+        "sharpe": -0.4317,
+        "keep": 0.485,
+        "max_dd": 0.7348,
+        "plateau_frac": 0.222
+      },
+      "shrink_kelly": {
+        "verdict": "boundary",
+        "tuned": 0.0,
+        "dsharpe": 0.4034,
+        "sharpe": -0.0995,
+        "keep": 0.113,
+        "max_dd": 0.3087,
+        "plateau_frac": 1.0
+      }
+    }
+  },
+  "turnover_zscore": {
+    "baseline_sharpe": -0.4273,
+    "baseline_max_dd": 0.6099,
+    "iv": {
+      "dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.02,
+        "dsharpe": 0.1793,
+        "sharpe": -0.248,
+        "keep": 0.145,
+        "max_dd": 0.06,
+        "plateau_frac": 0.111
+      },
+      "de_risk": {
+        "verdict": "boundary",
+        "tuned": 12.0,
+        "dsharpe": 0.1435,
+        "sharpe": -0.2838,
+        "keep": 0.411,
+        "max_dd": 0.2039,
+        "plateau_frac": 0.111
+      },
+      "ma_filter": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.0801,
+        "sharpe": -0.3472,
+        "keep": 0.518,
+        "max_dd": 0.4565,
+        "plateau_frac": 0.222
+      },
+      "vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.0571,
+        "sharpe": -0.3702,
+        "keep": 1.0,
+        "max_dd": 0.2455,
+        "plateau_frac": 0.778
+      },
+      "vol_band": {
+        "verdict": "boundary",
+        "tuned": 0.1,
+        "dsharpe": 0.1378,
+        "sharpe": -0.2895,
+        "keep": 0.071,
+        "max_dd": 0.0767,
+        "plateau_frac": 0.111
+      },
+      "kelly": {
+        "verdict": "plateau",
+        "tuned": 0.5375,
+        "dsharpe": 0.4627,
+        "sharpe": 0.0354,
+        "keep": 0.071,
+        "max_dd": 0.0815,
+        "plateau_frac": 0.556
+      },
+      "own_vol_target": {
+        "verdict": "plateau",
+        "tuned": 0.0875,
+        "dsharpe": 0.0016,
+        "sharpe": -0.4257,
+        "keep": 0.992,
+        "max_dd": 0.855,
+        "plateau_frac": 1.0
+      },
+      "own_dd_off": {
+        "verdict": "plateau",
+        "tuned": 0.05,
+        "dsharpe": 0.6827,
+        "sharpe": 0.2554,
+        "keep": 0.023,
+        "max_dd": 0.0112,
+        "plateau_frac": 0.444
+      },
+      "own_ma": {
+        "verdict": "boundary",
+        "tuned": 250.0,
+        "dsharpe": 0.1623,
+        "sharpe": -0.265,
+        "keep": 0.524,
+        "max_dd": 0.4078,
+        "plateau_frac": 1.0
+      },
+      "ema_filter": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.0445,
+        "sharpe": -0.3828,
+        "keep": 0.517,
+        "max_dd": 0.3436,
+        "plateau_frac": 1.0
+      },
+      "state_switch": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.0766,
+        "sharpe": -0.3507,
+        "keep": 0.425,
+        "max_dd": 0.3092,
+        "plateau_frac": 0.333
+      },
+      "shrink_kelly": {
+        "verdict": "boundary",
+        "tuned": 0.0,
+        "dsharpe": 0.435,
+        "sharpe": 0.0077,
+        "keep": 0.071,
+        "max_dd": 0.0954,
+        "plateau_frac": 1.0
+      }
+    }
+  },
+  "vol_ratio": {
+    "baseline_sharpe": -0.4969,
+    "baseline_max_dd": 0.852,
+    "iv": {
+      "dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.02,
+        "dsharpe": 0.014,
+        "sharpe": -0.4829,
+        "keep": 0.145,
+        "max_dd": 0.2381,
+        "plateau_frac": 0.111
+      },
+      "de_risk": {
+        "verdict": "peak",
+        "tuned": 12.0,
+        "dsharpe": 0.0631,
+        "sharpe": -0.4338,
+        "keep": 0.41,
+        "max_dd": 0.3241,
+        "plateau_frac": 0.111
+      },
+      "ma_filter": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.0581,
+        "sharpe": -0.4388,
+        "keep": 0.516,
+        "max_dd": 0.5374,
+        "plateau_frac": 0.333
+      },
+      "vol_target": {
+        "verdict": "plateau",
+        "tuned": 0.05,
+        "dsharpe": 0.0788,
+        "sharpe": -0.4181,
+        "keep": 1.0,
+        "max_dd": 0.4272,
+        "plateau_frac": 0.556
+      },
+      "vol_band": {
+        "verdict": "peak",
+        "tuned": 0.1536,
+        "dsharpe": 0.1099,
+        "sharpe": -0.387,
+        "keep": 0.411,
+        "max_dd": 0.4062,
+        "plateau_frac": 0.111
+      },
+      "kelly": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.5395,
+        "sharpe": 0.0426,
+        "keep": 0.104,
+        "max_dd": 0.0281,
+        "plateau_frac": 0.111
+      },
+      "own_vol_target": {
+        "verdict": "plateau",
+        "tuned": 0.05,
+        "dsharpe": -0.0194,
+        "sharpe": -0.5163,
+        "keep": 0.992,
+        "max_dd": 0.9776,
+        "plateau_frac": 1.0
+      },
+      "own_dd_off": {
+        "verdict": "peak",
+        "tuned": 0.1438,
+        "dsharpe": 0.8808,
+        "sharpe": 0.3839,
+        "keep": 0.043,
+        "max_dd": 0.0,
+        "plateau_frac": 0.222
+      },
+      "own_ma": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.3115,
+        "sharpe": -0.1854,
+        "keep": 0.494,
+        "max_dd": 0.7356,
+        "plateau_frac": 0.111
+      },
+      "ema_filter": {
+        "verdict": "plateau",
+        "tuned": 126.7857,
+        "dsharpe": 0.0485,
+        "sharpe": -0.4484,
+        "keep": 0.55,
+        "max_dd": 0.4399,
+        "plateau_frac": 0.889
+      },
+      "state_switch": {
+        "verdict": "plateau",
+        "tuned": 200.7143,
+        "dsharpe": 0.067,
+        "sharpe": -0.4299,
+        "keep": 0.505,
+        "max_dd": 0.4149,
+        "plateau_frac": 0.889
+      },
+      "shrink_kelly": {
+        "verdict": "boundary",
+        "tuned": 0.0,
+        "dsharpe": 0.4307,
+        "sharpe": -0.0662,
+        "keep": 0.104,
+        "max_dd": 0.2027,
+        "plateau_frac": 1.0
+      }
+    }
+  },
+  "close_pos": {
+    "baseline_sharpe": -0.0409,
+    "baseline_max_dd": 0.6287,
+    "iv": {
+      "dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.02,
+        "dsharpe": 0.2482,
+        "sharpe": 0.2073,
+        "keep": 0.145,
+        "max_dd": 0.0204,
+        "plateau_frac": 0.111
+      },
+      "de_risk": {
+        "verdict": "boundary",
+        "tuned": 12.0,
+        "dsharpe": 0.1199,
+        "sharpe": 0.079,
+        "keep": 0.41,
+        "max_dd": 0.2071,
+        "plateau_frac": 0.111
+      },
+      "ma_filter": {
+        "verdict": "plateau",
+        "tuned": 135.3571,
+        "dsharpe": 0.0652,
+        "sharpe": 0.0243,
+        "keep": 0.559,
+        "max_dd": 0.2045,
+        "plateau_frac": 0.778
+      },
+      "vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.0373,
+        "sharpe": -0.0036,
+        "keep": 1.0,
+        "max_dd": 0.2293,
+        "plateau_frac": 0.778
+      },
+      "vol_band": {
+        "verdict": "boundary",
+        "tuned": 0.1,
+        "dsharpe": 0.4226,
+        "sharpe": 0.3817,
+        "keep": 0.07,
+        "max_dd": 0.0264,
+        "plateau_frac": 0.111
+      },
+      "kelly": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.1042,
+        "sharpe": 0.0633,
+        "keep": 0.329,
+        "max_dd": 0.0867,
+        "plateau_frac": 1.0
+      },
+      "own_vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.0077,
+        "sharpe": -0.0332,
+        "keep": 0.992,
+        "max_dd": 0.8421,
+        "plateau_frac": 1.0
+      },
+      "own_dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.7283,
+        "sharpe": 0.6874,
+        "keep": 0.104,
+        "max_dd": 0.026,
+        "plateau_frac": 0.111
+      },
+      "own_ma": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.1595,
+        "sharpe": 0.1186,
+        "keep": 0.496,
+        "max_dd": 0.4646,
+        "plateau_frac": 0.222
+      },
+      "ema_filter": {
+        "verdict": "plateau",
+        "tuned": 81.6071,
+        "dsharpe": 0.067,
+        "sharpe": 0.0261,
+        "keep": 0.53,
+        "max_dd": 0.1309,
+        "plateau_frac": 1.0
+      },
+      "state_switch": {
+        "verdict": "plateau",
+        "tuned": 135.0,
+        "dsharpe": 0.0694,
+        "sharpe": 0.0285,
+        "keep": 0.481,
+        "max_dd": 0.2348,
+        "plateau_frac": 0.778
+      },
+      "shrink_kelly": {
+        "verdict": "boundary",
+        "tuned": 0.0,
+        "dsharpe": 0.102,
+        "sharpe": 0.0611,
+        "keep": 0.329,
+        "max_dd": 0.5507,
+        "plateau_frac": 1.0
+      }
+    }
+  },
+  "ret_vol": {
+    "baseline_sharpe": -0.2947,
+    "baseline_max_dd": 0.7621,
+    "iv": {
+      "dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.02,
+        "dsharpe": 0.4263,
+        "sharpe": 0.1316,
+        "keep": 0.146,
+        "max_dd": 0.0536,
+        "plateau_frac": 0.111
+      },
+      "de_risk": {
+        "verdict": "boundary",
+        "tuned": 12.0,
+        "dsharpe": 0.2945,
+        "sharpe": -0.0002,
+        "keep": 0.413,
+        "max_dd": 0.1347,
+        "plateau_frac": 0.111
+      },
+      "ma_filter": {
+        "verdict": "boundary",
+        "tuned": 400.0,
+        "dsharpe": 0.1595,
+        "sharpe": -0.1352,
+        "keep": 0.566,
+        "max_dd": 0.4423,
+        "plateau_frac": 0.667
+      },
+      "vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.0601,
+        "sharpe": -0.2346,
+        "keep": 1.0,
+        "max_dd": 0.2928,
+        "plateau_frac": 0.778
+      },
+      "vol_band": {
+        "verdict": "boundary",
+        "tuned": 0.1,
+        "dsharpe": 0.4426,
+        "sharpe": 0.1479,
+        "keep": 0.071,
+        "max_dd": 0.0699,
+        "plateau_frac": 0.111
+      },
+      "kelly": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.4924,
+        "sharpe": 0.1977,
+        "keep": 0.259,
+        "max_dd": 0.0847,
+        "plateau_frac": 0.111
+      },
+      "own_vol_target": {
+        "verdict": "plateau",
+        "tuned": 0.05,
+        "dsharpe": 0.0001,
+        "sharpe": -0.2946,
+        "keep": 0.992,
+        "max_dd": 0.9104,
+        "plateau_frac": 1.0
+      },
+      "own_dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.7676,
+        "sharpe": 0.4729,
+        "keep": 0.093,
+        "max_dd": 0.0543,
+        "plateau_frac": 0.111
+      },
+      "own_ma": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.3633,
+        "sharpe": 0.0686,
+        "keep": 0.492,
+        "max_dd": 0.136,
+        "plateau_frac": 0.111
+      },
+      "ema_filter": {
+        "verdict": "plateau",
+        "tuned": 135.0,
+        "dsharpe": 0.1597,
+        "sharpe": -0.135,
+        "keep": 0.556,
+        "max_dd": 0.3249,
+        "plateau_frac": 0.778
+      },
+      "state_switch": {
+        "verdict": "boundary",
+        "tuned": 250.0,
+        "dsharpe": 0.2106,
+        "sharpe": -0.0841,
+        "keep": 0.489,
+        "max_dd": 0.2303,
+        "plateau_frac": 0.222
+      },
+      "shrink_kelly": {
+        "verdict": "boundary",
+        "tuned": 0.0,
+        "dsharpe": 0.3168,
+        "sharpe": 0.0221,
+        "keep": 0.259,
+        "max_dd": 0.2493,
+        "plateau_frac": 1.0
+      }
+    }
+  },
+  "gap": {
+    "baseline_sharpe": -0.1045,
+    "baseline_max_dd": 0.8361,
+    "iv": {
+      "dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.02,
+        "dsharpe": -0.3524,
+        "sharpe": -0.4569,
+        "keep": 0.145,
+        "max_dd": 0.1582,
+        "plateau_frac": 0.111
+      },
+      "de_risk": {
+        "verdict": "peak",
+        "tuned": 12.0,
+        "dsharpe": -0.2674,
+        "sharpe": -0.3719,
+        "keep": 0.41,
+        "max_dd": 0.1896,
+        "plateau_frac": 0.111
+      },
+      "ma_filter": {
+        "verdict": "plateau",
+        "tuned": 115.0,
+        "dsharpe": 0.0307,
+        "sharpe": -0.0738,
+        "keep": 0.546,
+        "max_dd": 0.5061,
+        "plateau_frac": 0.778
+      },
+      "vol_target": {
+        "verdict": "plateau",
+        "tuned": 0.05,
+        "dsharpe": 0.0451,
+        "sharpe": -0.0594,
+        "keep": 1.0,
+        "max_dd": 0.4327,
+        "plateau_frac": 0.667
+      },
+      "vol_band": {
+        "verdict": "peak",
+        "tuned": 0.1357,
+        "dsharpe": 0.0805,
+        "sharpe": -0.024,
+        "keep": 0.288,
+        "max_dd": 0.3543,
+        "plateau_frac": 0.222
+      },
+      "kelly": {
+        "verdict": "plateau",
+        "tuned": 0.3112,
+        "dsharpe": -0.0543,
+        "sharpe": -0.1588,
+        "keep": 0.089,
+        "max_dd": 0.1904,
+        "plateau_frac": 0.889
+      },
+      "own_vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.0087,
+        "sharpe": -0.0958,
+        "keep": 0.992,
+        "max_dd": 0.9671,
+        "plateau_frac": 1.0
+      },
+      "own_dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.4,
+        "dsharpe": -0.0438,
+        "sharpe": -0.1483,
+        "keep": 0.068,
+        "max_dd": 0.0372,
+        "plateau_frac": 0.222
+      },
+      "own_ma": {
+        "verdict": "plateau",
+        "tuned": 250.0,
+        "dsharpe": 0.0691,
+        "sharpe": -0.0354,
+        "keep": 0.468,
+        "max_dd": 0.4661,
+        "plateau_frac": 0.778
+      },
+      "ema_filter": {
+        "verdict": "plateau",
+        "tuned": 20.0,
+        "dsharpe": 0.0325,
+        "sharpe": -0.072,
+        "keep": 0.516,
+        "max_dd": 0.5174,
+        "plateau_frac": 1.0
+      },
+      "state_switch": {
+        "verdict": "plateau",
+        "tuned": 192.5,
+        "dsharpe": 0.0481,
+        "sharpe": -0.0564,
+        "keep": 0.509,
+        "max_dd": 0.5903,
+        "plateau_frac": 0.778
+      },
+      "shrink_kelly": {
+        "verdict": "boundary",
+        "tuned": 0.0,
+        "dsharpe": -0.0558,
+        "sharpe": -0.1603,
+        "keep": 0.089,
+        "max_dd": 0.2214,
+        "plateau_frac": 1.0
+      }
+    }
+  },
+  "pe_ttm": {
+    "baseline_sharpe": -0.0387,
+    "baseline_max_dd": 0.4484,
+    "iv": {
+      "dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.02,
+        "dsharpe": 0.2769,
+        "sharpe": 0.2382,
+        "keep": 0.145,
+        "max_dd": 0.1032,
+        "plateau_frac": 0.111
+      },
+      "de_risk": {
+        "verdict": "boundary",
+        "tuned": 12.0,
+        "dsharpe": 0.1744,
+        "sharpe": 0.1357,
+        "keep": 0.41,
+        "max_dd": 0.1491,
+        "plateau_frac": 0.111
+      },
+      "ma_filter": {
+        "verdict": "peak",
+        "tuned": 91.25,
+        "dsharpe": 0.0974,
+        "sharpe": 0.0587,
+        "keep": 0.542,
+        "max_dd": 0.1566,
+        "plateau_frac": 0.333
+      },
+      "vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.0755,
+        "sharpe": 0.0368,
+        "keep": 1.0,
+        "max_dd": 0.1288,
+        "plateau_frac": 0.556
+      },
+      "vol_band": {
+        "verdict": "boundary",
+        "tuned": 0.1,
+        "dsharpe": 0.6549,
+        "sharpe": 0.6162,
+        "keep": 0.07,
+        "max_dd": 0.0658,
+        "plateau_frac": 0.111
+      },
+      "kelly": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.345,
+        "sharpe": 0.3063,
+        "keep": 0.398,
+        "max_dd": 0.0603,
+        "plateau_frac": 0.111
+      },
+      "own_vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.0054,
+        "sharpe": -0.0333,
+        "keep": 0.992,
+        "max_dd": 0.6446,
+        "plateau_frac": 1.0
+      },
+      "own_dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.6858,
+        "sharpe": 0.6471,
+        "keep": 0.122,
+        "max_dd": 0.0164,
+        "plateau_frac": 0.111
+      },
+      "own_ma": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.4484,
+        "sharpe": 0.4097,
+        "keep": 0.508,
+        "max_dd": 0.1507,
+        "plateau_frac": 0.111
+      },
+      "ema_filter": {
+        "verdict": "plateau",
+        "tuned": 81.6071,
+        "dsharpe": 0.0728,
+        "sharpe": 0.0341,
+        "keep": 0.53,
+        "max_dd": 0.2236,
+        "plateau_frac": 0.444
+      },
+      "state_switch": {
+        "verdict": "peak",
+        "tuned": 85.7143,
+        "dsharpe": 0.1752,
+        "sharpe": 0.1365,
+        "keep": 0.459,
+        "max_dd": 0.1391,
+        "plateau_frac": 0.222
+      },
+      "shrink_kelly": {
+        "verdict": "boundary",
+        "tuned": 0.0,
+        "dsharpe": 0.2219,
+        "sharpe": 0.1832,
+        "keep": 0.392,
+        "max_dd": 0.3049,
+        "plateau_frac": 1.0
+      }
+    }
+  },
+  "pb": {
+    "baseline_sharpe": -0.0169,
+    "baseline_max_dd": 0.3252,
+    "iv": {
+      "dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.02,
+        "dsharpe": 0.1432,
+        "sharpe": 0.1263,
+        "keep": 0.145,
+        "max_dd": 0.144,
+        "plateau_frac": 0.111
+      },
+      "de_risk": {
+        "verdict": "boundary",
+        "tuned": 12.0,
+        "dsharpe": 0.0588,
+        "sharpe": 0.0419,
+        "keep": 0.41,
+        "max_dd": 0.1819,
+        "plateau_frac": 0.111
+      },
+      "ma_filter": {
+        "verdict": "peak",
+        "tuned": 91.25,
+        "dsharpe": 0.0477,
+        "sharpe": 0.0308,
+        "keep": 0.542,
+        "max_dd": 0.169,
+        "plateau_frac": 0.333
+      },
+      "vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.0542,
+        "sharpe": 0.0373,
+        "keep": 1.0,
+        "max_dd": 0.1125,
+        "plateau_frac": 0.667
+      },
+      "vol_band": {
+        "verdict": "boundary",
+        "tuned": 0.1,
+        "dsharpe": 0.4271,
+        "sharpe": 0.4102,
+        "keep": 0.07,
+        "max_dd": 0.069,
+        "plateau_frac": 0.111
+      },
+      "kelly": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.2981,
+        "sharpe": 0.2812,
+        "keep": 0.458,
+        "max_dd": 0.1421,
+        "plateau_frac": 0.111
+      },
+      "own_vol_target": {
+        "verdict": "plateau",
+        "tuned": 0.05,
+        "dsharpe": 0.0028,
+        "sharpe": -0.0141,
+        "keep": 0.992,
+        "max_dd": 0.5286,
+        "plateau_frac": 1.0
+      },
+      "own_dd_off": {
+        "verdict": "peak",
+        "tuned": 0.1875,
+        "dsharpe": 0.4037,
+        "sharpe": 0.3868,
+        "keep": 0.148,
+        "max_dd": 0.0673,
+        "plateau_frac": 0.111
+      },
+      "own_ma": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.38,
+        "sharpe": 0.3631,
+        "keep": 0.528,
+        "max_dd": 0.095,
+        "plateau_frac": 0.111
+      },
+      "ema_filter": {
+        "verdict": "plateau",
+        "tuned": 77.5,
+        "dsharpe": 0.0218,
+        "sharpe": 0.0049,
+        "keep": 0.53,
+        "max_dd": 0.2871,
+        "plateau_frac": 0.444
+      },
+      "state_switch": {
+        "verdict": "peak",
+        "tuned": 85.7143,
+        "dsharpe": 0.1088,
+        "sharpe": 0.0919,
+        "keep": 0.459,
+        "max_dd": 0.1596,
+        "plateau_frac": 0.222
+      },
+      "shrink_kelly": {
+        "verdict": "plateau",
+        "tuned": 1.0,
+        "dsharpe": 0.1925,
+        "sharpe": 0.1756,
+        "keep": 0.452,
+        "max_dd": 0.2865,
+        "plateau_frac": 1.0
+      }
+    }
+  },
+  "ps_ttm": {
+    "baseline_sharpe": -0.1567,
+    "baseline_max_dd": 0.131,
+    "iv": {
+      "dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.02,
+        "dsharpe": 0.146,
+        "sharpe": -0.0107,
+        "keep": 0.45,
+        "max_dd": 0.101,
+        "plateau_frac": 0.111
+      },
+      "de_risk": {
+        "verdict": "boundary",
+        "tuned": 12.0,
+        "dsharpe": 0.0797,
+        "sharpe": -0.077,
+        "keep": 0.968,
+        "max_dd": 0.0871,
+        "plateau_frac": 0.222
+      },
+      "ma_filter": {
+        "verdict": "peak",
+        "tuned": 60.7143,
+        "dsharpe": 0.1711,
+        "sharpe": 0.0144,
+        "keep": 0.711,
+        "max_dd": 0.035,
+        "plateau_frac": 0.333
+      },
+      "vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.4,
+        "dsharpe": 0.005,
+        "sharpe": -0.1517,
+        "keep": 1.0,
+        "max_dd": 0.2498,
+        "plateau_frac": 0.333
+      },
+      "vol_band": {
+        "verdict": "plateau",
+        "tuned": 0.2339,
+        "dsharpe": 0.0302,
+        "sharpe": -0.1265,
+        "keep": 0.94,
+        "max_dd": 0.131,
+        "plateau_frac": 0.667
+      },
+      "kelly": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.014,
+        "sharpe": -0.1427,
+        "keep": 0.321,
+        "max_dd": 0.0144,
+        "plateau_frac": 0.111
+      },
+      "own_vol_target": {
+        "verdict": "plateau",
+        "tuned": 0.1,
+        "dsharpe": -0.0087,
+        "sharpe": -0.1654,
+        "keep": 0.92,
+        "max_dd": 0.2498,
+        "plateau_frac": 0.778
+      },
+      "own_dd_off": {
+        "verdict": "peak",
+        "tuned": 0.325,
+        "dsharpe": -0.0375,
+        "sharpe": -0.1942,
+        "keep": 0.237,
+        "max_dd": 0.0,
+        "plateau_frac": 0.111
+      },
+      "own_ma": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.3565,
+        "sharpe": 0.1998,
+        "keep": 0.518,
+        "max_dd": 0.0469,
+        "plateau_frac": 0.111
+      },
+      "ema_filter": {
+        "verdict": "plateau",
+        "tuned": 69.2857,
+        "dsharpe": 0.0997,
+        "sharpe": -0.057,
+        "keep": 0.787,
+        "max_dd": 0.0466,
+        "plateau_frac": 0.556
+      },
+      "state_switch": {
+        "verdict": "peak",
+        "tuned": 61.0714,
+        "dsharpe": 0.2159,
+        "sharpe": 0.0592,
+        "keep": 0.679,
+        "max_dd": 0.0967,
+        "plateau_frac": 0.333
+      },
+      "shrink_kelly": {
+        "verdict": "boundary",
+        "tuned": 1.0,
+        "dsharpe": -0.6104,
+        "sharpe": -0.7671,
+        "keep": 0.213,
+        "max_dd": 0.0689,
+        "plateau_frac": 0.222
+      }
+    }
+  },
+  "pcf_ncf": {
+    "baseline_sharpe": -0.1872,
+    "baseline_max_dd": 0.1197,
+    "iv": {
+      "dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.02,
+        "dsharpe": 0.1807,
+        "sharpe": -0.0065,
+        "keep": 0.45,
+        "max_dd": 0.0738,
+        "plateau_frac": 0.111
+      },
+      "de_risk": {
+        "verdict": "boundary",
+        "tuned": 12.0,
+        "dsharpe": 0.0921,
+        "sharpe": -0.0951,
+        "keep": 0.968,
+        "max_dd": 0.0779,
+        "plateau_frac": 0.222
+      },
+      "ma_filter": {
+        "verdict": "peak",
+        "tuned": 60.7143,
+        "dsharpe": 0.1938,
+        "sharpe": 0.0066,
+        "keep": 0.711,
+        "max_dd": 0.0461,
+        "plateau_frac": 0.222
+      },
+      "vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.4,
+        "dsharpe": 0.0067,
+        "sharpe": -0.1805,
+        "keep": 1.0,
+        "max_dd": 0.2296,
+        "plateau_frac": 0.222
+      },
+      "vol_band": {
+        "verdict": "plateau",
+        "tuned": 0.2339,
+        "dsharpe": 0.0414,
+        "sharpe": -0.1458,
+        "keep": 0.94,
+        "max_dd": 0.1197,
+        "plateau_frac": 0.667
+      },
+      "kelly": {
+        "verdict": "boundary",
+        "tuned": 2.0,
+        "dsharpe": -0.0723,
+        "sharpe": -0.2595,
+        "keep": 0.153,
+        "max_dd": 0.0683,
+        "plateau_frac": 0.333
+      },
+      "own_vol_target": {
+        "verdict": "plateau",
+        "tuned": 0.0875,
+        "dsharpe": 0.0287,
+        "sharpe": -0.1585,
+        "keep": 0.92,
+        "max_dd": 0.2265,
+        "plateau_frac": 0.778
+      },
+      "own_dd_off": {
+        "verdict": "peak",
+        "tuned": 0.2313,
+        "dsharpe": -0.0593,
+        "sharpe": -0.2465,
+        "keep": 0.141,
+        "max_dd": 0.0356,
+        "plateau_frac": 0.222
+      },
+      "own_ma": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.2661,
+        "sharpe": 0.0789,
+        "keep": 0.578,
+        "max_dd": 0.0373,
+        "plateau_frac": 0.111
+      },
+      "ema_filter": {
+        "verdict": "plateau",
+        "tuned": 69.2857,
+        "dsharpe": 0.1051,
+        "sharpe": -0.0821,
+        "keep": 0.787,
+        "max_dd": 0.0595,
+        "plateau_frac": 0.444
+      },
+      "state_switch": {
+        "verdict": "peak",
+        "tuned": 52.8571,
+        "dsharpe": 0.2041,
+        "sharpe": 0.0169,
+        "keep": 0.655,
+        "max_dd": 0.0813,
+        "plateau_frac": 0.111
+      },
+      "shrink_kelly": {
+        "verdict": "boundary",
+        "tuned": 1.0,
+        "dsharpe": -0.0687,
+        "sharpe": -0.2559,
+        "keep": 0.153,
+        "max_dd": 0.0683,
+        "plateau_frac": 0.444
+      }
+    }
+  },
+  "main_net_flow": {
+    "baseline_sharpe": -0.2443,
+    "baseline_max_dd": 0.6171,
+    "iv": {
+      "dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.02,
+        "dsharpe": 0.338,
+        "sharpe": 0.0937,
+        "keep": 0.145,
+        "max_dd": 0.0381,
+        "plateau_frac": 0.111
+      },
+      "de_risk": {
+        "verdict": "boundary",
+        "tuned": 12.0,
+        "dsharpe": 0.2233,
+        "sharpe": -0.021,
+        "keep": 0.41,
+        "max_dd": 0.165,
+        "plateau_frac": 0.111
+      },
+      "ma_filter": {
+        "verdict": "plateau",
+        "tuned": 101.4286,
+        "dsharpe": 0.1484,
+        "sharpe": -0.0959,
+        "keep": 0.549,
+        "max_dd": 0.269,
+        "plateau_frac": 0.444
+      },
+      "vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.0881,
+        "sharpe": -0.1562,
+        "keep": 1.0,
+        "max_dd": 0.2234,
+        "plateau_frac": 0.556
+      },
+      "vol_band": {
+        "verdict": "boundary",
+        "tuned": 0.1,
+        "dsharpe": 0.4636,
+        "sharpe": 0.2193,
+        "keep": 0.07,
+        "max_dd": 0.024,
+        "plateau_frac": 0.111
+      },
+      "kelly": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.6745,
+        "sharpe": 0.4302,
+        "keep": 0.247,
+        "max_dd": 0.0423,
+        "plateau_frac": 0.111
+      },
+      "own_vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.0192,
+        "sharpe": -0.2251,
+        "keep": 0.992,
+        "max_dd": 0.8236,
+        "plateau_frac": 1.0
+      },
+      "own_dd_off": {
+        "verdict": "peak",
+        "tuned": 0.275,
+        "dsharpe": 0.7541,
+        "sharpe": 0.5098,
+        "keep": 0.118,
+        "max_dd": 0.0123,
+        "plateau_frac": 0.222
+      },
+      "own_ma": {
+        "verdict": "boundary",
+        "tuned": 250.0,
+        "dsharpe": 0.2253,
+        "sharpe": -0.019,
+        "keep": 0.495,
+        "max_dd": 0.1633,
+        "plateau_frac": 0.444
+      },
+      "ema_filter": {
+        "verdict": "plateau",
+        "tuned": 69.2857,
+        "dsharpe": 0.1436,
+        "sharpe": -0.1007,
+        "keep": 0.535,
+        "max_dd": 0.1951,
+        "plateau_frac": 0.556
+      },
+      "state_switch": {
+        "verdict": "peak",
+        "tuned": 89.8214,
+        "dsharpe": 0.1988,
+        "sharpe": -0.0455,
+        "keep": 0.46,
+        "max_dd": 0.1518,
+        "plateau_frac": 0.333
+      },
+      "shrink_kelly": {
+        "verdict": "boundary",
+        "tuned": 0.0,
+        "dsharpe": 0.4984,
+        "sharpe": 0.2541,
+        "keep": 0.247,
+        "max_dd": 0.0897,
+        "plateau_frac": 1.0
+      }
+    }
+  },
+  "super_large_flow": {
+    "baseline_sharpe": -0.5948,
+    "baseline_max_dd": 0.7754,
+    "iv": {
+      "dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.02,
+        "dsharpe": 0.3832,
+        "sharpe": -0.2116,
+        "keep": 0.145,
+        "max_dd": 0.0769,
+        "plateau_frac": 0.111
+      },
+      "de_risk": {
+        "verdict": "boundary",
+        "tuned": 12.0,
+        "dsharpe": 0.3363,
+        "sharpe": -0.2585,
+        "keep": 0.41,
+        "max_dd": 0.2926,
+        "plateau_frac": 0.111
+      },
+      "ma_filter": {
+        "verdict": "plateau",
+        "tuned": 243.9286,
+        "dsharpe": 0.1412,
+        "sharpe": -0.4536,
+        "keep": 0.565,
+        "max_dd": 0.4064,
+        "plateau_frac": 0.667
+      },
+      "vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.0582,
+        "sharpe": -0.5366,
+        "keep": 1.0,
+        "max_dd": 0.3451,
+        "plateau_frac": 0.889
+      },
+      "vol_band": {
+        "verdict": "boundary",
+        "tuned": 0.1,
+        "dsharpe": 0.3053,
+        "sharpe": -0.2895,
+        "keep": 0.07,
+        "max_dd": 0.0657,
+        "plateau_frac": 0.111
+      },
+      "kelly": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.6837,
+        "sharpe": 0.0889,
+        "keep": 0.09,
+        "max_dd": 0.1478,
+        "plateau_frac": 0.111
+      },
+      "own_vol_target": {
+        "verdict": "plateau",
+        "tuned": 0.05,
+        "dsharpe": -0.0069,
+        "sharpe": -0.6017,
+        "keep": 0.992,
+        "max_dd": 0.9466,
+        "plateau_frac": 1.0
+      },
+      "own_dd_off": {
+        "verdict": "peak",
+        "tuned": 0.05,
+        "dsharpe": 1.124,
+        "sharpe": 0.5292,
+        "keep": 0.04,
+        "max_dd": 0.0088,
+        "plateau_frac": 0.222
+      },
+      "own_ma": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.3046,
+        "sharpe": -0.2902,
+        "keep": 0.509,
+        "max_dd": 0.4105,
+        "plateau_frac": 0.111
+      },
+      "ema_filter": {
+        "verdict": "plateau",
+        "tuned": 192.5,
+        "dsharpe": 0.1484,
+        "sharpe": -0.4464,
+        "keep": 0.553,
+        "max_dd": 0.4944,
+        "plateau_frac": 0.556
+      },
+      "state_switch": {
+        "verdict": "boundary",
+        "tuned": 250.0,
+        "dsharpe": 0.1989,
+        "sharpe": -0.3959,
+        "keep": 0.485,
+        "max_dd": 0.4238,
+        "plateau_frac": 0.222
+      },
+      "shrink_kelly": {
+        "verdict": "boundary",
+        "tuned": 0.0,
+        "dsharpe": 0.5606,
+        "sharpe": -0.0342,
+        "keep": 0.09,
+        "max_dd": 0.2478,
+        "plateau_frac": 1.0
+      }
+    }
+  },
+  "moneyflow_surge": {
+    "baseline_sharpe": -0.2817,
+    "baseline_max_dd": 0.5385,
+    "iv": {
+      "dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.02,
+        "dsharpe": 0.1259,
+        "sharpe": -0.1558,
+        "keep": 0.145,
+        "max_dd": 0.0283,
+        "plateau_frac": 0.111
+      },
+      "de_risk": {
+        "verdict": "peak",
+        "tuned": 10.2857,
+        "dsharpe": 0.1109,
+        "sharpe": -0.1708,
+        "keep": 0.46,
+        "max_dd": 0.1215,
+        "plateau_frac": 0.111
+      },
+      "ma_filter": {
+        "verdict": "boundary",
+        "tuned": 400.0,
+        "dsharpe": 0.0224,
+        "sharpe": -0.2593,
+        "keep": 0.564,
+        "max_dd": 0.2839,
+        "plateau_frac": 0.889
+      },
+      "vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.0338,
+        "sharpe": -0.2479,
+        "keep": 1.0,
+        "max_dd": 0.1791,
+        "plateau_frac": 1.0
+      },
+      "vol_band": {
+        "verdict": "boundary",
+        "tuned": 0.1,
+        "dsharpe": 0.2705,
+        "sharpe": -0.0112,
+        "keep": 0.071,
+        "max_dd": 0.0146,
+        "plateau_frac": 0.111
+      },
+      "kelly": {
+        "verdict": "boundary",
+        "tuned": 2.0,
+        "dsharpe": 0.1154,
+        "sharpe": -0.1663,
+        "keep": 0.057,
+        "max_dd": 0.0466,
+        "plateau_frac": 0.778
+      },
+      "own_vol_target": {
+        "verdict": "plateau",
+        "tuned": 0.0688,
+        "dsharpe": -0.0011,
+        "sharpe": -0.2828,
+        "keep": 0.992,
+        "max_dd": 0.7938,
+        "plateau_frac": 1.0
+      },
+      "own_dd_off": {
+        "verdict": "peak",
+        "tuned": 0.2688,
+        "dsharpe": 0.0182,
+        "sharpe": -0.2635,
+        "keep": 0.025,
+        "max_dd": 0.0022,
+        "plateau_frac": 0.111
+      },
+      "own_ma": {
+        "verdict": "plateau",
+        "tuned": 77.5,
+        "dsharpe": 0.0252,
+        "sharpe": -0.2565,
+        "keep": 0.524,
+        "max_dd": 0.1275,
+        "plateau_frac": 1.0
+      },
+      "ema_filter": {
+        "verdict": "boundary",
+        "tuned": 250.0,
+        "dsharpe": 0.0172,
+        "sharpe": -0.2645,
+        "keep": 0.552,
+        "max_dd": 0.3393,
+        "plateau_frac": 0.889
+      },
+      "state_switch": {
+        "verdict": "plateau",
+        "tuned": 87.7679,
+        "dsharpe": 0.0346,
+        "sharpe": -0.2471,
+        "keep": 0.459,
+        "max_dd": 0.1531,
+        "plateau_frac": 0.889
+      },
+      "shrink_kelly": {
+        "verdict": "boundary",
+        "tuned": 1.0,
+        "dsharpe": 0.124,
+        "sharpe": -0.1577,
+        "keep": 0.057,
+        "max_dd": 0.0466,
+        "plateau_frac": 0.778
+      }
+    }
+  },
+  "roe": {
+    "baseline_sharpe": -0.0734,
+    "baseline_max_dd": 0.5378,
+    "iv": {
+      "dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.02,
+        "dsharpe": 0.4472,
+        "sharpe": 0.3738,
+        "keep": 0.149,
+        "max_dd": 0.0757,
+        "plateau_frac": 0.111
+      },
+      "de_risk": {
+        "verdict": "boundary",
+        "tuned": 12.0,
+        "dsharpe": 0.3227,
+        "sharpe": 0.2493,
+        "keep": 0.423,
+        "max_dd": 0.0897,
+        "plateau_frac": 0.111
+      },
+      "ma_filter": {
+        "verdict": "boundary",
+        "tuned": 400.0,
+        "dsharpe": 0.1321,
+        "sharpe": 0.0587,
+        "keep": 0.579,
+        "max_dd": 0.381,
+        "plateau_frac": 0.333
+      },
+      "vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.056,
+        "sharpe": -0.0174,
+        "keep": 1.0,
+        "max_dd": 0.2113,
+        "plateau_frac": 0.556
+      },
+      "vol_band": {
+        "verdict": "boundary",
+        "tuned": 0.1,
+        "dsharpe": 1.0838,
+        "sharpe": 1.0104,
+        "keep": 0.072,
+        "max_dd": 0.002,
+        "plateau_frac": 0.111
+      },
+      "kelly": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.4338,
+        "sharpe": 0.3604,
+        "keep": 0.388,
+        "max_dd": 0.0461,
+        "plateau_frac": 0.111
+      },
+      "own_vol_target": {
+        "verdict": "plateau",
+        "tuned": 0.1375,
+        "dsharpe": -0.0018,
+        "sharpe": -0.0752,
+        "keep": 0.992,
+        "max_dd": 0.7966,
+        "plateau_frac": 1.0
+      },
+      "own_dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.7098,
+        "sharpe": 0.6364,
+        "keep": 0.11,
+        "max_dd": 0.0048,
+        "plateau_frac": 0.111
+      },
+      "own_ma": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.323,
+        "sharpe": 0.2496,
+        "keep": 0.502,
+        "max_dd": 0.1479,
+        "plateau_frac": 0.111
+      },
+      "ema_filter": {
+        "verdict": "boundary",
+        "tuned": 250.0,
+        "dsharpe": 0.1087,
+        "sharpe": 0.0353,
+        "keep": 0.567,
+        "max_dd": 0.3494,
+        "plateau_frac": 0.889
+      },
+      "state_switch": {
+        "verdict": "plateau",
+        "tuned": 171.9643,
+        "dsharpe": 0.1343,
+        "sharpe": 0.0609,
+        "keep": 0.513,
+        "max_dd": 0.1943,
+        "plateau_frac": 0.667
+      },
+      "shrink_kelly": {
+        "verdict": "boundary",
+        "tuned": 1.0,
+        "dsharpe": 0.3234,
+        "sharpe": 0.25,
+        "keep": 0.372,
+        "max_dd": 0.1314,
+        "plateau_frac": 1.0
+      }
+    }
+  },
+  "roa": {
+    "baseline_sharpe": -0.0661,
+    "baseline_max_dd": 0.5145,
+    "iv": {
+      "dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.02,
+        "dsharpe": 0.3134,
+        "sharpe": 0.2473,
+        "keep": 0.149,
+        "max_dd": 0.0896,
+        "plateau_frac": 0.111
+      },
+      "de_risk": {
+        "verdict": "boundary",
+        "tuned": 12.0,
+        "dsharpe": 0.2501,
+        "sharpe": 0.184,
+        "keep": 0.423,
+        "max_dd": 0.0983,
+        "plateau_frac": 0.111
+      },
+      "ma_filter": {
+        "verdict": "boundary",
+        "tuned": 400.0,
+        "dsharpe": 0.1526,
+        "sharpe": 0.0865,
+        "keep": 0.579,
+        "max_dd": 0.3449,
+        "plateau_frac": 0.222
+      },
+      "vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.0286,
+        "sharpe": -0.0375,
+        "keep": 1.0,
+        "max_dd": 0.2022,
+        "plateau_frac": 0.556
+      },
+      "vol_band": {
+        "verdict": "boundary",
+        "tuned": 0.1,
+        "dsharpe": 0.4959,
+        "sharpe": 0.4298,
+        "keep": 0.072,
+        "max_dd": 0.0154,
+        "plateau_frac": 0.111
+      },
+      "kelly": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.4101,
+        "sharpe": 0.344,
+        "keep": 0.419,
+        "max_dd": 0.0868,
+        "plateau_frac": 0.222
+      },
+      "own_vol_target": {
+        "verdict": "plateau",
+        "tuned": 0.1375,
+        "dsharpe": -0.005,
+        "sharpe": -0.0711,
+        "keep": 0.992,
+        "max_dd": 0.7751,
+        "plateau_frac": 1.0
+      },
+      "own_dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.8927,
+        "sharpe": 0.8266,
+        "keep": 0.086,
+        "max_dd": 0.0181,
+        "plateau_frac": 0.111
+      },
+      "own_ma": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.3079,
+        "sharpe": 0.2418,
+        "keep": 0.503,
+        "max_dd": 0.1828,
+        "plateau_frac": 0.111
+      },
+      "ema_filter": {
+        "verdict": "boundary",
+        "tuned": 250.0,
+        "dsharpe": 0.1041,
+        "sharpe": 0.038,
+        "keep": 0.567,
+        "max_dd": 0.3325,
+        "plateau_frac": 0.444
+      },
+      "state_switch": {
+        "verdict": "boundary",
+        "tuned": 250.0,
+        "dsharpe": 0.1752,
+        "sharpe": 0.1091,
+        "keep": 0.501,
+        "max_dd": 0.2637,
+        "plateau_frac": 0.333
+      },
+      "shrink_kelly": {
+        "verdict": "boundary",
+        "tuned": 0.0,
+        "dsharpe": 0.3142,
+        "sharpe": 0.2481,
+        "keep": 0.403,
+        "max_dd": 0.1601,
+        "plateau_frac": 1.0
+      }
+    }
+  },
+  "net_margin": {
+    "baseline_sharpe": -0.211,
+    "baseline_max_dd": 0.4593,
+    "iv": {
+      "dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.02,
+        "dsharpe": 0.2383,
+        "sharpe": 0.0273,
+        "keep": 0.149,
+        "max_dd": 0.0866,
+        "plateau_frac": 0.111
+      },
+      "de_risk": {
+        "verdict": "boundary",
+        "tuned": 12.0,
+        "dsharpe": 0.2122,
+        "sharpe": 0.0012,
+        "keep": 0.423,
+        "max_dd": 0.0854,
+        "plateau_frac": 0.111
+      },
+      "ma_filter": {
+        "verdict": "boundary",
+        "tuned": 400.0,
+        "dsharpe": 0.0733,
+        "sharpe": -0.1377,
+        "keep": 0.579,
+        "max_dd": 0.2959,
+        "plateau_frac": 1.0
+      },
+      "vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.0524,
+        "sharpe": -0.1586,
+        "keep": 1.0,
+        "max_dd": 0.1712,
+        "plateau_frac": 0.556
+      },
+      "vol_band": {
+        "verdict": "boundary",
+        "tuned": 0.1,
+        "dsharpe": 0.5864,
+        "sharpe": 0.3754,
+        "keep": 0.072,
+        "max_dd": 0.0255,
+        "plateau_frac": 0.111
+      },
+      "kelly": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.3326,
+        "sharpe": 0.1216,
+        "keep": 0.298,
+        "max_dd": 0.0505,
+        "plateau_frac": 0.222
+      },
+      "own_vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.006,
+        "sharpe": -0.205,
+        "keep": 0.992,
+        "max_dd": 0.7109,
+        "plateau_frac": 1.0
+      },
+      "own_dd_off": {
+        "verdict": "peak",
+        "tuned": 0.1438,
+        "dsharpe": 0.7514,
+        "sharpe": 0.5404,
+        "keep": 0.079,
+        "max_dd": 0.0027,
+        "plateau_frac": 0.222
+      },
+      "own_ma": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.3597,
+        "sharpe": 0.1487,
+        "keep": 0.51,
+        "max_dd": 0.1299,
+        "plateau_frac": 0.111
+      },
+      "ema_filter": {
+        "verdict": "boundary",
+        "tuned": 250.0,
+        "dsharpe": 0.0759,
+        "sharpe": -0.1351,
+        "keep": 0.567,
+        "max_dd": 0.3084,
+        "plateau_frac": 1.0
+      },
+      "state_switch": {
+        "verdict": "plateau",
+        "tuned": 106.25,
+        "dsharpe": 0.1028,
+        "sharpe": -0.1082,
+        "keep": 0.488,
+        "max_dd": 0.6753,
+        "plateau_frac": 0.778
+      },
+      "shrink_kelly": {
+        "verdict": "boundary",
+        "tuned": 0.0,
+        "dsharpe": 0.2465,
+        "sharpe": 0.0355,
+        "keep": 0.287,
+        "max_dd": 0.1191,
+        "plateau_frac": 1.0
+      }
+    }
+  },
+  "revenue_growth": {
+    "baseline_sharpe": -0.1113,
+    "baseline_max_dd": 0.3308,
+    "iv": {
+      "dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.02,
+        "dsharpe": 0.2837,
+        "sharpe": 0.1724,
+        "keep": 0.149,
+        "max_dd": 0.0559,
+        "plateau_frac": 0.111
+      },
+      "de_risk": {
+        "verdict": "boundary",
+        "tuned": 12.0,
+        "dsharpe": 0.2442,
+        "sharpe": 0.1329,
+        "keep": 0.423,
+        "max_dd": 0.0377,
+        "plateau_frac": 0.111
+      },
+      "ma_filter": {
+        "verdict": "peak",
+        "tuned": 277.8571,
+        "dsharpe": 0.147,
+        "sharpe": 0.0357,
+        "keep": 0.565,
+        "max_dd": 0.0996,
+        "plateau_frac": 0.333
+      },
+      "vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.0277,
+        "sharpe": -0.0836,
+        "keep": 1.0,
+        "max_dd": 0.1159,
+        "plateau_frac": 0.667
+      },
+      "vol_band": {
+        "verdict": "boundary",
+        "tuned": 0.1,
+        "dsharpe": 0.7235,
+        "sharpe": 0.6122,
+        "keep": 0.072,
+        "max_dd": 0.0088,
+        "plateau_frac": 0.111
+      },
+      "kelly": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.3332,
+        "sharpe": 0.2219,
+        "keep": 0.419,
+        "max_dd": 0.0744,
+        "plateau_frac": 0.222
+      },
+      "own_vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.0069,
+        "sharpe": -0.1044,
+        "keep": 0.992,
+        "max_dd": 0.5624,
+        "plateau_frac": 1.0
+      },
+      "own_dd_off": {
+        "verdict": "peak",
+        "tuned": 0.0938,
+        "dsharpe": 0.7143,
+        "sharpe": 0.603,
+        "keep": 0.114,
+        "max_dd": 0.0214,
+        "plateau_frac": 0.333
+      },
+      "own_ma": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.4184,
+        "sharpe": 0.3071,
+        "keep": 0.518,
+        "max_dd": 0.0794,
+        "plateau_frac": 0.111
+      },
+      "ema_filter": {
+        "verdict": "boundary",
+        "tuned": 250.0,
+        "dsharpe": 0.1553,
+        "sharpe": 0.044,
+        "keep": 0.567,
+        "max_dd": 0.1551,
+        "plateau_frac": 0.222
+      },
+      "state_switch": {
+        "verdict": "boundary",
+        "tuned": 250.0,
+        "dsharpe": 0.1993,
+        "sharpe": 0.088,
+        "keep": 0.501,
+        "max_dd": 0.1055,
+        "plateau_frac": 0.222
+      },
+      "shrink_kelly": {
+        "verdict": "boundary",
+        "tuned": 1.0,
+        "dsharpe": 0.2762,
+        "sharpe": 0.1649,
+        "keep": 0.419,
+        "max_dd": 0.1584,
+        "plateau_frac": 1.0
+      }
+    }
+  },
+  "profit_growth": {
+    "baseline_sharpe": -0.1352,
+    "baseline_max_dd": 0.357,
+    "iv": {
+      "dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.02,
+        "dsharpe": 0.2604,
+        "sharpe": 0.1252,
+        "keep": 0.149,
+        "max_dd": 0.0825,
+        "plateau_frac": 0.111
+      },
+      "de_risk": {
+        "verdict": "boundary",
+        "tuned": 12.0,
+        "dsharpe": 0.2033,
+        "sharpe": 0.0681,
+        "keep": 0.423,
+        "max_dd": 0.0623,
+        "plateau_frac": 0.333
+      },
+      "ma_filter": {
+        "verdict": "plateau",
+        "tuned": 305.0,
+        "dsharpe": 0.1518,
+        "sharpe": 0.0166,
+        "keep": 0.567,
+        "max_dd": 0.0949,
+        "plateau_frac": 0.444
+      },
+      "vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.0406,
+        "sharpe": -0.0946,
+        "keep": 1.0,
+        "max_dd": 0.1222,
+        "plateau_frac": 0.556
+      },
+      "vol_band": {
+        "verdict": "boundary",
+        "tuned": 0.1,
+        "dsharpe": 0.4498,
+        "sharpe": 0.3146,
+        "keep": 0.072,
+        "max_dd": 0.0322,
+        "plateau_frac": 0.111
+      },
+      "kelly": {
+        "verdict": "plateau",
+        "tuned": 0.1545,
+        "dsharpe": 0.1939,
+        "sharpe": 0.0587,
+        "keep": 0.416,
+        "max_dd": 0.1482,
+        "plateau_frac": 0.889
+      },
+      "own_vol_target": {
+        "verdict": "plateau",
+        "tuned": 0.05,
+        "dsharpe": -0.0049,
+        "sharpe": -0.1401,
+        "keep": 0.992,
+        "max_dd": 0.5886,
+        "plateau_frac": 1.0
+      },
+      "own_dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.5141,
+        "sharpe": 0.3789,
+        "keep": 0.088,
+        "max_dd": 0.0092,
+        "plateau_frac": 0.111
+      },
+      "own_ma": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.4603,
+        "sharpe": 0.3251,
+        "keep": 0.526,
+        "max_dd": 0.1138,
+        "plateau_frac": 0.111
+      },
+      "ema_filter": {
+        "verdict": "boundary",
+        "tuned": 250.0,
+        "dsharpe": 0.1401,
+        "sharpe": 0.0049,
+        "keep": 0.567,
+        "max_dd": 0.1001,
+        "plateau_frac": 0.444
+      },
+      "state_switch": {
+        "verdict": "boundary",
+        "tuned": 250.0,
+        "dsharpe": 0.1794,
+        "sharpe": 0.0442,
+        "keep": 0.501,
+        "max_dd": 0.1151,
+        "plateau_frac": 0.222
+      },
+      "shrink_kelly": {
+        "verdict": "boundary",
+        "tuned": 0.0,
+        "dsharpe": 0.1954,
+        "sharpe": 0.0602,
+        "keep": 0.4,
+        "max_dd": 0.1815,
+        "plateau_frac": 1.0
+      }
+    }
+  },
+  "debt_to_asset": {
+    "baseline_sharpe": -0.1941,
+    "baseline_max_dd": 0.4156,
+    "iv": {
+      "dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.02,
+        "dsharpe": -0.3792,
+        "sharpe": -0.5733,
+        "keep": 0.149,
+        "max_dd": 0.1185,
+        "plateau_frac": 0.111
+      },
+      "de_risk": {
+        "verdict": "boundary",
+        "tuned": 12.0,
+        "dsharpe": -0.1706,
+        "sharpe": -0.3647,
+        "keep": 0.423,
+        "max_dd": 0.1783,
+        "plateau_frac": 0.222
+      },
+      "ma_filter": {
+        "verdict": "boundary",
+        "tuned": 400.0,
+        "dsharpe": 0.0311,
+        "sharpe": -0.163,
+        "keep": 0.579,
+        "max_dd": 0.2046,
+        "plateau_frac": 0.556
+      },
+      "vol_target": {
+        "verdict": "plateau",
+        "tuned": 0.05,
+        "dsharpe": -0.0027,
+        "sharpe": -0.1968,
+        "keep": 1.0,
+        "max_dd": 0.1856,
+        "plateau_frac": 1.0
+      },
+      "vol_band": {
+        "verdict": "plateau",
+        "tuned": 0.2964,
+        "dsharpe": -0.0158,
+        "sharpe": -0.2099,
+        "keep": 0.963,
+        "max_dd": 0.3875,
+        "plateau_frac": 0.556
+      },
+      "kelly": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.2928,
+        "sharpe": 0.0987,
+        "keep": 0.371,
+        "max_dd": 0.0565,
+        "plateau_frac": 0.222
+      },
+      "own_vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": -0.0064,
+        "sharpe": -0.2005,
+        "keep": 0.992,
+        "max_dd": 0.651,
+        "plateau_frac": 1.0
+      },
+      "own_dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.8703,
+        "sharpe": 0.6762,
+        "keep": 0.071,
+        "max_dd": 0.0147,
+        "plateau_frac": 0.667
+      },
+      "own_ma": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.3622,
+        "sharpe": 0.1681,
+        "keep": 0.495,
+        "max_dd": 0.0824,
+        "plateau_frac": 0.111
+      },
+      "ema_filter": {
+        "verdict": "boundary",
+        "tuned": 250.0,
+        "dsharpe": 0.0389,
+        "sharpe": -0.1552,
+        "keep": 0.567,
+        "max_dd": 0.2594,
+        "plateau_frac": 0.333
+      },
+      "state_switch": {
+        "verdict": "plateau",
+        "tuned": 208.9286,
+        "dsharpe": 0.0365,
+        "sharpe": -0.1576,
+        "keep": 0.523,
+        "max_dd": 0.1954,
+        "plateau_frac": 0.444
+      },
+      "shrink_kelly": {
+        "verdict": "boundary",
+        "tuned": 1.0,
+        "dsharpe": 0.2753,
+        "sharpe": 0.0812,
+        "keep": 0.355,
+        "max_dd": 0.0941,
+        "plateau_frac": 1.0
+      }
+    }
+  },
+  "analyst_rating": {
+    "baseline_sharpe": -0.2324,
+    "baseline_max_dd": 0.4007,
+    "iv": {
+      "dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.02,
+        "dsharpe": 0.2359,
+        "sharpe": 0.0035,
+        "keep": 0.145,
+        "max_dd": 0.0544,
+        "plateau_frac": 0.111
+      },
+      "de_risk": {
+        "verdict": "boundary",
+        "tuned": 12.0,
+        "dsharpe": 0.1711,
+        "sharpe": -0.0613,
+        "keep": 0.41,
+        "max_dd": 0.094,
+        "plateau_frac": 0.111
+      },
+      "ma_filter": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.0091,
+        "sharpe": -0.2233,
+        "keep": 0.516,
+        "max_dd": 0.2347,
+        "plateau_frac": 0.333
+      },
+      "vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.0757,
+        "sharpe": -0.1567,
+        "keep": 1.0,
+        "max_dd": 0.1446,
+        "plateau_frac": 0.556
+      },
+      "vol_band": {
+        "verdict": "boundary",
+        "tuned": 0.1,
+        "dsharpe": 0.5741,
+        "sharpe": 0.3417,
+        "keep": 0.07,
+        "max_dd": 0.0288,
+        "plateau_frac": 0.111
+      },
+      "kelly": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.2967,
+        "sharpe": 0.0643,
+        "keep": 0.318,
+        "max_dd": 0.0921,
+        "plateau_frac": 0.222
+      },
+      "own_vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": -0.0057,
+        "sharpe": -0.2381,
+        "keep": 0.992,
+        "max_dd": 0.6491,
+        "plateau_frac": 1.0
+      },
+      "own_dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.7003,
+        "sharpe": 0.4679,
+        "keep": 0.071,
+        "max_dd": 0.002,
+        "plateau_frac": 0.222
+      },
+      "own_ma": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.4288,
+        "sharpe": 0.1964,
+        "keep": 0.499,
+        "max_dd": 0.0743,
+        "plateau_frac": 0.111
+      },
+      "ema_filter": {
+        "verdict": "plateau",
+        "tuned": 28.2143,
+        "dsharpe": 0.0222,
+        "sharpe": -0.2102,
+        "keep": 0.523,
+        "max_dd": 0.1559,
+        "plateau_frac": 0.444
+      },
+      "state_switch": {
+        "verdict": "plateau",
+        "tuned": 61.0714,
+        "dsharpe": 0.1129,
+        "sharpe": -0.1195,
+        "keep": 0.44,
+        "max_dd": 0.0943,
+        "plateau_frac": 0.444
+      },
+      "shrink_kelly": {
+        "verdict": "plateau",
+        "tuned": 0.75,
+        "dsharpe": 0.2551,
+        "sharpe": 0.0227,
+        "keep": 0.31,
+        "max_dd": 0.1288,
+        "plateau_frac": 1.0
+      }
+    }
+  },
+  "rating_upgrade": {
+    "baseline_sharpe": 0.0212,
+    "baseline_max_dd": 0.3131,
+    "iv": {
+      "dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.02,
+        "dsharpe": -0.2428,
+        "sharpe": -0.2216,
+        "keep": 0.145,
+        "max_dd": 0.1271,
+        "plateau_frac": 0.111
+      },
+      "de_risk": {
+        "verdict": "peak",
+        "tuned": 9.2143,
+        "dsharpe": -0.0421,
+        "sharpe": -0.0209,
+        "keep": 0.499,
+        "max_dd": 0.1544,
+        "plateau_frac": 0.222
+      },
+      "ma_filter": {
+        "verdict": "boundary",
+        "tuned": 400.0,
+        "dsharpe": 0.0352,
+        "sharpe": 0.0564,
+        "keep": 0.562,
+        "max_dd": 0.202,
+        "plateau_frac": 0.444
+      },
+      "vol_target": {
+        "verdict": "plateau",
+        "tuned": 0.05,
+        "dsharpe": 0.0002,
+        "sharpe": 0.0214,
+        "keep": 1.0,
+        "max_dd": 0.1093,
+        "plateau_frac": 1.0
+      },
+      "vol_band": {
+        "verdict": "plateau",
+        "tuned": 0.3857,
+        "dsharpe": 0.0004,
+        "sharpe": 0.0216,
+        "keep": 0.998,
+        "max_dd": 0.2501,
+        "plateau_frac": 0.778
+      },
+      "kelly": {
+        "verdict": "boundary",
+        "tuned": 2.0,
+        "dsharpe": 0.0804,
+        "sharpe": 0.1016,
+        "keep": 0.424,
+        "max_dd": 0.2271,
+        "plateau_frac": 1.0
+      },
+      "own_vol_target": {
+        "verdict": "boundary",
+        "tuned": 0.4,
+        "dsharpe": -0.0016,
+        "sharpe": 0.0196,
+        "keep": 0.992,
+        "max_dd": 0.5547,
+        "plateau_frac": 0.889
+      },
+      "own_dd_off": {
+        "verdict": "boundary",
+        "tuned": 0.05,
+        "dsharpe": 0.1397,
+        "sharpe": 0.1609,
+        "keep": 0.076,
+        "max_dd": 0.038,
+        "plateau_frac": 0.111
+      },
+      "own_ma": {
+        "verdict": "boundary",
+        "tuned": 20.0,
+        "dsharpe": 0.1084,
+        "sharpe": 0.1296,
+        "keep": 0.495,
+        "max_dd": 0.093,
+        "plateau_frac": 0.556
+      },
+      "ema_filter": {
+        "verdict": "boundary",
+        "tuned": 250.0,
+        "dsharpe": 0.0146,
+        "sharpe": 0.0358,
+        "keep": 0.55,
+        "max_dd": 0.2171,
+        "plateau_frac": 0.778
+      },
+      "state_switch": {
+        "verdict": "boundary",
+        "tuned": 250.0,
+        "dsharpe": 0.0149,
+        "sharpe": 0.0361,
+        "keep": 0.485,
+        "max_dd": 0.204,
+        "plateau_frac": 0.889
+      },
+      "shrink_kelly": {
+        "verdict": "boundary",
+        "tuned": 1.0,
+        "dsharpe": 0.0836,
+        "sharpe": 0.1048,
+        "keep": 0.421,
+        "max_dd": 0.1912,
+        "plateau_frac": 1.0
+      }
+    }
+  }
+}

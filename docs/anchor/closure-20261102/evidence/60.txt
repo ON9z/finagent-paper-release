@@ -1,0 +1,7 @@
+COMMAND:
+gh auth status
+
+OUTPUT:
+rc=1
+stdout+stderr:
+You are not logged into any GitHub hosts. To log in, run: gh auth login

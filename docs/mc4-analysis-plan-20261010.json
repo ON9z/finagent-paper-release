@@ -1,0 +1,36 @@
+{
+  "plan_id": "mc4-8.2-c0-vs-a",
+  "created": "2026-10-10",
+  "status": "FROZEN —— 在【任何一条 C0/A 读数产生之前】冻结；⛔ 看完数改这里 = 事后挑口径",
+  "question": "§8.2「防、减」：C0（train_fit 原配比）vs A（重配比到冻结尺子的分布）——A 在冻结尺子上是否有【可行动】的提升。",
+  "runs": {
+    "C0": "logs/tmp/_mc4/arms/C0/s*/eval_ruler.json",
+    "A": "logs/tmp/_mc4/arms/A/s*/eval_ruler.json"
+  },
+  "baseline": "C0",
+  "treat": "A",
+  "pairing": "same_seed",
+  "pairing_rationale": "两臂【都训练过】⇒ 对照臂自己带种子方差 ⇒ 常数对照口径回答的是另一个问题（会把真效应判成不可区分）。同 seed 配对是唯一合法口径（顾问第 28 轮 Q1）。",
+  "estimator": "paired_t_ci",
+  "alpha": 0.05,
+  "seed_regex": "^s(\\d{4,})$",
+  "seeds": {
+    "C0": ["s20261021", "s20261022", "s20261023", "s20261024", "s20261025"],
+    "A": ["s20261021", "s20261022", "s20261023", "s20261024", "s20261025"]
+  },
+  "N": 5,
+  "N_rationale": "顾问第 28 轮 Q2/Q3：k=3 时 t=4.303 且符号检验单侧 p=0.125 ⇒ 只算 pilot；k=5 是最低可接受档。",
+  "missing_seed": "fail",
+  "delta_min_macro": 0.015,
+  "delta_min_tasks": 4.0,
+  "delta_min_rationale": "macro 阈值 1.5pp（分数域）；子类否决阈值 4 题（尺子每类 n≈50 ⇒ 8%）。⛔ 看完数不许调。",
+  "subclass_gate": ["tool_call", "classify", "extract", "format"],
+  "verdict_rule": {
+    "win": "L > delta_min_macro 且 全部预注册 seed 齐备 且 无子类否决",
+    "lose": "U < -delta_min_macro 或 子类否决触发 或 硬故障",
+    "indistinguishable": "其余全部（⭐ 含「正但很小」）"
+  },
+  "seed_anchor": "TRAIN_MANIFEST.json:config.seed（与 eval 同目录或 s<seed>/ 下）—— 路径解出的 seed 必须与它相等，否则 rc=2",
+  "not_measured_here": "dev(local_test) 91 行视图是【描述性】的 —— 它不在本计划的判决输入里（format=9/extract=12 太小，当不了判据）。",
+  "entry": "scripts/mc4_decision_gate.py --policy docs/mc4-analysis-plan-20261010.json（⛔ 不手工传 --run/--pair-by）"
+}

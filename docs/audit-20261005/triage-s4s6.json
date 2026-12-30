@@ -1,0 +1,313 @@
+{
+  "slice": "s4+s6",
+  "generated": "2026-10-05",
+  "reader": "read-only triage analyst (no ledger / source / DB writes)",
+  "notes": [
+    "每条 uid 用父级给的 id；裸 id 会串味（账本 scripts/backlog_status.py:347-370 记 44 个 id 重号），故同时给 ledger_line 做唯一地址。",
+    "凡标『实测』的都当场跑过；凡未跑的都标『未核/未跑』。",
+    "片4 的写库/改管线动作一律不归 DOABLE。"
+  ],
+  "items": [
+    {
+      "uid": "1",
+      "ledger_line": 2231,
+      "lead": "🚧",
+      "sec": "### 真待办 · P0（**污染结论** — 判据：会让「系统存下来的结论/证据」失真）",
+      "class": "BLOCKED-AUTH",
+      "the_thing": "factor_pnl 观察层停更（09-16 修完又复发 / 09-24 整场无行）；下一步=把「补丁 3（跨进程锁）」提上台面",
+      "done_criterion": "治本 = factor_pnl rebuild 不再超时/丢行。可复跑判据：本表 MAX(date) 恒等于【最近一个已收盘交易日】；到期回执 2026-10-08 ⇒ 应 MAX=2026-09-30 且总行 31281（不成立 ⇒ 复发为真，升级）",
+      "why": "补丁 3 = 动数据管线 + 新增机制 ⇒ 片4 口径内属 BLOCKED-AUTH。⚠ 且其前提已被推翻：账本 2026-10-03 自陈『原文「job_lock.py 不存在」为真但误导 —— 跨进程锁已存在（src/utils/atomic_state.py::state_lock · src/utils/resource_lock.py）⇒ 不必新建锁』⇒ 补丁 3 的形状需先重裁。",
+      "evidence": [
+        "实测(mode=ro)：SELECT MAX(date),COUNT(*),MIN(date) FROM observation_factor_pnl ⇒ ('2026-09-29', 31269, '2016-01-04')",
+        "实测逐日：09-21/09-22/09-23/09-24/09-28/09-29 各 12 行；09-30 无行",
+        "账本 L2231 末笔(2026-10-05 13:14)自陈：10-08 两项目标值的机制已实测，今天状态是 T-1 设计值、⛔ 不是缺口",
+        "账本 L2231 记：补丁 3 治本从未落地（09-19 处方）"
+      ],
+      "blockers": [
+        "实施补丁3＝动数据管线/新增机制 ⇒ 归用户",
+        "前提「锁不存在」已被 2026-10-03 推翻 ⇒ 补丁3 形状待重裁",
+        "10-08 到期回执未到（等日期）"
+      ]
+    },
+    {
+      "uid": "#152",
+      "ledger_line": 2828,
+      "lead": "开",
+      "sec": "## 十五、09-18 凌晨新增编号（**只增不改**）",
+      "class": "DECIDE",
+      "the_thing": "死因子记录三处不一致：factor_registry.DEAD_EVIDENCE / factor_graveyard.DEAD_BUY_SOURCES / factor_resurrection_registry(JSON)，语义层级不同、无同步、无一致性校验",
+      "done_criterion": "① 先定「比对到哪一层」（因子名 vs 源名）；② 三处收敛，或加一致性校验且【不越】factor_resurrection_registry 自述的 record-only 边界",
+      "why": "账本逐字：『「对齐」之前必须先定「比对到哪一层」，否则所谓「三处一致」本身没有定义』⇒ 这是一个口径判决（DECIDE）。⚠ 子项 #170 的处方会写生产库（dead_factors() 第一句 _init_db()）⇒ 单列，归 BLOCKED-AUTH。",
+      "evidence": [
+        "实测(AST)：src/agent/factor_registry.py:100 DEAD_EVIDENCE AnnAssign n=32",
+        "实测(AST)：src/agent/factor_graveyard.py:54 DEAD_BUY_SOURCES frozenset n=6",
+        "实测：docs/factor-resurrection-registry.json factors(dict) n=32 · updated=2026-09-12",
+        "账本 L2899 记键集漂移：JSON(32) − DEAD_EVIDENCE(28) = [analyst_upside, dt_inst_net, insider_net, size, smart_analyst]；DEAD_EVIDENCE − JSON = ['holder_change']",
+        "⚠ 口径不符：L2899 写 DEAD_EVIDENCE(28)，本笔 AST 量到 32 ⇒ 该数字已漂，标待复算",
+        "账本 L2828 记：factor_resurrection_registry docstring 逐字『record-only: 只写 docs/factor-resurrection-registry.json, 不碰任何执行账本』"
+      ],
+      "blockers": [
+        "「比对到哪一层」未裁（口径）",
+        "子项 #170 的处方会写生产库 ⇒ 单列归用户",
+        "模块自述 record-only，加校验不得越界"
+      ]
+    },
+    {
+      "uid": "#201",
+      "ledger_line": 3024,
+      "lead": "⏳",
+      "sec": "### 21.2 用户批准立项（09-19 11:4x「都要」）",
+      "class": "BLOCKED-AUTH",
+      "the_thing": "stocks.is_st 是【从不填充】的死列（恒 0），全仓 16 个文件仍在读它做 ST 判定 ⇒ 静默改变交易宇宙",
+      "done_criterion": "① 按消费者清单逐处标注「A 组已兜底 / B 组待处置」；② 定路线（统一改用名字前缀 还是 给 is_st 回填真值）；③ 若动 ⇒ 实盘与重放【同笔改】+ 复量活跃池股票数",
+      "why": "修它改现盘行为（hunter_strategy / orchestrator / trading_daemon 都在交易链路上），且只改一处会让回测与实盘立刻分叉 ⇒ 需动生产行为（片4）⇒ BLOCKED-AUTH。另：2026-09-28 已由 DeepSeek 裁定『硬回填 = 造假 PIT，比不改更坏』。",
+      "evidence": [
+        "实测(mode=ro)：stocks 总 8629 行 · is_st IS NULL 916 · is_st=0 7713 · COUNT(DISTINCT is_st)=1 ⇒ 【无 1】",
+        "实测：stock_daily.limit_up / limit_down / amplitude 非空 0 / 总 11630148",
+        "实测：limitup_pool_ths.is_st 总 88444 · 非空 88444 · =1 仅 9 行 ⇒ 与账本轮136②逐字一致",
+        "实跑：python -m pytest -q tests/test_dead_is_st_column_readers_are_allowlisted.py ⇒ 4 passed in 1.84s",
+        "账本 L3024 记：守卫已接 .githooks/pre-commit:189 第 11 道"
+      ],
+      "blockers": [
+        "改现盘/交易链路 ⇒ 归用户",
+        "路线未裁（名字前缀 vs 回填，回填已被判『造假 PIT』）",
+        "须回测-实盘同批改"
+      ]
+    },
+    {
+      "uid": "#202",
+      "ledger_line": 3025,
+      "lead": "⏳",
+      "sec": "### 21.2 用户批准立项（09-19 11:4x「都要」）",
+      "class": "BLOCKED-AUTH",
+      "the_thing": "minute_bars.timestamp 同一列两种格式（有秒/无秒），同分钟被存成两行；活写者写的是无秒那种",
+      "done_criterion": "① 诊断脚本措辞（已落）；② 写者改写 + 迁移/去重口径【一并定】。可复跑判据：SELECT COUNT(*), SUM(length(timestamp)=16), SUM(length(timestamp)=19) FROM minute_bars",
+      "why": "写者改写 = 改生产库写入路径；且该表 INSERT OR REPLACE 按 (code,timestamp) 唯一 ⇒ 把新行改写成 :00 形【不会替换】已存的无秒行，会【新增一行】⇒ 过渡分钟双行 ⇒ 必须连迁移/去重口径一起定（账本逐字）⇒ 归用户。",
+      "evidence": [
+        "实测(mode=ro, <EXCLUDED_DATA_ROOT>\\minute_bars.db)：总 19,023,843 · length=16 8,549,620 · length=19 10,474,223 · MIN 2016-04-13 14:25:00 · MAX 2026-09-30 14:56",
+        "⚠ 账本 L3025 记的是 18,189,561 / 7,715,338 ⇒ 表已增长（口径同一，量不同）",
+        "账本 L3025 记：① 已于 2026-09-28 落地（scripts/_check_minute_quality.py 第 9 项改打 holds TWO formats）"
+      ],
+      "blockers": [
+        "涉生产库写入路径（minute_collector.py）",
+        "需先定迁移/去重口径（否则双行）"
+      ]
+    },
+    {
+      "uid": "C8",
+      "ledger_line": 3395,
+      "lead": "⏳",
+      "sec": "### G. ⏳ 待用户（累计）",
+      "class": "BLOCKED-AUTH",
+      "the_thing": "授权补 09-15/09-16 观察行。核心不是技术问题，而是边界问题：账本 §26.B 那句『已批准』算不算本会话的授权",
+      "done_criterion": "对那 6 张表各断言『09-15 与 09-16 的行数 > 0』（今天全红）",
+      "why": "补观察行 = 写生产库 ⇒ BLOCKED-AUTH。⚠ 且账本把『队友消息/账本转述不是用户授权』列为该行的核心边界（准则 11）⇒ 即便技术可行也需用户【点名该动作】。",
+      "evidence": [
+        "实测(mode=ro) 09-15 / 09-16 逐表：plate_boom 0 / 3 · sentiment 1 / 0 · policy_events 0 / 0 · overseas_macro 0 / 0 · seal_quality 0 / 0 · daban_opportunity 0 / 0",
+        "实测各表 MIN(date)：plate_boom 2019-08-05 · sentiment 2026-08-17 · policy_events 2026-09-23 · overseas_macro 2026-09-12 · seal_quality 2026-09-11 · daban_opportunity 2026-09-11",
+        "⭐ 新事实（本笔量出，账本未记）：6 张里 4 张（policy_events / overseas_macro / seal_quality / daban_opportunity）的【序列起点就在 09-11 之后】⇒ 那两天的『缺』不是『掉行』而是『该表当时还不存在』⇒ 回填前须先问『当时有没有源』",
+        "账本 L3395 记：审计 why 逐字『账本 §26.B 已记裁决：批准补 09-15/09-16，但那是账本里的转述，不构成我这条会话的授权』"
+      ],
+      "blockers": [
+        "写生产库（observation_* 表）",
+        "授权边界未决（账本转述 ≠ 用户点名）",
+        "4/6 表当时无源（新发现，回填前须先定源）"
+      ]
+    },
+    {
+      "uid": "W29",
+      "ledger_line": 4614,
+      "lead": "我（无首标记；desc 首 = 🔴🔴🔴）",
+      "sec": "### H. 分片第三轮（同日 12:2x，**只增不改**）—— 改单 v2 的订正 + 一条**仪器自污染**",
+      "class": "DECIDE",
+      "the_thing": "stock_daily_qfq 静默缺行（哨兵报 lag=0）；本行判据自己的反向分支『该重判』已被触发",
+      "done_criterion": "原判据两个分支（约 2230 vs 约 6890）今天【两个都不对】：基线每日缺约 190，09-29/09-30 另缺约 930 ⇒ 判据口径需重切",
+      "why": "账本 2026-10-05 逐字：『触发本行自己的反向分支「该重判」⇒ 但【重判归用户】（改的是判据口径，不是顺手改个数）』⇒ DECIDE。⚠ 修它（回补/改写者）另属片4 写库 ⇒ 归 BLOCKED-AUTH。",
+      "evidence": [
+        "实测(mode=ro) 逐日对账 stock_daily_qfq vs stock_daily：09-16 6873 vs 6887(差14) · 09-17 6879 vs 6891(12) · 09-18 6882 vs 6894(12) · 09-21 6882 vs 7072(190) · 09-22 6883 vs 7078(195) · 09-23 6888 vs 7075(187) · 09-24 6894 vs 7075(181) · 09-28 6896 vs 7090(194) · 09-29 5959 vs 7082(1123) · 09-30 5961 vs 7080(1119)",
+        "本笔复算结果与 team-lead 记的逐字一致（09-29=5959/差1123 · 09-30=5961/差1119 · 09-28=6896/差194）",
+        "账本 L4614 记：哨兵 freshness_sentinel 只比日期不比行数 ⇒ lag=0；权威判据 _check_qfq_completeness.py(阈值 0.995) 只打印、无 notify/飞书"
+      ],
+      "blockers": [
+        "重判归用户（判据口径）",
+        "回补/改写者涉生产库（另列）"
+      ]
+    },
+    {
+      "uid": "W48",
+      "ledger_line": 4634,
+      "lead": "⏳",
+      "sec": "### H. 分片第三轮（同日 12:2x，**只增不改**）—— 改单 v2 的订正 + 一条**仪器自污染**",
+      "class": "BLOCKED-AUTH",
+      "the_thing": "news_sentiments 等表 *_json 列落的是 Python repr（非 JSON）；写者已改，存量未回填",
+      "done_criterion": "写者✅已改（pipeline.py 5 处改 json.dumps）。存量回填 = 残余。一行可复跑闸：SELECT COUNT(*) FROM news_sentiments WHERE NOT json_valid(keywords_json) ⇒ 应停在上一个快照的总行数（今天 = 2,711）；若开始变大 ⇒ 有人新写非法行",
+      "why": "写者那一半已完成并已验；剩下的是【写生产库回填存量】⇒ 归用户点名（账本逐字：『本行「用户点头授权」那次授的是【改写者】(已做)，⛔ 不含回填存量』）。",
+      "evidence": [
+        "实测(mode=ro)：news_sentiments 总 3309 · keywords_json NULL 0 / json_valid=1 598 / =0 2711 · entities_json NULL 0 / =1 1486 / =0 1823",
+        "实测全库 *_json 列普查（本笔自己跑，⛔ 非转述）：7,583 行 / 5 列 / 3 表 = news_articles.tags_json 2711 · news_sentiments.keywords_json 2711 · news_sentiments.entities_json 1823 · policy_events.affected_sectors_json 316 · policy_events.affected_stocks_json 22",
+        "⚠ 账本 L4634 记的存量数是『5,279 行 / 6 列 / 4 表』⇒ 与今天实测（7,583/5列/3表）【不符】⇒ 标待复算（口径或时点未核）",
+        "账本记：写者那半已验生效 —— 新增 97/501 行全合法（非法数不随总行增长）"
+      ],
+      "blockers": [
+        "回填存量 = 写生产库 ⇒ 归用户点名",
+        "账本存量数(5,279)与今日实测不符 ⇒ 回填前需先复算口径"
+      ]
+    },
+    {
+      "uid": "W52",
+      "ledger_line": 4638,
+      "lead": "⏳",
+      "sec": "### H. 分片第三轮（同日 12:2x，**只增不改**）—— 改单 v2 的订正 + 一条**仪器自污染**",
+      "class": "BLOCKED-AUTH",
+      "the_thing": "pending_orders.retry_count 列 ⇒「有界重试→终态 failed」路径。核心结论已被 2026-10-05 夹逼实测推翻（列其实在）",
+      "done_criterion": "修法①：迁移与交易窗口解耦（或启动时跑一次）；修法②：except: pass 改成带类型的告警（已落 b2b210a）",
+      "why": "2026-10-05 夹逼 9 个每日备份实测：【列已在】（15 列→16 列，落在 09-27 15:32 与 09-28 16:00 之间，即 09-28 交易窗口内的 ALTER 正常落地）⇒ 原『从未运行/被吞掉』结论在 09-27 那天为真，但性质是【部署时序】不是设计缺陷。修法②已落；剩修法① = 动【迁移时机】（生产库写入窗口）⇒ 归用户点名。",
+      "evidence": [
+        "实测(mode=ro)：PRAGMA table_info(pending_orders) = 16 列，列集含 retry_count（id/symbol/direction/quantity/limit_price/order_type/status/portfolio/confidence/created_at/execute_at/parent_id/notes/signal_id/strategy_name/retry_count）",
+        "实测：status 分布 = filled 81 / cancelled 68（⛔ 无 pending / 无 failed）；该表 149 行",
+        "账本 L4638 末笔(2026-10-05)记：retry_count 全 149 行 = 0 · created_at 界 2026-08-14 14:30 … 2026-09-13 15:30 ⇒ 该重试路径【至今零对象】",
+        "账本自陈：2026-09-27 00:4x 那次自称『核对已履行』的 ✅ 是【假履行】（跑在核对日之前一天，且把『出现』那一支读成『不出现』还标了对勾）"
+      ],
+      "blockers": [
+        "修法① = 动迁移时机（生产库写入窗口）⇒ 归用户点名",
+        "『机制具备 ≠ 跑过』：该重试路径至今零对象"
+      ]
+    },
+    {
+      "uid": "12",
+      "ledger_line": 2277,
+      "lead": "开",
+      "sec": "### 真待办 · P1（可观测性 / 静默累积）",
+      "class": "BLOCKED-RESOURCE",
+      "the_thing": "PandaData 模块未购买（采购决定）",
+      "done_criterion": "二选一 —— ⑴ 买 ⇒ panda_data 出现在 `pandaai-cli --help` 子命令列表里（一行可复跑）；⑵ 不买 ⇒ 首标记改『📝 按设计不做』并写明理由（⛔ 不是静默留着）",
+      "why": "完成条件只能是『买了』⇒ 【花钱】⇒ BLOCKED-RESOURCE（写明：花钱 / 采购）。",
+      "evidence": [
+        "账本 L2277 记（本笔未复跑 ⇒ 标未核）：pandaai-cli --help 的 positional 列表 = login/factor_create/factor_info/factor_update/factor_run/factor_list/balance/factor_result/factor_delete，⛔ 无 panda_data",
+        "账本自陈限度：平台侧『模块是否已开通』未核（需登录态/控制台 ⇒ 与『不经手凭据』冲突）"
+      ],
+      "blockers": [
+        "花钱（采购 PandaData 模块）",
+        "买 / 不买 = 用户的决定"
+      ]
+    },
+    {
+      "uid": "24",
+      "ledger_line": 2294,
+      "lead": "开",
+      "sec": "### 真待办 · P2（研究/接线）",
+      "class": "DECIDE",
+      "the_thing": "成本口径 B/C 未重跑(#362) ⇒ 成本层当前不可用（W59 那个闸恒 False 的前提②）",
+      "done_criterion": "成本口径 B/C 被重跑。可观测下游：W59 的闸不再恒 False",
+      "why": "账本 L2294 逐字：『重跑成本口径是数据动作 ⇒ 归用户点名』；且账本自陈『本笔没有去核 #362 那个「B/C 口径」到底是哪两个口径 ⇒ 标未核』⇒ 【口径本身尚未定义】⇒ DECIDE。",
+      "evidence": [
+        "账本 :2007（P2-4 行）逐字：『成本口径 B/C 数据未重跑（#362）｜成本层当前不可用；最终 verdict 暂以 split/NW-t 为准』",
+        "账本 L3913（W59）逐字：『成本层按 C14「B/C 口径未重跑(#362)」⇒ 当前不可用』",
+        "docs/factor-flip-abc-rules.md:99 逐字：『成本口径的 B/C 数据尚未重跑（#362 未落地），「成本层」现在不可用』",
+        "docs/factor-composite-framework.md:97 同引 C14"
+      ],
+      "blockers": [
+        "需用户点名（数据动作）",
+        "B/C 到底是哪两个口径【未核】⇒ 口径待定义"
+      ]
+    },
+    {
+      "uid": "45",
+      "ledger_line": 2335,
+      "lead": "开",
+      "sec": "### 数据 / 回补",
+      "class": "DOABLE",
+      "the_thing": "PEAD 补 ann_date 后重测（信息已就位：等价列 pub_date 在库 10 年）；残项 = 重测本身",
+      "done_criterion": "① 五条已登记缺陷（D-1 §1.4 引用不存在的 P10 · D-2 pit_audit_pass 恒真 · D-5 事件数 163,826 vs 冻结 162,918 的 +908 机制未核 · D-6 主口径截面前视 ≈ 效应的 5% · D-7）逐条【修完或单独立项】；② 外部复核点名的同族错位检查（[−1,+1] CAR 端点 · 日历时间组合的持仓日归属 · 去重窗口 60 日 · 按盘前/盘中/盘后给公告分类）同理。答不出 ⇒ 不许闭",
+      "why": "残项是明确的分析/代码工作，全部在【本地数据 + 研究脚本】上：不写生产库、不改生产行为、不开开关、不花钱 ⇒ 现在就能做完 ⇒ DOABLE。",
+      "evidence": [
+        "实测(mode=ro)：PRAGMA table_info(fundamental_indicators) 含 pub_date 且【无 ann_date】；COUNT(pub_date)=179,330 / 总 211,842",
+        "实测：stock_daily_qfq 总 11,481,947 行（= 账本 L2335 记的同一量）",
+        "账本 L2335 记（2026-10-02 可行性取证）：联合载体 = 公告日非空 ∧ EPS 非空 ∧ 上年同季 EPS 也在 = 164,734 个 (股票, 报告期)，覆盖 5,436 只，2018–2026；加前 8 季门槛后 146,442 ⇒ 载体非零且大 ⇒ 进入设计阶段",
+        "账本 L2335 记：判据已过『text_only』半步（diag_pead.py 原文保留 + 订正另起；剥 docstring 后 ast.dump 相同 = True 证明零行为变更）"
+      ],
+      "blockers": [
+        "唯一制动项：闭行判据含『或单独立项』那一支（一个选择），但默认路径就是直接做完"
+      ]
+    },
+    {
+      "uid": "60",
+      "ledger_line": 2360,
+      "lead": "开",
+      "sec": "### 环境",
+      "class": "DECIDE",
+      "the_thing": "gh CLI 未认证（无 PAT）——环境前置件，⛔ 不是缺陷",
+      "done_criterion": "`gh auth status` 的输出【不再含】「not logged into any GitHub hosts」",
+      "why": "账本 L2360 逐字：『要不要登录是个决定（它会让更多钩子/闸生效 ⇒ 归用户）⇒ 本笔不做』⇒ DECIDE（不是 BLOCKED-RESOURCE：不花钱；也不落在 BLOCKED-AUTH 的四类实例上）。⚠ 账本 2026-09-28 已实测『gh 没有被任何钩子/脚本调用』⇒ 依赖它的 A24 那条闸是否要立，也要一并裁。",
+      "evidence": [
+        "实测：gh auth status 逐字输出『You are not logged into any GitHub hosts. To log in, run: gh auth login』（⚠ 未打印任何 token 值）",
+        "账本 L2360 记（本笔未复跑 ⇒ 标未核）：全仓按词边界 grep + .githooks/ 单独一遍 ⇒ 命中 1 处 = tests/test_ledger_cell_counts.py 的测试夹具字符串『用户（gh auth）』，⛔ 不是一次调用",
+        "账本 L2360 记：A24 依赖本行 —— 若加 gh 相关闸，必须先定『gh 不可用时怎么办』"
+      ],
+      "blockers": [
+        "需用户决定是否配 PAT（凭据只能由用户提供）",
+        "依赖方 A24 的闸要不要立也待裁"
+      ]
+    },
+    {
+      "uid": "#160",
+      "ledger_line": 2841,
+      "lead": "开",
+      "sec": "## 十七、09-18 凌晨追加（**只增不改**）",
+      "class": "DECIDE",
+      "the_thing": "新闻/消息学习链路价值评估 —— (a) 盘点 / (b) 与 finagent-news-position-fork 合并评估 / (c) 倾向『降级为只读参考，不喂学习层』",
+      "done_criterion": "(a) 盘点 = 已做（2026-09-30 有实质产出）；(b) 已做（结论 = 不需合并，两处互补）；(c) = 去留决定（决定这条链路要不要继续）",
+      "why": "账本 L2841 逐字：『本行要裁的不是「怎么做」，而是「这条链路要不要继续」⇒ 那是一个【去留决定】』+『⛔ 本笔不改任何判决 …… 「去留」是用户的决定，⛔ 我不自判』⇒ DECIDE。(a)(b) 两半已落地，故不是 DOABLE、也不是 DONE_RECORD（去留未决）。",
+      "evidence": [
+        "实测(mode=ro)：news_sentiments 总 3,309 行（账本原记 2,224→2,711 ⇒ 表已继续增长）",
+        "账本 L2841 记（2026-09-30，(a) 的实质产出）：消费者共 4 类 —— news_event_gate.NewsEventGate（盘中新闻事件闸）· orchestrator 抓取（简报用）· sina_learner.extract_keywords/analyze_sentiment_rule · memory.py 的一个 COUNT",
+        "账本 L2841 记（(b) 的结论）：『两处【互补、不重复】』⇒ 按本仓裁决『同对象多行＝加交叉引用，⛔ 不机械合并』",
+        "账本 L2841 记：desc 逐字『但须先证伪「无价值」（见 [[negative-claim-gate]]）』⇒ 盘点是那次证伪的【前提】不是等决定"
+      ],
+      "blockers": [
+        "去留是用户的决定（DECIDE）",
+        "『证伪无价值』这一步账本标为盘点的下游，尚未见落盘结论"
+      ]
+    },
+    {
+      "uid": "K1",
+      "ledger_line": 3172,
+      "lead": "⏳",
+      "sec": "## 二十四、09-20 追加（**只增不改**）—— 卖方金工知识档的可执行条目 K1–K7",
+      "class": "BLOCKED-AUTH",
+      "the_thing": "广发金工清单（读序表 S1–S6）逐篇：产出【正文】或【一条写明原因的『拿不到』】",
+      "done_criterion": "对 S1–S6 每篇各得 正文 / 写明原因的拿不到（默认值写死：未登记 = 未核 = 红）",
+      "why": "判据已重切、内容上 5/6 已判（见 evidence），但账本逐字记：『「闭」这个动作需要一条【独立的】核验，而它的旧核验建立在旧判据上』·『改判据 = 改验收机制』·『上一轮那次「允许改机制」的解冻【已用完并回冻】』⇒ 关它需解冻机制冻结面（+ 独立核验方按新判据重跑）⇒ BLOCKED-AUTH。",
+      "evidence": [
+        "一手读 docs/knowledge-gf-quant-sources.md:658-695（台账 v2，2026-09-29 独立重跑订正）：S2 ✅ok(5,546字) · S3 ❌blocked(1,910字，页面逐字自陈『报告摘要如下』) · S4 ✅ok(6,613字) · S5 ✅ok(6,200字) · S6 ✅ok(4,182字) · S1 ⚠未核(714字)",
+        "合计：ok = 4 · blocked = 1 · unverified = 1（⚠ 默认 未核 = 红）",
+        "账本 L3172 记：2026-10-03 复跑 scripts/gf_quant_triage.py ⇒ 六格与 09-30 逐格相同、判据两分支 ①×4 · ②×2（⚠ 仍是时点量）",
+        "⚠ 本笔【未跑】scripts/gf_quant_triage.py（需联网）+ ⛔ 未跑任何付费源"
+      ],
+      "blockers": [
+        "关它需【解冻机制冻结面】+ 独立核验方按新判据重跑",
+        "S1 仍未核（分类器机械上判不出，按写死默认值 = 红）"
+      ]
+    },
+    {
+      "uid": "K2",
+      "ledger_line": 3173,
+      "lead": "⏳",
+      "sec": "## 二十四、09-20 追加（**只增不改**）—— 卖方金工知识档的可执行条目 K1–K7",
+      "class": "DECIDE",
+      "the_thing": "用外部知识档的滞后期规则当对照，逐条核对我方慢因子的 available_since",
+      "done_criterion": "出对照表；凡我们不比它保守的都要说明理由",
+      "why": "对照表已出（2026-09-28）：我方用 PIT，严于它的固定半个月滞后；唯一例外 = sector 行业分类用【当前快照】。剩余待裁 = 要不要为 as-of ≥ 生效日 建 PIT 表 + 生效日之前怎么办 ⇒ 账本逐字『这仍是决定，归用户』⇒ DECIDE。",
+      "evidence": [
+        "账本 L3173 引 src/agent/factor_library.py:44 逐字：『sector: 2016-01-04 —— stocks.industry_sw_l1（申万一级，当前快照无历史 PIT）』；同文件 :80 再述",
+        "账本 L3173 记（轮91）：源 stock_industry_change_cninfo 实测可用，但覆盖是『一股一行、7/11 只 2021 才有』⇒ 卡点从『有没有源』变成『要不要建 PIT 表』",
+        "账本 L3173 记快照侧消费者（一手）：factor_backtester.py:733 _load_industry · attribution.py:271/282 · dividend_lowvol_selector.py:117 ⇒ 换口径要动这三处",
+        "⚠ 本笔未复跑 logs/tmp/_r91_cninfo*.py（需联网）⇒ 该覆盖数标未核"
+      ],
+      "blockers": [
+        "需用户裁：建不建 PIT 表（前置 = 全市场拉取 + 重试）",
+        "生效日之前的 as-of 怎么办（接受快照 / NaN / 换源）也待裁"
+      ]
+    }
+  ]
+}

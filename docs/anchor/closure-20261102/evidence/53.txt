@@ -1,0 +1,33 @@
+COMMAND:
+python -X utf8: sqlite3 connect('file:/<EXCLUDED_DATA_ROOT>/database/market_data.db?mode=ro', uri=True)
+  SELECT COUNT(*) FROM sim_trades
+  SELECT COUNT(DISTINCT symbol) FROM sim_trades
+  SELECT COUNT(*) FROM sim_positions
+  -- criterion (1) forward: net qty != 0 and symbol not in sim_positions
+  SELECT COUNT(*) FROM (SELECT symbol, SUM(CASE WHEN direction='BUY' THEN quantity ELSE -quantity END) net FROM sim_trades GROUP BY symbol) WHERE net != 0 AND symbol NOT IN (SELECT symbol FROM sim_positions)
+  -- criterion (2) reverse
+  SELECT COUNT(*) FROM sim_positions WHERE symbol NOT IN (SELECT symbol FROM sim_trades)
+  -- denominators: BUY/SELL totals, net!=0 per symbol, net!=0 per (portfolio,symbol)
+
+OUTPUT:
+sim_trades rows=342  distinct symbols=75  sim_positions rows=0
+criterion 1 (forward, has trades without position) hits = 0
+criterion 2 (reverse, has position without trades) hits = 0
+BUY qty total=203300.0  SELL qty total=203300.0
+symbols with net != 0 = 0 / 75 ; (portfolio_id,symbol) pairs=83, pairs with net != 0 = 0
+VERDICT: both criterion result sets empty AND sim_positions=0 rows => state = NO-OBJECT (K11), NOT pass.
+         today's data reproduces the cell's own 09-26 correction: 26-symbol net!=0 claim does not reproduce (0/75).
+
+══ 2026-11-02 14:5x 追加（同上，§1 段）══
+COMMAND: python -X utf8 logs/tmp/_closure/_closure_evidence_20261102.py
+OUTPUT（§1）:
+========================================================================
+§1  #53  sim_trades 净额（数量口径）
+========================================================================
+符号数 = 75 · 总行 = 342
+净额≠0 的符号 = 0   ← 原断言是 26
+全表 BUY 量 = 203300.0000 · SELL 量 = 203300.0000 · 差 = 0.0000
+sim_positions 行数 = 0   ← 「但无持仓」这半对所有符号恒真 ⇒ 合取的非空域要求「净额≠0」，实测 0 个
+sim_trades.portfolio_id 值域 = [1, 2]
+
+========================================================================

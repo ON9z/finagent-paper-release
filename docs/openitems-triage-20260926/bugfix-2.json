@@ -1,0 +1,329 @@
+{
+  "task": "bug 类后一半的可执行修法",
+  "generated": "2026-09-26",
+  "precheck_run": true,
+  "precheck_note": "对全部 31 个 uid 跑了 scripts/negation_precheck.py --file docs/backlog-master-20260917.md --grep \"| <id> |\" --ctx 2。零命中 5 条(114/116/117/118)，其余命中的都是【相邻行】带入的词(如 #98/#100/#121 的「残留/已落/待」)，不是本条自己的否定声明 —— 逐条读过，未被推翻。⚠ 另有 5 条否定性声明不在账本里、而在**源码注释**里，是这轮真正的决定项：#134「未做(有意保留)」·#131「残留(如实记，未做)」·#150「09-19 那份补丁仍未落盘」·#163「仅修了一处」·W29「仍不闭」—— 都逐字读了。",
+  "caliber_note": "本文件所有数字都是我在本机现算的，命令写在 verify 里。⚠ 凡与账本/前片数字不一致处，我不改对方的数，只标出我自己的口径。",
+  "per_item": [
+    {
+      "uid": "审计 · 数据层#99",
+      "id": "99",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "src/data/market/stocks.py:fetch_stock_daily（:141 处 `sc = SinaClient(cache_enabled=False, rate_limit_per_minute=300)` 在每个 symbol 内新建）；被调方 src/data/sources/sina_client.py:SinaClient.__init__（`self._last_request_time: float = 0.0`）",
+      "fix": "两处一起改，缺一不可：① `src/data/sources/sina_client.py` 的 `SinaClient.__init__` 把 `self._last_request_time: float = 0.0` 改成 `self._last_request_time: float = time.monotonic()`（新实例的「上次请求」= 现在，而不是 1970 年 ⇒ 第一次调用不再因 elapsed 巨大而免节流）；② `src/data/market/stocks.py` 模块级加一个 `_fallback_sina_client = None` + `def _get_fallback_sina_client(): global ...` 惰性单例，`fetch_stock_daily` 里把 `sc = SinaClient(...)` 换成 `sc = _get_fallback_sina_client()`，使 `_last_request_time` 跨 symbol 累积。只做①不做②，则退化成「每 symbol 首次仍不 sleep 但后续 sleep」——回补仍是无节流；只做②不做①，则第一个 symbol 仍免节流。",
+      "verify": "① 结构：`python -c \"from src.data.market import stocks as s; assert s._get_fallback_sina_client() is s._get_fallback_sina_client()\"` 必须通过（当前 `_get_fallback_sina_client` 不存在 ⇒ AttributeError，即「未修」）。② 行为（喂靶，需能变红）：`python -c \"import time;from src.data.sources.sina_client import SinaClient;c=SinaClient(rate_limit_per_minute=300);t=time.monotonic();c._rate_limit();c._rate_limit();assert time.monotonic()-t>=0.14, 'no throttle'\"` —— 未修时必须 FAIL（首次 elapsed 巨大 ⇒ 两次调用合计 ~0s），修好后必须 PASS。",
+      "note": "改①会让**单次**调用的第一条请求也被延迟 ≤0.5s（300/min ⇒ min_interval=0.2s ×U(0.7,1.3)）。对回补总时长影响 = symbols×0.2s 级别，可接受。"
+    },
+    {
+      "uid": "审计 · 数据层#101",
+      "id": "101",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "src/utils/calendar.py:TradingCalendar.add_trading_days",
+      "fix": "在 `while remaining > 0` 回环外加上界判据：进入循环前取 `_last = self._trading_dates[-1]`（`load()` 已保证非空），循环体内每次 `current += timedelta(days=direction)` 后加 `if current > _last: raise ValueError(f\"add_trading_days 超出日历上界 {_last}（请求 {d}+{n} 个交易日）—— 日历需先扩充\")`。⛔ 不要用「循环次数上限」当兜底（那是把永久自旋换成静默返回错日期）；要**抛**，让上游看见。",
+      "verify": "实测本机日历上界：`python -c \"from src.utils.calendar import get_calendar;td=sorted(get_calendar()._trading_dates);print(td[0],td[-1],len(td))\"` → `1990-12-19 2026-12-31 8797`（我的口径）。修好后跑 `python -c \"from datetime import date;from src.utils.calendar import get_calendar;get_calendar().add_trading_days(date(2026,12,25),10)\"` —— 必须在 1 秒内抛 ValueError；未修则**永不返回**（用 `timeout 5` 包一层，`timeout 5 python -c ...` 退出码 124 ⇒ 未修）。",
+      "note": "影响面窄（只有跨 2026-12-31 才触发），但触发时是**热循环**（无 sleep）而不是慢 —— 会吃满一个核且永不返回。"
+    },
+    {
+      "uid": "审计 · 数据层#102",
+      "id": "102",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "src/data/money_flow.py:MoneyFlowFetcher._parse_pct",
+      "fix": "删掉 `abs(v) > 1` 这个启发式分支，恒定按源契约换算：`return round(v / 100, 2)`。依据是该函数**自己的 docstring**（「Parse Eastmoney percentage value (-350 means -3.50%)」）与它**全部 5 个调用点**（`src/data/money_flow.py` 的 f169/f170/f171/f172/f173，都是东财 f-系列整数×100）。顺手把口径写成自检而不是猜测：`if v != int(v): logger.warning(\"_parse_pct 收到非整数 %r —— 源可能改成了已按百分比返回，请核对 f169-f173 契约\", v)`。",
+      "verify": "① 边界（喂靶，必须双向）：`python -c \"from src.data.money_flow import MoneyFlowFetcher as M;assert M._parse_pct(1)==0.01, M._parse_pct(1);assert M._parse_pct(-350)==-3.5;assert M._parse_pct(0)==0.0;assert M._parse_pct(None)==0.0;print('ok')\"` —— 第一条 `assert` 在未修时必须 **FAIL**（现返回 1.0），修好后全过。② 与在跑的核对器对齐：`python scripts/verify_money_flow_scaling.py`（该脚本 `:31` 的注释已把 `f169` 记成「已 _parse_pct ÷100」）。",
+      "note": "存量的 `1.0` 值若已落库，修代码不会回改历史行 —— 本条的 verify 只证「新写入正确」，历史纠正需另开一条。"
+    },
+    {
+      "uid": "审计 · 数据层#106",
+      "id": "106",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "① 已修：src/data/sources/sina_client.py:_sina_kline_datalen_for（:240，`:1426` 调用）。② 仍开：src/utils/sqlite_cache.py:SQLiteCache.evict_by_size（:107）。③ 仍开：src/data/sources/itick_client.py（:181 `earliest = min(b[\"t\"] for b in bars)`）。④ 仍开（部分）：src/data/sources/sina_client.py:_fetch_daily_akshare（:1163 `prefix = \"sh\" if code[0] in (\"5\", \"6\") else \"sz\"`）。⑤/⑥ 未核。",
+      "fix": "② `evict_by_size` 把「要**保留**的行数」当成了 DELETE 的 LIMIT：`target_rows = count * (max_mb / db_size)` 算的是保留量，却写进 `DELETE ... LIMIT max(1, target_rows)` ⇒ 实删 67% 而不是 33%。改成 `to_delete = max(1, count - target_rows)` 并把它传给 LIMIT（变量名也一并改成 `to_delete`，防下一次再读错）。③ :181 改成过滤后的集合：`earliest = min(b[\"t\"] for b in bars if b.get(\"t\") is not None)`（与 `:176-178` 建 `page` 时同一判据；当前 `t=None` 的 bar 会让 `min()` 抛 TypeError 并**中断整个 symbol 的回补**）。④ 把北交所纳入前缀判定：`_fetch_daily_akshare` 的 `prefix` 需要按 `code[0] in (\"4\",\"8\") or code[:3]==\"920\"` 分到 `bj`，参照同仓已有的 `src/data/sources/sina_client.py:538`（`if first in (\"4\",\"8\")`）与 `src/data/sources/akshare_client.py:141`。⑤ 残bar 缓存（当日未收盘 bar 按 24h 缓存）与 ⑥ akshare 列契约（date 非字符串 / 丢 pre_close / turnover 未换算）我**没有实测到具体代码位置**（`src/data/market/stocks.py` 内零命中「残bar/未收盘/intraday」），⇒ 这两项未核，⛔ 不编机制。",
+      "verify": "② 单测（喂靶）：造 count=300 行、db_size 撑到 max_mb 的 1.5 倍，断言 `removed` 落在 `count - target_rows ± 1`（未修时 `removed≈count*0.667`，修好后 ≈count*0.333）；断言必须双向 —— 同时断言 `count - removed == target_rows`。③ `python -c \"from src.data.sources.itick_client import ...; \"` 用一条含 `{\"t\": None}` 的 bars 喂 `_fetch_kline_paged` 的生成器，断言不抛 TypeError。④ 断言 `_fetch_daily_akshare.__code__` 路径上 `\"920001\"` 得到 `bj` 前缀（当前得到 `sz`）。",
+      "note": "本行是**打包行**（6 子项）⇒ 收口时必须逐子项打钩，⛔ 不许因为 ② 修了就整行 close（本仓原则：半个修复比没有修复更误导）。"
+    },
+    {
+      "uid": "审计 · 因子研究 / 学习（中低）#112",
+      "id": "112",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "src/agent/factor_backtester.py:_load_industry（`SELECT code, industry_sw_l1 FROM stocks`）→ 被 src/agent/factor_backtester.py 的 `df[\"industry\"] = df[\"code\"].map(ind)` 消费；ST 那半未定位到符号名",
+      "fix": "行业分类这半：把 `_load_industry` 从「读当前快照」改成**带生效日的版本表**——最小改动是在 `stocks` 表旁新增 `industry_sw_l1_effective_date`（或一张 `industry_history(code, industry, effective_from)`），`_load_industry` 改为按回测窗口右端取「该日之前最后一个生效版本」；在数据到位前，**至少**要让它出声：`_load_industry` 返回时附一个 `is_point_in_time=False` 标记，回测输出里写明「行业分类取当前快照 ⇒ 存在 look-ahead」，把静默泄漏变成可观测。⛔ 我没有核实新表/新列是否存在，也没核实数据源是否提供历史行业分类 ⇒ 第二条（出声）是我能担保的那一半，第一条是本条的**正解方向**、需先确认数据可得。ST 那半（用今天的名字判历史）我未定位到代码位置 ⇒ 未核。",
+      "verify": "① 结构：`python -c \"import inspect,src.agent.factor_backtester as b;src=inspect.getsource(b._load_industry);assert 'ORDER BY' in src and 'effective' in src.lower() or 'point_in_time' in src.lower()\"`（当前源码里两者都没有 ⇒ 未修）。② 行为（喂靶）：对一个窗口在 2024 年、而该股 2026 年才换行业的样本，断言回测使用的行业 == 2024 年的行业（未修时 == 2026 年的行业）。",
+      "note": "与 #148 是**同一对象的两条断言**（账本与 APPLY-G6 都逐字这么说）⇒ 两条要一起改、一起收口；只闭其一即假收口。"
+    },
+    {
+      "uid": "审计 · 因子研究 / 学习（中低）#114",
+      "id": "114",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "src/agent/factor_researcher.py:_screening（组合分支的 `return True, \"\"`，在「组合分量与已试…相同」的结构级检查之后、相关级多样性闸门之前）",
+      "fix": "组合分支当前在**相关级**闸门之前就 `return True, \"\"`，于是「新组合与已试单因子/组合高度相关」完全不被拦。修法：把这个提前返回改成**先过相关级闸门再返回** —— 组合的取值序列需要能算出来才谈得上相关系数，所以：若 `bt` 有组合序列入口就取它、跑与单因子分支同一段 `NOVELTY_CORR_THRESHOLD` 比对（默认因子集 + `past_series`）；若暂时算不出组合序列，则**不要静默放行**，改成返回 `True, \"\"` 同时往 `notes`/日志写一句 `combo_novelty_gate=skipped`，让它可见（本仓原则：静默放行 = 无闸门）。另：「批内不去重」是同一个提前返回的副作用 —— 组合分支只与 `past`（历史库）比，不与**本批已产出的组合**比；同一段闸门补上批内集合即可一并治。",
+      "verify": "喂靶（必须能变红）：构造两个 |r|≥阈值 的组合（第二个是第一个的分量换权重），断言 `_screening` 对第二个返回 `ok=False`；未修时返回 `(True, \"\")` ⇒ 该断言 FAIL。",
+      "note": "本条是**两个缺陷共用一行 return**（组合不过闸门 + 批内不去重）⇒ 改一处即可治两条，但验收要分别断言。"
+    },
+    {
+      "uid": "审计 · 因子研究 / 学习（中低）#116",
+      "id": "116",
+      "verdict": "uncertain",
+      "risk": "logic",
+      "where": "src/agent/memory.py:AgentMemory._validate_content（静默丢记忆那半，调用点 :331/:431/:537）；其余 4 子项未定位",
+      "fix": "本行是**5 个子项打包在一行**（`_validate_content` 静默丢记忆 / T+N 永久 WARN / 归因无 beta 分解 / 双计 dimension / `trade_learner` 单位与榜单错标），前片 APPLY-G6 也只抽核了 3 项。⇒ 可执行的修法不在代码里，在**判据**上：先把这一行**拆成 5 条独立 id**，每条一个符号 + 一条能变红的断言，再逐条判。⛔ 我不给这 5 条中任何一条的代码改法 —— 我没有逐条实测到「哪一行是缺陷」，只定位到第 1 条的函数名。",
+      "verify": "拆分本身的可验证判据：5 条新 id 各有一条 `where`=文件:符号 与一条实际跑过、且**在未修版本上会 FAIL** 的断言；缺任一 ⇒ 拆分未完成。",
+      "note": "判 `uncertain` 而不判 `fixable`，是因为「打包行」的剩余 2 项前片已明写「未核、判不了」，我不替它补。"
+    },
+    {
+      "uid": "根脚本 · 其余#117",
+      "id": "117",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "weekend_pipeline.py:_run（:67）· weekend_pipeline.py:step_restart_web_server（:95 netstat · :104 taskkill）· weekend_pipeline.py:step_money_flow_backfill（:124）",
+      "fix": "本条只有 (a) 成立（(b)(c) 已被裁「设计如此」⇒ ⛔ 只许动 (a)）。4 处 `subprocess.run` 全部补 `timeout=`：`_run`（跑 retrain_models.py，重训可长）给 `timeout=4*3600`；`step_money_flow_backfill` 的 `subprocess.run([...,\"--clear-progress\"], ...)` 给 `timeout=3*3600`；`netstat` 与 `taskkill` 给 `timeout=30`。⚠ 补 `timeout=` 会引入新的 `subprocess.TimeoutExpired` ⇒ 必须同时给 `_run` 的调用方与 `step_money_flow_backfill` 的 `except Exception as e` 加上对这一类的显式 `log()`（现在 `:126` 的 `except Exception as e: log(...)` 兜得住，但 `_run` 没有 try ⇒ 超时会把整条 pipeline 打断而不是记一句 FAIL）。",
+      "verify": "静态：`python -c \"import io,re;s=io.open('weekend_pipeline.py',encoding='utf-8').read();n=s.count('subprocess.run');t=len(re.findall(r'subprocess\\.run\\([^)]*timeout=',s,re.S));print(n,t);assert t>=n\"`（当前 `4 0` ⇒ 未修）。行为（喂靶）：把 PY 指向一个 `sleep 999` 的桩，断言 `_run` 在 timeout 后**返回 False 并 log 一行 FAIL**，而不是挂住。",
+      "note": "⚠ 本仓已有硬教训：`weekend_pipeline` 是周末无人值守路径，挂住 = 静默不跑。另 (c)「按端口杀进程」已裁设计如此，⛔ 本轮不许顺手改。"
+    },
+    {
+      "uid": "根脚本 · 其余#118",
+      "id": "118",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "migrate_cache.py:migrate（删源 JSON 的 `for f in json_files: f.unlink()`；弱校验在 `if imported > 0 and stats['entry_count'] >= imported:`）",
+      "fix": "两个问题一起治：① **删错集合** —— 现在删的是 `json_files`（**全部扫到的**），包含 `skipped_expired`（]:42 直接 continue，根本没导入）与 `errors`（:50 失败）的文件 ⇒ 这两类被**在没被导入的情况下删掉**。改成维护 `imported_files: list[Path]`，成功导入时 `imported_files.append(f)`，最后只 `for f in imported_files: f.unlink()`。② **校验弱** —— `stats['entry_count'] >= imported` 里 `entry_count` 含**迁移前就存在**的行，分母不是「本次导入量」⇒ 导入 0 条也可能通过。改成逐条回读：`missing = [f.stem for f in imported_files if sqlite_cache.get(f.stem) is None]`，`if missing: 不删并打印 missing[:20]`。",
+      "verify": "喂靶（双向）：造临时 CACHE_DIR = {1 个未过期 json, 1 个已过期 json, 1 个坏 json}，跑 migrate()，断言 ① 未过期那个文件**已删** ② 过期与坏的两个文件**仍在** ③ 返回值/manifest 显示 imported=1。未修时 ② 会 FAIL（三个全删）。⚠ 必须用 `monkeypatch` 改 `CACHE_DIR`，⛔ 不许在真 `<EXCLUDED_DATA_ROOT>\\cache` 上跑。",
+      "note": "这是**破坏性**脚本（unlink），verify 必须先证明它在真实路径上不会被误跑：断言脚本内 `CACHE_DIR` 是模块级常量、且测试里被 monkeypatch 覆盖。"
+    },
+    {
+      "uid": "根脚本 · 其余#119",
+      "id": "119",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "scripts/optimize_db.py:main（`for db in dbs: stats = optimize_database(db)`，无 per-db try）",
+      "fix": "在 `main` 的主循环里把 `optimize_database(db)` 包起来：`try: stats = optimize_database(db) except Exception as e: print(f\"    [WARN] {db.name}: {type(e).__name__}: {e}\"); failed.append(db.name); continue`，并在末尾 summary 打印 `failed` 清单 + `raise SystemExit(1 if failed else 0)`。⭐ 关键是 `continue`：当前一个库被 `web_server` 持锁 ⇒ `database is locked` ⇒ 整个循环中止 ⇒ **后面所有库这轮都不优化**（而脚本仍以退出码 0 结束，看日志只知道「没打印」）。",
+      "verify": "喂靶：`get_db_paths()` 造 3 个库（第 1 个由另一连接持有写锁），断言 ① 第 1 个被记进 `failed` 且**第 2、3 个仍被处理**（未修时第 2、3 个不被处理 ⇒ FAIL）② 退出码非 0。⚠ APPLY-G6 已实测「vacuum_db 侧不成立」⇒ 本条只动 `scripts/optimize_db.py`，⛔ 不要顺手改 `vacuum_db.py`。",
+      "note": "退出码那半是本条的真价值：现在「一个库失败 ⇒ 全部跳过」是**静默**的。"
+    },
+    {
+      "uid": "根脚本 · 其余#122",
+      "id": "122",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "check_fetch_status.py（模块顶层脚本：`:18 c = sqlite3.connect(r\"<EXCLUDED_DATA_ROOT>\\database\\market_data.db\")`；`:107 c.execute(\"BEGIN IMMEDIATE\")`）",
+      "fix": "一个**只读诊断**不该对生产库取写锁。推荐：**删掉** `BEGIN IMMEDIATE` 探针 —— 它想回答的「有没有进程在写」在**同一段代码下面**已经用 WAL 文件回答了（`:113-119` 读 `market_data.db-wal` 的 size），那条是纯被动读、零锁。⇒ 删 `:106-111` 的 `try: ... BEGIN IMMEDIATE; ROLLBACK ... except`，把结论改由 WAL 段给出（并在输出里把措辞从「可写（无进程正在写入）」改成「WAL 为空 ⇒ 近端无未合并写入」——**原来那句是过度断言**：拿到写锁只证明「此刻没有写者持写锁」，不证明「没有写者」）。备选（若坚持要探针）：把 `:18` 的连接改成 `sqlite3.connect(\"file:...?mode=ro\", uri=True)`，`BEGIN IMMEDIATE` 在只读连接上会立刻 `SQLITE_READONLY` 失败 ⇒ 探针结果不再有任何意义，故备选不如前者。",
+      "verify": "结构：`python -c \"import io;s=io.open('check_fetch_status.py',encoding='utf-8').read();assert 'BEGIN IMMEDIATE' not in s\"`（当前在 ⇒ 未修）。行为（喂靶）：另一连接先 `BEGIN IMMEDIATE` 持写锁，然后跑 `python check_fetch_status.py`，断言 ① 脚本**不阻塞**（<3s 退出）② 输出里不再有「可写」这一行。",
+      "note": "危害窗口确实很短（拿到锁后立刻 ROLLBACK），但它是**对生产库**取写锁 + 输出一句**比证据强的结论**，两件都不该留。"
+    },
+    {
+      "uid": "根脚本 · 其余#123",
+      "id": "123",
+      "verdict": "fixable",
+      "risk": "text_only",
+      "where": "docs/backlog-master-20260917.md 的 `| 123 | …` 格（判据在**格内**）",
+      "fix": "本条的问题**不是代码**，是判据本身**不可判定**：格内「6 个 readiness checker、5 个 money-flow 写入方、7 个 backfill 变体」**一个名字都没点**（AUDIT-S8 逐字），所以「删干净了没有」永远答不出来 ⇒ 永不可闭。修法 = 按 AUDIT-S8 的建议把判据**改成带口径的派生命令**，格内正文替换为（⛔ 只改 `123` 那一格，不碰别格）：\n\n> 「判据（可复算）：`ls scripts/*readiness* | wc -l` / `grep -rln 'INSERT.*money_flow' src/ scripts/ | wc -l` / `ls scripts/*backfill* | wc -l`。⚠ 2026-09-26 现算 = <三个数>（口径写在命令里）。收口条件 = 每个命中的文件在格内**点名**并给出「删/留 + 理由」。」\n\n⚠ 我**不替它填那三个数** —— 填数的人必须是跑命令的人。本条只给「把判据换成哪条命令」。",
+      "verify": "复算命令（跑一遍拿到真值）：`ls scripts/*readiness* | wc -l; grep -rln 'INSERT.*money_flow' src/ scripts/ | wc -l; ls scripts/*backfill* | wc -l`。判据成立 ⇔ 格内三个数等于该命令当次输出。⚠ 与账本旧数「6/5/7」不一致是**预期的**（AUDIT-S8 已现算为 38/7/12；我的 `ls` 口径不同，故我不引用它的数）。",
+      "note": "这是**账本文字**修正，⛔ 不碰任何代码；也不提议删任何脚本（本条从未裁过「该删谁」）。"
+    },
+    {
+      "uid": "十五、09-18 凌晨新增编号（只增不改）##147",
+      "id": "147",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "src/web_server.py 的 scheduler 创建处（`_scheduler_instance = TradingScheduler()`，在 `try: ... except Exception as e: print(f\"  Scheduler: skipped ({e})\")` 内）",
+      "fix": "daemon 半已修（现在走 `_spawn_trading_daemon`：连续失败计数 + 退避 + `_health_status[\"daemon_spawn\"]`），scheduler 半**一行未动** —— 仍是「一次性创建 + 吞异常只 print」⇒ 构造失败则 `_scheduler_instance` 恒为 `None`，而 `_health_monitor` 的判据是 `is not None` ⇒ **永不介入**。修法：把 scheduler 创建也搬进一个 `_ensure_scheduler()`，与 daemon 半**同一形状**（失败计数 `_SCHEDULER_SPAWN_FAILS`、退避 `_SCHEDULER_SPAWN_COOLDOWN_UNTIL`、状态写进 `_health_status[\"scheduler_spawn\"]`），由 `_health_monitor` 的既有循环按同一节拍调用。⛔ 不要新造一套机制 —— 复制 daemon 半**已经验证过**的形状，是本条最省的风险。",
+      "verify": "喂靶（必须能变红）：monkeypatch `TradingScheduler.__init__` 抛异常，跑两次 health-monitor 节拍，断言 ① 第二次**又尝试了一次**（计数器 ≥2，当前只尝试 1 次且永不重试 ⇒ FAIL）② `_health_status` 里出现 `scheduler_spawn: FAIL x2`（当前该键不存在 ⇒ FAIL）。",
+      "note": "账本本条在「只增不改」节 ⇒ APPLY-G6 只提议在 W 节**追加**点名，⛔ 不改既有行 —— 我的 fix 也只说代码侧，账本侧按 APPLY-G6 的追加方式。"
+    },
+    {
+      "uid": "十五、09-18 凌晨新增编号（只增不改）##148",
+      "id": "148",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "src/agent/factor_library.py:_sector_ret / _sector_rel_ret（`:66` / `:79`，消费 `industry` 列）；industry 列来源 = src/agent/factor_backtester.py:_load_industry（`SELECT code, industry_sw_l1 FROM stocks`）",
+      "fix": "与 #112 第一半**同根同处**（账本 + APPLY-G6 都逐字这么说）⇒ 修法就是 #112 的修法，**不要**在这里另设计一套。落地顺序：先按 #112 给 `_load_industry` 的返回加 `is_point_in_time=False` 可见性标记（这一步只动一个函数、零数据依赖），再评估是否建行业历史表。⚠ 本条的**独有**增量是：要补一条「`sector_ret`/`sector_rel_ret` 这两个因子的历史回测结论因此不可作为决策输入」的可观测记录 —— 因为 look-ahead 污染的是**因子取值**，不只是行业标签。",
+      "verify": "与 #112 共用同一条 verify（同一函数、同一断言），但**额外**要证「污染确实到达了因子取值」：对同一 (symbol, date) 用两个不同版本的 `industry_sw_l1` 分别算 `_sector_rel_ret`，断言两条序列**不相等**（相等 ⇒ 该因子对 industry 不敏感，那本条的陈述就是空的）。",
+      "note": "⚠ 与 #112 是**同一对象的两条断言** ⇒ 收口必须一起；只闭其一 = 假收口。"
+    },
+    {
+      "uid": "十五、09-18 凌晨新增编号（只增不改）##150",
+      "id": "150",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "src/web_server.py 模块级 `_post_market_running = False`（:1394）/ `_factor_pnl_running = False`（:1398）；置 True 于 `:2251` / `:2725`；复位只在事件自身 `finally`（`if event_name == \"post_market\": _post_market_running = False`，:3048）；无界忙等 `while _post_market_running: time.sleep(30)`（:2719）与 `while _post_market_running or _factor_pnl_running: time.sleep(30)`（:2817）",
+      "fix": "两个裸布尔 + 两处无界忙等，一起治：① 把标志从 `bool` 换成**带时间戳**的：`_post_market_running: Optional[float] = None`（值是置位时刻的 `time.monotonic()`），读侧统一走 `def _flag_active(t, limit=4*3600): return t is not None and (time.monotonic()-t) < limit` —— 超限即视为「未在跑」并 `logger.warning(\"post_market 标志超时(%ds)未复位，按未运行处理\", ...)`。② 把两处 `while …: time.sleep(30)` 改成带总超时的循环：`deadline = time.monotonic()+3600; while _flag_active(_post_market_running) and time.monotonic()<deadline: ...`，超时后**记一条 warn 再继续**（现在会永久阻塞 ⇒ `:2817` 那个 qfq 子进程**永不启动**）。⚠ 账本 09-19 那份补丁（`_post_market_since`）**仍未落盘**（APPLY-G6 逐字），⇒ 本条就是把它落地。",
+      "verify": "喂靶（双向夹逼，这是本条的关键）：① 未超时方向 —— 置 `_post_market_running = time.monotonic()`，断言 `_flag_active(...)` 为真、两个等待循环**不立刻跳过**；② 超时方向 —— 置成 `time.monotonic()-5*3600`，断言 `_flag_active(...)` 为假、等待循环**不阻塞**（未修时 `while _post_market_running:` 对任意非零值恒真好 ⇒ 该断言 FAIL）。",
+      "note": "本条的‘进程内崩溃不走 finally’我**没有**复现实验（要杀进程），我是从代码结构读出来的（复位点只有那一个 `finally`）。⇒ 这一句标**推断**，非实测。"
+    },
+    {
+      "uid": "十五、09-18 凌晨新增编号（只增不改）##151",
+      "id": "151",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "src/agent/factor_env_map.py:MECHANISM_FAMILY（:47 起，32 条）；消费侧 src/agent/factor_env_map.py:env_map_one（`MECHANISM_FAMILY.get(factor, \"\")`，静默）；对照 src/agent/factor_env_map.py:env_map_one 里的 `direction_defaulted = factor not in fl.FACTOR_DIRECTION`（**会外传**）",
+      "fix": "两件：① **补登记** —— 我本机实测缺 12 个（不是账本记的 1 个，口径见 verify）：`accrual_proxy, amihud_illiq, asset_growth, current_ratio, equity_growth, holder_change, idio_skewness, idio_vol, max_ret_20, operating_margin, quick_ratio, updown_vol_ratio`。给每个挑一个已有的机制族名（⛔ **不新建族名**，否则又开一张表）。② **把静默改成出声** —— 照抄同函数里方向那一半的**已验证形状**：加 `mechanism_defaulted = factor not in MECHANISM_FAMILY`，与 `direction_defaulted` 并列外传；`.get(factor, \"\")` 保留（下游契约不变）但**同时**让 marker 可见。⭐ 「同一 dict 里方向漏登记会报警、机制漏登记不会」这个**不对称本身就是证据**（账本逐字），修法就是消掉这个不对称。",
+      "verify": "现算命令（我的口径，明写出来）：`python -c \"import ast,io;f=lambda p,n:[k.value for k in next(nd.value for nd in ast.walk(ast.parse(io.open(p,encoding='utf-8').read())) if isinstance(nd,ast.AnnAssign) and getattr(nd.target,'id','')==n and isinstance(nd.value,ast.Dict)).keys];F=f('src/agent/factor_library.py','FACTORS');M=f('src/agent/factor_env_map.py','MECHANISM_FAMILY');print(len(F),len(M),sorted(set(F)-set(M)))\"` → 我现在跑出 `44 32 [...]`（12 个）。修好后第三个值必须是 `[]`。② `python -c \"from src.agent.factor_env_map import env_map_one;r=env_map_one('holder_change');assert 'mechanism_defaulted' in r and r['mechanism_family']!=''\"`。",
+      "note": "⚠ 账本记「33 vs 32，缺 1（holder_change）」，APPLY-G6 13:44 复量为「FACTORS 44 / MECH 32 / 缺 12」，我本机现算 = **44 / 32 / 缺 12**，与 APPLY-G6 一致、与账本不一致。⇒ 账本那句判据**该按派生命令订正**（与 #123 同族：写命令，不写数字）。"
+    },
+    {
+      "uid": "十五、09-18 凌晨新增编号（只增不改）##152",
+      "id": "152",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "src/agent/factor_researcher.py:dead_factors（`:924`，读 `factor_hypotheses.metrics.verdict=='FAIL'`）；对照 docs/factor-resurrection-registry.json（`factors` 键，32 条）；第三处在 src/agent/factor_registry.py（:`33` 自述「`dead_factors()` 读的是 factor_hypotheses.verdict=FAIL，**不读本表**」）",
+      "fix": "「三处计数与键集与 09-18 记录逐位相同 ⇒ 09-18 之后零动作」（APPLY-G6 逐字）⇒ 真缺陷是**三个地方各自维护同一份「死因子」名单**。修法 = 定一个**单一事实源**并让另两处派生：以 `dead_factors()`（它读的是**证据表** factor_hypotheses，不是人手维护的清单）为源，加一个 `factor_resurrection_registry.sync_from_dead(dead)` / `factor_registry.dead_list()` 从它派生；派生出的**键集不一致**要**报警**而不是各写各的。⚠ 我**没有**核实第三处的键集（`factor_registry.py:33` 只是一段自述注释）⇒ 那一处标「未核」。",
+      "verify": "现算（我的口径，明写在命令里）：读 `factor_hypotheses.metrics` 里 verdict=='FAIL' 的 factor 去重成集合 A，与 `docs/factor-resurrection-registry.json` 的 `factors` 键集 B 比对。我现在跑出 `A=11, B=32, B-A=29 个, A-B=8 个`。⚠ **我的口径与账本/APPLY-G7 的「JSON 减 DEAD = 5 · DEAD 减 JSON = 1」不同**（它们按 (factor×direction) 聚合、我按 factor 去重）⇒ 我不说谁对，**只要求修完后两个口径都收敛到 0**。",
+      "note": "与 #170 是**父子**（账本逐字「#152 的子项，非取代」）⇒ 两条都报、单闭其一即假收口。"
+    },
+    {
+      "uid": "十七、09-18 凌晨追加（只增不改）##158",
+      "id": "158",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "src/agent/briefing.py:BriefingGenerator.generate_morning_briefing（`body = None` 在 :454；`except Exception: body = None` 在 :477；fallback 判据 `if body is None:` 在 :476 之后）",
+      "fix": "账本自己给的修法就是 1 行，照抄即可：在 `except` 之后、`if body is None:` 之前插入 `if not body or len(body) < 20: body = None`。⭐ 依据在**同一函数内**的注释里（`max_tokens=2000` 那段逐字写「兜底判据 `len>=20` 拦不住 ⇒ 残缺简报被当合格品」）—— 注释描述的那个 `len>=20` 判据**现在不存在**。⚠ 顺带把 `body = self._llm.chat(...)` 的返回做同样处理后再进入 fallback 分支，保证「空串 / `\"【盘\"`(2 字符) / 纯空白」三种都走 fallback。",
+      "verify": "喂靶（三档，必须能变红）：monkeypatch `self._llm.chat` 分别返回 `\"\"` / `\"【盘\"` / 正常长文本，断言 ① 前两档走 `Data-only fallback` 分支（输出以 `盘前简报 {today}` 开头）② 第三档不被改写。未修时前两档直接通过 ⇒ 断言 FAIL。另可复用账本记的两条真实坏样本（09-16 `\"【盘\"`、09-17 空串）当输入。",
+      "note": "**用户可见**（每天推飞书）。修好后 `body + ALLOCATION_FORWARD_RISK` 不再只剩固定文本 —— 但**只治了下游**，#163 是上游（为什么空），两条要一起看。"
+    },
+    {
+      "uid": "十七、09-18 凌晨追加（只增不改）##159",
+      "id": "159",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "src/agent/briefing.py 模块级常量 `ALLOCATION_FORWARD_RISK`（:155）；无条件拼接点在 src/agent/briefing.py:BriefingGenerator.generate_morning_briefing 的 `return body + ALLOCATION_FORWARD_RISK + _announcements_section()`（:494）",
+      "fix": "账本给了两个方案，用户 09-18 的原话是「这些不用每天发，并且都一样」。⇒ 取**改动最小、且默认行为就是用户要的那一个**：把 :494 改成条件拼接 —— `return body + (_forward_risk_section() if _should_send_forward_risk(today) else \"\") + _announcements_section()`，其中 `_should_send_forward_risk(d)` 判「本段相对上一次发送是否变更 或 距上次发送 ≥ N 天」，上次发送记录写进 `agent_memory`（已有表）或一个 `docs/.allocation-risk-last-sent` 戳。⚠ 那第二个方案（移出简报、单独成文 + 只放一行指针）更彻底但**改的是用户看到的信息结构** ⇒ 我不替用户选；本 fix 给的是「默认不动结构、只停止每天原样重发」的那一版，若用户要第二种，改 `_forward_risk_section` 的落点即可。",
+      "verify": "喂靶：连续调 `generate_morning_briefing` 两次（同一天/同内容），断言 ① 第一次输出**含**配置引擎前向风险段 ② 第二次输出**不含**（未修时两次都含 ⇒ FAIL）；③ 改 `ALLOCATION_FORWARD_RISK` 的内容后第三次必须**再含**（防「只发一次就永久闭嘴」）。",
+      "note": "⛔ 这是文案/信息结构变更：**新文案本身不需要改**（用户没要求改字，只要求别每天发）⇒ 我只动「什么时候拼」，不动那段文字。"
+    },
+    {
+      "uid": "十七、09-18 凌晨追加（只增不改）##163",
+      "id": "163",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "全仓 15+ 个 `max_tokens` 调用点（我本机现算：`max_tokens` 出现 46 处，其中显式给值 **<1000 的有 17 处**）。已修的样本：`announcement_parser` 500→2000",
+      "fix": "本条**不需要新设计** —— 根因 09-22 已查明并写进账本：「`deepseek-v4-*` 是推理模型，token 先被推理吃 ⇒ `max_tokens` 给小了时 `finish_reason='length'` + 正文空，而 HTTP 仍 200」。⇒ 可执行修法是**扫一遍 + 抬阈值**，分两步：① 用 `llm_calls` 表按 task 聚合，找出「`completion_tokens` 全落在 `reasoning` 上 / `finish_reason='length'` / `empty_content`」的 task（账本已确认该表能抓到，且 `finish_reason` 与 `empty_content` 完全对应）；② 把命中的调用点 `max_tokens` 抬到 ≥2000（`announcement_parser` 那一处的已验值是 2000）。⚠ 步骤①**先做**，②按①的名单改 —— ⛔ 不要「把 17 处全部 blindly 抬到 2000」，那会把 17 个真实预算也一起放大。",
+      "verify": "现算清单命令：`grep -rnE \"max_tokens\\s*=\\s*[0-9]{1,3}\\b\" --include=*.py src/ scripts/`（我现在跑出 **17 条**；分布 10×1/100×1/200×3/300×3/400×2/500×2/512×1/600×1/800×3）。修完后：① 该命令的输出条数 = 0 或每条都在账本/格内有「**有意小**」的理由；② 回归：`SELECT task, finish_reason, COUNT(*) FROM llm_calls GROUP BY 1,2` 里 `finish_reason='length'` 的占比对简报路径应为 0。",
+      "note": "⚠ 账本里**两条同 id**（§十七 与 §十八，正文逐字相同、仅首标记差「P1 · 」），账本自述「【同题重复，见 §7h(2)，按设计保留；本轮不合并。】」⇒ 收口时**两条要一起改**，⛔ 不要合并成一条。本条是唯一既未被 APPLY-G* 也未被 AUDIT-S* 覆盖的 id（我自己也在账本里核过这个说法成立）。"
+    },
+    {
+      "uid": "十八、09-18 下午追加（只增不改）##163",
+      "id": "163",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "同 §十七 那一条（同一对象的第二条登记）：全仓 17 处 `max_tokens < 1000`",
+      "fix": "与 §十七 的 163 **同一修法、同一次动作**（账本自述「同题重复…按设计保留；本轮不合并」⇒ 改一次要**同时**销两条）。⚠ 本条首标记多一个「P1 · 」⇒ 优先级是 P1，动作顺序应排在 §十七 之前。",
+      "verify": "同 §十七。**额外**要求：两条的收口记录必须都指向同一次改动（同一个 commit / 同一份 evidence），否则会出现「一条改了、一条还开」。",
+      "note": "两条 uid 不同、正文逐字相同 ⇒ 这是本仓「编号空间」的坑：⛔ 按 id 去重会漏掉一条，必须按 **uid** 处理。"
+    },
+    {
+      "uid": "十八、09-18 下午追加（只增不改）##169",
+      "id": "169",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "src/agent/trading_daemon.py:TradingDaemon._record_trade_memory（函数末尾 `except Exception: pass`）",
+      "fix": "把裸 `except Exception: pass` 换成**出声但不改行为**：`except Exception as exc: logger.warning(\"_record_trade_memory 失败 symbol=%s direction=%s strategy=%s: %s: %s\", symbol, direction, strategy, type(exc).__name__, exc)`（保持「不阻断交易」的语义不变 —— 这是原设计意图，⛔ 不要改成 raise）。⚠ 同一函数内**另有两处** `except Exception: pass`（`order_id` 回查那段 `except Exception: pass  # 回查失败退回信号价, 不阻断`）—— 那处**是有意**的、注释逐字写了理由 ⇒ ⛔ 只改最外层那一处，⛔ 不要全文替换 `except Exception: pass`（那会把有意的静默一起改掉）。⚠ 同源实现在 src/simulation/async_orders.py:AsyncOrderManager._record_trade_memory（`:487` 自述「失败静默不阻断撮合」）—— 账本 APPLY-G7 说「同源实现只改了一处 ⇒ 半个修复」⇒ 两处**都要**改，且改法一致。",
+      "verify": "喂靶（必须双向）：① 让 `AgentMemory.smart_remember` 抛异常，断言**不抛出**（行为不变）且日志里出现 warning（未修时日志为空 ⇒ FAIL）；② 断言调用方（`trading_daemon` 的成交路径）仍然继续执行下一条成交（证明没误改成 raise）。",
+      "note": "`self._record_trade_memory` 在 `trading_daemon.py` 有 9 个调用点（:781/:1899/:1991/:2255/:2764/:2794/:2825/:2898 …）⇒ 一次修好覆盖全部；这也是为什么它值得修：它吞的是**成交记忆**，而学习/反思层直接吃这张表。"
+    },
+    {
+      "uid": "21.2 用户批准立项（09-19 11:4x「都要」）##199",
+      "id": "199",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "watchdog.bat 的 single-instance guard（`for /f … powershell … Test-Path '%LOCK%' … TotalSeconds` → `if %_AGE% LSS 180 exit /b 0`）",
+      "fix": "守卫是**心跳新鲜度启发式**（心跳 <180s 就认为「已有活着的 watchdog」），**没有 PID 归属** ⇒ 两个同时在冷启动窗口里起来时，两边都会看到 stale/缺失的锁文件而都继续 ⇒ 并存；并存后两者各自走 `:killrestart` 按端口杀进程 ⇒ 就是账本说的「推断的重启风暴」。修法：把锁换成**带 PID 归属**的独占文件：在 `:loop` 之前用 `powershell -Command \"$f=[IO.File]::Open('%LOCK%','OpenOrCreate','ReadWrite'); if($f.Length -gt 0){...读 PID...Test-Process...}\"`，或最省事的一步：**先写 PID 再复查**（写 `%LOCK%` 时把 `%RANDOM%`+timestamp 写进去，短暂 sleep 后重读，若内容不是自己写的那份就 `exit /b 0`）—— 这是「compare-and-set」在 bat 里的最小实现。⚠ 账本自标「我没有 trace，不当定案」⇒ **因果（重启风暴）未定案**，但**缺陷（无 PID 归属的守卫）成立**；fix 只针对缺陷。",
+      "verify": "喂靶（必须能变红）：同时启动两个 `watchdog.bat`（间隔 0s），断言最终只有 **1 个** python web_server 被拉起（现在会拉起 2 个或互相 kill ⇒ FAIL）。⚠ 必须在**隔离的端口/临时 LOCK 路径**上做，⛔ 不许在真 8888 上做。配套：`watchdog.log` 里同一天出现 ≥2 条独立 `Server DOWN - restarting` 且间隔 <60s ⇒ 并存证据。",
+      "note": "⛔ 我不做「重启风暴」的因果断言（账本自己说没有 trace）；本条只报**守卫形状**的缺陷。⚠ `.bat` 是 ASCII-only（文件头逐字写了原因）⇒ 任何 fix 的注释**必须是纯 ASCII**。"
+    },
+    {
+      "uid": "21.3 连带查清：fund_holdings 域（用户 09-19 问「之前好像叫 daily_fund_holding 的回补」）##170",
+      "id": "170",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "docs/factor-resurrection-registry.json 的 `factors` 键集 ↔ src/agent/factor_researcher.py:dead_factors（同一对象，`#152` 的子项）",
+      "fix": "与 #152 **同一修法**（账本逐字「#152 的子项，非取代」）⇒ 不要另设计。本条独有的一步是**写清楚父子关系下的收口规则**：父条（#152）闭的条件 = 三处键集收敛到 0 差异；子条（#170）闭的条件 = **登记簿那一侧**的键集从 `dead_factors()` 派生（即「子」不再是独立维护的清单）。⇒ 落地：在 `factor_resurrection_registry` 里加 `check_drift()`（比对 JSON 键集与 `dead_factors()` 的 factor 集），由 `check` 子命令调用并在不一致时**非零退出**。",
+      "verify": "喂靶：手工往 `docs/factor-resurrection-registry.json` 里加一个不在 `dead_factors()` 里的 key，跑 `python -m src.agent.factor_resurrection_registry check`，断言退出码非 0 且打印那个 key（未修时 `check` 不比对 ⇒ 退出 0）。⚠ 我的现算口径与账本不同（见 #152 的 verify），修完后**两个口径都要收敛**。",
+      "note": "⚠ APPLY-G7 记「漂移逐字复现（JSON 减 DEAD = 5 · DEAD 减 JSON = 1）零收敛」；我按 factor 去重算出 A=11/B=32 ⇒ 差集更大。⛔ 我不说账本的数错 —— 口径不同（它按 factor×direction 聚合），我只要求修完后**在我这条命令下也收敛到 0**。"
+    },
+    {
+      "uid": "C. ⏳ 新待办#N8",
+      "id": "N8",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "scripts/freshness_sentinel.py:main（`:1074 if a.strict and (res[\"fails\"] or res[\"unclassified\"]): return 1`；`:1076 return 0`；`:1080 sys.exit(main())`）",
+      "fix": "退出码是**全局 any-FAIL** ⇒ 一旦某个 job 长期停摆，RC 恒为 1，**新增停摆不再产生任何机器信号**（账本逐字，且账本自标「未派」）。修法 = 让 RC 表达**变化量**而不是**存在量**：run 后把「本次 FAIL 集」写 `logs/freshness_last_fails.json`，退出码分三档 —— `0` 无 FAIL；`1` FAIL 集**与上次相同**（已知旧债，静默）；`2` FAIL 集**出现了新增成员**（新停摆，机器信号）。⭐ 这三档让「新增停摆」从「RC 从 1 变 1」变成「RC 从 1 变 2」⇒ 可被调度器看见。⚠ 若调用方（`*.bat`）只判 `!=0`，则 2 与 1 无差别 ⇒ **必须同时**在 bat 侧或报告里体现这一档（本条的 fix 里要包含调用方那一步，否则改了等于没改）。",
+      "verify": "喂靶（三档逐条，这是本条的验收核心）：① 无 FAIL ⇒ RC 0；② 沿用上一份 baseline（同集合）⇒ RC **1**；③ 在 baseline 之外新加一个停摆 job ⇒ RC **2**（未修时三档恒为 0/1/1 ⇒ 第 3 档 FAIL）。",
+      "note": "⚠ 本条改的是**退出码语义** ⇒ 任何 `if errorlevel 1` 式的旧调用方会被 RC=2 影响；fix 里必须点名调用方并一起看（否则是「半个修复」）。"
+    },
+    {
+      "uid": "十四、09-17 深夜新增编号（只增不改）##140",
+      "id": "140",
+      "verdict": "already_fixed",
+      "risk": "text_only",
+      "where": "src/simulation/portfolio.py:Portfolio.execute_buy（sqlite3 分支 :427、ORM 分支 :507）· src/simulation/portfolio.py:Portfolio.execute_sell（:650、:725）",
+      "fix": "**代码已修，⛔ 不需要改代码。** 要改的是账本格：`docs/backlog-master-20260917.md` 里 `| **#140** |` 那格正文仍写「**开**；方案见 docs/fix-plan-140-executed-at.md」⇒ 应订正为「✅ 已修（09-18）：4 处 executed_at 全改为 `datetime.combine(trade_date, now().time())`（buy/sell × sqlite3/ORM 各一），见 `src/simulation/portfolio.py:427/507/650/725` 的 `#140 修(09-18)` 注释。⛔ 方案文件 docs/fix-plan-140-executed-at.md 是**修前**写的（09-17 22:09），现已过时。」⚠ 顺带注明方案文件的 §0 自述「4 处是估算，executed_at 写入点实际有 10 个」—— 我的实测只覆盖了 `portfolio.py` 这 4 处，daemon 的 3 处 raw INSERT（`trading_daemon.py` 的 executed_at 写入）**未核**。",
+      "verify": "现算（我跑的）：`grep -n \"#140 修\" src/simulation/portfolio.py` → 命中 **4 处（:423/:649/:724 注释 + …）**；`grep -n \"now = \" src/simulation/portfolio.py` → 全部是 `combine(trade_date, …now().time())`，无一为裸 `datetime.now()`。⇒ 计划里要求的「2 个时间戳源 + trade_date 透传」**已落地**。",
+      "note": "⚠ 这是我这一片里唯一的 **already_fixed** —— 账本说「开」而代码带 09-18 的修复注释。本仓已有同型先例（`N2` 决策页头衔写「待用户裁决」而代码已是 0.03）⇒ 判据：**裁决前先 grep 代码 + `git log -S`**。⚠ 但 `daemon` 的 3 处 raw INSERT 未核 ⇒ 只能说「`portfolio.py` 这条链已修」，⛔ 不能说「#140 全闭」。"
+    },
+    {
+      "uid": "🚧 活动挂起项#A8",
+      "id": "A8",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "残留 ①「三条裸 VACUUM 无互斥」：src/agent/data_lifecycle.py（VACUUM 调用点，已加 `timeout=30` + warning）· vacuum_db.py（VACUUM）· scripts/optimize_db.py（VACUUM）。残留 ②「manifest 中文 key」：backup_data.py 的 `manifest = {\"timestamp\":…, \"items\":…}` / `json.dump(..., ensure_ascii=False)`",
+      "fix": "两个残留要**分开处置**，⛔ 不要一起当成「未修」：\n\n① **无互斥（真残留，该修）**：三条路径各自 VACUUM 同一个/相邻的库，彼此无跨进程锁 ⇒ 两个同时跑 = 一个立刻 `database is locked` 然后**静默跳过**（`data_lifecycle.py` 的注释逐字自认「VACUUM 从来没生效过，而没人知道」）。修法 = 一个**跨进程文件锁**（Windows 上用 `os.open(lock, O_CREAT|O_EXCL)`，或复用本仓已有的锁原语），三条路径统一 `with _vacuum_lock(db):`；拿不到锁就**打印一行 skip + 原因**（保持「不阻塞」的语义）。⚠ 本仓已有 `collect_concept_boards_ths.py` 的 `_release_lock()` 形态可参照。\n\n② **manifest 中文 key（⛔ 不是缺陷，不该改）**：`backup_data.py` 的注释**逐字自己写了**「`#134` 的另一半『中文 key』⇒ 改名会动到**人会读的**那份可读性，且当前**零程序消费者**（`grep -rn \"manifest.json\"` 于 `src/`+`scripts/` 均空）」⇒ 这是**有意保留**（对象自己声明的规矩）⇒ 正确处置是**在格内记一句「按设计保留」**，⛔ 不是改代码、也不是报成缺陷。",
+      "verify": "① 喂靶：同时起 `vacuum_db.py` 与 `scripts/optimize_db.py`，断言 ① 只有一个真正 VACUUM、另一个**打印了 skip 行**（未修时后者静默跳过 ⇒ 断言 FAIL）② 两者退出码都不为 0 的「崩溃」型失败（skip 不是 error）。② 复算「零消费者」：`grep -rn \"manifest.json\" src/ scripts/` 必须为空（我信这条是因为写在**被审对象自己**的注释里，且是可复算的）。",
+      "note": "⚠ A8 的状态格自述「本行原写『已授权未做』【两头都不准】—— 实际 5 子项已修、3 项未修、1 项半」⇒ 「已修/未修」比是 5:3，⛔ 不许因为残留就把它标成「基本未做」。另「PT2H 上限待裁」是**待裁**项 ⇒ ⛔ 我不替用户裁。"
+    },
+    {
+      "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W29",
+      "id": "W29",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "(a) 已落地：backfill_qfq_daily.py:write_chunk_retry（`:34`，调用点 `:203`）+ 自证 tests/test_qfq_write_lock_resilience.py。(c) 仍开：backfill_qfq_daily.py 的 `__main__` 块（`backfill(...)` / `stats()` 之后**无 `sys.exit`**）。(b)(d) 未做",
+      "fix": "(c)「让中止响亮」—— 现在 `backfill()` 返回 `{\"ok\":…, \"failed\":[…]}`（`:241`）但调用方丢弃返回值：`__main__` 里 `backfill(codes, args.days, args.limit)` 之后直接 `stats()`。改成 `res = backfill(...); stats(); sys.exit(1 if res.get(\"failed\") else 0)`，并把失败清单也写进 `log`（现在只在 `:240` 打印前 50 个）。\n(d)「给 qfq 加完整性闸」—— 需要一个独立判据：`SELECT COUNT(DISTINCT code) FROM stock_daily_qfq WHERE date=<最近交易日>` 与 `SELECT COUNT(DISTINCT code) FROM stock_daily WHERE date=<同一日>` 比较，缺口 >阈值即非零退出。\n(b)「找出那个持锁 >120s 的长事务写者」—— ⛔ **我不给修法**：这是一个**调查任务**（账本自陈「未做 ⇒ 根因仍在」），不是一条可执行的代码改动；我能给的只是入口：`data_lifecycle.py` 的注释已点名其中一个嫌疑（「它常年持有 market_data.db」指 `web_server`）。",
+      "verify": "(c) 喂靶：造一个含 1 只必失败 code 的输入，断言 `python backfill_qfq_daily.py --codes <bad> --limit 1` 的**退出码非 0**（未修时恒为 0 ⇒ FAIL）—— 必须用 `--codes` 限定，⛔ 不许跑全宇宙。(d) 断言上面那条 COUNT 差的命令在「人为删掉某日若干行」后**非零退出**。",
+      "note": "⚠ 本条 2026-09-26 才第一次进入未收口（因**另一个会话**改了 `scripts/backlog_status.py` 的 `_is_done` 规则④）⇒ 「未收口」是**仪器口径变化**的结果，⛔ 不要当成「它坏了」。⚠ 本条自陈「仍不闭」⇒ 我按剩余动作（根因仍在）归 bug。"
+    },
+    {
+      "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W49",
+      "id": "W49",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "collect_concept_boards_ths.py:main（`fail` 在 `:309` 自增、`:320/:322` 只用于 `print`；`sys.exit` 只在 `:215` 的早退分支出现；文件尾 `if __name__ == \"__main__\": main()`）",
+      "fix": "`main()` 的 `fail` 计数**从不进退出路径** ⇒ 抓取大面积失败时脚本仍退 0，上游调度器看不见。改法：① 把 `main()` 的签名改成 `-> int`，在 `finally: conn.close(); _release_lock()` 之后（即函数末尾、`finally` 之外）加 `return 1 if fail else 0`；② 文件尾改成 `if __name__ == \"__main__\": sys.exit(main())`。⚠ 阈值口径：是「fail>0 即非零」还是「fail 超过某比例」——账本 triage-W 记的是 **fail>0 仍退 0** ⇒ 我按 **fail>0 即退 1** 给，但这会让偶发单只失败也报红；若用户要容忍偶发，应显式给一个常量（如 `FAIL_TOLERANCE = 0`）并在格内写清，⛔ 不要留一个我看不见的隐式阈值。",
+      "verify": "喂靶（必须能变红）：monkeypatch 抓取函数让它对一个概念必抛异常，跑 `main()`，断言返回值 == 1（未修时 == None ⇒ 断言 FAIL）。⚠ 关键：还要断言 `fail == 0` 时**返回 0**（双向夹逼 —— 单向断言对「放松」方向失明）。",
+      "note": "与 #W29(c) 是**同一形状**（脚本有 `fail` 计数但从不进退出码）⇒ 修一处时要**全文复查**同类，⛔ 不要只改一个文件就算完（本仓原则：修一类要全文复查）。"
+    },
+    {
+      "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W50",
+      "id": "W50",
+      "verdict": "fixable",
+      "risk": "logic",
+      "where": "写入侧 src/data/sources/source_chain.py:first_success（`result.attrs[\"source\"] = name`，:71）· src/data/sources/sina_client.py（`df.attrs[\"adjust\"] = _cal` :1539 / `= \"unknown\"` :1550）；**缺失的消费侧** = src/data/market/stocks.py:fetch_stock_daily（全函数 `grep attrs` **零命中**）",
+      "fix": "口径标记写进了 DataFrame 的 `attrs`，但把它落库的那条路径**从不读 attrs**（`fetch_stock_daily` 用 ORM 逐列构造 `StockDaily(...)`）⇒ 标记在库侧不可见。⭐ **⛔ 我不主张给 `stock_daily` 加列**（`StockDaily` 现在没有 `source`/`adjust` 列，加列 = 对 11,608,889 行的生产表做 schema 变更 ⇒ 那是 `prod_or_trade`，交人裁）。我能给的最小、零 schema 变更的修法是**让它可见而不落库**：在 `fetch_stock_daily` 取到 `df` 之后读一次 `df.attrs.get(\"adjust\")`，把「非主源口径」的写入计数累加进一个**模块级计数器 + 一行 logger.warning（每 symbol 一次，不刷屏）**，并把该计数暴露给既有的数据质量哨兵。⚠ 若用户/评审要的是「**落库**」（账本 #98 的产出物是「可观测已落地」= 标记在 attrs 里 + 专用测试），那一步是 schema 决策 ⇒ 交人。",
+      "verify": "① 结构（证明消费侧确实缺失）：`grep -c attrs src/data/market/stocks.py` → 我现在跑出 **0**（⇒ 未修/未消费）。修好后该值 ≥1。② 行为（喂靶）：让 fallback 源应答（构造只返回前复权源的输入），断言 `fetch_stock_daily` 之后**日志里出现一行口径告警**且计数器 +1（未修时日志为空、计数器不存在 ⇒ FAIL）。",
+      "note": "⚠ triage-W 的 note 逐字写「attrs['source']/attrs['adjust'] 只写不读」—— 这句话**在一般意义上是错的**（`src/data/sources/sina_client.py:1536` 确实读了 `df.attrs.get(\"source\")` 用于口径切换告警）。它**在 `fetch_stock_daily` 这个具体对象上是对的**。⇒ 我按「具体对象」（落库路径不读）收紧陈述，⛔ 不沿用那句泛化措辞。"
+    },
+    {
+      "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W52",
+      "id": "W52",
+      "verdict": "fixable",
+      "risk": "prod_or_trade",
+      "where": "src/simulation/async_orders.py:AsyncOrderManager._init_table（`ALTER TABLE pending_orders ADD COLUMN retry_count INTEGER NOT NULL DEFAULT 0`，包在 `try/except Exception: pass` 里）· src/simulation/async_orders.py:AsyncOrderManager._handle_exec_failure（`SELECT COALESCE(retry_count,0) …`）· 生产表 <EXCLUDED_DATA_ROOT>/database/market_data.db:pending_orders",
+      "fix": "⛔ **本条涉生产库 schema 与交易路径（订单队列），我不设计改法，交人。** 我能提供的只是**实测事实与候选方向**，供人裁：\n· 实测（我连只读连接量的）：生产 `pending_orders` 列 = `id,symbol,direction,quantity,limit_price,order_type,status,portfolio,confidence,created_at,execute_at,parent_id,notes,signal_id,strategy_name` —— **`retry_count` 不在其中**（149 行，status ∈ {cancelled 68, filled 81}）。\n· 机制（推断，非实测）：`_handle_exec_failure` 的 `SELECT COALESCE(retry_count,0)` 会抛 `OperationalError: no such column` ⇒ 被它**自己末尾**的 `except Exception as e: logger.warning(\"…失败处理本身出错…\")` 吞掉 ⇒ 返回 False ⇒ 「有界重试→终态 failed」设计**从未运行**（与 triage-W 记的「归属已判=『没试』」一致）。\n· 候选方向（⛔ 不是我的决定）：① 确认 `AsyncOrderManager` 在生产是否真被构造（`trading_daemon.py:635` 是惰性构造、且在 `except Exception: pass` 里）—— 迁移写对了但**没人跑**，与「迁移错了」是**两个不同的根因**，必须先分开；② 把 `except Exception: pass` 改成「只在 duplicate column 上静默」+ 其他异常出声；③ 是否在生产上补跑 ALTER，属人的决定。",
+      "verify": "（只读、可复算）`python -c \"import sqlite3;c=sqlite3.connect('file:<EXCLUDED_DATA_ROOT>/database/market_data.db?mode=ro',uri=True);print([r[1] for r in c.execute('PRAGMA table_info(pending_orders)')])\"` ⇒ 现在断言 `'retry_count' not in cols` 成立；补跑后该断言必须**为假**。⚠ 我另在本机复制品上验过这条 DDL 本身**可以**执行成功（`ALTER … ADD COLUMN retry_count INTEGER NOT NULL DEFAULT 0` → OK）⇒ 「迁移语法错」这个假设已被排除，⛔ 不要再往那个方向查。",
+      "note": "⚠ 我**没有**断定「谁该补这一列」；也没有核实 `AsyncOrderManager` 当前是否在跑（`sim_trades` 最新 executed_at = 2026-09-14，`pending_orders` 最新 created_at = 2026-09-13 ⇒ **交易链近两周无写入**，这既可能是「没构造」也可能是「没信号」，两者我分不开 ⇒ 只报事实）。"
+    }
+  ],
+  "summary": {
+    "fixable": 29,
+    "already_fixed": 1,
+    "uncertain": 1,
+    "by_risk": {
+      "text_only": 2,
+      "logic": 28,
+      "prod_or_trade": 1
+    }
+  }
+}

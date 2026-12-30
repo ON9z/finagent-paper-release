@@ -1,0 +1,135 @@
+{
+ "rows": [
+  {
+   "src": "G1",
+   "id": "A11",
+   "sec": "🚧 活动挂起项（09-17 收工前必须回到这里；每轮开头先读本块）",
+   "lead": "🚧",
+   "new_lead": "✅",
+   "reason": "活已干完：账本前提「沪市 6* 每年 0 行」被实测推翻 —— 沪市 6* 在 2016→2026 每年均有数据（1174/1388/1444/1566/1798/2043/2185/2270/2288/2316/2330 只，每年 177~244 个交易日）⇒ 用户 09-23 选的 (B)「先补沪市历史」已落地。作用域＝补历史那一半；「再跑基本面因子」那一半在 A3（⛔ 未授权）",
+   "evidence": "python -X utf8 + sqlite3 mode=ro <EXCLUDED_DATA_ROOT>/database/market_data.db：select substr(date,1,4),count(distinct symbol),count(distinct date) from valuation_baostock_hist where symbol like 「6%」 group by 1 ⇒ 11 行全非零（2026-09-25 我自己复跑）；全表 11,270,883 行 / 7,147 只 / 2016-01-04~2026-09-23；另经队长独立复核  |  【作用域・留底（队长 09-25 点名）】用户 09-23 裁的是「先补沪市历史【再跑】」；本轮只闭【前半】（补沪市历史），后半「再跑基本面因子」在 A3（⛔ 未授权）⇒ 本条 close 不得读成「(B) 已全部落地」。",
+   "only_append": false
+  },
+  {
+   "src": "G2",
+   "id": "D2",
+   "sec": "🔴 守护/调度 专项（第 4 路；D=调度 E=daemon B=假阴性）",
+   "lead": "未",
+   "new_lead": "✅",
+   "reason": "内核级单实例文件锁已在 HEAD 且先于端口探测 => 双实例（= 重复下单）这条路已断；且 :down 分支只在「8888 无人监听」时才被到达（故不存在可被漏杀的活实例），卡住那支走 :hang/:frozen -> :killrestart（有 kill）",
+   "evidence": "git merge-base --is-ancestor 55561b6 HEAD => exit 0 (YES)，提交信息逐字 fix(guard): 单实例闸门从「探测」改成真锁 —— #76 的 TOCTOU; src/web_server.py:1632 _acquire_instance_lock()（:1658 msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)）在 :1792 被调用，先于 :1797 _port_already_serving(PORT); tests/test_single_instance_lock.py; 账本主索引 :2312 已是「✅ 已修（9920292 + 55561b6）」; 本轮自读 watchdog.bat:38-53; 第三层 FAST_TRACK_READ_ONLY=True",
+   "only_append": false
+  },
+  {
+   "src": "G4",
+   "id": "41",
+   "sec": "数据 / 回补",
+   "lead": "开",
+   "new_lead": "✅",
+   "reason": "回补已完成：money_flow_daily 11,356,139 行 / 2016-01-04→2026-09-24，逐年连续（16:703,688 · 18:854,543 · 21:1,073,214 · 23:1,242,471 · 26:1,145,005）；原表述的 tushare pro/task #32 是被取代的路线（实走新浪 lscjfb）",
+   "evidence": "本轮 SQL: SELECT COUNT(*),MIN(date),MAX(date) FROM money_flow_daily → (11356139,'2016-01-04','2026-09-24') + 按年 GROUP BY；backfill_money_flow_sina.py docstring 逐字『新浪资金流全历史回补 — lscjfb 端点 (16年历史, 未被封)』",
+   "only_append": false
+  },
+  {
+   "src": "G4",
+   "id": "43",
+   "sec": "数据 / 回补",
+   "lead": "开",
+   "new_lead": "✅",
+   "reason": "dt_inst_net 的历史已从 6mo 扩到 10 年：AVAILABLE_SINCE[dragontiger]=2016-01-04 + 因子 docstring 逐字『【09-02 10年重验】…10 年比 2 年(t=4.7)更强』+ 龙虎榜席位逐年 2016→2026 全有",
+   "evidence": "src/agent/factor_library.py:32,790（dt_inst_net 块 docstring）；本轮 SQL: SELECT substr(date,1,4),COUNT(*) FROM dragon_tiger_seat GROUP BY 1 → 2016:108568 … 2026:129813（11 个年份全在）",
+   "only_append": false
+  },
+  {
+   "src": "G4",
+   "id": "46",
+   "sec": "数据 / 回补",
+   "lead": "开",
+   "new_lead": "✅",
+   "reason": "重验已跑且产物在盘：reverify_factors.json = 42 行；脚本 docstring 首行逐字『全因子重验 — qfq 覆盖缺口修复后, 把所有受影响的因子按最严验证标准重跑』",
+   "evidence": "本轮 json.load('reverify_factors.json') → 42；ls -la → 26729 B mtime Sep 12 17:45；reverify_factors.py:1-6（仓根）",
+   "only_append": false
+  },
+  {
+   "src": "G4",
+   "id": "47",
+   "sec": "数据 / 回补",
+   "lead": "开",
+   "new_lead": "✅",
+   "reason": "与 #46 共用同一产物（42 行 = 14 因子 × h5/10/20），不是两件活",
+   "evidence": "reverify_factors.json 42 行（同上，本轮 json.load）；docs/falsified-registry.md:53 size 单独复验",
+   "only_append": false
+  },
+  {
+   "src": "G4",
+   "id": "48",
+   "sec": "执行 / 稳定性",
+   "lead": "开",
+   "new_lead": "✅",
+   "reason": "源头已修：导入即 patch HTTPAdapter.send 注入 (8.0,30.0)，三处调用点全部 _urlopen(..., timeout=15)",
+   "evidence": "本轮 grep: src/data/sources/sina_client.py:84 def _install_requests_timeout / :103 调用 / :634,:754,:1646 with _urlopen(req, timeout=15)",
+   "only_append": false
+  },
+  {
+   "src": "G4",
+   "id": "49",
+   "sec": "执行 / 稳定性",
+   "lead": "开",
+   "new_lead": "✅",
+   "reason": "日期解析已改：days_old = (_d.today()-_d.fromisoformat(str(latest))).days（切片 int('8-') 那版已不在）",
+   "evidence": "本轮 grep: src/web_server.py:1234 days_old = (_d.today() - _d.fromisoformat(str(latest))).days",
+   "only_append": false
+  },
+  {
+   "src": "G4",
+   "id": "50",
+   "sec": "执行 / 稳定性",
+   "lead": "开",
+   "new_lead": "✅",
+   "reason": "阈值已定 12 分钟（既不是 6 也不是 8）—— 该裁决已落地，不再是『未决』",
+   "evidence": "本轮 grep: src/web_server.py:1431 if gap_min > 12",
+   "only_append": false
+  },
+  {
+   "src": "G4",
+   "id": "54",
+   "sec": "执行 / 稳定性",
+   "lead": "开",
+   "new_lead": "✅",
+   "reason": "表已日更并回补：21 行 / 2026-07-28→2026-09-24（09-17 记的『仅 9 行』早过期），日更挂在盘后管线",
+   "evidence": "本轮 SQL: SELECT COUNT(*),MIN(trade_date),MAX(trade_date) FROM minute_bars.db.market_state_daily → (21,'2026-07-28','2026-09-24')；src/data/pipeline.py:660 逐字『市场宽度落库(market_state_daily)…每日盘后自愈』",
+   "only_append": false
+  },
+  {
+   "src": "G4",
+   "id": "59",
+   "sec": "环境",
+   "lead": "开",
+   "new_lead": "✅",
+   "reason": "bun 已装且可用：which bun → /c/Users/<USER>/.bun/bin/bun，bun --version = 1.4.2；日志 learnings.jsonl 在盘（585 B，mtime 09-20）",
+   "evidence": "本轮 which bun && bun --version → 1.4.2；ls -la ~/.gstack/projects/finagent/learnings.jsonl → 585 B Sep 20 00:06；执行证明（喂非法 type ⇒ bun -e 打出 invalid type 且日志 md5 未变）见同日上轮 TRIAGE-G4.md §B(#59)",
+   "only_append": false
+  },
+  {
+   "src": "G4",
+   "id": "61",
+   "sec": "审计 · 最高优先",
+   "lead": "开",
+   "new_lead": "✅",
+   "reason": "修在 HEAD 里且提交信息点名本编号：d33c18e = fix(#61/#84/#140/#142/#156/#167b): 归因闸门误报…；代码现值先判闸门（if code in rejected: dim=gate / elif code in signaled: …）",
+   "evidence": "本轮 git log -1 d33c18e（信息逐字含 #61）+ git merge-base --is-ancestor d33c18e HEAD → 是祖先；src/agent/attribution.py:305-315 注释逐字『#61 修(09-18): 先判闸门』；另见 docs/backlog-master-20260917.md:400（N1 行）『缺口已被 #61(09-18) 修好』+ gate 桶实测 129/52/38。⚠ 注：§九 A1 行(:2015) 本身并没有 ✅",
+   "only_append": false
+  },
+  {
+   "src": "G4",
+   "id": "62",
+   "sec": "审计 · 最高优先",
+   "lead": "开",
+   "new_lead": "✅",
+   "reason": "两脚本现值都指活库（<EXCLUDED_DATA_ROOT>/database/agent_memory.db），且另一侧早已 ✅：§九 A2 行逐字『✅ 已修 2026-09-19 16:0x（98d265c）』，09-19『已收口』块亦列 A2",
+   "evidence": "本轮读 backup_data.py:24-33（BACKUP_ITEMS 就地注释记 139,264 B 死文件 vs 1,536,000 B 活库）与 vacuum_db.py:14-18（同订正）；docs/backlog-master-20260917.md:2016 与 :370",
+   "only_append": false
+  }
+ ],
+ "conflicts": []
+}

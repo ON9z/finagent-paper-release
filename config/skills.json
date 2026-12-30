@@ -1,0 +1,334 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "name": "screener",
+      "entry": "scripts/run_screener.py",
+      "kind": "report",
+      "side_effects": "logs",
+      "accounts": [],
+      "schedule": "FinAgent_Selection_Daily",
+      "allowed_agents": [
+        "scheduled_task",
+        "operator"
+      ],
+      "inputs": [
+        "stock_daily_qfq",
+        "stocks"
+      ],
+      "outputs": [
+        "logs/selection/<date>.json"
+      ]
+    },
+    {
+      "name": "forecast",
+      "entry": "scripts/run_forecast.py",
+      "kind": "report",
+      "side_effects": "logs",
+      "accounts": [],
+      "schedule": "FinAgent_Forecast_Daily",
+      "allowed_agents": [
+        "scheduled_task",
+        "operator"
+      ],
+      "inputs": [
+        "stock_daily_qfq",
+        "minute_bars"
+      ],
+      "outputs": [
+        "logs/forecast/<date>.json"
+      ]
+    },
+    {
+      "name": "forecast_horizons",
+      "entry": "scripts/run_forecast_horizons.py",
+      "kind": "report",
+      "side_effects": "logs",
+      "accounts": [],
+      "schedule": "FinAgent_Fcst_H1H20",
+      "allowed_agents": [
+        "scheduled_task",
+        "operator"
+      ],
+      "inputs": [
+        "stock_daily_qfq",
+        "minute_bars"
+      ],
+      "outputs": [
+        "logs/forecast/<date>.h1.json",
+        "logs/forecast/<date>.h20.json"
+      ]
+    },
+    {
+      "name": "forecast_scorecard",
+      "entry": "scripts/run_forecast_scorecard.py",
+      "kind": "report",
+      "side_effects": "logs",
+      "accounts": [],
+      "schedule": "FinAgent_Fcst_Score",
+      "allowed_agents": [
+        "scheduled_task",
+        "operator"
+      ],
+      "inputs": [
+        "logs/forecast/<date>.json",
+        "stock_daily_qfq"
+      ],
+      "outputs": [
+        "logs/forecast/scorecard/latest.json"
+      ]
+    },
+    {
+      "name": "realtime_watch",
+      "entry": "scripts/run_realtime_watch.py",
+      "kind": "report",
+      "side_effects": "logs",
+      "accounts": [],
+      "schedule": "FinAgent_Realtime_Watch",
+      "allowed_agents": [
+        "scheduled_task",
+        "operator"
+      ],
+      "inputs": [
+        "minute_bars",
+        "stock_daily"
+      ],
+      "outputs": [
+        "logs/realtime/<date>.json"
+      ]
+    },
+    {
+      "name": "ask_service",
+      "entry": "src.ask.server",
+      "kind": "service",
+      "side_effects": "service",
+      "accounts": [],
+      "schedule": "FinAgent_Ask_Service",
+      "allowed_agents": [
+        "scheduled_task",
+        "operator"
+      ],
+      "inputs": [
+        "stock_daily",
+        "logs/structure"
+      ],
+      "outputs": [
+        "HTTP 8897 (loopback)"
+      ],
+      "intents": [
+        "facts",
+        "rank",
+        "screen",
+        "news",
+        "notice",
+        "macro",
+        "explain",
+        "structure",
+        "dossier",
+        "concept",
+        "unknown"
+      ]
+    },
+    {
+      "name": "basket_rebalance",
+      "entry": "scripts/run_basket_rebalance.py",
+      "kind": "trade_paper",
+      "side_effects": "paper_orders",
+      "accounts": [
+        "basket_paper"
+      ],
+      "schedule": "FinAgent_Basket_Rebalance",
+      "allowed_agents": [
+        "scheduled_task",
+        "operator"
+      ],
+      "inputs": [
+        "logs/selection",
+        "stock_daily_qfq",
+        "minute_bars"
+      ],
+      "outputs": [
+        "basket_paper orders",
+        "logs/basket/<date>.report.json"
+      ]
+    },
+    {
+      "name": "daily_digest",
+      "entry": "scripts/run_daily_digest.py",
+      "kind": "report",
+      "side_effects": "logs",
+      "accounts": [],
+      "schedule": "FinAgent_Daily_Digest",
+      "allowed_agents": [
+        "scheduled_task",
+        "operator"
+      ],
+      "inputs": [
+        "agent_org logs",
+        "logs/selection",
+        "logs/forecast",
+        "logs/basket"
+      ],
+      "outputs": [
+        "logs/digest/<date>.json|md",
+        "logs/structure/<date>.json|md"
+      ]
+    },
+    {
+      "name": "research_nightly",
+      "entry": "scripts/run_research_nightly.py",
+      "kind": "research",
+      "side_effects": "research_db",
+      "accounts": [],
+      "schedule": "FinAgent_Research_Nightly",
+      "allowed_agents": [
+        "scheduled_task",
+        "operator"
+      ],
+      "inputs": [
+        "stock_daily_qfq",
+        "protocols"
+      ],
+      "outputs": [
+        "research_experiments",
+        "logs/research/digest"
+      ]
+    },
+    {
+      "name": "research_panel",
+      "entry": "src.research.panel_server",
+      "kind": "service",
+      "side_effects": "service",
+      "accounts": [],
+      "schedule": "FinAgent_Research_Panel",
+      "allowed_agents": [
+        "scheduled_task",
+        "operator"
+      ],
+      "inputs": [
+        "logs/research/panel/*.json"
+      ],
+      "outputs": [
+        "HTTP 8899 (loopback)"
+      ]
+    },
+    {
+      "name": "em_board_membership",
+      "entry": "scripts/collect_em_board_membership.py",
+      "kind": "research",
+      "side_effects": "research_db",
+      "accounts": [],
+      "schedule": null,
+      "allowed_agents": [
+        "scheduled_task",
+        "operator"
+      ],
+      "inputs": [
+        "stocks",
+        "stock_daily",
+        "push2 slist"
+      ],
+      "outputs": [
+        "em_board_membership_snapshot"
+      ]
+    },
+    {
+      "name": "market_structure",
+      "entry": "scripts/run_market_structure.py",
+      "kind": "report",
+      "side_effects": "logs",
+      "accounts": [],
+      "schedule": null,
+      "allowed_agents": [
+        "scheduled_task",
+        "operator"
+      ],
+      "inputs": [
+        "stock_daily",
+        "concept_member_snapshot"
+      ],
+      "outputs": [
+        "logs/structure/<date>.json|md"
+      ]
+    },
+    {
+      "name": "stock_dossier",
+      "entry": "scripts/run_stock_dossier.py",
+      "kind": "report",
+      "side_effects": "logs",
+      "accounts": [],
+      "schedule": null,
+      "allowed_agents": [
+        "operator"
+      ],
+      "inputs": [
+        "stocks",
+        "stock_daily",
+        "finance_pit",
+        "apocdata_announcements"
+      ],
+      "outputs": [
+        "logs/dossier/<date>/<symbol>.json|md"
+      ]
+    },
+    {
+      "name": "strategy_library",
+      "entry": "scripts/strategy_library.py",
+      "kind": "research",
+      "side_effects": "logs",
+      "accounts": [],
+      "schedule": null,
+      "allowed_agents": [
+        "operator"
+      ],
+      "inputs": [
+        "research_experiments",
+        "specs"
+      ],
+      "outputs": [
+        "logs/research/library/strategies.jsonl"
+      ]
+    },
+    {
+      "name": "strategy_paper_daily",
+      "entry": "scripts/run_strategy_paper_daily.py",
+      "kind": "trade_paper",
+      "side_effects": "paper_orders",
+      "accounts": [
+        "strategy_paper_*"
+      ],
+      "schedule": "FinAgent_StrategyPaper",
+      "allowed_agents": [
+        "scheduled_task",
+        "operator"
+      ],
+      "inputs": [
+        "logs/research/library",
+        "stock_daily_qfq",
+        "minute_bars"
+      ],
+      "outputs": [
+        "strategy_paper_* orders",
+        "logs/research/paper_daily/<date>.json"
+      ]
+    },
+    {
+      "name": "strategy_tune",
+      "entry": "scripts/strategy_tune.py",
+      "kind": "research",
+      "side_effects": "research_db",
+      "accounts": [],
+      "schedule": null,
+      "allowed_agents": [
+        "operator"
+      ],
+      "inputs": [
+        "logs/research/library",
+        "protocols"
+      ],
+      "outputs": [
+        "research_experiments"
+      ]
+    }
+  ]
+}

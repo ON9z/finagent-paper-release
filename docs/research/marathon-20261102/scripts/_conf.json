@@ -1,0 +1,327 @@
+{
+ "_what": "A5 §2.5.1f 16 面形式化一致性（字段版）",
+ "_source": "docs\\marathon\\A5-llm-instantiation.md",
+ "_rule": "判据件的存在性按**盘上文件**核；禁令/可测差别的质量⛔ 不由本件评价",
+ "summary": {
+  "denominator_faces": 16,
+  "judge_none": 8,
+  "judge_partial": 3,
+  "judge_present": 5,
+  "judge_unparsed": 0,
+  "producer_present": 7,
+  "diff_present": 7,
+  "ban_falsifiable": 11,
+  "revival_stated": 14,
+  "judge_files_named": 5,
+  "judge_files_missing": 0
+ },
+ "faces": [
+  {
+   "face": "设计",
+   "tier": "元面",
+   "ban_written": true,
+   "ban_is_falsifiable": true,
+   "measurable_diff": true,
+   "producer": true,
+   "judge_state": "present",
+   "judge_cell": "✅ `G10`（16/16 双向）",
+   "judge_files": [],
+   "judge_files_resolved": {},
+   "judge_files_missing": [],
+   "ledger_code": [],
+   "revival_stated": false,
+   "live": false
+  },
+  {
+   "face": "蒸馏",
+   "tier": "(B)",
+   "ban_written": false,
+   "ban_is_falsifiable": false,
+   "measurable_diff": false,
+   "producer": false,
+   "judge_state": "none",
+   "judge_cell": "⛔ 无",
+   "judge_files": [],
+   "judge_files_resolved": {},
+   "judge_files_missing": [],
+   "ledger_code": [
+    "C-M11"
+   ],
+   "revival_stated": true,
+   "live": false
+  },
+  {
+   "face": "结构",
+   "tier": "(B)",
+   "ban_written": true,
+   "ban_is_falsifiable": true,
+   "measurable_diff": false,
+   "producer": false,
+   "judge_state": "none",
+   "judge_cell": "⛔ 无",
+   "judge_files": [],
+   "judge_files_resolved": {},
+   "judge_files_missing": [],
+   "ledger_code": [
+    "C-M3"
+   ],
+   "revival_stated": true,
+   "live": false
+  },
+  {
+   "face": "部署",
+   "tier": "(B)",
+   "ban_written": false,
+   "ban_is_falsifiable": false,
+   "measurable_diff": false,
+   "producer": false,
+   "judge_state": "none",
+   "judge_cell": "⛔ 无",
+   "judge_files": [],
+   "judge_files_resolved": {},
+   "judge_files_missing": [],
+   "ledger_code": [
+    "C-M14"
+   ],
+   "revival_stated": true,
+   "live": false
+  },
+  {
+   "face": "语料/数据构建",
+   "tier": "(A)",
+   "ban_written": true,
+   "ban_is_falsifiable": true,
+   "measurable_diff": false,
+   "producer": false,
+   "judge_state": "none",
+   "judge_cell": "⛔ 无",
+   "judge_files": [],
+   "judge_files_resolved": {},
+   "judge_files_missing": [],
+   "ledger_code": [
+    "C-M20"
+   ],
+   "revival_stated": true,
+   "live": false
+  },
+  {
+   "face": "对齐/RLHF",
+   "tier": "(B)",
+   "ban_written": false,
+   "ban_is_falsifiable": false,
+   "measurable_diff": false,
+   "producer": false,
+   "judge_state": "none",
+   "judge_cell": "⛔ 无",
+   "judge_files": [],
+   "judge_files_resolved": {},
+   "judge_files_missing": [],
+   "ledger_code": [
+    "C-M12"
+   ],
+   "revival_stated": true,
+   "live": false
+  },
+  {
+   "face": "推理/解码",
+   "tier": "(B)",
+   "ban_written": true,
+   "ban_is_falsifiable": true,
+   "measurable_diff": false,
+   "producer": false,
+   "judge_state": "present",
+   "judge_cell": "✅ **判据有**：`scripts/mc4_decode_guard.py`（跨臂比较须同一 `(cap, decoding, provider)`）",
+   "judge_files": [
+    "scripts/mc4_decode_guard.py"
+   ],
+   "judge_files_resolved": {
+    "scripts/mc4_decode_guard.py": "scripts/mc4_decode_guard.py"
+   },
+   "judge_files_missing": [],
+   "ledger_code": [
+    "C-M9"
+   ],
+   "revival_stated": true,
+   "live": false
+  },
+  {
+   "face": "评测/课程",
+   "tier": "(A)",
+   "ban_written": true,
+   "ban_is_falsifiable": true,
+   "measurable_diff": true,
+   "producer": true,
+   "judge_state": "present",
+   "judge_cell": "✅ `four_arm_verdict.py`（两条精确置换 + 8 簇符号翻转 · 自证 PASS）",
+   "judge_files": [
+    "four_arm_verdict.py"
+   ],
+   "judge_files_resolved": {
+    "four_arm_verdict.py": "docs/marathon/four_arm_verdict.py"
+   },
+   "judge_files_missing": [],
+   "ledger_code": [],
+   "revival_stated": false,
+   "live": true
+  },
+  {
+   "face": "上下文/记忆",
+   "tier": "(B)",
+   "ban_written": true,
+   "ban_is_falsifiable": true,
+   "measurable_diff": false,
+   "producer": false,
+   "judge_state": "none",
+   "judge_cell": "⛔ 无",
+   "judge_files": [],
+   "judge_files_resolved": {},
+   "judge_files_missing": [],
+   "ledger_code": [
+    "C-M15"
+   ],
+   "revival_stated": true,
+   "live": false
+  },
+  {
+   "face": "量化/压缩",
+   "tier": "(B)",
+   "ban_written": true,
+   "ban_is_falsifiable": true,
+   "measurable_diff": true,
+   "producer": true,
+   "judge_state": "partial",
+   "judge_cell": "⚠ 部分（`delta_quant_*` 由闭包 `d(...)` 在 `S` 上算）",
+   "judge_files": [],
+   "judge_files_resolved": {},
+   "judge_files_missing": [],
+   "ledger_code": [
+    "C-M14"
+   ],
+   "revival_stated": true,
+   "live": false
+  },
+  {
+   "face": "持续学习/抗遗忘",
+   "tier": "(A)",
+   "ban_written": true,
+   "ban_is_falsifiable": true,
+   "measurable_diff": true,
+   "producer": true,
+   "judge_state": "present",
+   "judge_cell": "✅ #4a = `four_arm_verdict.py` **反序支**（违规 = `m1<m0` 或 `m2<m1` 或 `m3>m2`；自证含 `monotone`/`weakmono` 两条喂靶）。⚠ **只买到否证半边**：正向判单调需另一条 contrast，判决器冻结 ⇒ ⛔ 无",
+   "judge_files": [
+    "four_arm_verdict.py"
+   ],
+   "judge_files_resolved": {
+    "four_arm_verdict.py": "docs/marathon/four_arm_verdict.py"
+   },
+   "judge_files_missing": [],
+   "ledger_code": [
+    "C-M21",
+    "C-M20"
+   ],
+   "revival_stated": true,
+   "live": true
+  },
+  {
+   "face": "多模态",
+   "tier": "(B)",
+   "ban_written": true,
+   "ban_is_falsifiable": true,
+   "measurable_diff": false,
+   "producer": false,
+   "judge_state": "none",
+   "judge_cell": "⛔ 无",
+   "judge_files": [],
+   "judge_files_resolved": {},
+   "judge_files_missing": [],
+   "ledger_code": [
+    "C-M16"
+   ],
+   "revival_stated": true,
+   "live": false
+  },
+  {
+   "face": "安全/护栏",
+   "tier": "(B)",
+   "ban_written": false,
+   "ban_is_falsifiable": false,
+   "measurable_diff": false,
+   "producer": false,
+   "judge_state": "none",
+   "judge_cell": "⛔ 无",
+   "judge_files": [],
+   "judge_files_resolved": {},
+   "judge_files_missing": [],
+   "ledger_code": [
+    "C-M17"
+   ],
+   "revival_stated": true,
+   "live": false
+  },
+  {
+   "face": "服务化/观测",
+   "tier": "(B)",
+   "ban_written": true,
+   "ban_is_falsifiable": true,
+   "measurable_diff": true,
+   "producer": true,
+   "judge_state": "partial",
+   "judge_cell": "⚠ **部分**：`_serving_guard_readout_20261031.py` 经 `mc4_verdict_io._emit(\"serving\",…)`（预注册 `COVERAGE_FLOOR=0.50`）判 **PARTIAL** —— `n_new` 1095/1095 · `trunc` 0/1095 · **`latency` 0/1095**（raw 无 duration 字段）",
+   "judge_files": [
+    "_serving_guard_readout_20261031.py"
+   ],
+   "judge_files_resolved": {
+    "_serving_guard_readout_20261031.py": "logs/tmp/_mc4/_serving_guard_readout_20261031.py"
+   },
+   "judge_files_missing": [],
+   "ledger_code": [
+    "C-M18"
+   ],
+   "revival_stated": true,
+   "live": false
+  },
+  {
+   "face": "版本管理",
+   "tier": "(A)",
+   "ban_written": true,
+   "ban_is_falsifiable": true,
+   "measurable_diff": true,
+   "producer": true,
+   "judge_state": "present",
+   "judge_cell": "✅ `version_face_reading.py`（四值判决 · SELFTEST 4/4 · α=0.025）",
+   "judge_files": [
+    "version_face_reading.py"
+   ],
+   "judge_files_resolved": {
+    "version_face_reading.py": "docs/marathon/version_face_reading.py"
+   },
+   "judge_files_missing": [],
+   "ledger_code": [
+    "C-M19"
+   ],
+   "revival_stated": true,
+   "live": false
+  },
+  {
+   "face": "硬件/拓扑",
+   "tier": "(B)",
+   "ban_written": false,
+   "ban_is_falsifiable": false,
+   "measurable_diff": true,
+   "producer": true,
+   "judge_state": "partial",
+   "judge_cell": "⚠ 部分：精度半 = `delta_quant_*` 在 `S` 上算 · 拓扑半 ⛔ 无",
+   "judge_files": [],
+   "judge_files_resolved": {},
+   "judge_files_missing": [],
+   "ledger_code": [
+    "C-M13",
+    "C-M14"
+   ],
+   "revival_stated": true,
+   "live": false
+  }
+ ],
+ "missing": []
+}

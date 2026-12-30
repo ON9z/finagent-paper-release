@@ -1,0 +1,13 @@
+stem	verdict	quote	reason
+list-domain-files-before-grep	否	① 读使用者怎么描述 → ②（若还不够）再去列真名/查库	规则自带「先用使用者/索引」的替代顺序，清单只兜底
+vacuous-criterion-census	是	必须先【去掉注释】（和字符串），再判	X 本身住在字符串字面量时（如 SQL 注入闸）会被判据删掉，无例外
+guard-must-fail-on-known-bad	否	再对**人为构造**的错位样例跑一遍	坏样本可用人工构造替代 git 取版，非唯一通路
+no-overfalsification	否	本条**只**约束**【探索 / 方法论评估】类产出**	2026-10-16 已收窄作用域，冻结口径裁决明列在外
+edited-is-not-loaded	否	三条齐 ⇒ 这次「运行期已验证」是成立的	给出可判定的放行条件，非一律禁止宣称已生效
+status-vs-body-desync	否	如果要单独立项可以增	「只许减」自带用户给的例外，另有 allow 开关与默认否
+done-marker-only-for-terminal-jobs	否	「已完成」短路只对「终态」开放; 周期类必须继续走滞后检查	本身就是分区适用，并给出动态 pending 替代判据
+fixing-test-can-hide-defect	否	✅ 改测试【是对的】，而且**必须改**	反向一半明写：已裁决改动时改测试是正解
+subagent-citation-format	否	「分身报称 X（**无法抽验：原因**）」	四格式含「无法核实」通路，任何转述都能合规标注
+half-closed-gate-has-no-symptom	否	判「某缺口 / 某守卫已关闭」时	规则只挂在「声称已关闭」这一步，不禁止任何动作
+net-positive-hides-per-item-regressions	否	写下「**X 变好了 / 纯增益 / 无回归 / 有收益**」之前	只约束聚合结论的措辞前检查，不禁止任何动作
+baseline-snapshot-timing	否	若已经晚了，就**明说「该窗口未检验」**	明文给出「基线已晚」时的替代做法

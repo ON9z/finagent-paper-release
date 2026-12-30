@@ -1,0 +1,88 @@
+{
+  "_script": "scripts/pead_check_closure.py",
+  "_kind": "read_only_closure_audit",
+  "_source_script_sha16": "0b62b9b353f0ab23",
+  "A_hashes": {
+    "docs/pead-prereg-20261002.md": {
+      "sha256_16": "5697f712c460ea4e",
+      "bytes": 25971
+    },
+    "scripts/pead_event_study.py": {
+      "sha256_16": "fcff5b89e6a50e9f",
+      "bytes": 31554
+    },
+    "docs/pead-result-20261002.json": {
+      "sha256_16": "219810d39b92f923",
+      "bytes": 7331
+    },
+    "docs/pead-result-20261002.md": {
+      "sha256_16": "6df0fc1e35cced09",
+      "bytes": 72456
+    }
+  },
+  "A_frozen_hashes_ok": true,
+  "B_defect_status": {
+    "D-1": "done",
+    "D-2": "done",
+    "D-5": "done",
+    "D-6": "done",
+    "D-7": "done"
+  },
+  "B_criterion1_ok": true,
+  "C_review_status": {
+    "Q3a": "done",
+    "Q3b": "done",
+    "Q3c": "done",
+    "Q3d": "not_computable"
+  },
+  "C_criterion2_ok_by_line118_222": true,
+  "C_criterion2_ok_by_line105": false,
+  "C_criterion2_conflict": "顾问计划 line 118/222（②=完成或明确缺料）与 line 105（not_computable ⇒ ②未满足）相反；⛔ 本脚本不选边",
+  "D_q3d_routes": [
+    {
+      "id": "cninfo_hisAnnouncement",
+      "n": 72,
+      "granularity": "date_only",
+      "status": "measured"
+    },
+    {
+      "id": "szse_annList",
+      "n": 50,
+      "granularity": "date_only",
+      "status": "measured"
+    },
+    {
+      "id": "akshare_cninfo_disclosure",
+      "n": 55,
+      "granularity": "date_only",
+      "status": "measured"
+    },
+    {
+      "id": "apocdata_upstream",
+      "n": 3109,
+      "granularity": "date_only",
+      "status": "measured"
+    },
+    {
+      "id": "sse_queryCompanyBulletinNew",
+      "n": 0,
+      "granularity": "unknown",
+      "status": "not_verified"
+    },
+    {
+      "id": "db_census",
+      "n": null,
+      "granularity": "date_only",
+      "status": "measured"
+    }
+  ],
+  "D_q3d_rule_route": "not_verified",
+  "D_q3d_conclusion": "测过的 4 条免费通路全部只到【日】；1 条未核（上交所）；规则路未核。⇒ Q3d 维持 not_computable。",
+  "E_d5_residual": 0,
+  "E_q3d_status": "not_computable",
+  "closure_verdict": "blocked",
+  "closure_blocked_by": [
+    "Q3d = not_computable"
+  ],
+  "checks_failed": []
+}

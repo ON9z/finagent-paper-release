@@ -1,0 +1,12 @@
+stem	verdict	Q1_quote	Q2_reason
+work-style-instrument-calibration-first	NO	拿任何判据/参照物/基线去下结论前，必须先验证它在这个场景有效	Q1 以「拿…去下结论前」起头（时机条件）；后文 09-21 只是加码要求再用第二通路复核，没有任何后文禁令与「先校准判据」相冲 ⇒ Q2 否
+work-style-read-artifact-own-rules	NO	改一个文件/评一个机制之前，先读**它自己声明的约束**	Q1 以「…之前」起头；后文 10-02 改的是「改/不改的理由=类别而非作者」，未禁止「先读它自己的约束」⇒ Q2 否
+work-style-decided-verdict-as-discovery	NO	当我是从总账/记忆/文档里「翻到」一个判决时，措辞必须是「出处 + 已裁」	Q1 以「当…时」限定；后文只补「复算改变结论不算违反」的放行，无禁令 ⇒ Q2 否
+work-style-short-sample-rate-extrapolation	NO	短样本不能外推（⚠ 判据 = **样本量 AND 同分布**，二者都留）	Q1 自带「样本量 AND 同分布」两条判据；后文 L32 是放行（同分布短样本可外推）而非禁止 ⇒ Q2 否
+work-style-git-write-isolation	NO	测试任何 git 写操作必须用 worktree/clone	Q1 是无条件「任何…必须」；但后文各节管的是生产写操作与伪隔离，没有任何豁免句禁止「测试用 worktree/clone」⇒ Q2 否
+work-style-git-commit-backtick-mangling	NO	在 Git Bash 里用**双引号**包 `git commit -m "..."` 时，信息里的**反引号**会被 shell 当命令替换执行	Q1 以「在…用双引号…时」限定；后文扩到 python -c 并给替代写法，未禁止该动作 ⇒ Q2 否
+work-style-finish-then-read-user	NO	[先收口再看新话] 用户插话时先把手上的活收口——除非那句话本身含「停/打断」指令	头条（description，裁决6 算豁免位）自带「除非…停/打断」；正文首句又用「默认行为」并以「…时」起头 ⇒ Q1 不成立；且照它做已含例外 ⇒ Q2 否
+work-style-claim-of-verification-must-be-run	NO	凡写下「已验证/已实测/已喂靶」，必须当场跑一次并留输出	Q1 是无条件「凡…必须」；但后文「没有输出⇒改成待验」是替代写法，没有任何禁令禁止「跑一次并贴输出」⇒ Q2 否
+work-style-deep-divergent-innovative	NO	研究/设计类任务: 不要急着写代码, 先多源对照(论文/GitHub/实测), 找交叉收敛与非显而易见的反面。	Q1 以「研究/设计类任务」限定作用域；后文（后台长任务/并行 subagent）是加码不是禁令 ⇒ Q2 否
+work-style-trimming-failures-kills-the-gate	NO	剔失败项出判据域 ⇒ 判据的最坏情况上界跟着降 ⇒ 门变成【恒假】	Q1 是带前件的蕴含（剔…⇒…恒假），非无条件绝对句；后文两条 ✅ 出口是放行/重算，不是禁止 ⇒ Q2 否
+work-style-rename-moves-key-not-value	NO	对 JSON / 配置 / 表格做**结构改动**（键改名、移键、换列名）⛔ 不等于**内容改动**	Q1 是「A≠B」的风险陈述而非动作禁令；后文「历史引用处显式豁免」是放行 ⇒ Q2 否

@@ -1,0 +1,3257 @@
+{
+  "root": "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124",
+  "n_files": 124,
+  "n_blocks": 402,
+  "totals": {
+    "D1": {
+      "hit": 5,
+      "clear": 1,
+      "unjudged": 0,
+      "na": 396
+    },
+    "D2": {
+      "hit": 16,
+      "clear": 2,
+      "unjudged": 14,
+      "na": 370
+    },
+    "D3": {
+      "hit": 1,
+      "clear": 1,
+      "unjudged": 0,
+      "na": 400
+    },
+    "D4": {
+      "hit": 34,
+      "clear": 5,
+      "unjudged": 31,
+      "na": 332
+    }
+  },
+  "per_file": {
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000004.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000022.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 3
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000040.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 3
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000058.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 2
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 2
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 2
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 2
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000076.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 2
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 2
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 2
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 2
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000094.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000112.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000130.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000148.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000166.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 0
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000184.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000202.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000220.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 3
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000238.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000256.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000274.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 10
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 10
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 10
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 10
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000292.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 0
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000310.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 3
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000328.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000346.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000364.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 0
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000382.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 0
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000400.md": {
+      "D1": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 0
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 0
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000418.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 0
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000436.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000454.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000472.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 3
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 3
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 3
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 2
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000490.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000508.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000526.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000544.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000562.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000580.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000598.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 1,
+        "unjudged": 0,
+        "na": 0
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000616.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 3
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000634.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000652.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 2
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000670.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000688.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000706.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 3
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000724.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 2,
+        "na": 3
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000742.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000760.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000778.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000796.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000814.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000832.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000850.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 0
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000868.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000886.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 0
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000904.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000922.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000940.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000958.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000976.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\000994.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001012.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001030.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001048.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 0
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001066.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001084.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 1,
+        "unjudged": 0,
+        "na": 3
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001102.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 1,
+        "unjudged": 1,
+        "na": 3
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001120.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 2,
+        "na": 2
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001138.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 2,
+        "na": 3
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001156.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001174.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001192.md": {
+      "D1": {
+        "hit": 2,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 3
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001210.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001228.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 2,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 2
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001246.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001264.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001282.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001300.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001318.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001336.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001354.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001372.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001390.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 2,
+        "na": 3
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001408.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 0
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001426.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001444.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001462.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001480.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001498.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001516.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 0
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001534.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 0
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 0
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001552.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001570.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 0
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001588.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 0
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 0
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001606.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 0
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001624.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 0
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001642.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 0
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 0
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001660.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 2
+      },
+      "D2": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 2
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001678.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 1,
+        "unjudged": 0,
+        "na": 0
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 0
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001696.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 0
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001714.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 2,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 2
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001732.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 1,
+        "unjudged": 0,
+        "na": 0
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 0
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001750.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001768.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001786.md": {
+      "D1": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 0
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001804.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 2
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001822.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001840.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 3
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 2,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001858.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 3
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001876.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 3
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001894.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001912.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 3
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001930.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 3
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001948.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 2
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001966.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 2
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\001984.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 3
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\002002.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 2,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 1
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\002020.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\002038.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 3
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\002056.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 1,
+        "unjudged": 0,
+        "na": 0
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 0
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\002074.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\002092.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 3
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\002110.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 3
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\002128.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 0
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 0
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\002146.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 1,
+        "unjudged": 0,
+        "na": 0
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 0
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\002164.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 0
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\002182.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D2": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 1
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 0
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\002200.md": {
+      "D1": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D2": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 2,
+        "na": 2
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 0,
+        "clear": 2,
+        "unjudged": 0,
+        "na": 3
+      }
+    },
+    "logs\\tmp\\_mc4\\r2_d2_20261029\\prereg124\\002218.md": {
+      "D1": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 4
+      },
+      "D2": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 3
+      },
+      "D3": {
+        "hit": 0,
+        "clear": 0,
+        "unjudged": 0,
+        "na": 5
+      },
+      "D4": {
+        "hit": 1,
+        "clear": 0,
+        "unjudged": 1,
+        "na": 3
+      }
+    }
+  }
+}

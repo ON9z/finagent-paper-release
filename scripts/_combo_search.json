@@ -1,0 +1,1441 @@
+{
+  "asof": "2026-09-08",
+  "h": 20,
+  "factors": {
+    "dt_inst_net": {
+      "baseline": {
+        "sharpe": 0.3754,
+        "max_dd": 0.4057,
+        "t_nw": 6.219,
+        "net": 0.028134,
+        "keep": 1.0
+      },
+      "tuned": {
+        "dd_off": {
+          "verdict": "boundary",
+          "tuned": 0.02,
+          "metrics": {
+            "sharpe": 0.5996,
+            "max_dd": 0.0921,
+            "t_nw": 4.15,
+            "net": 0.05707,
+            "keep": 0.146
+          }
+        },
+        "de_risk": {
+          "verdict": "boundary",
+          "tuned": 12.0,
+          "metrics": {
+            "sharpe": 0.4369,
+            "max_dd": 0.0827,
+            "t_nw": 4.657,
+            "net": 0.02871,
+            "keep": 0.409
+          }
+        },
+        "ma_filter": {
+          "verdict": "plateau",
+          "tuned": 115.0,
+          "metrics": {
+            "sharpe": 0.5114,
+            "max_dd": 0.0641,
+            "t_nw": 6.379,
+            "net": 0.044867,
+            "keep": 0.551
+          }
+        },
+        "vol_target": {
+          "verdict": "boundary",
+          "tuned": 0.4,
+          "metrics": {
+            "sharpe": 0.3728,
+            "max_dd": 0.658,
+            "t_nw": 6.114,
+            "net": 0.054718,
+            "keep": 1.0
+          }
+        },
+        "vol_band": {
+          "verdict": "boundary",
+          "tuned": 0.1,
+          "metrics": {
+            "sharpe": 0.8511,
+            "max_dd": 0.0741,
+            "t_nw": 4.979,
+            "net": 0.093059,
+            "keep": 0.071
+          }
+        },
+        "kelly": {
+          "verdict": "plateau",
+          "tuned": 0.05,
+          "metrics": {
+            "sharpe": 0.4539,
+            "max_dd": 0.0589,
+            "t_nw": 6.931,
+            "net": 0.018334,
+            "keep": 0.789
+          }
+        },
+        "own_vol_target": {
+          "verdict": "plateau",
+          "tuned": 0.0875,
+          "metrics": {
+            "sharpe": 0.368,
+            "max_dd": 0.6415,
+            "t_nw": 6.828,
+            "net": 0.034472,
+            "keep": 0.992
+          }
+        },
+        "own_dd_off": {
+          "verdict": "boundary",
+          "tuned": 0.05,
+          "metrics": {
+            "sharpe": 0.9531,
+            "max_dd": 0.0173,
+            "t_nw": 6.592,
+            "net": 0.076298,
+            "keep": 0.117
+          }
+        },
+        "own_ma": {
+          "verdict": "boundary",
+          "tuned": 20.0,
+          "metrics": {
+            "sharpe": 0.5626,
+            "max_dd": 0.1041,
+            "t_nw": 6.754,
+            "net": 0.046833,
+            "keep": 0.505
+          }
+        },
+        "ema_filter": {
+          "verdict": "boundary",
+          "tuned": 20.0,
+          "metrics": {
+            "sharpe": 0.495,
+            "max_dd": 0.1033,
+            "t_nw": 6.03,
+            "net": 0.043183,
+            "keep": 0.519
+          }
+        },
+        "state_switch": {
+          "verdict": "boundary",
+          "tuned": 20.0,
+          "metrics": {
+            "sharpe": 0.515,
+            "max_dd": 0.1337,
+            "t_nw": 5.669,
+            "net": 0.047453,
+            "keep": 0.426
+          }
+        },
+        "shrink_kelly": {
+          "verdict": "boundary",
+          "tuned": 0.0,
+          "metrics": {
+            "sharpe": 0.4617,
+            "max_dd": 0.2761,
+            "t_nw": 6.915,
+            "net": 0.072839,
+            "keep": 0.786
+          }
+        }
+      },
+      "static": {
+        "coverage_mean": 0.0372,
+        "coverage_min": 0.0126,
+        "coverage_std": 0.0129,
+        "breadth_mean": 16.3,
+        "breadth_min": 5,
+        "ic_mean": -0.0054,
+        "ic_ir": -0.046,
+        "missing_size_ratio": 0.915,
+        "missing_st_ratio": 1.118,
+        "missing_ind_top_rate": 0.089,
+        "missing_ind_top": "机械设备"
+      }
+    },
+    "size": {
+      "baseline": {
+        "sharpe": 0.2715,
+        "max_dd": 0.1941,
+        "t_nw": 3.504,
+        "net": 0.01224,
+        "keep": 1.0
+      },
+      "tuned": {
+        "dd_off": {
+          "verdict": "boundary",
+          "tuned": 0.02,
+          "metrics": {
+            "sharpe": -0.0604,
+            "max_dd": 0.1031,
+            "t_nw": -0.387,
+            "net": -0.002407,
+            "keep": 0.145
+          }
+        },
+        "de_risk": {
+          "verdict": "boundary",
+          "tuned": 12.0,
+          "metrics": {
+            "sharpe": -0.0061,
+            "max_dd": 0.1378,
+            "t_nw": -0.057,
+            "net": -0.00016,
+            "keep": 0.409
+          }
+        },
+        "ma_filter": {
+          "verdict": "plateau",
+          "tuned": 20.0,
+          "metrics": {
+            "sharpe": 0.2376,
+            "max_dd": 0.131,
+            "t_nw": 2.548,
+            "net": 0.011465,
+            "keep": 0.516
+          }
+        },
+        "vol_target": {
+          "verdict": "boundary",
+          "tuned": 0.4,
+          "metrics": {
+            "sharpe": 0.2648,
+            "max_dd": 0.3552,
+            "t_nw": 3.444,
+            "net": 0.02218,
+            "keep": 1.0
+          }
+        },
+        "vol_band": {
+          "verdict": "plateau",
+          "tuned": 0.1357,
+          "metrics": {
+            "sharpe": 0.2969,
+            "max_dd": 0.1122,
+            "t_nw": 2.294,
+            "net": 0.015204,
+            "keep": 0.289
+          }
+        },
+        "kelly": {
+          "verdict": "boundary",
+          "tuned": 0.05,
+          "metrics": {
+            "sharpe": 0.5393,
+            "max_dd": 0.0631,
+            "t_nw": 5.588,
+            "net": 0.027272,
+            "keep": 0.63
+          }
+        },
+        "own_vol_target": {
+          "verdict": "plateau",
+          "tuned": 0.05,
+          "metrics": {
+            "sharpe": 0.2748,
+            "max_dd": 0.3356,
+            "t_nw": 3.598,
+            "net": 0.017003,
+            "keep": 0.992
+          }
+        },
+        "own_dd_off": {
+          "verdict": "peak",
+          "tuned": 0.1375,
+          "metrics": {
+            "sharpe": 0.5982,
+            "max_dd": 0.082,
+            "t_nw": 3.492,
+            "net": 0.036115,
+            "keep": 0.143
+          }
+        },
+        "own_ma": {
+          "verdict": "boundary",
+          "tuned": 20.0,
+          "metrics": {
+            "sharpe": 0.6407,
+            "max_dd": 0.0876,
+            "t_nw": 5.985,
+            "net": 0.031761,
+            "keep": 0.476
+          }
+        },
+        "ema_filter": {
+          "verdict": "plateau",
+          "tuned": 20.0,
+          "metrics": {
+            "sharpe": 0.2304,
+            "max_dd": 0.0997,
+            "t_nw": 2.457,
+            "net": 0.010682,
+            "keep": 0.515
+          }
+        },
+        "state_switch": {
+          "verdict": "peak",
+          "tuned": 143.2143,
+          "metrics": {
+            "sharpe": 0.245,
+            "max_dd": 0.1393,
+            "t_nw": 2.305,
+            "net": 0.010743,
+            "keep": 0.49
+          }
+        },
+        "shrink_kelly": {
+          "verdict": "boundary",
+          "tuned": 0.0,
+          "metrics": {
+            "sharpe": 0.4292,
+            "max_dd": 0.2323,
+            "t_nw": 4.382,
+            "net": 0.040632,
+            "keep": 0.614
+          }
+        }
+      },
+      "static": {
+        "coverage_mean": 0.9929,
+        "coverage_min": 0.9718,
+        "coverage_std": 0.0068,
+        "breadth_mean": 417.1,
+        "breadth_min": 221,
+        "ic_mean": -0.0394,
+        "ic_ir": -0.206,
+        "missing_st_ratio": 0.569,
+        "missing_ind_top_rate": 0.962,
+        "missing_ind_top": "待分类"
+      }
+    },
+    "analyst_upside": {
+      "baseline": {
+        "sharpe": 0.0349,
+        "max_dd": 0.3137,
+        "t_nw": 0.494,
+        "net": 0.001065,
+        "keep": 1.0
+      },
+      "tuned": {
+        "dd_off": {
+          "verdict": "boundary",
+          "tuned": 0.02,
+          "metrics": {
+            "sharpe": -0.2577,
+            "max_dd": 0.1689,
+            "t_nw": -1.545,
+            "net": -0.008033,
+            "keep": 0.145
+          }
+        },
+        "de_risk": {
+          "verdict": "boundary",
+          "tuned": 12.0,
+          "metrics": {
+            "sharpe": -0.149,
+            "max_dd": 0.2021,
+            "t_nw": -1.326,
+            "net": -0.003183,
+            "keep": 0.409
+          }
+        },
+        "ma_filter": {
+          "verdict": "plateau",
+          "tuned": 67.5,
+          "metrics": {
+            "sharpe": 0.004,
+            "max_dd": 0.2835,
+            "t_nw": 0.042,
+            "net": 0.000129,
+            "keep": 0.528
+          }
+        },
+        "vol_target": {
+          "verdict": "boundary",
+          "tuned": 0.4,
+          "metrics": {
+            "sharpe": 0.0365,
+            "max_dd": 0.5181,
+            "t_nw": 0.52,
+            "net": 0.002075,
+            "keep": 1.0
+          }
+        },
+        "vol_band": {
+          "verdict": "plateau",
+          "tuned": 0.2518,
+          "metrics": {
+            "sharpe": 0.054,
+            "max_dd": 0.2061,
+            "t_nw": 0.733,
+            "net": 0.001611,
+            "keep": 0.869
+          }
+        },
+        "kelly": {
+          "verdict": "boundary",
+          "tuned": 0.05,
+          "metrics": {
+            "sharpe": 0.3642,
+            "max_dd": 0.054,
+            "t_nw": 3.479,
+            "net": 0.013154,
+            "keep": 0.466
+          }
+        },
+        "own_vol_target": {
+          "verdict": "plateau",
+          "tuned": 0.05,
+          "metrics": {
+            "sharpe": 0.0236,
+            "max_dd": 0.5502,
+            "t_nw": 0.33,
+            "net": 0.001238,
+            "keep": 0.992
+          }
+        },
+        "own_dd_off": {
+          "verdict": "boundary",
+          "tuned": 0.05,
+          "metrics": {
+            "sharpe": 0.787,
+            "max_dd": 0.0064,
+            "t_nw": 4.692,
+            "net": 0.023985,
+            "keep": 0.077
+          }
+        },
+        "own_ma": {
+          "verdict": "boundary",
+          "tuned": 20.0,
+          "metrics": {
+            "sharpe": 0.5675,
+            "max_dd": 0.049,
+            "t_nw": 6.569,
+            "net": 0.015184,
+            "keep": 0.485
+          }
+        },
+        "ema_filter": {
+          "verdict": "plateau",
+          "tuned": 73.3929,
+          "metrics": {
+            "sharpe": 0.0016,
+            "max_dd": 0.169,
+            "t_nw": 0.017,
+            "net": 5.2e-05,
+            "keep": 0.533
+          }
+        },
+        "state_switch": {
+          "verdict": "plateau",
+          "tuned": 69.2857,
+          "metrics": {
+            "sharpe": 0.0231,
+            "max_dd": 0.2414,
+            "t_nw": 0.226,
+            "net": 0.000756,
+            "keep": 0.444
+          }
+        },
+        "shrink_kelly": {
+          "verdict": "boundary",
+          "tuned": 1.0,
+          "metrics": {
+            "sharpe": 0.2793,
+            "max_dd": 0.1542,
+            "t_nw": 2.89,
+            "net": 0.015052,
+            "keep": 0.459
+          }
+        }
+      },
+      "static": {
+        "coverage_mean": 0.2685,
+        "coverage_min": 0.0192,
+        "coverage_std": 0.0489,
+        "breadth_mean": 113.4,
+        "breadth_min": 5,
+        "ic_mean": 0.0385,
+        "ic_ir": 0.338,
+        "missing_size_ratio": 0.765,
+        "missing_st_ratio": 1.087,
+        "missing_ind_top_rate": 0.093,
+        "missing_ind_top": "机械设备"
+      }
+    },
+    "insider_net": {
+      "baseline": {
+        "sharpe": -0.0295,
+        "max_dd": 0.2303,
+        "t_nw": -0.487,
+        "net": -0.000784,
+        "keep": 1.0
+      },
+      "tuned": {
+        "dd_off": {
+          "verdict": "peak",
+          "tuned": 0.1218,
+          "metrics": {
+            "sharpe": 0.0283,
+            "max_dd": 0.097,
+            "t_nw": 0.362,
+            "net": 0.000702,
+            "keep": 0.566
+          }
+        },
+        "de_risk": {
+          "verdict": "peak",
+          "tuned": 4.5,
+          "metrics": {
+            "sharpe": -0.0073,
+            "max_dd": 0.0939,
+            "t_nw": -0.108,
+            "net": -0.000116,
+            "keep": 0.855
+          }
+        },
+        "ma_filter": {
+          "verdict": "plateau",
+          "tuned": 250.7143,
+          "metrics": {
+            "sharpe": 0.058,
+            "max_dd": 0.0799,
+            "t_nw": 0.697,
+            "net": 0.001438,
+            "keep": 0.565
+          }
+        },
+        "vol_target": {
+          "verdict": "boundary",
+          "tuned": 0.4,
+          "metrics": {
+            "sharpe": -0.0248,
+            "max_dd": 0.3808,
+            "t_nw": -0.412,
+            "net": -0.001243,
+            "keep": 1.0
+          }
+        },
+        "vol_band": {
+          "verdict": "plateau",
+          "tuned": 0.2696,
+          "metrics": {
+            "sharpe": -0.0041,
+            "max_dd": 0.0979,
+            "t_nw": -0.065,
+            "net": -0.000111,
+            "keep": 0.909
+          }
+        },
+        "kelly": {
+          "verdict": "boundary",
+          "tuned": 0.05,
+          "metrics": {
+            "sharpe": 0.1378,
+            "max_dd": 0.0499,
+            "t_nw": 1.539,
+            "net": 0.003234,
+            "keep": 0.413
+          }
+        },
+        "own_vol_target": {
+          "verdict": "plateau",
+          "tuned": 0.1375,
+          "metrics": {
+            "sharpe": -0.0275,
+            "max_dd": 0.4344,
+            "t_nw": -0.452,
+            "net": -0.001459,
+            "keep": 0.992
+          }
+        },
+        "own_dd_off": {
+          "verdict": "boundary",
+          "tuned": 0.05,
+          "metrics": {
+            "sharpe": 0.5174,
+            "max_dd": 0.0359,
+            "t_nw": 3.102,
+            "net": 0.013132,
+            "keep": 0.107
+          }
+        },
+        "own_ma": {
+          "verdict": "boundary",
+          "tuned": 20.0,
+          "metrics": {
+            "sharpe": 0.313,
+            "max_dd": 0.0737,
+            "t_nw": 4.186,
+            "net": 0.008519,
+            "keep": 0.498
+          }
+        },
+        "ema_filter": {
+          "verdict": "boundary",
+          "tuned": 250.0,
+          "metrics": {
+            "sharpe": 0.0419,
+            "max_dd": 0.094,
+            "t_nw": 0.501,
+            "net": 0.001042,
+            "keep": 0.55
+          }
+        },
+        "state_switch": {
+          "verdict": "plateau",
+          "tuned": 229.4643,
+          "metrics": {
+            "sharpe": 0.0442,
+            "max_dd": 0.0771,
+            "t_nw": 0.496,
+            "net": 0.001132,
+            "keep": 0.501
+          }
+        },
+        "shrink_kelly": {
+          "verdict": "boundary",
+          "tuned": 1.0,
+          "metrics": {
+            "sharpe": 0.0709,
+            "max_dd": 0.2776,
+            "t_nw": 0.789,
+            "net": 0.003651,
+            "keep": 0.409
+          }
+        }
+      },
+      "static": {
+        "coverage_mean": 0.0945,
+        "coverage_min": 0.0257,
+        "coverage_std": 0.0281,
+        "breadth_mean": 39.2,
+        "breadth_min": 6,
+        "ic_mean": 0.0054,
+        "ic_ir": 0.054,
+        "missing_size_ratio": 0.999,
+        "missing_st_ratio": 1.063,
+        "missing_ind_top_rate": 0.088,
+        "missing_ind_top": "机械设备"
+      }
+    },
+    "smart_analyst": {
+      "baseline": {
+        "sharpe": 0.1612,
+        "max_dd": 0.2306,
+        "t_nw": 3.293,
+        "net": 0.00827,
+        "keep": 1.0
+      },
+      "tuned": {
+        "dd_off": {
+          "verdict": "boundary",
+          "tuned": 0.02,
+          "metrics": {
+            "sharpe": 0.3994,
+            "max_dd": 0.0526,
+            "t_nw": 3.528,
+            "net": 0.021238,
+            "keep": 0.146
+          }
+        },
+        "de_risk": {
+          "verdict": "boundary",
+          "tuned": 12.0,
+          "metrics": {
+            "sharpe": 0.3022,
+            "max_dd": 0.0937,
+            "t_nw": 4.009,
+            "net": 0.010508,
+            "keep": 0.409
+          }
+        },
+        "ma_filter": {
+          "verdict": "plateau",
+          "tuned": 115.0,
+          "metrics": {
+            "sharpe": 0.272,
+            "max_dd": 0.104,
+            "t_nw": 4.545,
+            "net": 0.014315,
+            "keep": 0.551
+          }
+        },
+        "vol_target": {
+          "verdict": "boundary",
+          "tuned": 0.05,
+          "metrics": {
+            "sharpe": 0.176,
+            "max_dd": 0.0956,
+            "t_nw": 3.608,
+            "net": 0.003083,
+            "keep": 1.0
+          }
+        },
+        "vol_band": {
+          "verdict": "boundary",
+          "tuned": 0.1,
+          "metrics": {
+            "sharpe": 0.4597,
+            "max_dd": 0.0426,
+            "t_nw": 3.342,
+            "net": 0.02072,
+            "keep": 0.071
+          }
+        },
+        "kelly": {
+          "verdict": "plateau",
+          "tuned": 0.5375,
+          "metrics": {
+            "sharpe": 0.2967,
+            "max_dd": 0.2886,
+            "t_nw": 5.767,
+            "net": 0.027753,
+            "keep": 0.689
+          }
+        },
+        "own_vol_target": {
+          "verdict": "boundary",
+          "tuned": 0.05,
+          "metrics": {
+            "sharpe": 0.1638,
+            "max_dd": 0.245,
+            "t_nw": 3.419,
+            "net": 0.009451,
+            "keep": 0.992
+          }
+        },
+        "own_dd_off": {
+          "verdict": "boundary",
+          "tuned": 0.05,
+          "metrics": {
+            "sharpe": 0.6114,
+            "max_dd": 0.0117,
+            "t_nw": 5.579,
+            "net": 0.030504,
+            "keep": 0.093
+          }
+        },
+        "own_ma": {
+          "verdict": "boundary",
+          "tuned": 20.0,
+          "metrics": {
+            "sharpe": 0.4099,
+            "max_dd": 0.1664,
+            "t_nw": 7.397,
+            "net": 0.01949,
+            "keep": 0.512
+          }
+        },
+        "ema_filter": {
+          "verdict": "plateau",
+          "tuned": 225.3571,
+          "metrics": {
+            "sharpe": 0.2766,
+            "max_dd": 0.0871,
+            "t_nw": 4.601,
+            "net": 0.013956,
+            "keep": 0.553
+          }
+        },
+        "state_switch": {
+          "verdict": "plateau",
+          "tuned": 208.9286,
+          "metrics": {
+            "sharpe": 0.3171,
+            "max_dd": 0.1015,
+            "t_nw": 5.054,
+            "net": 0.015902,
+            "keep": 0.509
+          }
+        },
+        "shrink_kelly": {
+          "verdict": "boundary",
+          "tuned": 0.0,
+          "metrics": {
+            "sharpe": 0.2983,
+            "max_dd": 0.2823,
+            "t_nw": 5.858,
+            "net": 0.02964,
+            "keep": 0.685
+          }
+        }
+      },
+      "static": {
+        "coverage_mean": 0.0298,
+        "coverage_min": 0.0104,
+        "coverage_std": 0.0105,
+        "breadth_mean": 13.3,
+        "breadth_min": 5,
+        "ic_mean": -0.0062,
+        "ic_ir": -0.055,
+        "missing_size_ratio": 0.803,
+        "missing_st_ratio": 1.187,
+        "missing_ind_top_rate": 0.089,
+        "missing_ind_top": "机械设备"
+      }
+    }
+  },
+  "combo_dt_inst_net": {
+    "stats": {
+      "enumerated": 286,
+      "passed": 79,
+      "rejected_keep": 201,
+      "rejected_maxdd": 6
+    },
+    "top": [
+      {
+        "subset": [
+          "ma_filter",
+          "own_vol_target",
+          "own_ma"
+        ],
+        "dims": [
+          "market",
+          "own",
+          "own"
+        ],
+        "has_boundary": true,
+        "metrics": {
+          "sharpe": 0.7583,
+          "max_dd": 0.089,
+          "t_nw": 8.852,
+          "net": 0.076196,
+          "keep": 0.305
+        }
+      },
+      {
+        "subset": [
+          "own_vol_target",
+          "own_ma",
+          "shrink_kelly"
+        ],
+        "dims": [
+          "own",
+          "own",
+          "own"
+        ],
+        "has_boundary": true,
+        "metrics": {
+          "sharpe": 0.7265,
+          "max_dd": 0.2061,
+          "t_nw": 9.924,
+          "net": 0.140185,
+          "keep": 0.413
+        }
+      },
+      {
+        "subset": [
+          "ma_filter",
+          "own_ma"
+        ],
+        "dims": [
+          "market",
+          "own"
+        ],
+        "has_boundary": true,
+        "metrics": {
+          "sharpe": 0.664,
+          "max_dd": 0.087,
+          "t_nw": 6.25,
+          "net": 0.063508,
+          "keep": 0.305
+        }
+      },
+      {
+        "subset": [
+          "own_vol_target",
+          "state_switch",
+          "shrink_kelly"
+        ],
+        "dims": [
+          "own",
+          "market",
+          "own"
+        ],
+        "has_boundary": true,
+        "metrics": {
+          "sharpe": 0.6575,
+          "max_dd": 0.2077,
+          "t_nw": 8.609,
+          "net": 0.12756,
+          "keep": 0.351
+        }
+      },
+      {
+        "subset": [
+          "ma_filter",
+          "vol_target",
+          "own_ma"
+        ],
+        "dims": [
+          "market",
+          "market",
+          "own"
+        ],
+        "has_boundary": true,
+        "metrics": {
+          "sharpe": 0.656,
+          "max_dd": 0.1739,
+          "t_nw": 6.081,
+          "net": 0.124382,
+          "keep": 0.305
+        }
+      },
+      {
+        "subset": [
+          "kelly",
+          "own_ma",
+          "shrink_kelly"
+        ],
+        "dims": [
+          "own",
+          "own",
+          "own"
+        ],
+        "has_boundary": true,
+        "metrics": {
+          "sharpe": 0.6392,
+          "max_dd": 0.0546,
+          "t_nw": 7.317,
+          "net": 0.057722,
+          "keep": 0.413
+        }
+      },
+      {
+        "subset": [
+          "ma_filter",
+          "own_vol_target",
+          "state_switch"
+        ],
+        "dims": [
+          "market",
+          "own",
+          "market"
+        ],
+        "has_boundary": true,
+        "metrics": {
+          "sharpe": 0.6382,
+          "max_dd": 0.1381,
+          "t_nw": 7.586,
+          "net": 0.062638,
+          "keep": 0.341
+        }
+      },
+      {
+        "subset": [
+          "kelly",
+          "own_ma"
+        ],
+        "dims": [
+          "own",
+          "own"
+        ],
+        "has_boundary": true,
+        "metrics": {
+          "sharpe": 0.6359,
+          "max_dd": 0.077,
+          "t_nw": 7.289,
+          "net": 0.028647,
+          "keep": 0.416
+        }
+      },
+      {
+        "subset": [
+          "ma_filter",
+          "own_vol_target",
+          "shrink_kelly"
+        ],
+        "dims": [
+          "market",
+          "own",
+          "own"
+        ],
+        "has_boundary": true,
+        "metrics": {
+          "sharpe": 0.6346,
+          "max_dd": 0.2345,
+          "t_nw": 8.571,
+          "net": 0.120239,
+          "keep": 0.468
+        }
+      },
+      {
+        "subset": [
+          "own_ma",
+          "shrink_kelly"
+        ],
+        "dims": [
+          "own",
+          "own"
+        ],
+        "has_boundary": true,
+        "metrics": {
+          "sharpe": 0.632,
+          "max_dd": 0.1031,
+          "t_nw": 6.941,
+          "net": 0.110169,
+          "keep": 0.413
+        }
+      },
+      {
+        "subset": [
+          "vol_target",
+          "kelly",
+          "own_ma"
+        ],
+        "dims": [
+          "market",
+          "own",
+          "own"
+        ],
+        "has_boundary": true,
+        "metrics": {
+          "sharpe": 0.6282,
+          "max_dd": 0.154,
+          "t_nw": 7.11,
+          "net": 0.056037,
+          "keep": 0.416
+        }
+      },
+      {
+        "subset": [
+          "ma_filter",
+          "ema_filter",
+          "shrink_kelly"
+        ],
+        "dims": [
+          "market",
+          "market",
+          "own"
+        ],
+        "has_boundary": true,
+        "metrics": {
+          "sharpe": 0.6256,
+          "max_dd": 0.1098,
+          "t_nw": 6.339,
+          "net": 0.121463,
+          "keep": 0.341
+        }
+      },
+      {
+        "subset": [
+          "vol_target",
+          "own_ma",
+          "shrink_kelly"
+        ],
+        "dims": [
+          "market",
+          "own",
+          "own"
+        ],
+        "has_boundary": true,
+        "metrics": {
+          "sharpe": 0.6213,
+          "max_dd": 0.193,
+          "t_nw": 6.72,
+          "net": 0.214534,
+          "keep": 0.413
+        }
+      },
+      {
+        "subset": [
+          "own_vol_target",
+          "own_ma"
+        ],
+        "dims": [
+          "own",
+          "own"
+        ],
+        "has_boundary": true,
+        "metrics": {
+          "sharpe": 0.6212,
+          "max_dd": 0.1882,
+          "t_nw": 9.232,
+          "net": 0.060796,
+          "keep": 0.505
+        }
+      },
+      {
+        "subset": [
+          "ma_filter",
+          "kelly",
+          "ema_filter"
+        ],
+        "dims": [
+          "market",
+          "own",
+          "market"
+        ],
+        "has_boundary": true,
+        "metrics": {
+          "sharpe": 0.6169,
+          "max_dd": 0.0721,
+          "t_nw": 6.741,
+          "net": 0.030515,
+          "keep": 0.341
+        }
+      },
+      {
+        "subset": [
+          "vol_target",
+          "own_vol_target",
+          "own_ma"
+        ],
+        "dims": [
+          "market",
+          "own",
+          "own"
+        ],
+        "has_boundary": true,
+        "metrics": {
+          "sharpe": 0.6161,
+          "max_dd": 0.3739,
+          "t_nw": 8.837,
+          "net": 0.116423,
+          "keep": 0.505
+        }
+      },
+      {
+        "subset": [
+          "ma_filter",
+          "own_vol_target",
+          "ema_filter"
+        ],
+        "dims": [
+          "market",
+          "own",
+          "market"
+        ],
+        "has_boundary": true,
+        "metrics": {
+          "sharpe": 0.6006,
+          "max_dd": 0.1818,
+          "t_nw": 7.477,
+          "net": 0.058045,
+          "keep": 0.401
+        }
+      },
+      {
+        "subset": [
+          "ema_filter",
+          "state_switch",
+          "shrink_kelly"
+        ],
+        "dims": [
+          "market",
+          "market",
+          "own"
+        ],
+        "has_boundary": true,
+        "metrics": {
+          "sharpe": 0.5993,
+          "max_dd": 0.1282,
+          "t_nw": 5.999,
+          "net": 0.116502,
+          "keep": 0.34
+        }
+      },
+      {
+        "subset": [
+          "state_switch",
+          "shrink_kelly"
+        ],
+        "dims": [
+          "market",
+          "own"
+        ],
+        "has_boundary": true,
+        "metrics": {
+          "sharpe": 0.5937,
+          "max_dd": 0.1038,
+          "t_nw": 6.063,
+          "net": 0.114209,
+          "keep": 0.351
+        }
+      },
+      {
+        "subset": [
+          "vol_target",
+          "state_switch",
+          "shrink_kelly"
+        ],
+        "dims": [
+          "market",
+          "market",
+          "own"
+        ],
+        "has_boundary": true,
+        "metrics": {
+          "sharpe": 0.5877,
+          "max_dd": 0.2041,
+          "t_nw": 5.934,
+          "net": 0.225085,
+          "keep": 0.351
+        }
+      }
+    ],
+    "refined": [
+      {
+        "subset": [
+          "ma_filter",
+          "own_vol_target",
+          "own_ma"
+        ],
+        "before": {
+          "sharpe": 0.7583,
+          "max_dd": 0.089,
+          "t_nw": 8.852,
+          "net": 0.076196,
+          "keep": 0.305
+        },
+        "after": {
+          "sharpe": 0.7603,
+          "max_dd": 0.0849,
+          "t_nw": 9.088,
+          "net": 0.07669,
+          "keep": 0.305
+        },
+        "params": {
+          "ma_filter": 96.0,
+          "own_vol_target": 0.0875,
+          "own_ma": 20.0
+        }
+      },
+      {
+        "subset": [
+          "own_vol_target",
+          "own_ma",
+          "shrink_kelly"
+        ],
+        "before": {
+          "sharpe": 0.7265,
+          "max_dd": 0.2061,
+          "t_nw": 9.924,
+          "net": 0.140185,
+          "keep": 0.413
+        },
+        "after": {
+          "sharpe": 0.7302,
+          "max_dd": 0.2061,
+          "t_nw": 9.989,
+          "net": 0.140529,
+          "keep": 0.413
+        },
+        "params": {
+          "own_vol_target": 0.0875,
+          "own_ma": 20.0,
+          "shrink_kelly": 0.9
+        }
+      },
+      {
+        "subset": [
+          "ma_filter",
+          "own_ma"
+        ],
+        "before": {
+          "sharpe": 0.664,
+          "max_dd": 0.087,
+          "t_nw": 6.25,
+          "net": 0.063508,
+          "keep": 0.305
+        },
+        "after": {
+          "sharpe": 0.6858,
+          "max_dd": 0.0646,
+          "t_nw": 7.309,
+          "net": 0.060165,
+          "keep": 0.314
+        },
+        "params": {
+          "ma_filter": 96.0,
+          "own_ma": 43.0
+        }
+      },
+      {
+        "subset": [
+          "own_vol_target",
+          "state_switch",
+          "shrink_kelly"
+        ],
+        "before": {
+          "sharpe": 0.6575,
+          "max_dd": 0.2077,
+          "t_nw": 8.609,
+          "net": 0.12756,
+          "keep": 0.351
+        },
+        "after": {
+          "sharpe": 0.666,
+          "max_dd": 0.3364,
+          "t_nw": 8.32,
+          "net": 0.120285,
+          "keep": 0.363
+        },
+        "params": {
+          "own_vol_target": 0.085,
+          "state_switch": 43.0,
+          "shrink_kelly": 1.0
+        }
+      },
+      {
+        "subset": [
+          "ma_filter",
+          "vol_target",
+          "own_ma"
+        ],
+        "before": {
+          "sharpe": 0.656,
+          "max_dd": 0.1739,
+          "t_nw": 6.081,
+          "net": 0.124382,
+          "keep": 0.305
+        },
+        "after": {
+          "sharpe": 0.6817,
+          "max_dd": 0.1293,
+          "t_nw": 7.178,
+          "net": 0.118611,
+          "keep": 0.314
+        },
+        "params": {
+          "ma_filter": 96.0,
+          "vol_target": 0.4,
+          "own_ma": 43.0
+        }
+      },
+      {
+        "subset": [
+          "kelly",
+          "own_ma",
+          "shrink_kelly"
+        ],
+        "before": {
+          "sharpe": 0.6392,
+          "max_dd": 0.0546,
+          "t_nw": 7.317,
+          "net": 0.057722,
+          "keep": 0.413
+        },
+        "after": {
+          "sharpe": 0.6395,
+          "max_dd": 0.0546,
+          "t_nw": 7.321,
+          "net": 0.057737,
+          "keep": 0.413
+        },
+        "params": {
+          "kelly": 0.05,
+          "own_ma": 20.0,
+          "shrink_kelly": 0.7
+        }
+      },
+      {
+        "subset": [
+          "ma_filter",
+          "own_vol_target",
+          "state_switch"
+        ],
+        "before": {
+          "sharpe": 0.6382,
+          "max_dd": 0.1381,
+          "t_nw": 7.586,
+          "net": 0.062638,
+          "keep": 0.341
+        },
+        "after": {
+          "sharpe": 0.6526,
+          "max_dd": 0.185,
+          "t_nw": 7.471,
+          "net": 0.075136,
+          "keep": 0.3
+        },
+        "params": {
+          "ma_filter": 324.0,
+          "own_vol_target": 0.12,
+          "state_switch": 20.0
+        }
+      },
+      {
+        "subset": [
+          "kelly",
+          "own_ma"
+        ],
+        "before": {
+          "sharpe": 0.6359,
+          "max_dd": 0.077,
+          "t_nw": 7.289,
+          "net": 0.028647,
+          "keep": 0.416
+        },
+        "after": {
+          "sharpe": 0.6359,
+          "max_dd": 0.077,
+          "t_nw": 7.289,
+          "net": 0.028647,
+          "keep": 0.416
+        },
+        "params": {
+          "kelly": 0.05,
+          "own_ma": 20.0
+        }
+      },
+      {
+        "subset": [
+          "ma_filter",
+          "own_vol_target",
+          "shrink_kelly"
+        ],
+        "before": {
+          "sharpe": 0.6346,
+          "max_dd": 0.2345,
+          "t_nw": 8.571,
+          "net": 0.120239,
+          "keep": 0.468
+        },
+        "after": {
+          "sharpe": 0.6349,
+          "max_dd": 0.2278,
+          "t_nw": 8.599,
+          "net": 0.11777,
+          "keep": 0.468
+        },
+        "params": {
+          "ma_filter": 115.0,
+          "own_vol_target": 0.085,
+          "shrink_kelly": 0.2
+        }
+      },
+      {
+        "subset": [
+          "own_ma",
+          "shrink_kelly"
+        ],
+        "before": {
+          "sharpe": 0.632,
+          "max_dd": 0.1031,
+          "t_nw": 6.941,
+          "net": 0.110169,
+          "keep": 0.413
+        },
+        "after": {
+          "sharpe": 0.6338,
+          "max_dd": 0.1031,
+          "t_nw": 6.963,
+          "net": 0.110374,
+          "keep": 0.413
+        },
+        "params": {
+          "own_ma": 20.0,
+          "shrink_kelly": 0.9
+        }
+      }
+    ]
+  }
+}

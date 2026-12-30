@@ -1,0 +1,659 @@
+[
+ {
+  "id": "6",
+  "sec": "🧭 2026-09-23 夜场产出入口（⚠ 本节是快照，不是索引 —— 见 A3",
+  "wait_class": "等你",
+  "lead_mark": "🚧 部分完成 2026-09-24 01:1x —— 最",
+  "done_words": [
+   "已接线"
+  ],
+  "counter_words": [],
+  "lead_quote": "🚧 部分完成 2026-09-24 01:1x —— 最小可判核心已落：src/agent/forward_shadow_gate.py + tests/test_forward_shadow_gate.py（12 测试",
+  "verdict": "partial_by_design"
+ },
+ {
+  "id": "U2",
+  "sec": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「",
+  "wait_class": "等你",
+  "lead_mark": "🚧 部分处置（2026-10-01） —— ⭐ 「不接线",
+  "done_words": [],
+  "counter_words": [],
+  "lead_quote": "🚧 部分处置（2026-10-01） —— ⭐ 「不接线」这一半已裁：本轮实测 RiskManager.check_trade 的五条规则在生产侧各有另一套在跑的实现（日内上限 → FrequencyEngine.sho",
+  "verdict": "partial_by_design"
+ },
+ {
+  "id": "U3",
+  "sec": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「",
+  "wait_class": "等你",
+  "lead_mark": "🟡 待用户裁：建议改注释不改逻辑 ⭐⭐⭐ 2026-10",
+  "done_words": [],
+  "counter_words": [],
+  "lead_quote": "🟡 待用户裁：建议改注释不改逻辑 ⭐⭐⭐ 2026-10-01 —— 本行已按【代理裁决】执行收口，理由与判据全在本格（⛔ 不是「用户已裁」） · ⛔⛔ 先订正上一笔（2026-09-27）的结论 —— 那一笔是错的：它",
+  "verdict": "needs_user"
+ },
+ {
+  "id": "U7",
+  "sec": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「",
+  "wait_class": "等你",
+  "lead_mark": "🔴 待裁 ⭐⭐⭐⭐ 2026-09-27 —— 【本行的",
+  "done_words": [],
+  "counter_words": [],
+  "lead_quote": "🔴 待裁 ⭐⭐⭐⭐ 2026-09-27 —— 【本行的前提被证伪了：n_buy = 5，⛔ 不是 0】（⚠ 只 append，判决一个字未动） · ① 实测（只读真库）：⭐ <EXCLUDED_DATA_ROOT>\\databa",
+  "verdict": "needs_user"
+ },
+ {
+  "id": "U8",
+  "sec": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「",
+  "wait_class": "等你",
+  "lead_mark": "🟡 待办（⚠ 本笔实测：其处方已被实现、且被更强的判据取",
+  "done_words": [
+   "已收口"
+  ],
+  "counter_words": [
+   "未收口"
+  ],
+  "lead_quote": "🟡 待办（⚠ 本笔实测：其处方已被实现、且被更强的判据取代 ⇒ ⭐ 本笔判【不必再做】，但⛔ 不闭 —— 理由见下，⚠ 审计 U8 记的是 K1「已定未实现 ⇒ 不许闭」，而本笔的证据与那条前提直接冲突，⛔ 按本仓「ve",
+  "verdict": "held_explicitly"
+ },
+ {
+  "id": "U14",
+  "sec": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「",
+  "wait_class": "等你",
+  "lead_mark": "🟡 待裁：是否继续调，或接受「多数公告对股价中性」 【⚠",
+  "done_words": [],
+  "counter_words": [
+   "未收口"
+  ],
+  "lead_quote": "🟡 待裁：是否继续调，或接受「多数公告对股价中性」 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S6.json#U14】 【⚠ 2026",
+  "verdict": "needs_user"
+ },
+ {
+  "id": "U16",
+  "sec": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「",
+  "wait_class": "等你",
+  "lead_mark": "🔴 待裁 ⭐⭐ 2026-09-27 —— 【本行的前提",
+  "done_words": [
+   "已修",
+   "已落地"
+  ],
+  "counter_words": [
+   "尚未",
+   "未收口",
+   "仍未",
+   "待修"
+  ],
+  "lead_quote": "🔴 待裁 ⭐⭐ 2026-09-27 —— 【本行的前提【仍成立】，逐字对得上】（⚠ 只 append，判决一个字未动） · ⭐ 本笔按「转述必须复算」重跑了本行那个前提 ⇒ 实测与审计逐字一致：⑴ SELECT MAX",
+  "verdict": "needs_user"
+ },
+ {
+  "id": "U17",
+  "sec": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「",
+  "wait_class": "等你",
+  "lead_mark": "🟡 待裁 【⚠ 2026-09-25 复核：本格与实测不",
+  "done_words": [],
+  "counter_words": [
+   "未收口"
+  ],
+  "lead_quote": "🟡 待裁 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S6.json#U17】 【⚠ 2026-09-25 订正（F 类，用户点头的「改",
+  "verdict": "needs_user"
+ },
+ {
+  "id": "3",
+  "sec": "📄 2026-09-22 晚：孤儿待办回收（建入口，用户点破「做了又丢」）",
+  "wait_class": "等你",
+  "lead_mark": "⬜ 未做（.env 无 IWENCAI_API_KEY ",
+  "done_words": [],
+  "counter_words": [],
+  "lead_quote": "⬜ 未做（.env 无 IWENCAI_API_KEY ⇒ 选股路径不可用；资讯路径未接线） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "4",
+  "sec": "📄 2026-09-22 晚：孤儿待办回收（建入口，用户点破「做了又丢」）",
+  "wait_class": "等你",
+  "lead_mark": "⬜ 未做（记忆自承） 【⚠ 2026-09-25 订正（",
+  "done_words": [],
+  "counter_words": [],
+  "lead_quote": "⬜ 未做（记忆自承） 【⚠ 2026-09-25 订正（F 类，用户点头的「改格即可」）：数字 1767 → 1774（本片只读复量）；并合并三处重复登记（本行 / #29 / §四的同一对象行）—— 这是重复登记不是矛",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "O2",
+  "sec": "O. 其他",
+  "wait_class": "等你",
+  "lead_mark": "未修 【⭐ 2026-09-26 复核（一手实测）—— ",
+  "done_words": [],
+  "counter_words": [
+   "未修",
+   "仍未"
+  ],
+  "lead_quote": "未修 【⭐ 2026-09-26 复核（一手实测）—— ⚠ 我先按新闸的拦截把内容并到这里，⛔ 不另立新条】⚠ 前提：我⛔ 没有改这个脚本 —— collect_concept_boards_ths.py 的 DB = ",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "O4",
+  "sec": "O. 其他",
+  "wait_class": "等你",
+  "lead_mark": "未修 【⚠ 2026-09-25 订正（F 类，用户点头",
+  "done_words": [],
+  "counter_words": [
+   "未修"
+  ],
+  "lead_quote": "未修 【⚠ 2026-09-25 订正（F 类，用户点头的「改格即可」）：补一条可验证判据：完成判定不看 LastTaskResult（实测被蓝屏打断也记 0），改看产物（当日 concept_board 相关表行数 >",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "T7",
+  "sec": "🔴 交易/执行路径 专项（第 1 路；5 = 与第 4 路独立互证）",
+  "wait_class": "等你",
+  "lead_mark": "未修 ⭐⭐⭐ 2026-09-27 —— 本行【原来只有",
+  "done_words": [
+   "已修"
+  ],
+  "counter_words": [
+   "未修"
+  ],
+  "lead_quote": "未修 ⭐⭐⭐ 2026-09-27 —— 本行【原来只有「未修」两个字 ⇒ 结构上永远关不掉；本笔补上机制 + 一条可复跑的判据】（⚠ 只 append，判决与首标记一个字未动）· ① 本行 desc 格给的那条机制本笔",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "1",
+  "sec": "真待办 · P0（污染结论 — 判据：会让「系统存下来的结论/证据」失真）",
+  "wait_class": "等你",
+  "lead_mark": "🚧 仍开且仍在复发 —— ⭐ 下一步不是归档，是「把补丁",
+  "done_words": [],
+  "counter_words": [
+   "尚未",
+   "仍未"
+  ],
+  "lead_quote": "🚧 仍开且仍在复发 —— ⭐ 下一步不是归档，是「把补丁 3 提上台面」（跨进程锁 job_lock.py：本表停更的根因是 rebuild 超时 + 多写者竞争，⛔ 加超时不治根）。我未擅自实现（新机制 + 动数据管线",
+  "verdict": "held_explicitly"
+ },
+ {
+  "id": "2",
+  "sec": "真待办 · P1〔研究/开发 — 原 P0 下移〕",
+  "wait_class": "等你",
+  "lead_mark": "开 ⭐⭐ 2026-09-27 —— 本行【原来只有「开",
+  "done_words": [],
+  "counter_words": [],
+  "lead_quote": "开 ⭐⭐ 2026-09-27 —— 本行【原来只有「开」一个字 ⇒ 结构上永远关不掉；本笔补上机制 + 一条可复跑的判据】（⚠ 只 append，判决与首标记一个字未动）· ① 本行的出处本笔核了，在：⭐ 账本 :19",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "4",
+  "sec": "真待办 · P1〔研究/开发 — 原 P0 下移〕",
+  "wait_class": "等你",
+  "lead_mark": "设计·待排期 ⭐⭐ 2026-10-02 复核（本笔只 ",
+  "done_words": [],
+  "counter_words": [],
+  "lead_quote": "设计·待排期 ⭐⭐ 2026-10-02 复核（本笔只 append，⛔ 不动首标记、⛔ 未改任何代码、⛔ 未写库）：① 归属 = 归用户（剩的那一半 = 加自动化机制）：出处 = 账本 :1977 的 P0-4 行逐字",
+  "verdict": "UNCLASSIFIED"
+ },
+ {
+  "id": "10",
+  "sec": "真待办 · P1（可观测性 / 静默累积）",
+  "wait_class": "等你",
+  "lead_mark": "开 ⭐⭐ 2026-09-27 08:3x —— 【补上",
+  "done_words": [],
+  "counter_words": [],
+  "lead_quote": "开 ⭐⭐ 2026-09-27 08:3x —— 【补上 LEFTRIAGE-OUT-2 自己标出的那个搜索面缺口；⛔ 不闭（审计 keep）】⭐ 它逐字写过：「⚠ 搜索面：.bat/.ps1 全仓 grep + 计划任",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "12",
+  "sec": "真待办 · P1（可观测性 / 静默累积）",
+  "wait_class": "等你",
+  "lead_mark": "开 ⭐⭐ 2026-09-27 —— 本行【原来只有「开",
+  "done_words": [],
+  "counter_words": [],
+  "lead_quote": "开 ⭐⭐ 2026-09-27 —— 本行【原来只有「开」一个字 ⇒ 结构上永远关不掉；本笔补上机制 + 一条可复跑的判据】（⚠ 只 append，判决与首标记一个字未动）· ① 本条的性质：它是一个【采购决定】，⛔ 不",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "24",
+  "sec": "真待办 · P2（研究/接线）",
+  "wait_class": "等你",
+  "lead_mark": "开 ⭐⭐ 2026-09-27 —— 本行【原来只有「开",
+  "done_words": [],
+  "counter_words": [],
+  "lead_quote": "开 ⭐⭐ 2026-09-27 —— 本行【原来只有「开」一个字 ⇒ 结构上永远关不掉；本笔补上机制 + 一条可复跑的判据，并补一条【跨条目依赖】的交叉引用】（⚠ 只 append，判决与首标记一个字未动）· ① 本行的",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "27",
+  "sec": "真待办 · P2（研究/接线）",
+  "wait_class": "等你",
+  "lead_mark": "开 【⚠ 2026-09-26 处置（事实标注，⛔ 不改",
+  "done_words": [],
+  "counter_words": [],
+  "lead_quote": "开 【⚠ 2026-09-26 处置（事实标注，⛔ 不改判决）：判据已沉淀进记忆 work-style-edited-is-not-loaded.md —— 新增一节「产出侧的镜像：长跑脚本必须在启动时把代码签名写进输出",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "38",
+  "sec": "Bug · 其他手查",
+  "wait_class": "等你",
+  "lead_mark": "开 【⭐ 2026-09-26 交叉引用（⚠ 本条 09",
+  "done_words": [],
+  "counter_words": [
+   "未收口",
+   "仍未"
+  ],
+  "lead_quote": "开 【⭐ 2026-09-26 交叉引用（⚠ 本条 09-26 的结论【全在表行 （别名 O2）里】，本编号行自身没有注记）】⚠ 症状：审计分片 audit-dropped 实测本行含 09-26 注记 = 0，而表行 ",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "45",
+  "sec": "数据 / 回补",
+  "wait_class": "等你",
+  "lead_mark": "开 【⚠ 2026-09-25 复核：本格与实测不符，详",
+  "done_words": [
+   "已完成",
+   "已落地",
+   "已作废"
+  ],
+  "counter_words": [
+   "未修"
+  ],
+  "lead_quote": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S6.json#45】 【⚠ 2026-09-25 订正（F 类，用户点头的「改格即可」",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "52",
+  "sec": "执行 / 稳定性",
+  "wait_class": "等你",
+  "lead_mark": "开 【⚠ 2026-09-25 复核：本格与实测不符，详",
+  "done_words": [],
+  "counter_words": [],
+  "lead_quote": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#52】 【⚠ 2026-09-25 订正（F 类，用户点头的「改格即可」",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "58",
+  "sec": "执行 / 稳定性",
+  "wait_class": "等你",
+  "lead_mark": "开 【⚠ 2026-09-25 复核：本格与实测不符，详",
+  "done_words": [],
+  "counter_words": [
+   "仍未"
+  ],
+  "lead_quote": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#58】 ⚠ 2026-09-28 09:4x —— 叠层追加（⚠ 转述审",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "60",
+  "sec": "环境",
+  "wait_class": "等你",
+  "lead_mark": "开 ⭐⭐ 2026-09-27 —— 本行【原来只有「开",
+  "done_words": [],
+  "counter_words": [],
+  "lead_quote": "开 ⭐⭐ 2026-09-27 —— 本行【原来只有「开」一个字 ⇒ 结构上关不掉；本笔补上机制 + 一条可复跑的判据】（⚠ 只 append，判决与首标记一个字未动）· ① 那条判据本笔复跑【成立】：⭐ gh auth",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "72",
+  "sec": "审计 · 守护/调度",
+  "wait_class": "等你",
+  "lead_mark": "⏳ 待做 —— ⚠⚠ 2026-09-26 我曾误闭本行",
+  "done_words": [
+   "已修",
+   "已完成",
+   "已落地",
+   "已接线"
+  ],
+  "counter_words": [
+   "未收口",
+   "仍未",
+   "待做"
+  ],
+  "lead_quote": "⏳ 待做 —— ⚠⚠ 2026-09-26 我曾误闭本行，现已【撤回】（窗口 857d5316）。误闭依据 = grep -c watchdog_ctl watchdog.bat = 7 + 提交 bb21053「wat",
+  "verdict": "held_explicitly"
+ },
+ {
+  "id": "126",
+  "sec": "审计 · 交易/执行",
+  "wait_class": "等你",
+  "lead_mark": "⏳ 待办（⚠ 修法不能是\"让 clean_test_or",
+  "done_words": [],
+  "counter_words": [],
+  "lead_quote": "⏳ 待办（⚠ 修法不能是\"让 clean_test_orders 也删 failed\" —— 该脚本本身已因\"无 test/live 判别\"被记为 A5 危险项；应在 AsyncOrderManager 内做有年龄上限的",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "127",
+  "sec": "审计 · 交易/执行",
+  "wait_class": "等你",
+  "lead_mark": "⏳ 待办（复算命令：扫 src/+scripts/ 的 ",
+  "done_words": [
+   "已修",
+   "已完成"
+  ],
+  "counter_words": [],
+  "lead_quote": "⏳ 待办（复算命令：扫 src/+scripts/ 的 json.load 后 8 行内 except 直接返回默认值 —— ⚠ 写命令别写数字，数字会腐烂） 【⚠ 2026-09-25 订正（F 类，用户点头的「改格即",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "106",
+  "sec": "审计 · 数据层",
+  "wait_class": "等你",
+  "lead_mark": "开 【⭐⭐ 2026-09-26 处置记录（子项②「ev",
+  "done_words": [
+   "已修",
+   "已完成",
+   "已收口",
+   "已落地"
+  ],
+  "counter_words": [
+   "尚未",
+   "未修",
+   "未完成",
+   "未收口",
+   "仍未",
+   "待做"
+  ],
+  "lead_quote": "开 【⭐⭐ 2026-09-26 处置记录（子项②「evict_by_size 把保留量当删除量」—— ✅ 已修；⚠ 并把缺陷描述改准了：它不是「总是超删」，而是【符号随比例翻转】）】一手复核（属实）：src/utils",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "112",
+  "sec": "审计 · 因子研究 / 学习（中低）",
+  "wait_class": "等你",
+  "lead_mark": "开 ⭐⭐ 2026-09-27 03:xx —— 两半都",
+  "done_words": [
+   "已修"
+  ],
+  "counter_words": [
+   "未修"
+  ],
+  "lead_quote": "开 ⭐⭐ 2026-09-27 03:xx —— 两半都实测了；⚠ 而「显而易见的修法」⛔ 不解 PIT（只 append 事实，⛔ 未改代码、⛔ 未改首标记）： ⭐ ①半（行业分类用当前快照）成立：_load_indu",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "119",
+  "sec": "根脚本 · 其余",
+  "wait_class": "等你",
+  "lead_mark": "开 【⭐⭐ 2026-09-26 取证（分身 recon",
+  "done_words": [
+   "已修"
+  ],
+  "counter_words": [
+   "未修"
+  ],
+  "lead_quote": "开 【⭐⭐ 2026-09-26 取证（分身 recon-dbmaint，报告 docs/handoff-20260926/recon-dbmaint.md，已入库 bd7525d；⚠ 我未逐条复核）—— ⛔ 五处推翻，",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "121",
+  "sec": "根脚本 · 其余",
+  "wait_class": "等你",
+  "lead_mark": "开 【⚠ 2026-09-25 复核：本格与实测不符，详",
+  "done_words": [],
+  "counter_words": [],
+  "lead_quote": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#121】 【⚠ 2026-09-25 订正（F 类，用户点头的「改格即可",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "#148",
+  "sec": "十五、09-18 凌晨新增编号（只增不改）",
+  "wait_class": "等你",
+  "lead_mark": "开（优先级高于 D1/D2/D3） 【⭐⭐ 2026-0",
+  "done_words": [
+   "已修"
+  ],
+  "counter_words": [],
+  "lead_quote": "开（优先级高于 D1/D2/D3） 【⭐⭐ 2026-09-26 处置记录（#112 = #148，同一对象的两条断言 ⇒ 一次记两条，⛔ 不分裂收口）】① 泄漏属实，我一手复算过：src/agent/factor_ba",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "#152",
+  "sec": "十五、09-18 凌晨新增编号（只增不改）",
+  "wait_class": "等你",
+  "lead_mark": "开 【⚠⚠ 2026-09-26 新增：子项 #170 ",
+  "done_words": [],
+  "counter_words": [],
+  "lead_quote": "开 【⚠⚠ 2026-09-26 新增：子项 #170 的处方【不可安全执行】—— 它会写生产库】分片 bugfix-2#170 给的修法是「在 factor_resurrection_registry 里加 check",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "#160",
+  "sec": "十七、09-18 凌晨追加（只增不改）",
+  "wait_class": "等你",
+  "lead_mark": "开（需评估） 【⚠ 2026-09-25 订正（F 类，",
+  "done_words": [],
+  "counter_words": [],
+  "lead_quote": "开（需评估） 【⚠ 2026-09-25 订正（F 类，用户点头的「改格即可」）：数字 2,224 → 2,711（news_articles / news_sentiments 各 2,711，本片只读复量；is_an",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "#213",
+  "sec": "十七、09-18 凌晨追加（只增不改）",
+  "wait_class": "等你",
+  "lead_mark": "开（待裁：存量清不清） ⚠ 用 _ledger_edit",
+  "done_words": [
+   "已修"
+  ],
+  "counter_words": [],
+  "lead_quote": "开（待裁：存量清不清） ⚠ 用 _ledger_edit.py insert-row 落笔；⚠ 新号 #213（⚠ 实测已用号最大 212，#213 未被占用） ⭐⭐ 2026-09-30 —— 【四步（设计文档／设计如",
+  "verdict": "needs_user"
+ },
+ {
+  "id": "#163",
+  "sec": "十七、09-18 凌晨追加（只增不改）",
+  "wait_class": "等你",
+  "lead_mark": "开 【同题重复，见 §7h(2)，按设计保留；本轮不合并",
+  "done_words": [
+   "已修",
+   "已接线"
+  ],
+  "counter_words": [
+   "未收口",
+   "仍未",
+   "待做"
+  ],
+  "lead_quote": "开 【同题重复，见 §7h(2)，按设计保留；本轮不合并。】 【⚠ 2026-09-26 复核：⭐ 我的扫描复现了「17 条」，但处方的步骤①【按 task 聚合】拿不到名单 —— 因为它要的那个字段半数以上是 NULL",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "#201",
+  "sec": "21.2 用户批准立项（09-19 11:4x「都要」）",
+  "wait_class": "等你",
+  "lead_mark": "⏳ 开（2026-09-28 立，类级） —— ⚠ 本轮",
+  "done_words": [],
+  "counter_words": [
+   "未修",
+   "仍未"
+  ],
+  "lead_quote": "⏳ 开（2026-09-28 立，类级） —— ⚠ 本轮只做普查与判据，⛔ 未改任何代码（⚠ 改它动现盘 ⇒ 归裁决）✓ ⭐⭐ 2026-09-28 13:0x —— 第一步已做：裁定 + 机器可读禁用标记（⚠ 只 ap",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "#202",
+  "sec": "21.2 用户批准立项（09-19 11:4x「都要」）",
+  "wait_class": "等你",
+  "lead_mark": "⏳ 待办 · ⭐ 下一步 = ① 先改那个检查脚本的措辞",
+  "done_words": [
+   "已落地"
+  ],
+  "counter_words": [
+   "仍未"
+  ],
+  "lead_quote": "⏳ 待办 · ⭐ 下一步 = ① 先改那个检查脚本的措辞（把「invalid」改成「两格式并存，给出各自计数」——⚠ 那是诊断脚本、在「零调用者」family 里，改动面小）· ② 写者那一行归用户裁（涉生产库 + 需迁",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "#211",
+  "sec": "21.2 用户批准立项（09-19 11:4x「都要」）",
+  "wait_class": "等你",
+  "lead_mark": "⭐ 外部顾问的判 + 本笔的量 + 处置：③ ⭐⭐ 顾问",
+  "done_words": [
+   "已完成",
+   "已落地"
+  ],
+  "counter_words": [],
+  "lead_quote": "⭐ 外部顾问的判 + 本笔的量 + 处置：③ ⭐⭐ 顾问（第十轮）的判，逐字：「注入只放控制面，⛔ 不放数据面」· ⭐ 计数+前 N 条+全文命令 在「授权队列」上【会失效】 ——「按时间排序 前 N 会被新噪声占满，长",
+  "verdict": "UNCLASSIFIED"
+ },
+ {
+  "id": "K1",
+  "sec": "二十四、09-20 追加（只增不改）—— 卖方金工知识档的可执行条目 K1–K7",
+  "wait_class": "等你",
+  "lead_mark": "⏳ 待办 ⭐⭐⭐ 2026-09-27 21:1x ——",
+  "done_words": [
+   "已完成",
+   "已落地"
+  ],
+  "counter_words": [
+   "尚未",
+   "未收口",
+   "仍未"
+  ],
+  "lead_quote": "⏳ 待办 ⭐⭐⭐ 2026-09-27 21:1x —— 换通路实测（本条 first_step 要的那件事），结果是【可读】① 我做了什么：按审计与分片的 first_step（「换通路重试」），用 urllib + ",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "K2",
+  "sec": "二十四、09-20 追加（只增不改）—— 卖方金工知识档的可执行条目 K1–K7",
+  "wait_class": "等你",
+  "lead_mark": "⏳ 待办 【⭐⭐⭐ 2026-09-28 30:4x —",
+  "done_words": [],
+  "counter_words": [
+   "未收口"
+  ],
+  "lead_quote": "⏳ 待办 【⭐⭐⭐ 2026-09-28 30:4x —— K2 的对照表（⚠ 本行判据要的那份）：我方用的是 PIT，比它的「半个月滞后」更严；⛔ 只有一个例外】① ⭐ 对照的两个东西先说清（⚠ 逐字，⛔ 非我概括）:",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "C8",
+  "sec": "G. ⏳ 待用户（累计）",
+  "wait_class": "等你",
+  "lead_mark": "⏳ 队员被权限分类器拦下（理由：队友消息不是用户授权），",
+  "done_words": [
+   "已完成"
+  ],
+  "counter_words": [],
+  "lead_quote": "⏳ 队员被权限分类器拦下（理由：队友消息不是用户授权），没绕。只读预演已完成 ⭐⭐⭐ 2026-09-27 —— 【甲档限损动作：把「那 6 张表缺 09-15/09-16」量成一条可复跑的判据】（⚠ 只 append，",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "W59",
+  "sec": "⭐ §5④ 成本/容量附条件 —— 机制已建，但两个前提当前均不可用（2026-",
+  "wait_class": "等你",
+  "lead_mark": "🚧 部分完成 —— 机制已建（提交 178176c），但",
+  "done_words": [
+   "已落地"
+  ],
+  "counter_words": [],
+  "lead_quote": "🚧 部分完成 —— 机制已建（提交 178176c），但该闸恒为 False：composite_definer.conditions_of / conditions_line（附三处前提状态；deployable 由单",
+  "verdict": "partial_by_design"
+ },
+ {
+  "id": "W10",
+  "sec": "F. 分片第二轮回交后的追加（同日 12:2x，只增不改）—— 已动手的、更正的",
+  "wait_class": "等你",
+  "lead_mark": "⏳ 实测（git clean -Xdn，dry-run ",
+  "done_words": [],
+  "counter_words": [],
+  "lead_quote": "⏳ 实测（git clean -Xdn，dry-run 无副作用）。⛔ 我没有动 .env、也没有为它做副本（复制密钥=扩大暴露面）⇒ 处置归用户：建议移出仓库或存进密码管理器，⛔ 不要用文件副本 —— ⚠⚠ 2026-",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "W29",
+  "sec": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条",
+  "wait_class": "等你",
+  "lead_mark": "我亲自实测（6 日逐日对账 · code 前缀分布 · ",
+  "done_words": [
+   "已落地"
+  ],
+  "counter_words": [
+   "未修",
+   "仍未"
+  ],
+  "lead_quote": "我亲自实测（6 日逐日对账 · code 前缀分布 · ORDER BY code 第 2230-2234 名 · 读 _fill() 的提交与异常处理 · 读 adb3a3d 的逐字注释）。⭐ 我原假设「提交粒度」被实",
+  "verdict": "UNCLASSIFIED"
+ },
+ {
+  "id": "W38",
+  "sec": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条",
+  "wait_class": "等你",
+  "lead_mark": "⏳ 待裁（三件）：(a) 总账 L2752-2755 有",
+  "done_words": [
+   "已修",
+   "已完成",
+   "已收口"
+  ],
+  "counter_words": [
+   "未收口"
+  ],
+  "lead_quote": "⏳ 待裁（三件）：(a) 总账 L2752-2755 有一段归属未定的外溢内容（看着像因子架构审计的发现清单）；(b) #6 的内容截断 —— 结构已修，但它格尾断在 所以真相是：，续文在紧跟的代码围栏之后（L91）⇒ ",
+  "verdict": "needs_user"
+ },
+ {
+  "id": "W41",
+  "sec": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条",
+  "wait_class": "等你",
+  "lead_mark": "⏳ 待裁（需用户点名） ⚠⚠ 本条【没有】现成判据可继承",
+  "done_words": [
+   "已完成"
+  ],
+  "counter_words": [],
+  "lead_quote": "⏳ 待裁（需用户点名） ⚠⚠ 本条【没有】现成判据可继承：D5 片明确说明它只证明该子项仍活着（拆行前不许关），⛔ 没有替它编 criterion ⇒ 接手的人必须回原文取（⛔ 别以为 D5 的产出覆盖了它）。 ⭐⭐⭐ ",
+  "verdict": "needs_user"
+ },
+ {
+  "id": "W42",
+  "sec": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条",
+  "wait_class": "等你",
+  "lead_mark": "⏳ 待裁（需用户点名） ⚠⚠ 本条【没有】现成判据可继承",
+  "done_words": [],
+  "counter_words": [],
+  "lead_quote": "⏳ 待裁（需用户点名） ⚠⚠ 本条【没有】现成判据可继承：D5 片明确说明它只证明该子项仍活着（拆行前不许关），⛔ 没有替它编 criterion ⇒ 接手的人必须回原文取（⛔ 别以为 D5 的产出覆盖了它）。 ⭐⭐⭐ ",
+  "verdict": "needs_user"
+ },
+ {
+  "id": "W48",
+  "sec": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条",
+  "wait_class": "等你",
+  "lead_mark": "⏳ 待做（⚠ 先复核 1823 这个数，再决定修写者还是",
+  "done_words": [],
+  "counter_words": [
+   "待做"
+  ],
+  "lead_quote": "⏳ 待做（⚠ 先复核 1823 这个数，再决定修写者还是改列注释） ✅ 已独立复核（2026-09-25，只读 SQL）：生产库 news_sentiments 总行 2,711、json_valid 888 ⇒ 非法 ",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "W52",
+  "sec": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条",
+  "wait_class": "等你",
+  "lead_mark": "⏳ 待做。⚠ 修法至少两件：① 让迁移与交易窗口解耦（或",
+  "done_words": [
+   "已修"
+  ],
+  "counter_words": [
+   "仍未",
+   "待做"
+  ],
+  "lead_quote": "⏳ 待做。⚠ 修法至少两件：① 让迁移与交易窗口解耦（或启动时跑一次）② except: pass 改成带类型的告警。⚠ 未核：两者的真因归属。出处：logs/tmp_handoff/KS-OUT-2.json · AU",
+  "verdict": "open_by_lead"
+ },
+ {
+  "id": "W64",
+  "sec": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条",
+  "wait_class": "等你",
+  "lead_mark": "⏳ 未闭 —— ⚠ 只是记录了，⛔ 没动任何文件。⭐ 做",
+  "done_words": [],
+  "counter_words": [],
+  "lead_quote": "⏳ 未闭 —— ⚠ 只是记录了，⛔ 没动任何文件。⭐ 做完判据 = ① 那 76 个备份被移出记忆命名空间（⚠ 移动，⛔ 不是删）且 ② 备份路径从此默认落在命名空间外 ⚠ ⛔ 我不擅自做：⚠ 我没有逐个核对它们都已被更",
+  "verdict": "held_explicitly"
+ },
+ {
+  "id": "W72",
+  "sec": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条",
+  "wait_class": "等你",
+  "lead_mark": "⚠ 未闭 —— ⭐ 四条里只有 P2 有可判的结论（未执",
+  "done_words": [],
+  "counter_words": [],
+  "lead_quote": "⚠ 未闭 —— ⭐ 四条里只有 P2 有可判的结论（未执行），另三条卡在 ollama。⭐ 可替代的免费通路（⚠ 我没跑，本笔只报）：⭐ evals/run.py --replay <录制文件>（⭐ 它 --help 逐",
+  "verdict": "held_explicitly"
+ }
+]

@@ -1,0 +1,372 @@
+[
+ {
+  "id": "D1",
+  "sec": "🔴 守护/调度 专项（第 4 路）",
+  "cell_claim": "status=未修; 证据=「watchdog.log 2026-08-30 07:58 同一分钟内 190 行 Server DOWN。254 行/25 天 ≈ 9 次/天 → 告警疲劳已成立」",
+  "probe": "grep -n timeout watchdog.bat; grep -c watchdog_ctl watchdog.bat; python 解析 watchdog.log 按分钟聚合; .watchdog.lock mtime 两次采样(间隔5s); powershell Get-CimInstance Win32_Process (watchdog|web_server)",
+  "probe_out": "watchdog.bat 四处 timeout.exe(:52,82,84,87)原样在; watchdog_ctl 引用=0; 294 行重启行中 190 行全在 2026-08-30 07:58 单分钟(其余每分钟≤1); lock age 46.9s→51.9s(5s 内只涨 5s)=节拍≈60s 非 0.3s/轮; cmd /c watchdog.bat __hidden__ PID 22728 自 09-21 17:35 在跑",
+  "class": [
+   "D1",
+   "D3",
+   "D6",
+   "D7"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K1",
+   "K2",
+   "K5",
+   "K12"
+  ],
+  "action": "update_cell",
+  "why": "机制(无重启预算+timeout.exe 零防御)为真且未接线, 但【证据半句已被实测推翻】: 190 行是一次性爆发且项目自己的 docs/evidence-20260919-defect-guardian.md:17 已重归因为 OS 关机窗口, 而今天实测节拍=60s(无风暴)。状态格写「未修」比事实更悲观 —— 工具+测试已就绪(见 #72), 真实剩余=接线。停守护需用户点名 ⇒ 不许 close。 [§8 追加] D6: 条目写的做法(换 timeout.exe/归因成风暴)已被项目自己的 09-19 复核与「重构为 watchdog_ctl 预算门」取代。D7: 与 #72 对同一对象断言不相容(本行「未修」vs #72「🚧 工具已建、接线未做」) ⇒ 两条 id 都报。",
+  "evidence": "watchdog.bat:52,82,84,87 / :9-12; scripts/watchdog_ctl.py(9469B) 与 tests/test_watchdog_budget.py 存在但 0 引用; watchdog.log 294 行; docs/evidence-20260919-defect-guardian.md:17"
+ },
+ {
+  "id": "D3",
+  "sec": "🔴 守护/调度 专项（第 4 路）",
+  "cell_claim": "status=未修; desc=「盘后窗口无上界, 三条重启路径里两条不看 _post_market_running」",
+  "probe": "grep -rn _post_market_running src/web_server.py; 读 web_server.py:_post_market_active; 读 web_server.py:_health_monitor 的 crashed/frozen/stopped_stale 三支",
+  "probe_out": "写点 :2251(post_market 事件起) / 复位 :3048(post_market 事件 finally); 读点 :1405/_post_market_active(flag 为真即无条件 True, 兜底硬窗口 15:00-16:00) · :2719 · :2817; _health_monitor 里 crashed=_thread 已死 / frozen=_daemon_frozen 均【不看】盘后标志, 只有 stopped_stale 带 not _post_market_active()",
+  "class": [
+   "D8"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K12",
+   "K2"
+  ],
+  "action": "update_cell",
+  "why": "逐半句核对成立: ①盘后窗口无上界 —— flag 分支无任何时长上限, 只在 post_market 事件 finally 复位; ②三条( crashed/frozen/stopped_stale )里两条不看 ⇒ 正是 crashed+frozen。缺陷仍活; 今天的风险被「post_market 事件通常会跑完」挡着(准则 20)。 [§8 追加] D8: 条目隐含的修法(给盘后窗口加上界)与 web_server.py:_post_market_active 自己 docstring 声明的设计相反 —— 硬窗口正是 09-04 database-is-locked 的成因, 故刻意改用显式标志 ⇒ 照条目原样修会复现旧故障。",
+  "evidence": "src/web_server.py:_post_market_active(:1401) · :_health_monitor(:1510-1545) · :_post_market_running(:1394/:2251/:3048)"
+ },
+ {
+  "id": "E2",
+  "sec": "🔴 守护/调度 专项（第 4 路）",
+  "cell_claim": "status=未修; desc=「代际校验只在采集块后一个点 → stale tick 仍可带旧价下单」",
+  "probe": "grep -rn _generation src/agent/trading_daemon.py; 读 trading_daemon.py:_tick 的 :438-:470 与 :560-:620",
+  "probe_out": "_generation 全仓 4 处: init :284 · 自增 :338/:346/:384 · 循环条件 :413 · 取快照 :439 · **唯一一次校验 :564**。:565 后重取时间并丢弃收盘/午休 tick, 但之后的全扫/扫描/下单路径再无代际校验",
+  "class": [
+   "D6"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "-"
+  ],
+  "action": "keep",
+  "why": "与描述逐字一致: 校验点确实只有一个(采集块后)。08-25 那类「跨收盘幽灵单」已被「重取时间+丢非盘中」堵住, 残余是【同一交易时段内】force_restart 后旧线程继续跑完扫描并用旧价下单 —— 该窗口未堵。缺陷活, 格写未修准确。 [§8 追加] D6(部分): 条目路线(补代际校验点)已被 #75 的协作停止信号(_stop_evt+join+拒绝重启)部分取代; 但该信号只在循环顶(:413)被观察 ⇒ 残余仍在。",
+  "evidence": "src/agent/trading_daemon.py:_tick(:438/:439/:564) · :_run(:413)"
+ },
+ {
+  "id": "T4",
+  "sec": "🔴 交易/执行路径 专项（第 1 路）",
+  "cell_claim": "status=未修; desc=「trading_daemon.py:1743 pf._session.commit() 在 sqlite 路径抛 AttributeError(init 在 :131 提前 return, _session 从未赋值) → _redeploy_cash 是不可达死代码, 被 except: debug 吞掉」",
+  "probe": "读 src/simulation/portfolio.py:__init__ 的 use_sqlite3 分支; 读 src/agent/trading_daemon.py:_auto_prune_positions; grep -n 'Portfolio(' src/agent/trading_daemon.py",
+  "probe_out": "portfolio.py:__init__ 在 use_sqlite3 分支末尾 `return`(:129) —— 早于 `self._session: Session = get_session()`(:133); daemon 的 10 处 Portfolio 构造【全部】use_sqlite3=True; _auto_prune_positions 里 `pf._session.commit()`(:1996) → `self._redeploy_cash(pf, pf_name, cash_freed)`(:2001), 整体包在 `except Exception as e: logger.debug(...)`",
+  "class": [
+   "D7"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "-"
+  ],
+  "action": "keep",
+  "why": "行号漂移(1743→1996)不算脱节; 符号与机制逐字核实: sqlite 路径下 pf 无 _session 属性 ⇒ commit() 抛 AttributeError ⇒ 被 except 吞(debug 级) ⇒ _redeploy_cash 永不可达。缺陷活, 格写未修准确。 [§8 追加] ⭐ D7(实测坐实): T4/#87「不可达死代码」 vs 账本 #142「08-13 000063 radar_redeploy 经 _auto_prune_positions 触发两次(各1700股)」 两条断言不相容。库里 sim_trades id176/177 确有 2 笔 radar_redeploy BUY(各1700股 @34.03)=坐实 #142; 代码态坐实 T4(今日 sqlite 路径必抛)。⇒ 两条 id 都报, 且 #142 的 radar_redeploy 半修在一个今天不可达的函数里, 建议单独重判。",
+  "evidence": "src/simulation/portfolio.py:__init__(use_sqlite3 early return) · src/agent/trading_daemon.py:_auto_prune_positions(:1996/:2001)"
+ },
+ {
+  "id": "T7",
+  "sec": "🔴 交易/执行路径 专项（第 1 路）",
+  "cell_claim": "status=未修; desc=「risk_manager.py:369 宽度恐慌恒触发并锁存: 用 %Y%m%d 比 stock_daily.date(实为 ISO 2026-09-16, 查得 0 行) → ratio=0 → days_below=3 → panic=True → global_state.panic_mode=True, 无任何路径复位, 而 trading_daemon.py:593 据此阻断全部交易」; 证据=「今天唯一调用方是 scripts/_test_lastmile.py」",
+  "probe": "只读 SQL: SELECT COUNT(*) FROM stock_daily WHERE date='20260924' vs date='2026-09-24'; 读 src/agent/risk_manager.py:check_market_breadth; grep -rn 'check_market_breadth|panic_mode' src scripts",
+  "probe_out": "date='2026-09-24' → 7069 行; date='20260924' → **0 行**; check_market_breadth 仍用 strftime('%Y%m%d')(:369), panic = days_below>=2 后置 global_state.panic_mode=True, 无复位分支; 生产消费者: **0 个**(仅 scripts/_test_lastmile.py:35 调用); global_state 纯内存(无持久化); daemon 在 :726-731 用该标志阻断",
+  "class": [
+   "D9"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K12"
+  ],
+  "action": "keep",
+  "why": "两条都复核为真: ①格式错配实测恒 0 行 ⇒ ratio=0 ⇒ days_below=3 ⇒ panic 恒真且无复位; ②唯一调用方确为 _test_lastmile.py(不是现行故障)。是一颗「无人触碰即不响」的雷 —— 被「调用者只有测试脚本」这个默认值挡着(准则 20), 一旦接进盘前流程即阻断全部交易。 [§8 追加] D9①(空满足): 判据 ratio=up/max(total,1) 在「零行」时得 0 ⇒ 把「没有数据」判成「市场恐慌」; 与 53 同族。",
+  "evidence": "src/agent/risk_manager.py:check_market_breadth(:369,:386) · src/agent/trading_daemon.py:_execute_trading_cycle(:726-731) · scripts/_test_lastmile.py:35 · 只读 SQL 输出(7069 vs 0)"
+ },
+ {
+  "id": "T9",
+  "sec": "🔴 交易/执行路径 专项（第 1 路）",
+  "cell_claim": "status=未修; desc=「T+0 ETF(511/513/518)的 T+1 豁免是死的: daemon 侧豁免, portfolio.py:634 又无条件用 available_qty 卡 → 当日回转不可行且 SELL 静默丢弃」",
+  "probe": "读 src/agent/trading_daemon.py:1615-1650 的 SELL 分支; 读 src/simulation/portfolio.py:sell 的 use_sqlite3 分支; grep -n available_qty src/simulation/portfolio.py",
+  "probe_out": "daemon :1630-1645: `is_t0_etf = is_etf and symbol[:3] in ('511','513','518')`; `if direction=='SELL': if not is_t0_etf:` 才走 available_qty 夹紧与 T+1 检查(即 T0 ETF 被豁免); portfolio.py:sell sqlite 分支 :639 `if not pos or float(pos['available_qty']) < quantity: return {'success': False, ...}` 【无条件】; 买入侧写 available_qty=0(:541)",
+  "class": [
+   "D7"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K3"
+  ],
+  "action": "keep",
+  "why": "两侧判据确实相反: daemon 让 T0 ETF 过闸, portfolio 层再用 available_qty 挡回 ⇒ 当日买入的 511/513/518 当日卖出 100% 被拒(返回 success:False)。缺陷活, 格写未修准确。行号 634→639 属常态漂移。 [§8 追加] ⭐ D7: 同一对象(T+0 ETF 豁免)被两处断言成不相容状态 —— 本条/trading 证据「豁免是死的」 vs docs/audit-2026-09-13-findings.md:188「T+0 ETF 豁免正确」(冲突已被项目自己记在 docs/evidence-20260919-defect-trading.md:71) ⇒ 两条都报。⚠ D10(外部制度前提)查证【失败】: 上交所页 stage_timeout、域限 research 0 源 ⇒ 制度是否仍现行【未核】, ⛔ 未计入命中。",
+  "evidence": "src/agent/trading_daemon.py:_execute_trading_cycle(:1630-1645) · src/simulation/portfolio.py:sell(:638-644) · 买入侧 :541(available_qty=0)"
+ },
+ {
+  "id": "51",
+  "sec": "执行 / 稳定性",
+  "cell_claim": "51 | OS 层 Modern Standby / 合盖未禁用 | 开",
+  "probe": "powercfg -a (GBK 解码); powercfg -q SCHEME_CURRENT SUB_SLEEP STANDBYIDLE / HIBERNATEIDLE; powercfg -q SCHEME_CURRENT SUB_BUTTONS; powershell Get-CimInstance Win32_SystemEnclosure/Win32_Battery",
+  "probe_out": "powercfg -a: 待机(S3) 可用; **待机(S0 低电量待机)（Windows 称 Modern Standby）= 「系统固件不支持此待机状态」**; 休眠「尚未启用」; STANDBYIDLE 交流/直流索引=0x0(从不) · HIBERNATEIDLE 同样 0x0; SUB_BUTTONS 只暴露 UIBUTTON_ACTION(睡眠), **无 LIDACTION 项**; 机箱类型=10(Notebook), 有电池",
+  "class": [
+   "D3",
+   "D6",
+   "D10",
+   "D12"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K3",
+   "K2"
+  ],
+  "action": "update_cell",
+  "why": "条目前提被实测推翻一半、另一半判不了: ①本机固件**不支持** S0ix ⇒ 「Modern Standby 未禁用」是空谈(它不存在, 无处可禁); ②真正的睡眠路径已封(S3 空闲超时=从不, 休眠从不); ③合盖动作在本活动方案里**未暴露该设置项** ⇒ 「合盖会不会睡」我判不了(未核)。故格不能改闭, 但需按实测改写。 [§8 追加] D6: 条目写的「OS 层禁用」路线已被项目自己的做法取代 —— 真正在用的是进程内 _prevent_sleep()(src/agent/scheduler.py:339, 调用点 scheduler:581 + web_server:2256/2724/2821)。D10(官方页, 来源类别=官方文档): Microsoft Learn「新式待机」逐字「无法通过更改 BIOS 中的设置来完成 S3 和新式待机之间的切换…不支持切换电源模型」+ 本机 powercfg -a 固件不支持 S0 ⇒ 前提不适用于本机。D12: 「禁用」未指明哪一项设置/哪个 GUID ⇒ 且 Modern Standby 这半【永不可达成】⇒ 永不闭。",
+  "evidence": "powercfg -a 输出(固件不支持 待机(S0 低电量待机)) · powercfg -q SCHEME_CURRENT SUB_SLEEP STANDBYIDLE = 0x0/0x0 · SUB_BUTTONS 无 LIDACTION · ChassisTypes=10"
+ },
+ {
+  "id": "52",
+  "sec": "执行 / 稳定性",
+  "cell_claim": "52 | 挂单无过期/自动作废机制 → 永久 pending | 开",
+  "probe": "PRAGMA table_info(pending_orders) 与建表 SQL; 读 src/simulation/async_orders.py(全文 587 行, grep expiry/age/delete/stale/created_at); 只读 SQL: SELECT status,COUNT(*),MIN/MAX(created_at) FROM pending_orders GROUP BY status",
+  "probe_out": "表**无 expires_at** 列(有 execute_at=分批触发时间, 语义不同); async_orders.py 无任何按年龄作废/清理路径(状态迁移只在 _execute_order 内 pending→filled/cancelled/failed); 库内 status = cancelled 68 / filled 81, **pending 0 行**, created_at 上限 2026-09-13",
+  "class": [
+   "D8"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K12",
+   "K2"
+  ],
+  "action": "update_cell",
+  "why": "无过期机制逐字核实 ⇒ 缺一条「年龄上限」守卫成立; 但当前 0 行 pending(且 09-13 后不再产生) ⇒ 隐患被「下单入口被闸门关掉」这个默认值挡着(准则 20), 不是现行故障。格写开准确。 [§8 追加] D8: 条目隐含的修法(一刀切过期/作废)与 async_orders.py 自己声明的设计相反 —— 模块 docstring 三项重构(动态限价/分批入场/信号后验证)+ place_t3_order「T日盘后选股, 挂次日 9:30 限价单」+ place_batch_orders 的 execute_at=now+1day ⇒ 跨日 pending 是设计 ⇒ 正确修法是「有年龄上限的保留策略」(同 #126 的口径)。",
+  "evidence": "src/simulation/async_orders.py:AsyncOrderManager(全文件无过期逻辑) · 只读 SQL pending_orders 分布(cancelled 68/filled 81/pending 0)"
+ },
+ {
+  "id": "53",
+  "sec": "执行 / 稳定性",
+  "cell_claim": "53 | sim_trades 26 只净额≠0 但无持仓(未验证) | 开 · 正文: 「sim_trades 有 26 只 symbol 净额≠0 但无持仓 — 未验证未修」",
+  "probe": "只读 SQL(两种口径): GROUP BY portfolio_id,symbol 求 SUM(BUY)-SUM(SELL) 的数量净额与金额净额, 再 LEFT JOIN sim_positions; SELECT COUNT(*) FROM sim_positions; SELECT COUNT(*) FROM exec_positions; MIN/MAX(executed_at)",
+  "probe_out": "83 个 (pf,symbol) 组, **数量净额非 0 的 = 0 个**(全部精确为 0); sim_positions COUNT=**0**(整表空), exec_positions COUNT=0; sim_trades 342 行, 末笔 2026-09-14; 金额净额口径下有 68 组非零(残差仅几十~几百元 = 费用/盈亏零头, 不是 26)",
+  "class": [
+   "D3",
+   "D9",
+   "D12"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K11"
+  ],
+  "action": "update_cell",
+  "why": "「26 只净额≠0」在两种口径下都复现不出(数量口径全 0; 金额口径 68 组且量级只是手续费残差) ⇒ 该不一致状态已不可复现。**更要注意**: sim_positions 整表为空 ⇒ 这条判据现在是**空满足**(零对象), 对象一出现就会被激活, 所以不许 close。 [§8 追加] D9①(空满足): 判据「净额≠0 但无持仓」在 sim_positions 空表时恒过 ⇒ 零对象也「通过」。D12: 判据现在【永不可红】⇒ 谁也关不掉它。",
+  "evidence": "只读 SQL: 83 组净额全 0 · sim_positions COUNT=0 · exec_positions COUNT=0 · sim_trades 末笔 2026-09-14"
+ },
+ {
+  "id": "55",
+  "sec": "执行 / 稳定性",
+  "cell_claim": "55 | 新闻无实体映射(词典缺口) | 开 · 正文: 「新闻**无实体映射**(词典缺口)」",
+  "probe": "PRAGMA/sqlite_master 取 news_articles/news_sentiments 建表 SQL; 只读 SQL 统计 entities_json 非空行数与实体 type 分布(ast.literal_eval); 统计含 ≥1 个 stock_code 实体的文章数; 对同一行做 json.loads 严格解析",
+  "probe_out": "news_sentiments 2711 行, entities_json 非空 1823 行; 实体 type 分布: money 7857 / percentage 1095 / government 253 / **stock_code 81**; 含 ≥1 只股票代码的文章 **64/2711 = 2.4%**; ⚠ `json.loads` 对 entities_json **抛 JSONDecodeError**(存的是 Python repr, 单引号)",
+  "class": [
+   "D1",
+   "D3",
+   "D11",
+   "D12"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K9"
+  ],
+  "action": "update_cell",
+  "why": "「无实体映射」被实测推翻: 存在 stock_code 抽取器, 只是极稀疏(2.4% 文章) —— 「词典缺口」这半对、字面的「无」不对。另发现同类腐烂: 列名 *_json 但内容不是 JSON ⇒ 任何按 json.loads 消费它的代码会直接抛错。判据改对之前不算闭。 [§8 追加] D11: 条目断言「新闻无实体映射」, 而现码 src/data/news/nlp_pipeline.py:extract_entities 在做实体抽取(4 类, 含 stock_code)⇒ 行为与断言相反。D12: 「无」已被证伪, 真正意图(覆盖率够不够)没给任何阈值 ⇒ 永不闭。",
+  "evidence": "只读 SQL: entities_json 非空 1823/2711 · type 分布(stock_code=81) · 含股票代码文章 64/2711 · json.loads 抛 JSONDecodeError(样本 article_id=2)"
+ },
+ {
+  "id": "56",
+  "sec": "执行 / 稳定性",
+  "cell_claim": "56 | 鳄鱼盘后 5 笔 BUY 从未对次日收益回测 | 开 · 正文: 「→ 修法：每日落盘 + T+1 对账」",
+  "probe": "读 src/agent/memory.py:backfill_tn_outcomes / _compute_tn_change; 只读 SQL agent_memory.db: 23 条含 check_date 的 trade_decision, 统计 tn_backfilled/actual_change_tn 与 outcome 与 context 键; 只读 SQL market_data.db: portfolio_2 BUY 成交按小时分布",
+  "probe_out": "T+N 回填机制**存在且已跑过**: 23 条决策里 15 条带 `tn_backfilled`+`actual_change_tn`(outcome: loss 10/profitable 5/pending 8); decision 的 context **无 portfolio/账户键**; portfolio_2 BUY 成交 hour≥15 = **0 笔**, hour 9-10 = 23 笔(末笔 08-14) ⇒ 定位不到「盘后 5 笔」这一具体集合",
+  "class": [
+   "D1",
+   "D3",
+   "D6",
+   "D12"
+  ],
+  "verdict": "unverifiable",
+  "k_rules": [
+   "K3",
+   "K6"
+  ],
+  "action": "update_cell",
+  "why": "两半分开: ①「从未回测」作为一般陈述已被推翻 —— 「每日落盘 + T+N 对账」两件机制都已落地并有 15 条回填记录(D1 命中); ②但「鳄鱼盘后 5 笔 BUY」这个**具体集合我定位不到**(portfolio_2 无 hour≥15 的 BUY; 决策行无账户标签) ⇒ 无法证实/证伪它是否被回测。且无账户标签本身是 #71 未闭项 ⇒ 不许 close。 [§8 追加] D6: 条目写的做法是「T+1 对账」, 实现里是 memory.py:backfill_tn_outcomes(horizon_days=3)=T+N ⇒ 路线被泛化取代。D12: 没写「那 5 笔被回测」的判定口径(且该集合定位不到)⇒ 永不闭。",
+  "evidence": "src/agent/memory.py:backfill_tn_outcomes(:965) · _compute_tn_change(:1051) · 只读 SQL agent_memories(23 条 check_date, 15 条 tn_backfilled, context 无 portfolio 键) · sim_trades portfolio_2 BUY 小时分布"
+ },
+ {
+  "id": "57",
+  "sec": "执行 / 稳定性",
+  "cell_claim": "57 | 猎豹全宇宙扫描是未测的行为变更(需 replay 回测) | 开",
+  "probe": "读 src/replay/universe.py 文件头与 hunter_core_pool/hunter_scan_pool; 读 src/agent/trading_daemon.py:_execute_trading_cycle 的 _acct_tick/_full_phase(:859-868) 与 __init__ 的 _acct_tick 说明(:311-315); grep -rn 750/MAX_SYMBOLS src/replay/*.py",
+  "probe_out": "实盘: `_at = self._acct_tick[portfolio_name]+1`; `_full_phase = 0 if portfolio_2 else FULL_SCAN_EVERY_N//2(=5)`; `_is_full_scan = (_at % 10) == _full_phase` ⇒ **猎豹每 10 个自己的 tick 也全宇宙轮转 750 只**; trading_daemon.py 自己的注释逐字: 「_tick_counter % 10 == 0 只有其中一个账户能命中, 另一个**永远轮不到全扫**」; 而 src/replay/universe.py:9-11 仍写「%10==0 全量扫描落在偶数 → 750 轮转是鳄鱼行为, **猎豹稳态只跑核心扫描**」, 其 hunter 宇宙只由固定池三分量构成",
+  "class": [
+   "D3",
+   "D6",
+   "D11",
+   "D12"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "-"
+  ],
+  "action": "update_cell",
+  "why": "条目本身准确且**仍未满足**: 猎豹确实在跑全宇宙轮转扫描, 而重放引擎的「宇宙对齐」把猎豹建模成「固定有界池、非 750 轮转」⇒ 用它做的 replay 回测**并不覆盖这个行为变更**。⭐ 且我发现拦路的那条判据本身已腐烂: src/replay/universe.py 的宇宙模型是 `_acct_tick` 之前的旧行为(实盘代码自己的注释已把旧写法判死)。⇒ 先修 universe.py 的宇宙模型, replay 回测才算数。 [§8 追加] D6: 条目路线(replay 回测)所依据的宇宙模型已被实盘 _acct_tick 改动绕过而未更新。D11: src/replay/universe.py:9-11 断言「猎豹稳态只跑核心扫描」, 现码做的是每 10 tick 轮转 750 只 ⇒ 行为与断言相反 ⇒ 该模型作废。D12: 「需 replay 回测」没写测什么/几天/什么算过 ⇒ 永不闭。",
+  "evidence": "src/agent/trading_daemon.py:_execute_trading_cycle(:859-868) · __init__(:311-315) · src/replay/universe.py:1-16 · hunter_core_pool/hunter_scan_pool(:130,:141)"
+ },
+ {
+  "id": "58",
+  "sec": "执行 / 稳定性",
+  "cell_claim": "58 | 330 笔 BUY 异常全硬编码 confidence 0.45 | 开",
+  "probe": "grep -rn '0\\.45' src/agent/trading_daemon.py; 读 trading_daemon.py:1120-1175; 只读 SQL pre_gate_signals: strategy_name='anomaly' AND signal_type='BUY' 的 confidence 分布与按日计数",
+  "probe_out": "trading_daemon.py:1149 anomaly 信号 `'confidence': 0.45` 硬编码(其下 :1154 注释自称「anomaly 是 confidence 写死 0.45 的兜底策略」); 库内 anomaly×BUY = **667 笔, confidence 取值只有 {0.45}**; 按日: 08-27=**331** · 08-28=167 · 09-01=82 · 09-03=20 · 09-04=1",
+  "class": [
+   "D3"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K9"
+  ],
+  "action": "update_cell",
+  "why": "机制逐字成立(硬编码 0.45 仍在, 且实测 667 笔全为 0.45); 但「330」是 08-27 单日的快照(实测当日 331), 现总量已 667 ⇒ 数字已腐烂。按本项目规矩, 判据应改成派生命令而不是写死数字。 [§8 追加] D6/D11 复核为【否】: 硬编码行 :1149 与行为均未变, 现码与条目一致(仅数字腐烂)。",
+  "evidence": "src/agent/trading_daemon.py:_scan_signals(:1149,:1154) · 只读 SQL pre_gate_signals(anomaly BUY 667 笔, confidence 唯一值 0.45; 08-27=331)"
+ },
+ {
+  "id": "117",
+  "sec": "根脚本 · 其余",
+  "cell_claim": "117 | weekend_pipeline 无 timeout + 交易日 fallback 过弱 + 按端口杀进程 | 开",
+  "probe": "grep -c timeout weekend_pipeline.py; 读 weekend_pipeline.py:is_trading_day / _run / restart 段(:51-107); 读 weekend_task.bat; schtasks 枚举",
+  "probe_out": "timeout 出现次数=**0**(subprocess.run 无 timeout 参数); is_trading_day 取 Sina 日历失败即 `return date.today().weekday() < 5`(只挡周末, 不认节假日); 重启段用 netstat -ano 取 :8888 PID 后 `taskkill /F /PID`; 消费者在: 计划任务 `FinAgent_Weekend` → weekend_task.bat → weekend_pipeline.py",
+  "class": [
+   "none"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "-"
+  ],
+  "action": "keep",
+  "why": "三半句逐条实测成立且脚本仍在用(有活的计划任务消费者) ⇒ 格写开准确。 [§8 追加] D6 复核为【否】: 条目点名的三个做法(无 timeout/弱交易日 fallback/按端口杀)在现码逐条对应, 且它编排的 retrain_models.py / scripts._spike_dead_symmetry / backfill_money_flow_sina.py 三个脚本【都还在】⇒ 无 D6/D13。",
+  "evidence": "weekend_pipeline.py:is_trading_day(:51) · _run(:67) · restart 段(:93-107) · weekend_task.bat · schtasks `FinAgent_Weekend`"
+ },
+ {
+  "id": "118",
+  "sec": "根脚本 · 其余",
+  "cell_claim": "118 | migrate_cache 在弱校验下删源 JSON | 开",
+  "probe": "cat migrate_cache.py(全文 2244 B)",
+  "probe_out": "校验 = `if imported > 0 and stats['entry_count'] >= imported:`; 通过后 `for f in json_files: f.unlink()` —— 删的是**全部**扫到的 json 文件, 而不是「本次成功导入的那些」; `skipped_expired`(已过期未导入)与 `errors`(解析失败)两类同样被 unlink ⇒ 那些数据既没进 SQLite 又被删源",
+  "class": [
+   "D3",
+   "D6",
+   "D13"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K9"
+  ],
+  "action": "update_cell",
+  "why": "弱校验+误删逐字成立: 删除集合 ⊋ 导入集合(过期与解析失败两类没有落库却被删)。文件 mtime 08-12, 未找到任何消费者(cron/计划任务/import) ⇒ 属一次性脚本, 但仍可被手工重跑。 [§8 追加] ⭐ D13(实测): 要迁移的对象【已消失】—— <EXCLUDED_DATA_ROOT>\\cache 现仅剩 5 个 *.json + cache.db ⇒ docstring 的「11K JSON 文件」早已迁完删净, 条目指向空处。D6: FileCache→SQLiteCache 迁移路线已走完。⚠ 加重: 今日重跑会把现存 5 个 json(含 ant_knowledge.json)一并 unlink(删除集合 ⊋ 导入集合)。",
+  "evidence": "migrate_cache.py:迁移段(`if imported > 0 and stats['entry_count'] >= imported:` 后 `for f in json_files: f.unlink()`)"
+ },
+ {
+  "id": "119",
+  "sec": "根脚本 · 其余",
+  "cell_claim": "119 | optimize_db/vacuum_db 单库锁失败即中止全部 | 开",
+  "probe": "读 scripts/optimize_db.py:optimize_database 与 main; 读 vacuum_db.py:vacuum; schtasks 枚举消费者",
+  "probe_out": "optimize_db.py:optimize_database 的 `conn.execute('VACUUM')` **无 try/except**(只有 finally: conn.close()), 异常直接冒出 → main 的 `for db in dbs:` 无保护 ⇒ **整个脚本中止, 汇总不打印** ✓; 消费者存在: 计划任务 `\\FinAgent-DB-Optimize` 每周日 02:00 调它。vacuum_db.py:vacuum **每个库各自 try/except**(OperationalError 打印「数据库被占用，跳过」后**继续下一个库**), 且已加 `PRAGMA busy_timeout=30000`(见 #130) ⇒ 不中止",
+  "class": [
+   "D3"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K5"
+  ],
+  "action": "split",
+  "why": "一行里两个脚本行为**相反**: 「锁失败即中止全部」对 optimize_db.py 成立(且有活的计划任务), 对 vacuum_db.py **不成立**(逐库隔离+30s busy_timeout) ⇒ 该行的「vacuum_db」半句已腐烂。修法应按脚本拆开, 否则会照着真空的判据去改。 [§8 追加] D6 复核为【否】(两脚本都在, 行为未变)。D4(同族): vacuum 半的锁失败语义已被 #130(已闭)改变 ⇒ 该半句该重判。",
+  "evidence": "scripts/optimize_db.py:optimize_database(VACUUM 无 try) · main(:148 无保护循环) · vacuum_db.py:vacuum(per-DB except + busy_timeout) · schtasks `FinAgent-DB-Optimize`"
+ },
+ {
+  "id": "120",
+  "sec": "根脚本 · 其余",
+  "cell_claim": "120 | backfill_task.bat 每日跑无交易日守卫 + 名实不符 | 开 · 文件头/skill: 「Daily 08:30 via Windows Task Scheduler」",
+  "probe": "cat backfill_task.bat; 全仓 grep -rn 'backfill_task' (--include=*.bat/*.py/*.md/*.vbs); schtasks /query /fo CSV /v 全量 372 行按名过滤",
+  "probe_out": "bat 全文 3 行, 无任何日期/交易日判断 ✓ 名实不符 ✓; ⚠ 但**没有任何消费者**: 372 条计划任务里无 backfill_task(相关任务只有 `FinAgent_BackfillIdle` → backfill_idle.py), 且无任何 .bat/.py 调它 —— 唯一提及它的是文档 `.claude/skills/data-pipeline.md:95,122`(「Daily 08:30 → backfill_task.bat」)与 backfill_money_standalone.py:1-4 的文件头「Run daily at 08:30 via Windows Task Scheduler」",
+  "class": [
+   "D3",
+   "D6"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K9"
+  ],
+  "action": "update_cell",
+  "why": "「每日跑」这个前提**实测不成立**(它在任何调度面里都不存在, 也没有代码消费者) ⇒ 本条真正剩下的不是「缺交易日守卫」, 而是**文档/文件头在声称一个不存在的调度**(会误导人去查它的日志)。判据(「每日 08:30」)腐烂 ⇒ 改对之前不算闭。 [§8 追加] D6: 条目写的做法「每日 08:30 跑该 bat」已被之后的工作绕过 —— 实测钱流仍新鲜(money_flow_daily 11,356,139 行 / MAX(date)=2026-09-24), 但【不是这个 bat 采的】(它在任何调度面/代码里都没有消费者)⇒ 路线已废、条目与文档落后。",
+  "evidence": "backfill_task.bat(3 行) · schtasks 全量 372 行无 backfill_task · grep 仅命中 .claude/skills/data-pipeline.md:95,122 与 backfill_money_standalone.py:1-4"
+ },
+ {
+  "id": "121",
+  "sec": "根脚本 · 其余",
+  "cell_claim": "121 | launch_backfills.py 硬编码 PID 等待(Windows 会复用 PID) | 开",
+  "probe": "读 launch_backfills.py 全文关键段(:19-63)",
+  "probe_out": "`WAIT_PIDS = [27416, 2516]  # stock_daily --limit 20 / fund_holdings --limit 10` 硬编码; `_running(pid)` = `tasklist /FI \"PID eq {pid}\"` 字符串匹配; 主循环 `while any(_running(p) for p in WAIT_PIDS) and waited < 25*60` 秒级轮询",
+  "class": [
+   "D6",
+   "D13"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K9",
+   "K2"
+  ],
+  "action": "update_cell",
+  "why": "逐字成立: 等的是两个**写死的 PID**, 而 Windows 会复用 PID ⇒ 若那两号已被无关进程占用, `_running` 会为真并空转到 25 分钟上限(或有进程退出后误判「试跑已退出」)。未找到消费者(cron/计划任务/import) ⇒ 属一次性编排脚本, 但仍可手工重跑。 [§8 追加] ⭐ D13(实测): 要等的两个对象【已消失】—— tasklist /FI \"PID eq 27416\" 与 \"PID eq 2516\" 均「没有运行的任务匹配指定标准」⇒ 条目指向空处(一次性编排早已跑完)。D6: 该路线被之后的常驻采集取代。⛔ 处置(删脚本 or 修判据)需点名。",
+  "evidence": "launch_backfills.py:WAIT_PIDS(:19) · _running(:22) · 主循环(:32-40)"
+ },
+ {
+  "id": "122",
+  "sec": "根脚本 · 其余",
+  "cell_claim": "122 | check_fetch_status.py 对生产库取 BEGIN IMMEDIATE 写锁 | 开",
+  "probe": "读 check_fetch_status.py(:1-30 与 :95-125); ls -la 确认位置与 mtime",
+  "probe_out": "`:18` 直连 `<EXCLUDED_DATA_ROOT>\\database\\market_data.db`(生产库, 非只读); `:107 c.execute(\"BEGIN IMMEDIATE\")` 紧接着 `ROLLBACK()` —— 取**写意图锁**只为探测「库是否可写」; 该脚本其余部分全是只读打印; 文件位置在**仓库根**(不在 scripts/), mtime 2026-09-24 15:17",
+  "class": [
+   "none"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "-"
+  ],
+  "action": "keep",
+  "why": "逐字成立: 一个只读状态检查脚本为了「判断库是否被写者占用」而对生产库取 BEGIN IMMEDIATE(写锁语义), 会让正在写的采集/daemon 撞锁(反向也是: 它自己会被写者挡回)。格写开准确; 文件 09-24 仍在改 ⇒ 非死文件。 [§8 追加] D6 复核为【否】: 该文件 09-24 被重写过(+84/−4, 改的是判据对象=标记名), 而 BEGIN IMMEDIATE 原样保留(:107)⇒ 条目断言仍成立, 未落后。⚠ 但全仓【无任何调用者】(仅账本引用)⇒ 修的是没人跑的脚本, 判据应带上「有没有消费者」。",
+  "evidence": "check_fetch_status.py(:18 connect 生产库 · :107 BEGIN IMMEDIATE + ROLLBACK)"
+ },
+ {
+  "id": "123",
+  "sec": "根脚本 · 其余",
+  "cell_claim": "123 | 死/重复脚本(6 个 readiness checker、5 个 money-flow 写入方、7 个 backfill 变体) | 开",
+  "probe": "python 现算: 三类文件名集合; 对每个文件名在四个消费面做存在性检索 —— schtasks /query /fo CSV /v 全量命令行 ∪ 仓内 *.bat/*.vbs ∪ src/**/scripts/** 的 *.py ∪ docs/*.md ∪ .claude/skills/*.md; 统计「四面皆无」的个数",
+  "probe_out": "readiness 型(`^(check|ready|readiness|preflight|verify)`, 仓根 *.py) **46 个 / 无消费者 38 个**; money|flow 型 **10 个 / 无消费者 7 个**; backfill 开头 **42 个 / 无消费者 12 个**(仓根 *.py 共 238 个)",
+  "class": [
+   "D3",
+   "D12"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K9"
+  ],
+  "action": "update_cell",
+  "why": "方向成立(死脚本确实成堆), 但账本那三个数(6/5/7)在我这条**写明了口径**的判据下是**低估**(实为 38/7/12) ⇒ 属「人手维护的数必然腐烂」。本条的剩余不是「删几个」, 而是把判据换成派生命令(带口径), 否则下一轮还会照 6/5/7 去核查。 [§8 追加] D12: 「6 个 readiness checker / 5 个 money-flow 写入方 / 7 个 backfill 变体」【一个名字都没点】⇒ 无法判定「删干净了没有」⇒ 永不可闭; ⚠ 也正因为没点名, D13(哪些已被删) 无法判。",
+  "evidence": "现算命令: 仓根 *.py 按三类正则取集合 → 对每个名字 grep 四个消费面(schtasks 372 行 / *.bat,*.vbs / src+scripts 的 *.py / docs+.claude/skills 的 *.md), 计「四面皆无」"
+ }
+]

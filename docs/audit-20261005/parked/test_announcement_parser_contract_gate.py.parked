@@ -1,0 +1,226 @@
+# -*- coding: utf-8 -*-
+"""`announcement_parser` 的【输出契约闸】—— 违反契约 ⇒ ⛔ **一个标注列都不写**。
+
+## 治的是什么：两个**静默成功**出口
+
+选行谓词是「标注列为 NULL ⇒ 下一轮重选」= **天然自愈**。而下面两个出口把
+**无效/部分标签写成「成功」** ⇒ 该行 `summary` 不再是 NULL ⇒ **永久离开重跑集**，
+且**没有任何日志**（`ok += 1`）。
+
+| # | 旧写法 | 模型给什么 | 旧结果 |
+|---|---|---|---|
+| ① | `str(d.get("summary") or "")[:200]` | **不给** `summary` | 写**空串**，计**成功** |
+| ② | `imp = int(d.get("importance") or 0)` 然后 `min(5, max(1, imp)) if imp else None` | 给 `0`，或**不给** | `summary` 照写、`importance = NULL`，计**成功** |
+
+⚠ 洞 ② 是**顾问没看见**的那一半（我的提问件只说了「无 schema 校验」，⛔ 没提这条钳位表达式
+⇒ 见 `docs/audit-20261005/deepseek-f1beta-reframe-20261005.md` 的输入订正）。它落在顾问
+**已经命名的那一类**里（「不要写**任何**标注成功列」），所以形状不变。
+
+## 修法
+
+校验失败 ⇒ 抛 ⇒ 落进**既有**的 `except`（`fail += 1` + 打一行日志）⇒ 行保持 NULL
+⇒ **现有谓词**下一轮自动重选。⛔ 不新增持久状态 · ⛔ 不改选行谓词 · ⛔ 不做部分写入。
+⭐ 自愈闭环由 `test_second_run_repicks_and_writes_the_row` **端到端**钉住（⛔ 不是断言 SQL 文本）。
+
+## 喂靶（准则 10）
+
+`test_known_bad_old_expression_would_have_written` 把**旧的表达式**在测试里复算一遍，
+证明「这些坏样本**真的**会骗过旧写法」—— ⛔ 否则下面所有断言都可能**恒真**。
+⚠ 另有一次**真变异**喂靶：把 `src/agent/announcement_parser.py` 换成 **HEAD（已知坏）版** ⇒
+本文件 **8 failed / 5 passed**（还原后 13 passed）。原始输出落盘在**仓内跟踪路径**：
+`docs/audit-20261005/feedgate-announcement-parser-20261005.md`（⛔ 不放 `logs/`，那目录被 ignore
+⇒ 会看着像已交付其实不在库里）。
+"""
+from __future__ import annotations
+
+import importlib.util
+import json
+import pathlib
+import sqlite3
+import sys
+import types
+
+import pytest
+
+_ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(_ROOT))
+
+
+def _load():
+    spec = importlib.util.spec_from_file_location(
+        "_ap_gate", _ROOT / "src" / "agent" / "announcement_parser.py")
+    m = importlib.util.module_from_spec(spec)
+    sys.argv = ["_ap_gate"]
+    spec.loader.exec_module(m)
+    return m
+
+
+class _Payload:
+    """可切换应答 + **调用计数**（计数用来证明「第二次真的又选了这一行」）。"""
+    payload = None
+    calls = 0
+
+
+class _FakeLLM:
+    model = "fake-model"
+
+    def __init__(self, **kw):
+        pass
+
+    def chat(self, **kw):
+        _Payload.calls += 1            # ⚠ 计数放 _Payload（类属性，跨实例共享）
+        return _Payload.payload
+
+
+_COLS = ("symbol TEXT, ann_date TEXT, title TEXT, category TEXT, source TEXT, "
+         "publish_time TEXT, url TEXT, content TEXT, sentiment TEXT, fetched_at TEXT, "
+         "summary TEXT, importance INTEGER, sentiment_ai TEXT, parsed_at TEXT, "
+         "parsed_chars INTEGER, truncated INTEGER, parse_model TEXT")
+
+
+@pytest.fixture()
+def tmp_ann(tmp_path, monkeypatch):
+    """临时库 + 1 行【有正文、未解析】的公告；`DB` 指过去，LLM 换成假的。"""
+    ap = _load()
+    db = tmp_path / "t.db"
+    c = sqlite3.connect(str(db))
+    c.execute("CREATE TABLE apocdata_announcements (" + _COLS + ")")
+    c.execute("INSERT INTO apocdata_announcements(symbol, ann_date, title, content) "
+              "VALUES (?,?,?,?)", ("000001", "2026-09-01", "t0", "x" * 400))
+    c.commit()
+    c.close()
+    monkeypatch.setattr(ap, "DB", str(db))
+    _Payload.calls = 0
+    _Payload.payload = None
+
+    fake_c = types.ModuleType("src.agent.llm_client")
+    fake_c.LLMClient = _FakeLLM
+    monkeypatch.setitem(sys.modules, "src.agent.llm_client", fake_c)
+    fake_r = types.ModuleType("src.agent.llm_router")
+    fake_r.route_model = lambda *a, **k: "fake"
+    fake_r.require_off_peak = lambda *a, **k: None
+    monkeypatch.setitem(sys.modules, "src.agent.llm_router", fake_r)
+    return ap, db
+
+
+def _row(db):
+    c = sqlite3.connect(str(db))
+    try:
+        return c.execute("SELECT summary, importance, sentiment_ai FROM "
+                         "apocdata_announcements").fetchone()
+    finally:
+        c.close()
+
+
+def _retryable(db, ap):
+    """**原样复算选行谓词**（非重跑分支）⇒ 这一行下一轮还会不会被选中。"""
+    c = sqlite3.connect(str(db))
+    try:
+        return c.execute(
+            "SELECT COUNT(*) FROM apocdata_announcements "
+            "WHERE content IS NOT NULL AND summary IS NULL AND LENGTH(content) >= ?",
+            (ap.MIN_CHARS,)).fetchone()[0]
+    finally:
+        c.close()
+
+
+# ─────────────────────── 正对照：好样本必须真的被写进去 ───────────────────────
+
+def test_good_payload_is_written_positive_control(tmp_ann):
+    """**正对照**：契约内的一行**必须**写成 3 列非 NULL。
+
+    ⚠ 没有它，「坏样本没写进去」就无法与「**这个闸什么都拒**」区分（假绿）。
+    """
+    ap, db = tmp_ann
+    _Payload.payload = json.dumps({"summary": "好摘要", "importance": 3, "sentiment": "中性"})
+    ok = ap.parse_pending(cap=1)
+    assert ok == 1, "⛔ 合法应答没被写成成功"
+    assert _row(db) == ("好摘要", 3, "中性"), "⛔ 三列没落库"
+
+
+def test_premise_the_row_starts_unparsed(tmp_ann):
+    """前提：起始态确实是「未解析」⇒ ⛔ 否则 `_retryable` 的断言恒真。"""
+    ap, db = tmp_ann
+    assert _row(db) == (None, None, None)
+    assert _retryable(db, ap) == 1
+
+
+# ─────────────────────────── 坏样本：一律**不写任何标注列** ───────────────────────────
+
+_BAD = {
+    "洞① 不给 summary": {"importance": 4, "sentiment": "利好"},
+    "洞① summary 为空串": {"summary": "", "importance": 4, "sentiment": "利好"},
+    "洞② importance=0": {"summary": "有摘要", "importance": 0, "sentiment": "利好"},
+    "洞② importance 缺失": {"summary": "有摘要", "sentiment": "利好"},
+    "sentiment 越界": {"summary": "有摘要", "importance": 3, "sentiment": "重大利好"},
+    "importance 非整数": {"summary": "有摘要", "importance": "高", "sentiment": "利好"},
+    "importance 越界(7)": {"summary": "有摘要", "importance": 7, "sentiment": "利好"},
+    "顶层不是对象": ["not", "an", "object"],
+}
+
+
+@pytest.mark.parametrize("name,payload", sorted(_BAD.items()))
+def test_bad_payload_writes_no_label_column(tmp_ann, name, payload):
+    """⛔ **核心断言**：任何一个坏样本 ⇒ `summary` / `importance` / `sentiment_ai` **三列全 NULL**。
+
+    ⚠ 双向：既要求**不写**，也要求**没写成成功**（返回 0）。单向断言对「松」的方向失明。
+    """
+    ap, db = tmp_ann
+    _Payload.payload = json.dumps(payload)
+    ok = ap.parse_pending(cap=1)
+    assert ok == 0, "[%s] ⛔ 坏样本被计成成功" % name
+    assert _row(db) == (None, None, None), "[%s] ⛔ 写了部分标注列" % name
+    assert _retryable(db, ap) == 1, "[%s] ⛔ 该行离开了重跑集（自愈被静默掐断）" % name
+
+
+# ─────────────────────────── 端到端：自愈闭环真的成立 ───────────────────────────
+
+def test_second_run_repicks_and_writes_the_row(tmp_ann):
+    """⭐⭐ **自愈端到端**：第一次坏应答 ⇒ 不写；第二次好应答 ⇒ **同一行被重新选中并写进去**。
+
+    ⚠ 这条才是「⛔ 不新增状态」的证明 —— 回收路径**就是既有谓词**，⛔ 不是新机制。
+    """
+    ap, db = tmp_ann
+    _Payload.payload = json.dumps({"summary": "", "importance": 4, "sentiment": "利好"})
+    assert ap.parse_pending(cap=1) == 0
+    assert _row(db) == (None, None, None)
+    n_after_first = _Payload.calls
+
+    _Payload.payload = json.dumps({"summary": "第二次好了", "importance": 5, "sentiment": "利好"})
+    assert ap.parse_pending(cap=1) == 1, "⛔ 第二次没重选到这一行 ⇒ 自愈断了"
+    assert _Payload.calls == n_after_first + 1, "⛔ 第二次根本没发起调用"
+    assert _row(db) == ("第二次好了", 5, "利好")
+
+
+# ─────────────────────── 喂靶：证明这些坏样本【真的】会骗过旧写法 ───────────────────────
+
+def test_known_bad_old_expression_would_have_written():
+    """⛔ **已知坏对照**：把**旧表达式**在测试里复算 ⇒ 它**确实**把坏样本写成「成功」。
+
+    ⚠ 没有这一条，上面所有「没写进去」的断言都可能是**恒真**（如果坏样本其实无害）。
+    """
+    # 洞①：旧写法逐字
+    d = {"importance": 4, "sentiment": "利好"}
+    old_summary = str(d.get("summary") or "")[:200]
+    assert old_summary == "", "⛔ 旧写法在「不给 summary」时居然不是空串 ⇒ 本条前提要重来"
+
+    # 洞②：旧写法逐字
+    d2 = {"summary": "有摘要", "importance": 0, "sentiment": "利好"}
+    imp = int(d2.get("importance") or 0)
+    imp = min(5, max(1, imp)) if imp else None
+    assert imp is None, "⛔ 旧写法在 importance=0 时居然不是 None ⇒ 本条前提要重来"
+    assert str(d2.get("summary") or "")[:200] == "有摘要", "⛔ 旧写法不写 summary？"
+
+    # ⇒ 旧写法会把 ("" , 4, "利好") / ("有摘要", None, "利好") 写进去 **并计成功**
+    #   ⇒ 两项都让 `summary IS NOT NULL` ⇒ 该行**永久离开重跑集**。
+
+
+def test_sentiment_enum_is_same_sourced_as_the_prompt():
+    """⭐ 枚举的**唯一来源**：`_PROMPT` 由 `_SENTIMENTS` 渲染 ⇒ 两份手打副本不可能分叉。
+
+    ⚠ 判据形状：把 `_SENTIMENTS` 的渲染结果**从提示词里找回来**；⛔ 不是各写一遍再比。
+    """
+    ap = _load()
+    rendered = " 或 ".join('"%s"' % s for s in ap._SENTIMENTS)
+    assert rendered in ap._PROMPT, "⛔ 提示词里的情感枚举与 _SENTIMENTS 分叉了"
+    assert ap._SENTIMENTS == ("利好", "利空", "中性")

@@ -1,0 +1,348 @@
+{
+  "full": {
+    "n_dates": 2572,
+    "n_eff": 275,
+    "n_stock_days": 42294,
+    "excess_per_horizon": 0.0296869445231169,
+    "excess_t": 6.562221823499066,
+    "excess_t_naive": 20.069466383973793,
+    "excess_std": 0.0750179440401033,
+    "excess_skew": 2.5474649281638713,
+    "excess_kurt": 14.653431887663046,
+    "ic_mean": -0.006400969784824072,
+    "ic_ir": -0.05476469387350075,
+    "coverage": 0.037392091636347984,
+    "win_rate": 0.6333592534992224,
+    "top_ret": 0.02215554739111463,
+    "bench_ret": -0.007531397132002276,
+    "cost_top": 0.0017074033887056576,
+    "excess_net_per_horizon": 0.027979541134411246,
+    "excess_net_t": 6.222951550230388,
+    "excess_net_t_naive": 18.988566014237247,
+    "coverage_min": 0.012618296529968454,
+    "coverage_std": 0.013130528543315716,
+    "excess_neutral_per_horizon": 0.02208693505122483,
+    "excess_neutral_t": 6.226789057572702,
+    "excess_neutral_t_naive": 17.050748188684825,
+    "excess_net_neutral_per_horizon": 0.020408143848538614
+  },
+  "train": {
+    "n_dates": 1543,
+    "n_eff": 175,
+    "n_stock_days": 20350,
+    "excess_per_horizon": 0.04284495975508189,
+    "excess_t": 6.541552289098539,
+    "excess_t_naive": 19.414796750507787,
+    "excess_std": 0.08668617771950482,
+    "excess_skew": 2.397661925413538,
+    "excess_kurt": 11.911207623385778,
+    "ic_mean": 0.002512261356995391,
+    "ic_ir": 0.019635488353544506,
+    "coverage": 0.03572411538822644,
+    "win_rate": 0.6869734283862605,
+    "top_ret": 0.03650390079426168,
+    "bench_ret": -0.006341058960820201,
+    "cost_top": 0.001817537015570362,
+    "excess_net_per_horizon": 0.04102742273951152,
+    "excess_net_t": 6.308776519850195,
+    "excess_net_t_naive": 18.672486873215007,
+    "coverage_min": 0.012744265080713678,
+    "coverage_std": 0.01213829491121042,
+    "excess_neutral_per_horizon": 0.03178438666412862,
+    "excess_neutral_t": 6.120439287409172,
+    "excess_neutral_t_naive": 16.380544358954918,
+    "excess_net_neutral_per_horizon": 0.03001970197750493
+  },
+  "test": {
+    "n_dates": 1029,
+    "n_eff": 121,
+    "n_stock_days": 21944,
+    "excess_per_horizon": 0.009956315268576613,
+    "excess_t": 2.3580811468354352,
+    "excess_t_naive": 6.88243366715307,
+    "excess_std": 0.046404948303670326,
+    "excess_skew": 0.3330034766204829,
+    "excess_kurt": 2.990291330923975,
+    "ic_mean": -0.019766485481449374,
+    "ic_ir": -0.20482052346486776,
+    "coverage": 0.039893245524444725,
+    "win_rate": 0.5529640427599611,
+    "top_ret": 0.0006399892754140508,
+    "bench_ret": -0.009316325993162561,
+    "cost_top": 0.0015422564632904601,
+    "excess_net_per_horizon": 0.008414058805286154,
+    "excess_net_t": 1.991542167427811,
+    "excess_net_t_naive": 5.81605237802135,
+    "coverage_min": 0.012618296529968454,
+    "coverage_std": 0.014133279153867535,
+    "excess_neutral_per_horizon": 0.007545469707482799,
+    "excess_neutral_t": 2.321610420225241,
+    "excess_neutral_t_naive": 5.825171709844129,
+    "excess_net_neutral_per_horizon": 0.005995476994316039
+  },
+  "stability": {
+    "chunks": [
+      0.07336,
+      0.02379,
+      0.0071,
+      0.0145
+    ],
+    "sign_consistent_frac": 1.0
+  },
+  "factor": "dt_inst_net",
+  "params": {},
+  "direction": "high",
+  "selection": 0.1,
+  "horizon_days": 20,
+  "available_since": "2016-01-04",
+  "trial_index": 0,
+  "neutralize": "sector,size",
+  "regime_stability": {
+    "ma200": {
+      "verdict": "robust",
+      "overall": {
+        "n": 2572,
+        "mean": 0.0296869445231169,
+        "nw_t": 6.562221823499066,
+        "naive_t": 20.069466383973793
+      },
+      "per_regime": [
+        {
+          "label": "bear",
+          "n": 1104,
+          "mean": 0.013951244007301387,
+          "nw_t": 3.0785709418614307,
+          "naive_t": 8.506140078449953,
+          "sign": "+",
+          "insufficient_data": false
+        },
+        {
+          "label": "bull",
+          "n": 1468,
+          "mean": 0.041520877336100784,
+          "nw_t": 6.156880453297622,
+          "naive_t": 18.61512392901305,
+          "sign": "+",
+          "insufficient_data": false
+        }
+      ],
+      "n_insufficient": 0,
+      "min_obs": 60,
+      "lags": 20,
+      "sig_t": 2.0
+    },
+    "year": {
+      "verdict": "one_sided",
+      "overall": {
+        "n": 2572,
+        "mean": 0.0296869445231169,
+        "nw_t": 6.562221823499066,
+        "naive_t": 20.069466383973793
+      },
+      "per_regime": [
+        {
+          "label": "2016",
+          "n": 240,
+          "mean": 0.06958482944003473,
+          "nw_t": 3.2465218612673468,
+          "naive_t": 9.98334152001329,
+          "sign": "+",
+          "insufficient_data": false
+        },
+        {
+          "label": "2017",
+          "n": 244,
+          "mean": 0.10477617576699197,
+          "nw_t": 4.810248092025871,
+          "naive_t": 12.027768947932248,
+          "sign": "+",
+          "insufficient_data": false
+        },
+        {
+          "label": "2018",
+          "n": 243,
+          "mean": 0.024560357632593312,
+          "nw_t": 3.6797076955342445,
+          "naive_t": 6.8073440973500645,
+          "sign": "+",
+          "insufficient_data": false
+        },
+        {
+          "label": "2019",
+          "n": 244,
+          "mean": 0.02895891349859217,
+          "nw_t": 3.727493530668938,
+          "naive_t": 7.686861508641647,
+          "sign": "+",
+          "insufficient_data": false
+        },
+        {
+          "label": "2020",
+          "n": 243,
+          "mean": 0.023072739925422865,
+          "nw_t": 3.576098776125292,
+          "naive_t": 8.185406024581505,
+          "sign": "+",
+          "insufficient_data": false
+        },
+        {
+          "label": "2021",
+          "n": 243,
+          "mean": 0.014797936649446047,
+          "nw_t": 1.9992463336177173,
+          "naive_t": 5.13888751918582,
+          "sign": "+",
+          "insufficient_data": false
+        },
+        {
+          "label": "2022",
+          "n": 242,
+          "mean": 0.014730873088692326,
+          "nw_t": 2.051111555260977,
+          "naive_t": 5.0278432232928525,
+          "sign": "+",
+          "insufficient_data": false
+        },
+        {
+          "label": "2023",
+          "n": 242,
+          "mean": -0.004239253312683934,
+          "nw_t": -0.47729772397068826,
+          "naive_t": -1.3482387342016238,
+          "sign": "-",
+          "insufficient_data": false
+        },
+        {
+          "label": "2024",
+          "n": 242,
+          "mean": 0.00018507464282316655,
+          "nw_t": 0.036633280268372106,
+          "naive_t": 0.07598227579967495,
+          "sign": "+",
+          "insufficient_data": false
+        },
+        {
+          "label": "2025",
+          "n": 243,
+          "mean": 0.024342255411031202,
+          "nw_t": 3.3910823081507453,
+          "naive_t": 8.573988883828044,
+          "sign": "+",
+          "insufficient_data": false
+        },
+        {
+          "label": "2026",
+          "n": 146,
+          "mean": 0.022968705756127875,
+          "nw_t": 1.6745476026963146,
+          "naive_t": 5.7484910052063745,
+          "sign": "+",
+          "insufficient_data": false
+        }
+      ],
+      "n_insufficient": 0,
+      "min_obs": 60,
+      "lags": 20,
+      "sig_t": 2.0
+    },
+    "verdict": "robust",
+    "worst_verdict": "one_sided",
+    "warning": false
+  },
+  "overfit": {
+    "pbo": 0.0,
+    "n_paths": 15,
+    "oos_mean_excess": 0.027986,
+    "oos_pos_frac": 1.0
+  },
+  "p_value_permuted": 0.0099,
+  "net_of_friction": 0.0015,
+  "cost_model": {
+    "base": 0.001,
+    "illiq": 0.001,
+    "cap": 0.0075
+  },
+  "missing_audit": {
+    "size_ratio_mean": 0.9080573842668745,
+    "size_ratio_p10": 0.6359945614813919,
+    "size_ratio_p90": 1.1921032922266064,
+    "st_ratio_mean": 1.1200296788210296,
+    "industry_top_missing_rate": 0.08894907204554998,
+    "industry_top": "机械设备"
+  },
+  "data_contract": {
+    "checks": [
+      {
+        "contract": "时点宇宙(无退市后残留)",
+        "pass": true,
+        "detail": "残留 0/11128688 行"
+      },
+      {
+        "contract": "价格健全(无负值/inf)",
+        "pass": true,
+        "detail": "违规 0 行"
+      },
+      {
+        "contract": "因子值有限(无inf)",
+        "pass": true,
+        "detail": "违规 0 行"
+      }
+    ],
+    "notes": [],
+    "all_pass": true,
+    "note": "硬闸=数据bug(时点宇宙/价格/因子非有限); 覆盖类未声明缺陷由 gate8/9 测量审计兜底"
+  },
+  "neutralized_test_excess": 0.007545469707482799,
+  "neutralized_test_t": 2.321610420225241,
+  "verdict": {
+    "verdict": "FAIL",
+    "failed_gates": [
+      "test动态成本后净超额显著为正(net_t>=2)",
+      "DSR>=0.95(去膨胀,T=142)",
+      "覆盖>=20%(非覆盖子集因子)"
+    ],
+    "dsr": 0.4043566450687117,
+    "trial_count": 142,
+    "gates": [
+      {
+        "gate": "test超额>0且|t|>=2",
+        "pass": true
+      },
+      {
+        "gate": "test动态成本后净超额显著为正(net_t>=2)",
+        "pass": false
+      },
+      {
+        "gate": "train/test同号",
+        "pass": true
+      },
+      {
+        "gate": "子区间符号一致>=0.75",
+        "pass": true
+      },
+      {
+        "gate": "置换p<0.05",
+        "pass": true
+      },
+      {
+        "gate": "DSR>=0.95(去膨胀,T=142)",
+        "pass": false
+      },
+      {
+        "gate": "覆盖>=20%(非覆盖子集因子)",
+        "pass": false
+      },
+      {
+        "gate": "缺失机制随机(覆盖子集无系统偏倚)",
+        "pass": true
+      },
+      {
+        "gate": "数据契约(时点宇宙/价格健全/因子有限)",
+        "pass": true
+      }
+    ],
+    "claim_note": "FAIL 是「本窗口/本方向/本数据源」结论, 非「已死」。下「已死」前确认: ①该因子底层数据域是否还有别的源没试(见 src/utils/negative_claim_gate.SOURCE_REGISTRY); ②是否测了多持有期多方向; ③覆盖缺口是否系统性(gate8/9 已查)。",
+    "regime_warning": false,
+    "overfit_warning": null
+  }
+}

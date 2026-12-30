@@ -1,0 +1,23 @@
+{
+  "package": "finagent",
+  "generated_at_utc": "2026-12-30T16:56:57.073794+00:00",
+  "files": 8887,
+  "bytes": 149348401,
+  "excluded": 68497,
+  "counts": {
+    "user_home_path": 4264,
+    "finagent_data_path": 2641,
+    "windows_user": 548,
+    "github_handle": 77,
+    "email": 44,
+    "github_handle_host": 1,
+    "hostname": 9
+  },
+  "files_changed": 2433,
+  "renamed_files": [
+    {
+      "from": "docs/handoff-<USER>-63-ledger-edit-20260927.md",
+      "to": "docs/handoff-USER-63-ledger-edit-20260927.md"
+    }
+  ]
+}

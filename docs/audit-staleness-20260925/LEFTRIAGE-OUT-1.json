@@ -1,0 +1,317 @@
+[
+ {
+  "id": "N5",
+  "section": "09-19 新发现的缺陷（未处置，见下）",
+  "verdict": "STILL_OPEN",
+  "symbol": "docs/factor-environment-map.json + src/agent/factor_env_map.py",
+  "evidence": "`ls -la docs/factor-environment-map.json` ⇒ 178931 B, mtime **2026-09-11 15:31:06**（今日 09-25 ⇒ 停更 14 天，账本写 8 天）。`grep -rn factor-environment-map --include=*.py src/ scripts/` ⇒ src/ 下仅 `factor_env_map.py` 自身 + `shift_audit.py:61,63`（后者是**枚举项清单**，不读数据）⇒ 数据消费者 0。",
+  "falsifier": "若出现任一个 open(...factor-environment-map.json...) 的数据读取方，或该文件 mtime 变为 7 日内 ⇒ 我这条判断被推翻。",
+  "why": "停更与零消费者两项今日实测均成立且加重（8 天→14 天）。账本状态列写「⏳ 待办」与正文一致，无脱节。"
+ },
+ {
+  "id": "34",
+  "section": "Bug · 健康监控（同一类假阳性）",
+  "verdict": "STILL_OPEN",
+  "symbol": ".githooks/pre-commit（HARD RULE 段 + rc-eq-3 段） + scripts/audit_write_paths.py:_load_prev",
+  "evidence": "`_load_prev()`（scripts/audit_write_paths.py:496-503）唯一来源 = `git show HEAD:<snapshot>`（其 docstring 逐字「优先 HEAD 提交版本」）⇒ 刷快照那次提交的 diff 恒非空 ⇒ 恒 BLOCK。⚠ 但**钩子自己声明这是设计**：`.githooks/pre-commit` 第 205-215 行逐字「the audit snapshot must be committed ALONE … (b) commit snapshot alone with **--no-verify**」，第 250-255 行把 `git commit --no-verify -m 'chore(audit): refresh write-path baseline'` 打成**处方** ⇒ 账本原写「其自身打印的恢复步骤走不通」**已被推翻**（处方现在存在且可用）。残余 = 账本建议的 `_load_prev()` 优先读 staged（`git show :path`）**未实施**。",
+  "falsifier": "若 `_load_prev()` 出现读 staged(`:path`) 或 HEAD 以外第二来源的分支 ⇒ 我这条判断被推翻；或若有人指出该 HARD RULE 段是后加的、当时不存在 ⇒ 「处方走不通」那半句复活。",
+  "why": "ⓘ 定性我做了收窄：**钩子自陈这是有意的设计**（HARD RULE + 处方 --no-verify）⇒ 按准则 19 改口径为「设计如此」，不报成缺陷。仍列 STILL_OPEN 只因**账本自己建议的那条改进未落地**这一事实成立；这条的裁决权在你。"
+ },
+ {
+  "id": "38",
+  "section": "Bug · 其他手查",
+  "verdict": "STILL_OPEN",
+  "symbol": "collect_concept_boards_ths.py:_acquire_lock + src/data/market/limitup_pool.py:_acquire_lock",
+  "evidence": "读码 `collect_concept_boards_ths.py:176-192` 逐字：`if os.path.exists(LOCK_FILE): pid=int(open(LOCK_FILE).read().strip()); if _pid_running(pid): print('[锁] 已有回补进程 PID=... 在跑, 本次退出'); return False` ⇒ **裸 PID 文件**；`_pid_running`（:167-171）走 `tasklist /FI \"PID eq {pid}\"` ⇒ PID 复用即静默跳过采集。同类共 **5 处**（`grep -rn '_acquire_lock' --include=*.py`）：`collect_concept_boards_ths.py:176` · `src/data/market/limitup_pool.py:164` · `limitup_pool_ths.py:139` · `limitup_pool_mairui.py:140` · `backfill_fund_holdings_2016.py:59`。",
+  "falsifier": "若 `_acquire_lock` 改为记录 启动时刻+进程启动时间（或 pid+cmdline）后再判活，或 LOCK 改为 OS 级句柄锁 ⇒ 我这条判断被推翻。",
+  "why": "账本 `:2244` 状态「开」与正文一致，无脱节。⚠ 未核：这 5 处**是否真的发生过** PID 复用导致的跳过（我无对应日志证据）—— 判的是**机制成立**，不是**已发生**。"
+ },
+ {
+  "id": "W2",
+  "section": "C. 新待办（W 系列）",
+  "verdict": "STILL_OPEN",
+  "symbol": "src/data/storage/models.py（8 张 ORM 表）",
+  "evidence": "项目解释器 + SQLAlchemy 反射实测：`nullable is False and server_default is None and default is not None and not primary_key` = **18 列 / 8 张表**（sim_portfolios 4 · sim_positions 4 · sim_daily_snapshots 3 · news_articles 2 · agent_memories 2 · policy_events 1 · strategy_signals 1 · sim_orders 1）。去掉 W1 已修的 `news_articles.is_analyzed` 那一张 ⇒ **另 7 张**，与账本「另 7 张」**逐字一致**（独立复现）。巡检闸：`grep -rln '手写 INSERT|INSERT 点名的列|server_default' tests/ scripts/` ⇒ **0 命中** ⇒ 账本建议的那道只读巡检**没有建**。",
+  "falsifier": "若仓库里出现一条「每个手写 INSERT 点名的列 ⊇ 该表 NOT NULL 且无默认的列」的可跑巡检（且只看新增行）⇒ 我这条判断被推翻。",
+  "why": "账本自己就把本条定性为「潜伏」而非现行故障 ⇒ 我不改写为缺陷，只报「仍是潜伏 + 建议的巡检未建」。⚠ 未核：这 7 张表当前**是否真的没有任何手写 INSERT 漏点名**（我只量了 ORM 元数据，没普查全部手写 INSERT）。"
+ },
+ {
+  "id": "W9",
+  "section": "E. 分片回交后追加（同日 12:0x，只增不改）—— 三条核验结论 + 一条新缺陷",
+  "verdict": "STILL_OPEN",
+  "symbol": "src/data/pipeline.py（`article.is_analyzed = True` 与 rows[...]['is_analyzed']=False）",
+  "evidence": "读码：同函数落库路径是 `sqlite_insert(NewsArticle).on_conflict_do_nothing(...)`，数据源是 `rows = [{... \"is_analyzed\": False}]`（硬编码 False），而 `article.is_analyzed = True` 打在 `new_articles` 里的**游离 ORM 对象**上，该对象**从未 `session.add()`**（同函数只 `add_all(sentiment_batch)` / `add(policy)`）。库侧只读实测（`mode=ro`）：`news_articles` 按 `publish_time` 分组 —— `<=2026-09-10`：is_analyzed=1 ⇒ **1739 行**、is_analyzed=0 ⇒ 1 行；`>=2026-09-11`：is_analyzed=0 ⇒ **971 行**、is_analyzed=1 ⇒ **0 行**。",
+  "falsifier": "若 `is_analyzed` 出现第二个写者能把这些行翻成 1（例某处 UPDATE news_articles SET is_analyzed=1），或 `>=2026-09-11` 组里出现 is_analyzed=1 的新行 ⇒ 我这条判断被推翻。",
+  "why": "日期边界与 `pipeline.py:984` 自述的 09-11 批量落库重构严丝合缝 ⇒ 该列自 09-11 起对新行为死。账本状态「开」与正文一致。⚠ 我未核 `#160`（新闻链路价值评估）口径是否已定 —— 账本要求先等它。"
+ },
+ {
+  "id": "H2",
+  "section": "H. 健康监控 —— 同一类假阳性，三个实例",
+  "verdict": "STILL_OPEN",
+  "symbol": "src/web_server.py 健康监控的 daemon 块（守护未扫描）",
+  "evidence": "`grep -rn 守护未扫描 src/` ⇒ `src/web_server.py:1241` 逐字 `elif d.get(\"last_scan\") is None and d.get(\"status\") == \"trading\": score -= 15; issues.append(\"守护未扫描\")`（账本写 :1191，行号已漂）。生产者侧：`trading_daemon.py:619 self._status[\"status\"] = \"trading\"`，而 `last_scan` 只在**一次完整扫描收尾**时写（`trading_daemon.py:1034`），进程内**从不重置回 None**（`_status` 只在 :285 初始化 None）⇒ 每日重启后 09:30 切 trading 到首次扫描完成之间存在 None 窗口，health 在该窗口内固定 −15。",
+  "falsifier": "若切 trading 与写 last_scan 之间不再存在 None 窗口（例切状态时预置占位值，或 health 加 grace 窗口），或该 elif 被删除 ⇒ 我这条判断被推翻。",
+  "why": "账本 `:1958`/`:2236` 状态「未修」，与正文一致。⚠ 同格内 :1240 的注释解释了「非交易时段 None 属正常」，但**没有**处理开盘瞬时那一瞬 ⇒ 不构成「设计如此」的声明。⚠ 窗口有多短我**未实测**（未在开盘瞬间抓 health），判的是机制存在。"
+ },
+ {
+  "id": "W37",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "verdict": "UNDECIDABLE",
+  "symbol": "src/analysis/freshness_sentinel.py（observation_factor_pnl 的 RULES 项）",
+  "evidence": "账本逐字把核对日定在 **2026-09-28（周一）**，而今日是 **2026-09-25** ⇒ **到期日未到**。当日实测（账本引 audit-S5#1）：`✅ max=2026-09-23 lag=1td [DAILY]`；库侧旁证（只读 SQL）：`observation_factor_pnl MAX(date)=2026-09-23`。核心预测（09-28 lag=3td > 1td ⇒ 哨兵翻 FAIL）**在到期日之前无法判定**。",
+  "falsifier": "09-28 收盘后读一行该哨兵对 `observation_factor_pnl` 的报告：若仍报 ✅ ⇒ 「容差不是唯一遮蔽」成立、我这条「到期未到」的判定作废；若翻 FAIL ⇒ 账本预测成立。",
+  "why": "查了 3 处：账本 W37 本行 / docs/audit-staleness-20260925/AUDIT-S5.json#1 / 只读 SQL 取 `observation_factor_pnl` 的 MAX(date)。卡点 = **时间未到**，不是通路坏了。"
+ },
+ {
+  "id": "W43",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "verdict": "UNDECIDABLE",
+  "symbol": "src/agent/constraint.py:capacity_min / src/agent/factor_backtester.py:capacity_med_amount",
+  "evidence": "查了 4 处：① 账本 `:4505`（W43 行，状态「⏳ 待做 ⚠ 本条没有现成判据可继承」）② docs/audit-staleness-20260925/D12-OUT-D5.json 的 A69 条（逐字只说「已上报队长」，没编 criterion）③ `src/agent/constraint.py`：`:64 capacity_cap`、`:162 capacity_min`=「容量闸门(选中股中位日成交额<1000万不可部署)」⇒ **闸对象存在** ④ docs/evidence-20260919-factor-defects.md:286-303 记着「容量闸门 42/42 = 100% 失败 / 0/109 = 0% 失败」⇒ **09-19 那一刻有量**。卡点 = **「当前状态」（今日）需要跑 constraint_judge 的容量路径才算核**，我只读码未跑判据 ⇒ 判不了。",
+  "falsifier": "跑一次 constraint_judge 的容量项（或复跑 docs/evidence-20260919-factor-defects.md 里那条统计）拿到今日的 通过/失败 值 ⇒ 我这条「判不了」立即作废（有值就可三态）。",
+  "why": "ⓘ 账本 W43 是**独立跟踪行**，A69 已被改判 📝记录 ⇒ 本条不在 A69 的范围内（账本自己写明）。⚠ 我**没有**替它编判据（D5 片刻意不编），只标出「闸对象在、09-19 的量在、今日的未核」。"
+ },
+ {
+  "id": "W46",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "verdict": "ALREADY_FIXED",
+  "symbol": "账本 :258 A85 子项 (c)（两条单向否定）；复核落点 = 全仓 find/grep",
+  "evidence": "A85 子项 (c) 逐字 = 「①『job_lock.py 不存在』只走 ls 一条通路 ⇒ 该用 find ②『Z<N> 全仓命中：无』只走一条 grep」。**本轮把两条否定换通路复核完**：① `find . -name 'job_lock*' -not -path './.git/*'` ⇒ **0 命中**（第二条通路）；`grep -rn 'job_lock' --include=*.py .` ⇒ **0 命中**（第三条）⇒ 否定成立。② `grep -rn 'Z<' --include=*.py --include=*.md --include=*.json .` ⇒ 命中仅 2 类无害物：.wigolo_inspect/package/README.md:433 的 HTML `<a href=` 与账本自身 A85 那行文字 ⇒ **无代码命中**，否定成立。",
+  "falsifier": "若有人给出 `job_lock.py` 的真实路径，或给出 `Z<N>` 在代码里的真实命中行 ⇒ 我这条判断被推翻。",
+  "why": "该子项要求的动作就是「换通路复核」；两条否定在第二/第三条通路上都成立 ⇒ 无残余动作。⚠ 我**没有**改任何文件（A85 的状态格仍写「本人已记」，未回写）——回写归你/apply 分片。"
+ },
+ {
+  "id": "W50",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "verdict": "STILL_OPEN",
+  "symbol": "src/data/market/stocks.py:fetch_stock_daily（写法路） vs src/data/sources/source_chain.py:71 / sina_client.py:1539,1550（attrs 写者）",
+  "evidence": "`grep -rn \"attrs['source']|attrs['adjust']|attrs[\\\"adjust\\\"]\" --include=*.py src/ scripts/` ⇒ 命中**全部是写**：`source_chain.py:71 result.attrs[\"source\"] = name`、`sina_client.py:1539/1550 df.attrs[\"adjust\"] = _cal / \"unknown\"`；读侧 `grep -rn '\\.attrs\\[' src/` 除这三处写点外**无读取方**（含 `.attrs.get(` 形态）。写法路 `fetch_stock_daily` 用 ORM 逐列构造 `StockDaily(...)`，全程不出现 `attrs`。",
+  "falsifier": "若出现任一消费方（df.attrs.get('source') / ['adjust'] / 或写进 StockDaily(...) 的某个字段）⇒ 我这条判断被推翻。",
+  "why": "账本 W50 格末自己就标了残留「未核：stock_daily 是否还有别的写路也带 attrs」⇒ 我这条**只覆盖我扫过的搜索面**（src/、scripts/ 的 *.py）。⚠ 该「未核」我**未消解**。"
+ },
+ {
+  "id": "W53",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "verdict": "STILL_OPEN",
+  "symbol": "docs/backlog-master-20260917.md 的 A78 行（A12.1 节）",
+  "evidence": "① A78 行（账本 :264 起）正文列了 (a)(b)(c)(d) 四段 + 「2026-09-24 23:2x 自查补（两条，都与 #72 接线前置有关）」，其状态格只写「📝 本人已记（当轮落盘）」⇒ 该行**没有定义**它那几个 对勾/禁止 的语义 ⇒ 判不出子项死活（账本自己也是这么写的）。② 我在 W 段（:4380+）grep `A78` ⇒ 命中**只有 W53 本行**，没有一条 W39–W47 形状的子项行（对比：A85 拆出了 W44/W46/W47，A72 拆出 W45，A69 拆出 W43）⇒ A78 的子项**确实没有被逐条登记**。③ 其中一条（对生产状态文件的未审计写）正文自述「当轮已复位」。",
+  "falsifier": "若 A78 行里每个未标完成的子项都被逐条取了原始描述与判据（或以「该行是 append-only 自审日志、结构上无做完态」的同一口径判为 📝记录并留底）⇒ 我这条判断被推翻。",
+  "why": "判据是账本自己写的（「逐条读 A78 正文格的子项，活的按 W39–W47 形状登记」），而实测该登记未发生。⚠ 我**没有**去替它逐条定死活（账本明令不替它下判断）。"
+ },
+ {
+  "id": "W56",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "verdict": "STILL_OPEN",
+  "symbol": "scripts/backlog_status.py（项识别）对照：账本表格行",
+  "evidence": "权威产出：`python -X utf8 scripts/backlog_status.py` 打印「**493 项 / 未收口 198 项**」「格内无标记（unknown）= **126** 条」。⚠ 这个数**不是** W56 要的那个（W56 要的是「首格是散文 ⇒ 连项都不是」的行数）。我自跑一条普查（re.fullmatch 判 id 形状）⇒ **616 行**首格非 id 形状，但**我的口径混入了表头/分隔行/删除线 id**（样例可见 `#`、`项`、`查询`、`机制`、`~~**A1**~~`）⇒ ⚠ **这是我的自编尺子，不是权威**，不能当结论。账本自己写明：①这类行**有多少**未核 ②**是不是有意为之**（该节标题自称「记忆库挖出，全部未验证兑现」⇒ 散文首格可能是当时排版）⇒ 未普查、不下结论。查无 W56 的普查产出（`grep -rn 'W56' docs/` 只命中账本与本次审计输入）。",
+  "falsifier": "若某处已落盘一份「按节分组的非 id 首格表行清单」并逐条判过「该不该有编号」⇒ 我这条判断被推翻（那时它只是未回写）。",
+  "why": "三件（①②③）里我只做到①的**粗糙版**且自认口径不硬；②③未做。⚠ 我把自编号 616 明确标为**代理量**（准则 16），⛔ 不当判据。"
+ },
+ {
+  "id": "K2",
+  "section": "二十四、09-20 追加（只增不改）—— 卖方金工知识档的可执行条目 K1–K7",
+  "verdict": "STILL_OPEN",
+  "symbol": "docs/knowledge-sellside-quant-20260920.md（§1.1 的滞后期规则） vs src/agent/factor_library.py:AVAILABLE_SINCE",
+  "evidence": "知识档 `:28` 逐字引外部规则「三个宏观因子发布均有约半个月的滞后期…T 月末只能取到 T-1」，`:36` 逐字「**⇒ 待办：把它的滞后期规则当外部对照，逐条核对我们的慢因子 available_since 是否同样保守**」；`:134` 表格里 K2 的期望产出 =「出**一份对照表**」。实测：`grep -rn available_since --include=*.py src/ scripts/` ⇒ 我方有 `AVAILABLE_SINCE` 常量与回测器消费点（factor_library.py:640+、factor_backtester.py:1467/1569），但**没有任何「对照表」文件**（`grep -rln available_since docs/` 只命中账本/审计产物/备份，无对照表）。",
+  "falsifier": "若出现一份「外部滞后期规则 vs 我方 available_since」的逐条对照表（凡不比它保守的都写了理由）⇒ 我这条判断被推翻。",
+  "why": "账本 `:3062` 状态「⏳ 待办」与正文一致。⚠ 我只证「对照表不存在于 docs/*.md」（grep 面 = docs/ 全量 + src/、scripts/ 的 *.py），未搜仓外或对话内。"
+ },
+ {
+  "id": "#158",
+  "section": "十七、09-18 凌晨追加（只增不改）",
+  "verdict": "STILL_OPEN",
+  "symbol": "src/agent/briefing.py:generate_morning_briefing（if body is None 兜底）",
+  "evidence": "读码：晨报 `briefing.py:476-477` 只 `except Exception: body = None`，`:480 if body is None:` ⇒ **只兜 None，不兜空串/极短串**。⭐ 同文件 `generate_midday_briefing` 已被 #167b 修（`:525 if body and len(body.strip()) >= 20:`），而它自己的注释逐字写着「⚠ 兄弟方法 `generate_morning_briefing`(:440) 有 `if body is None` 兜底，**但那是另一个函数** —— #158 的 1 行修法**修不到这里**（两函数并列、无调用关系）。且 morning 的 `is None` 本身也**兜不住空串**（那也是 #158 的洞，另行处理）」⇒ **被怀疑对象自己声明的规矩就确认本条未修**。",
+  "falsifier": "若 generate_morning_briefing 的兜底判据变成 `if not body or len(body) < N` 形态（或 body 被 strip 后判长度）⇒ 我这条判断被推翻。",
+  "why": "账本 `:2743` 状态「开（用户可见）」与正文一致。⚠ 我只读了代码，**没有**复现「LLM 返回空串」那一档（不花算力）。"
+ },
+ {
+  "id": "#148",
+  "section": "十五、09-18 凌晨新增编号（只增不改）",
+  "verdict": "STILL_OPEN",
+  "symbol": "src/agent/factor_backtester.py:_load_industry",
+  "evidence": "`sed -n '629,632p' src/agent/factor_backtester.py` 逐字：`def _load_industry(c) -> dict: return {r[0]: (r[1] or \"未知\") for r in c.execute('SELECT code, industry_sw_l1 FROM stocks').fetchall()}` ⇒ **无日期维，读当前快照**。消费点 `:1139 ind = _load_industry(c)` → `df['industry'] = df['code'].map(ind)` 然后进横截面回测 ⇒ 用**当前**分类算历史区间。（账本写 :543，行号已漂到 :629。）",
+  "falsifier": "若 _load_industry 改为按 (date, code) 取历史行业、或出现一张行业历史表并被它消费 ⇒ 我这条判断被推翻。",
+  "why": "账本 `:2728` 状态「开（优先级高于 D1/D2/D3）」与正文一致。⚠ 账本自标的「幅度待定量」与「是否动摇 DEAD 证据」我**未做**。"
+ },
+ {
+  "id": "#152",
+  "section": "十五、09-18 凌晨新增编号（只增不改）",
+  "verdict": "STILL_OPEN",
+  "symbol": "src/agent/factor_registry.py:DEAD_EVIDENCE / src/agent/factor_graveyard.py:DEAD_BUY_SOURCES / docs/factor-resurrection-registry.json / scripts/check_summary_consistency.py",
+  "evidence": "本轮实测三处规模：DEAD_EVIDENCE = **28** 键 · DEAD_BUY_SOURCES = **6** 员（momentum/anomaly/chart_math/ml_minute/ml_daily/ml_model）· docs/factor-resurrection-registry.json 的 factors = **32** 条（updated: 2026-09-12）。一致性校验：`scripts/check_summary_consistency.py:30-39` 的 import 清单含 DEAD_EVIDENCE 而**不含** DEAD_BUY_SOURCES、**不读**那份 JSON ⇒ 「三处无同步、无一致性校验」在**校验覆盖面**上成立（我只核了 import 清单与对账函数位置，未逐行读全部不变量）。",
+  "falsifier": "若 check_summary_consistency.py 新增一条用声明映射覆盖 resurrection JSON 与 DEAD_BUY_SOURCES 的不变量（且拿故意改坏的副本跑会非 0 退出）⇒ 我这条判断被推翻。",
+  "why": "账本 `:2800` 状态已写「部分修复（数字过时，**实质缺陷仍在**）」⇒ 与本条证据一致，**无状态↔正文脱节**。⚠ 「语义层级不同」（28 因子级 vs 6 族级）的逐条映射我**未建**。"
+ },
+ {
+  "id": "87",
+  "section": "审计 · 交易/执行",
+  "verdict": "STILL_OPEN",
+  "symbol": "src/simulation/portfolio.py:PaperPortfolio.__init__（sqlite3 分支提前 return） + src/agent/trading_daemon.py:_auto_prune_positions → _redeploy_cash",
+  "evidence": "读码：`portfolio.py:88 if use_sqlite3:` 分支在 **:132 提前 return**，而 `self._session: Session = get_session()` 在 **:133**（return **之后**）⇒ 该分支下 `self._session` **从不赋值**。调用链：`trading_daemon.py:1996 pf._session.commit()` 在**:2001 `self._redeploy_cash(pf, pf_name, cash_freed)` 之前**，且整块被 `except Exception as e: logger.debug(...)`（:2002-2004）罩住 ⇒ AttributeError 被吞 ⇒ `_redeploy_cash` 不可达。生产路径实测用 sqlite3 分支：`grep -rn use_sqlite3 src/agent/trading_daemon.py` ⇒ **10 处全为 use_sqlite3=True**。",
+  "falsifier": "若 _auto_prune_positions 里的 pf._session.commit() 被移到 _redeploy_cash 调用之后、或被 getattr/条件绕开，或 use_sqlite3=True 时也赋 _session ⇒ 我这条判断被推翻。",
+  "why": "账本 `:2328` 状态「开」与正文一致。⚠ 我**未实跑**（不构造生产账户）—— 判的是读码链成立。⚠ 旁证：`scripts/defect_claim_gate.py:9` 把 `_redeploy_cash` 列为**曾被误报为缺陷**的四例之一 ⇒ 我特意去读了它**自己的**代码路径，确认这次的机制与当年那次「报错」不是同一口径。"
+ },
+ {
+  "id": "110",
+  "section": "审计 · 因子研究 / 学习（中低）",
+  "verdict": "ALREADY_FIXED",
+  "symbol": "src/agent/constraint_judge.py:_keep_bootstrap_ci / _BLOCK_BOOTSTRAP_LEN",
+  "evidence": "docs/audit-staleness-20260925/AUDIT-S5.json#110 的 probe_out 逐字：_keep_bootstrap_ci 的 docstring 写着「#110(09-20 修): 原实现对 w 做 **i.i.d.** 有放回重采样(rng.integers(0,n,n))…」，_BLOCK_BOOTSTRAP_LEN = 80、判决输出带 \"ci_method\": \"block_bootstrap\"、测试 tests/test_keep_bootstrap_block.py 收集 8 项、git 落点 **bd17d2f 与 4ecc16f**。账本 `:3102` 自记「已修 5（#108/#110/#115…）」。",
+  "falsifier": "若 _keep_bootstrap_ci 里重新出现 i.i.d.（rng.integers(0,n,n)）重采样，或 ci_method 不再是 block_bootstrap ⇒ 我这条判断被推翻。",
+  "why": "修它的是 09-20 的两条提交，而**账本 `:2366` 那格仍写「开」** ⇒ 典型的「已修未回写」。⚠ 我**采信** audit-S5 的 probe_out（其命令/输出已落盘），**未独立复跑**那 8 项测试。⚠ audit-S5 自己也说「不 close：同模块 _block_bootstrap_delta 块长仍 = h（代码自标『未修, 本函数范围外』）」⇒ 那只覆盖同模块**另一个函数**，不属本条。"
+ },
+ {
+  "id": "114",
+  "section": "审计 · 因子研究 / 学习（中低）",
+  "verdict": "STILL_OPEN",
+  "symbol": "src/agent/factor_researcher.py:_screening",
+  "evidence": "读码：_screening 的 docstring 自列两类闸（结构级作弊 / **相关级多样性**），但函数体里 `if h.get(\"components\"):` 分支只做「组合重提：相同分量集合已存在」的**精确相等**比较，随后**直接 `return True, \"\"`** ⇒ 组合假设**不进入**下面那段 NOVELTY_CORR_THRESHOLD 相关检验（那段只对单因子跑）。",
+  "falsifier": "若 components 分支在 return True 前也跑相关级新颖性检验（或调用点给组合补跑一次）⇒ 我这条判断被推翻。",
+  "why": "账本 `:2370` 状态「开」与正文一致。⚠ 「批内不去重」那一半我**只读了签名与比对对象**，**未核调用点 past 的累积时机**（grep _screening 命中 4 处，含 :595）⇒ 该半句我标**未核**。"
+ },
+ {
+  "id": "77",
+  "section": "审计 · 守护/调度",
+  "verdict": "STILL_OPEN",
+  "symbol": "src/web_server.py:_post_market_running / _health_monitor（三路重启判据）",
+  "evidence": "① 无上界：_post_market_running（:1394 定义 / :2251 置 True / :3048 复位）只在 post_market 事件自身结束时复位，flag 分支**无任何时长上限**；等待点 `:2719 while _post_market_running:` 与 `:2817 while _post_market_running or _factor_pnl_running:` 都是无界自旋。② 两条不看：_health_monitor 里三路判据 crashed（:1534）· frozen（:1536）· stopped_stale（:1537-1538，**这一路有** `and not _post_market_active()`）⇒ **恰是 crashed + frozen 两路不看**。",
+  "falsifier": "若 crashed/frozen 两路补上 _post_market_active() 判据（或盘后窗口加上界）⇒ 我这条判断被推翻。",
+  "why": "逐半句与 docs/audit-staleness-20260925/AUDIT-S8.json#D3 的复核**结论一致**（该片：①成立、②正是 crashed+frozen、缺陷仍活）。⚠ 该片同时记了 **D8：本条隐含的修法（给盘后窗口加硬上界）与 _post_market_active 自己 docstring 声明的设计相反**（硬窗口正是 09-04 database-is-locked 的成因）⇒ 按原文照修会复现旧故障，我把这条声明一并上报，请勿照原样修。"
+ },
+ {
+  "id": "101",
+  "section": "审计 · 数据层",
+  "verdict": "STILL_OPEN",
+  "symbol": "src/utils/calendar.py:TradingCalendar.add_trading_days",
+  "evidence": "读码：add_trading_days 的循环是 `while remaining > 0: current += timedelta(days=direction); if self.is_trading_day(current): remaining -= 1` ⇒ **无上界**；is_trading_day = `self._calendar.get(d, False)` ⇒ 日历外的日期**恒 False** ⇒ 越过日历末尾后**永久自旋**。日历上界实测：<EXCLUDED_DATA_ROOT>/trading_calendar.json ⇒ **8797 条，min 1990-12-19, max 2026-12-31** ⇒ 今日(2026-09-25)距上界仅 3 个月。⭐ 同文件**对照**：next_trading_day 有 `while d <= self._trading_dates[-1]` 上界、prev_trading_day 有 `while d >= self._trading_dates[0]` ⇒ **同一文件里另两个同类函数都有界，只有它没有**（不对称即证据）。",
+  "falsifier": "若 add_trading_days 加上「超出日历范围即 raise / 截断」的守卫，或日历上界被推到足够远 ⇒ 我这条判断被推翻。",
+  "why": "账本 `:2352` 状态「开」与正文一致。⚠ 我**未构造实跑**（不冒永久自旋的风险）—— 判的是读码 + 日历上界实测。⚠ 「今天有没有活调用方把日期推过 2026-12-31」我**未核**。"
+ },
+ {
+  "id": "106",
+  "section": "审计 · 数据层",
+  "verdict": "STILL_OPEN",
+  "symbol": "src/data/sources/sina_client.py:_fetch_sina_kline / src/utils/sqlite_cache.py:evict_by_size / src/data/sources/itick_client.py:history / 北交所分支 / _fetch_daily_akshare",
+  "evidence": "逐子项（6 项里 4 项有实测、1 项已修、1 项未找到）：① datalen=500 **已修** —— sina_client.py:228 注释逐字「修「datalen=500 静默截断」」+ :240 _sina_kline_datalen_for（按区间跨度推算、夹 [10,5000]）。② **cache 淘汰仍算错** —— sqlite_cache.py:107-123：`target_rows = COUNT(*) * (max_mb/db_size)` 算的是**要保留**的行数，却用在 `DELETE ... LIMIT target_rows` ⇒ 300MB→200MB 时删 66.7% 而非 33%（与账本「删 67% 而非 33%」**逐字一致**）。③ **itick min(t) 仍在** —— itick_client.py:181 `earliest = min(b[\"t\"] for b in bars)`（账本写 :170，行号已漂），无「过滤无 t 的 bar」。④ 北交所：sina_client.py:528 注释「4xxxxx/8xxxxx -> BJ」⇒ 这一个 client **已处理**；账本说「四个 client 里」⇒ 其余三个我**未逐个核**。⑤ 残bar 24h 缓存 / ⑥ akshare 列契约：**未核**（本轮未触及）。",
+  "falsifier": "若 evict_by_size 改成用「删除量」或按字节循环裁到线下、且 itick_client 的 min(b[\"t\"]) 先过滤无 t 的 bar ⇒ 我这条判断被推翻。",
+  "why": "本条是**6 项捆一条**，逐子项核了 4/6 ⇒ 只要有 1 项仍活即 STILL_OPEN（实测 ② ③ 两项仍活）。⚠ ⑤⑥ 我**未核**，标未核。"
+ },
+ {
+  "id": "70",
+  "section": "审计 · 高",
+  "verdict": "STILL_OPEN",
+  "symbol": "src/agent/review_system.py:MarketEcology（advance_ratio 与 realized_vol 两处）",
+  "evidence": "① 涨跌比 n=3：review_system.py:44-54：`advances = sum(1 for _, r in index_quotes.iterrows() if float(r.get(\"change_pct\",0)) > 0)`、`total = len(index_quotes)`、`eco[\"advance_ratio\"] = round(advances/max(total,1), 2)` ⇒ **分母是指数个数**（本项目 canary 指数约 3 个）⇒ 取值被压成 {0, .33, .67, 1} 四个档，**不是**市场宽度（对比：src/analysis/market_breadth.py:156 的 up_down_ratio 才是逐股统计）⇒ 「构造性真」。② realized_vol：:60-72 的 SQL 是 `SELECT close FROM minute_bars WHERE timestamp LIKE ? LIMIT 5000`（**无 symbol 分组**）⇒ 把不同标的的价格串在一起取 np.diff(np.log(prices)) 的 std ⇒ 量纲混，档位（<0.15/<0.25/else）不可解释。③ 兜底：:55 `eco[\"advance_ratio\"] = 0.5`，且 :90/:150/:218 多处 `.get(\"advance_ratio\", 0.5)` ⇒ 缺数据时静默用 0.5。",
+  "falsifier": "若 advance_ratio 改为由**逐股**涨跌统计得出（或改用 market_breadth.up_down_ratio），且 realized_vol 按 symbol 分组后计算 ⇒ 我这条判断被推翻。",
+  "why": "账本 `:2301` 状态「开」与正文一致。⚠ 账本原括注「准确率样本全未执行」这一半我**未核**。⚠ 「n=3」我是**从代码结构推的**（分母 = len(index_quotes)），**没有**实测那一轮 index_quotes 的真实长度 ⇒ 该数标**推断**。"
+ },
+ {
+  "id": "55",
+  "section": "执行 / 稳定性",
+  "verdict": "STILL_OPEN",
+  "symbol": "src/data/news/nlp_pipeline.py:extract_entities → src/data/pipeline.py（news_sentiments.entities_json）",
+  "evidence": "本轮自跑只读 SQL + ast.literal_eval 复算：news_sentiments **2711** 行、entities_json 非空 **2711** 行；实体 type 分布 = **money 7857 / percentage 1095 / government 253 / stock_code 81**；含 ≥1 个 stock_code 的文章 = **64 / 2711 = 2.4%**。⇒ **「无实体映射」被实测推翻**（存在 stock_code 抽取器，只是极稀疏）；**「词典缺口」这一半成立**（2.4% 覆盖率）。",
+  "falsifier": "若 news_sentiments.entities_json 里含 stock_code 的文章数显著上升（例 >20%），或出现一份给出「覆盖率阈值」的判据 ⇒ 我这条判断被推翻。",
+  "why": "账本 `:2271` 那格已带【2026-09-25 复核：本格与实测不符】标记 ⇒ 与 AUDIT-S8.json#55 结论一致，我**独立复算**了它的四个数（逐位一致；除「非空 1823」我按 `!= ''` 得 2711 —— ⚠ 这是**口径差**：它数的是严格 JSON、我数的是非空串，两者都对，我记下这个差异）。⚠ 该片指出剩余真问题 =「覆盖率够不够」**没有任何阈值** ⇒ 结构上永不闭 ⇒ 保留 STILL_OPEN 并如实标「字面断言已证伪、剩下的是无阈值的意图」。"
+ },
+ {
+  "id": "58",
+  "section": "执行 / 稳定性",
+  "verdict": "STILL_OPEN",
+  "symbol": "src/agent/trading_daemon.py:_scan_signals（anomaly 分支的 confidence: 0.45）",
+  "evidence": "AUDIT-S8.json#58 的 probe_out 逐字：trading_daemon.py:1149 anomaly 信号 `'confidence': 0.45` **硬编码仍在**（:1154 注释自称「anomaly 是 confidence 写死 0.45 的兜底策略」）；库内 pre_gate_signals 的 anomaly × BUY = **667 笔，confidence 取值唯一 = {0.45}**；按日 08-27=**331** · 08-28=167 · 09-01=82 · 09-03=20 · 09-04=1。⇒ **机制逐字成立**，但账本写的「330」是 **08-27 单日**快照，现总量是 **667** ⇒ 数字腐烂。",
+  "falsifier": "若 _scan_signals 的 anomaly 分支改为按信号强度计算 confidence（或 pre_gate_signals 里 anomaly×BUY 出现 {0.45} 以外的取值）⇒ 我这条判断被推翻。",
+  "why": "账本 `:2274` 那格已带复核标记（audit S8 已判 stale）；该片自己复核 D6/D11 为**否**（硬编码行与行为均未变）⇒ 与本条一致。⚠ 667 与 331 是**转述分片实测**（我未复跑该 SQL）。"
+ },
+ {
+  "id": "117",
+  "section": "根脚本 · 其余",
+  "verdict": "STILL_OPEN",
+  "symbol": "weekend_pipeline.py:is_trading_day / netstat+taskkill 段",
+  "evidence": "读码三半句逐条成立：① **无 timeout** —— `grep -n timeout weekend_pipeline.py` ⇒ **0 命中**，而它用 subprocess.run([...])（:104 taskkill、及训练/回测子进程）；② **交易日 fallback 过弱** —— :51 `def is_trading_day()` docstring 逐字「优先 Sina 交易日历, 失败回退 **weekday<5**（周六日=非交易日）」⇒ 法定节假日（工作日）会被当成交易日；③ **按端口杀进程** —— :96 `[\"netstat\",\"-ano\"]` → :104 `subprocess.run([\"taskkill\",\"/F\",\"/PID\",pid])`。调度面：weekend_task.bat 3 行，只 `python weekend_pipeline.py 2>> crash.log`。",
+  "falsifier": "若 weekend_pipeline.py 的子进程调用加上 timeout=、交易日判断去掉 weekday 回退（或回退改为「宁可不跑」）、且不再按端口杀进程 ⇒ 我这条判断被推翻。",
+  "why": "账本 `:2378` 状态「开」与正文一致。⚠ netstat 反查的 PID 是否曾误杀，我**未核**（判的是代码形状）。"
+ },
+ {
+  "id": "120",
+  "section": "根脚本 · 其余",
+  "verdict": "STILL_OPEN",
+  "symbol": "backfill_task.bat + .claude/skills/data-pipeline.md（文档面）",
+  "evidence": "AUDIT-S8.json#120 的 probe_out 逐字：backfill_task.bat **全文 3 行，无任何日期/交易日判断** ✓（名实不符 ✓）；⚠ **但没有任何消费者** —— `schtasks /query /fo CSV /v` 全量 **372 行**里无 backfill_task（相关的只有 FinAgent_BackfillIdle → backfill_idle.py），且无任何 .bat/.py 调它；唯一提及它的是 .claude/skills/data-pipeline.md:95,122（「Daily 08:30 → backfill_task.bat」）与 backfill_money_standalone.py:1-4 的文件头「Run daily at 08:30 via Windows Task Scheduler」。⇒ **「每日跑」这个前提实测不成立**。",
+  "falsifier": "若 schtasks 里出现名为 backfill_task 的任务、或有 .bat/.py 调用它 ⇒ 我这条判断被推翻；或若那两处文档被订正为「手工/无调度」⇒ 「名实不符」也被消解。",
+  "why": "账本 `:2381` 那格已带复核标记；audit S8 判 stale，理由与本条一致。⇒ 我收窄为「**文档在声称一个不存在的调度**」这一条仍活；「缺交易日守卫」这条**因为不跑而失效**。⚠ schtasks 全量我**未复跑**（转述该片）。⚠ 与 W3（backfill_money_standalone.py 文件头同样自称每日 08:30）是**同一处文档腐烂**的两个面 ⇒ 建议合并处置。"
+ },
+ {
+  "id": "60",
+  "section": "环境",
+  "verdict": "STILL_OPEN",
+  "symbol": "环境面（无仓内符号）· gh CLI 认证状态",
+  "evidence": "本轮实跑 `gh auth status` ⇒ 逐字「**You are not logged into any GitHub hosts. To log in, run: gh auth login**」（exit 非 0）。",
+  "falsifier": "若 gh auth status 打印出已登录账号 ⇒ 我这条判断被推翻。",
+  "why": "账本 `:2281` 状态「开」与正文一致。⚠ 这是**环境层**项、不是代码缺陷；且需要**人**去跑 `gh auth login`（交互式登录我代不了）。"
+ },
+ {
+  "id": "16",
+  "section": "真待办 · P1（可观测性 / 静默累积）",
+  "verdict": "STILL_OPEN",
+  "symbol": "observation_plate_boom / observation_daban_opportunity / observation_sentiment / observation_overseas_macro",
+  "evidence": "只读 SQL 逐个取 MAX(date)（今日 2026-09-25）：observation_plate_boom (975 行, **2026-09-22**) · observation_daban_opportunity (484 行, **2026-09-24**) · observation_sentiment (28 行, **2026-09-24**) · observation_overseas_macro (**4 行**, 2026-09-24)。对照账本原写「plate_boom −5d / daban −2d / sentiment −1d / overseas_macro **1 行**」⇒ 四项里三项已改善（daban/sentiment 只差 1 天、overseas_macro 从 1 行长到 4 行），**plate_boom 仍落后 3 天**。",
+  "falsifier": "若 observation_plate_boom 的 MAX(date) 追到 2026-09-24 或更近 ⇒ 我这条判断被推翻（此时该条可整条收口）。",
+  "why": "账本 `:2202` 那格已带复核标记；本条我**自己复量**了四个表（未采信分片）。⇒ 收窄为「**只剩 plate_boom 一项落后**」，其余三表已跟上。⚠ 「落后 3 天是否等于异常」取决于各表的设计采集节奏，我**未核** plate_boom 的调度频率（freshness_sentinel 里应有 cadence 声明）。"
+ },
+ {
+  "id": "19",
+  "section": "真待办 · P1（可观测性 / 静默累积）",
+  "verdict": "STILL_OPEN",
+  "symbol": "<EXCLUDED_DATA_ROOT>/database/structural_validation_state.json",
+  "evidence": "os.path.getmtime + 读内容实测：mtime = **2026-09-07 02:16:43**（今日 09-25 ⇒ 停更 **18 天**）；内容逐字 {\"国债负相关\": {\"consec_fail\": 0, \"last_date\": \"2026-09-07\"}, \"红利低波防御\": {\"consec_fail\": 2, \"last_date\": \"2026-09-07\"}, \"恐慌反弹\": {\"consec_fail\": 0, \"last_date\": \"2026-09-07\"}} ⇒ 三项 last_date **全为 2026-09-07**，与 mtime 一致 ⇒ 该状态文件 18 天未被写过。",
+  "falsifier": "若该文件的 mtime 或任一 last_date 变为 2026-09-08 之后 ⇒ 我这条判断被推翻。",
+  "why": "账本 `:2205` 状态「开」与正文一致。⚠ 我**未核**它的写者（哪个 job 负责写它、是否已被下线）⇒ 判的是「状态文件停更」这一事实，不是根因。"
+ },
+ {
+  "id": "27",
+  "section": "真待办 · P2（研究/接线）",
+  "verdict": "STILL_OPEN",
+  "symbol": "scripts/_fix_366_split_field.py（其 docstring 自述的教训）",
+  "evidence": "该项要求 = 「**长跑脚本应写代码签名**」这条教训要沉淀。查沉淀面：`grep -rni '代码签名|code_signature|code_sig' --include=*.py src/ scripts/` ⇒ **0 命中**；_fix_366_split_field.py 的 docstring 逐字记录了那次事故（「旧进程 Python 已把模块载入内存，不会热重载…**mtime 是唯一权威**」）但**只停在这一个脚本的自述里**，没有任何可复用的「脚本启动时记录代码签名（commit/mtime/内容指纹）」的机制或检查项。",
+  "falsifier": "若出现一个通用的「长跑脚本启动时落代码签名」的机制/装饰器/钩子（或 logs/ 里出现签名文件、或某守卫检查它）⇒ 我这条判断被推翻。",
+  "why": "账本 `:2218` 状态「开」与正文一致。⚠ 搜索面 = src/、scripts/ 的 *.py；**不含 docs/**（教训可能只写在文档里而没落成机制 —— 而本条要的正是「沉淀成机制」）。⚠ 我**未核**是否有等价的替代物（例 .pyc mtime 检查、或 watchdog 记版本号）。"
+ },
+ {
+  "id": "T7",
+  "section": "🔴 交易/执行路径 专项（第 1 路；5 = 与第 4 路独立互证）",
+  "verdict": "STILL_OPEN",
+  "symbol": "src/agent/risk_manager.py:RiskManager.check_market_breadth",
+  "evidence": "**我按该函数的原始逻辑原样复跑**（只读连接 mode=ro）：`d=(today-timedelta(days=off)).strftime('%Y%m%d')` 后 `SELECT COUNT(*) FROM stock_daily WHERE date=?` ⇒ 三个 offset 全部得 (0, 0) ⇒ ratio = 0/max(0,1) = 0.0 ⇒ days_below = 3 ⇒ panic = True ⇒ 走到 :386 `global_state.panic_mode = True`。**对照（同一库、换 ISO 口径）**：2026-09-24 ⇒ **7069 行**、2026-09-23 ⇒ **7075 行** ⇒ 数据在，只是格式不匹配（%Y%m%d vs ISO）。`grep -rn 'panic_mode = True' --include=*.py .` ⇒ **全仓唯一写点就是这里**；而该函数的**唯一调用方**是 scripts/_test_lastmile.py:35 ⇒ 生产**当前不可达**。",
+  "falsifier": "若 check_market_breadth 被接进生产路径（例 daemon 的 tick 或某个 API），或 stock_daily.date 改成 %Y%m%d 口径，或加了 ISO 转换 ⇒ 我这条判断被推翻。",
+  "why": "账本 `:2065` 该行自己已写「**[报告]** 今天唯一调用方是 scripts/_test_lastmile.py → **是雷不是现行故障**｜**未修**」⇒ 我的独立复跑**证实**这一点，并补上「panic_mode=True 的唯一写点在这里」这一条（⇒ 该雷一旦被接线就会**锁存**，因为 grep 未找到任何复位路径 —— ⚠ 「无复位」是**否定结论**，搜索面 = 全仓 *.py 的 panic_mode 赋值与 setter，**只一层**，标未穷尽）。"
+ },
+ {
+  "id": "A16",
+  "section": "🚧 活动挂起项",
+  "verdict": "ALREADY_FIXED",
+  "symbol": "src/agent/scheduler.py:judge_outcome / _run_handler_and_mark / get_status",
+  "evidence": "读码：scheduler.py:185 judge_outcome、:182 OUTCOME_NO_COUNT、:198/:208/:215/:219 四条 `return (\"unverified\", ...)`、:222 `return (\"empty\",...)`、:502 _run_handler_and_mark（两处派发点 :657/:727 都改走它）、:753 `_mark(event_name, today_str, \"unwired\", \"no handler\")`、:961/:964 get_status 新增 empty_today/unverified_today。⇒ 账本原症状「handler 跑了但 0 产出报 status:'ok'」**已不成立**。AUDIT-S3.json#A16 的 probe_out 同判「D11：『events_status 对 0 产出报 ok』已不成立」。",
+  "falsifier": "若 _run_handler_and_mark 被绕过（某分支又直接 _mark(..., 'ok')）或 judge_outcome 的 unverified/empty 分支被删 ⇒ 我这条判断被推翻。",
+  "why": "⚠ 按你给的第 3 条硬要求，我把**被怀疑对象自己声明的边界**一并报上（该审计片的 probe_out 逐字给出与其自陈一致的两条边界）：① empty/unverified **只可观测、未接** /api/health 扣分（代码注释逐字「它们是**可观测**, 不是**会告警**」）② 子进程事件 rc==0 但一行没写仍会是 ok（需读 MAX(trade_date) 才堵得住）。⇒ 这两条是**明写的设计边界**，我不报成缺陷；但正因它们存在，本条也**不该被当成「全闭」**。⚠ 我采信 audit-S3 的 probe_out，**未独立复跑**。"
+ },
+ {
+  "id": "A59",
+  "section": "🚧 活动挂起项",
+  "verdict": "ALREADY_FIXED",
+  "symbol": "scripts/defect_claim_gate.py:_absence_claim / _shows_where_looked（:absence 子闸）",
+  "evidence": "读码实测：`defect_claim_gate.py:156 def _absence_claim(text)` · `:170 def _shows_where_looked(text)`（`return bool(_REF.search(text) or _QUIT_SRC.search(text))`，_QUIT_SRC 在 :153）；接线在 :611-613：`abs_ = _absence_claim(text); if abs_ and not _shows_where_looked(text): key = session + \":absence\"` ⇒ **存在性否定未出示查过之处即 block**，且它是 Stop 钩子的四个子闸之一（:605/:646/:696 三处消息逐字列 freeze/uniq/absence/主缺陷）。配套喂靶脚本 scripts/_feed_absence_gate.py（:67/:76 直接调 _absence_claim）。AUDIT-S2.json#A59 的 probe_out 同判「那条判据**已经落成机制**」。",
+  "falsifier": "若 _absence_claim/_shows_where_looked 与 Stop 钩子的接线被拆除，或该子闸不再在 ~/.claude/settings.json 的 Stop 钩子路径上被调用 ⇒ 我这条判断被推翻。",
+  "why": "⚠ 对象自陈的边界（我读了它自己的话，据以收窄）：:150-152 逐字「**⚠ 诚实边界：这仍可能被『贴一个无关的 src/』糊过去 ⇒ 它是提醒闸不是验证闸**」；且账本 A20/A23 记着它的**触发词表/计数措辞盲区**（单向守卫）⇒ 这些是**它自己声明的**，我不报成缺陷，但也不据此说它「全闭」。⚠ ~/.claude/settings.json 的钩子行我读的是 audit-S2 的引文，**未亲自打开该文件**。"
+ },
+ {
+  "id": "A73",
+  "section": "🚧 活动挂起项",
+  "verdict": "STILL_OPEN",
+  "symbol": "src/agent/factor_registry.py:DEAD_EVIDENCE / src/agent/factor_graveyard.py:DEAD_BUY_SOURCES（及 factor_interventions.why）",
+  "evidence": "AUDIT-S1.json#A73 的 probe_out 逐字：DEAD_EVIDENCE = **28** 键；DEAD_BUY_SOURCES = **6** 成员（与账本逐名相符）；**∩ = []** 且两边非空；FACTOR_GRAVEYARD_RECORD_ONLY = False ⇒ 真挡；factor_registry.py:4/:30 逐字「只有挡不挡, 无「为什么/谁/何时」」「**另两套(无关)**」；★ grep 'momentum|ml_model' factor_registry.py ⇒ **零命中** ⇒ 6 个族名**没有任何 factor_interventions.why 登记**。该片判：载重判据全部成立、结论正确，但 **D12：「结尾只给诊断…没有动作也没有做完判据」**（仓库现成有 factor_interventions.why —— 必填 + `raise ValueError(「干预必须给出 why」)` —— 可承载它，**判据可造而条目没造**）。",
+  "falsifier": "若 6 个族名各挂上一条 factor_interventions.why（或造出「族名 → 死因/B 栏用途」的可跑判据）⇒ 我这条判断被推翻。",
+  "why": "本条是**「自查登记 + 消费者审计」**：自查部分（对象层次错、把未核推断当结论、措辞过强、判据单向等 7 条）**风险已被该片复核并推翻**（结论反转：两集合交集为空、设计如此），但**唯一剩下的实质动作**（给 6 个裸族名接上 why）**没有动作、没有判据** ⇒ 按可验证性判 STILL_OPEN。⚠ 另有该片指出的**半句过期**：「（2026-09-06 起）」已被 FACTOR_GRAVEYARD_ACTIVATE_DATE 自带注释「inert… 此值不再被读取」推翻（闸门现已**无条件**生效）。"
+ }
+]

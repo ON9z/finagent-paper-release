@@ -1,0 +1,12 @@
+# MC-4 magnet v3(D2) frozen artifacts — sha256 of ON-DISK bytes (read_bytes)
+# regenerated 2026-10-17 11:42:09 after prereg §7 erratum
+# NOTE: prereg pre-erratum (11:40, before any v3 artifact) sha256 = 5fa08072b970d9722ab94a711b01f719a6d932e255aad7044c65b63c05303ed0
+#       the erratum changes ONLY a table column label; no number/gate/caliber changed.
+a5cf2da76ea468f26bc3312059fa899191b21c0b994fe85e37012067afd918af  docs/mc4-magnet-v3-prereg-20261017.md
+f2a18e78d8f3c4eb1559db358ad82e3a07318cfdc0b70477c343b8e2b0c1cbc5  docs/mc4-magnet-v3-pilot-stats.py
+899742610b98909a6c180111566b418493eae8022ab5c8056b6372cb6d22a88c  docs/mc4-magnet-v3-verdict.py
+ef25589021004726472bba9cd5d6f5f53420bc6c6f0ec56677451be220fd23f6  evals/_gen_mc4_magnet_corpus_v3.py
+f8acb5fa4204afb92c8a9816f3514ec17c77370d3a6d52b0b038c17903c3590a  logs/tmp/_mc4/_chain_magnet_v3.sh
+c1e11364a608ee9c173f92963a3fdad741c1baed998f57f5b941515e9f1975a5  logs/tmp/_mc4/magnet_corpus_v3/tasks.jsonl
+9e44ebc40b4b49a26d9f0024ca29889a8b1d88d4d9c6bb1f6d7f3586a954ab86  logs/tmp/_mc4/magnet_corpus_v3/y_hard.jsonl
+7ea7ec9aca08a4d6c2a950baaf615e3b92f66afdcd53e26f08595153f9324429  logs/tmp/_mc4/magnet_corpus_v3/train_prompts.jsonl

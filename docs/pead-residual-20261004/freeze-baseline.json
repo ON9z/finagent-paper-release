@@ -1,0 +1,32 @@
+{
+  "artifact": "PEAD 残项收口 · 冻结基线（账本 id 45）",
+  "date": "2026-10-04",
+  "hash_algo": "sha256(原始字节) · 记前 16 位",
+  "trigger": "用户 2026-10-04 授权：裁决/设计/冻结类 ⇒ 分析 ⇒ 顾问 ⇒ 决策最优 ⇒ 执行到底",
+  "advisor": "docs/audit-staleness-20260925/deepseek-pead-residual-20261004.md",
+  "ledger_row": "docs/backlog-master-20260917.md（id 45 · 行 2335）",
+  "rule": "本轮只许【新增只读/勘误产物】。前三条 hash 前后全等；报告 md 只许追加（前缀逐字节不变）。",
+  "files": {
+    "docs/pead-prereg-20261002.md": {
+      "sha256_16": "5697f712c460ea4e",
+      "bytes": 25971,
+      "policy": "forbidden_to_touch"
+    },
+    "scripts/pead_event_study.py": {
+      "sha256_16": "fcff5b89e6a50e9f",
+      "bytes": 31554,
+      "policy": "forbidden_to_touch"
+    },
+    "docs/pead-result-20261002.json": {
+      "sha256_16": "219810d39b92f923",
+      "bytes": 7331,
+      "policy": "forbidden_to_touch"
+    },
+    "docs/pead-result-20261002.md": {
+      "sha256_16": "fc697b1879b1ac93",
+      "bytes": 18549,
+      "policy": "append_only"
+    }
+  },
+  "reverify": "python -X utf8 scripts/pead_residual_verify.py"
+}

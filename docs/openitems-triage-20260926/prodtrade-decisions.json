@@ -1,0 +1,261 @@
+{
+  "task": "26 条 prod_or_trade 的结合设计方案的判定",
+  "generated": "2026-09-26",
+  "precheck_run": true,
+  "precheck_note": "先 py_compile 过 scripts/negation_precheck.py（02:21–02:22 那次坏掉已修，我跑的是修好后的版本，编译 OK），再对 26 个 id 各跑一次 `--file docs/backlog-master-20260917.md --grep <id>`。⚠ 数字 id（1/52/58/64/65/82/86/87/91/95/115/126/128）噪声极大（id=1 命中 502 行）⇒ 数字条目一律以 bugfix-*.json / gapfix-*.json 里已逐字读过的整行 + 我这一轮的读码/读库为准，⛔ 不靠 grep 命中下断言。⭐ 我另外对「外部制度前提」和「口径」两条真的上了网（见 T9/91 与 86）。",
+  "caliber_note": "本文件所有数字都是我这一轮在本机现算的（命令写在各自的 note/first_step 里）。⚠ 凡与账本/前片数字不一致处，我不改对方的数，只标出我自己的口径 —— 本轮实测到 3 处前片数字已漂/已腐烂（#58 的 330、#A62 的 207、#82 的 09-17 stale 窗口）。",
+  "per_item": [
+    {
+      "uid": "bugfix-1#E2",
+      "id": "E2",
+      "decision": "later",
+      "basis": "src/simulation/paper_broker.py:167（研究轨硬闸：main_paper/portfolio_2 的 place_order 一律返回 SKIPPED）+ docs/capability-map.md §D1b（BUY 20 道闸全部 BLOCKING）/§D2（代码判定：猎豹·鳄鱼不能下 BUY 也不能下 SELL）+ docs/design-llm-factor-5layer-20260923.md §5.5:310-322（唯一生产准入=时间门禁，日频需 ≥484 前向观测）",
+      "first_step": "",
+      "if_wrong": "若那条代际竞态其实可达，force_restart 后旧线程会带旧价下单 —— 但今日所有下单请求都止于 paper_broker.py:167，所以最坏只是把一个真 bug 推到闸门放开那天同时引爆。",
+      "note": "等什么：① 研究轨闸门的政策裁决（docs/pending-decisions-20260925.md §2.1 的推荐是维持 True）；② 有因子过时间门禁 —— 竞态只有在真会下单的路径上才有对象。与 82 是同一对象的两个编号：账本两行都逐字写了「⛔ 不合并（按 A77③：同对象多行=加交叉引用）」⇒ 我照办、⛔ 不报「应合并」。⚠ 本行格尾自承的未核项（`_stop_evt` 的观察点是否也覆盖采集块之后）我**未核**，照实带出。"
+    },
+    {
+      "uid": "bugfix-1#82",
+      "id": "82",
+      "decision": "later",
+      "basis": "同 E2（同一对象的第二份编号）：src/simulation/paper_broker.py:167 + docs/capability-map.md §D1b/§D2",
+      "first_step": "",
+      "if_wrong": "同 E2。",
+      "note": "等什么：**同 E2**（同一对象、同一等什么：研究轨闸门政策裁决 + 有因子过时间门禁）。重复登记（与 E2 同一对象）。账本本条逐字写「⛔ 本行与 E2 不合并」⇒ 我只加交叉引用。⚠ 账本半句更新：那次抓取现已有 30s 超时 ⇒ stale 窗口比 09-17 记录时更窄，但**非零**，且校验点仍在它**之前**。"
+    },
+    {
+      "uid": "bugfix-1#T4",
+      "id": "T4",
+      "decision": "later",
+      "basis": "src/simulation/paper_broker.py:22-28（研究轨硬闸；注释逐字「只产信号、不下单、不改持仓」「故意不放 config，要恢复快轨交易须改代码」）+ docs/capability-map.md §D1c:420（`_redeploy_cash` 被**点名**为「潜在绕闸口 / 结构性风险」）+ §D2（两账户不能下单）",
+      "first_step": "",
+      "if_wrong": "若我判错、本该现在修，最坏是留着 `pf._session.commit()` 的 AttributeError 继续被外层 except 静默吞 —— 风险低，但会让「_redeploy_cash 已停用」看起来像「在工作」。",
+      "note": "⭐ 我实测**纠正一条转述**：修好它**今天不会**开出真下单路径 —— `_auto_prune_positions` 只在 `result.get('success')` 为真时累加 `cash_freed`，而闸门返回 `success=False` ⇒ `cash_freed` 恒 0 ⇒ `if cash_freed > total_value*0.02` **恒假** ⇒ `_redeploy_cash` 仍不被调用。⇒「修好它=开启一条真正下单路径」这句**条件不完整**（只在闸门放开后才成立）。我独立复核了两条机制：① `src/simulation/portfolio.py` 的 `if use_sqlite3:` 块以 `return` 收尾（:131）**早于** `self._session = get_session()`（:133）⇒ sqlite 路径下 `_session` 从未赋值 ⇒ `commit()` 抛 AttributeError —— 成立（我读的是现码，不是转述）。等什么：交易路径闸门政策裁决；且修法必须与「在调用点显式加闸」**同批**做（D1c 已点名它现在是唯一靠 broker 兜住的绕闸口）。"
+    },
+    {
+      "uid": "bugfix-1#87",
+      "id": "87",
+      "decision": "later",
+      "basis": "同 T4（同一对象的第二份编号）",
+      "first_step": "",
+      "if_wrong": "同 T4。",
+      "note": "等什么：**同 T4**（同一对象、同一等什么：交易路径闸门政策裁决；且修法须与「调用点显式加闸」同批）。重复登记。APPLY-G5 定位到 portfolio.py 的 `return` 早于 `self._session` 赋值 —— 我**独立读码复核一致**（见 T4）。⛔ 不合并、加交叉引用。"
+    },
+    {
+      "uid": "bugfix-1#T7",
+      "id": "T7",
+      "decision": "later",
+      "basis": "⭐ 我实测唯一调用方 = scripts/_test_lastmile.py:35（src/ 内零调用者 ⇒ docs/audit-staleness-20260925/AUDIT_BRIEF.md §3 K12「被一个默认值挡着」）+ src/utils/global_state.py:35,74（`_panic_mode` 是**进程内属性**、无落盘 ⇒ 闩锁只活一个进程生命周期）+ 阻断点 src/agent/trading_daemon.py:729",
+      "first_step": "",
+      "if_wrong": "若判错、本该现在修，最坏是把这个「一接线就阻断全部交易」的雷留到接线那天；今天它不可达（唯一调用方是测试脚本）⇒ 不是现行故障。",
+      "note": "我独立复核成立：`d = (today - timedelta(days=offset)).strftime('%Y%m%d')` 与 `stock_daily.date` 的 ISO `YYYY-MM-DD` **错配** ⇒ `total=0` ⇒ `ratio=0.0` ⇒ `days_below=3 >= 2` ⇒ `panic=True`；且 `total==0`（没数据）被算成「跌破 20%」= **空满足**。等什么：① 等它被接进盘前流程**之前**（必须先修，否则接线即阻断全部交易）；② panic_mode 的**复位语义**（闩锁 vs 自动复位）不在机械修法里，需与接线同批定。⚠ 我另实测：闩锁是进程内的 ⇒ 重启会清；这一点让「无复位路径」的严重度比账本读起来低一档。"
+    },
+    {
+      "uid": "bugfix-1#T9",
+      "id": "T9",
+      "decision": "later",
+      "basis": "src/simulation/portfolio.py:644（sqlite 路径无条件 `if pos.available_qty < quantity: return success=False`）+ src/simulation/constraints.py:113 check_t1_constraint（**不含** T+0 豁免）+ docs/capability-map.md §D1b/§D2（今日 SELL 侧同样止于 paper_broker.py:167）",
+      "first_step": "",
+      "if_wrong": "若 T+0 前提为假而照修，等于给 510 类也开了当日回转（把 T+1 一起放掉）⇒ 造出 T+1 违规卖单。",
+      "note": "⚠ **外部制度前提未核，我记下失败的到底是哪条通路**：我这一轮试过外查 511/513/518 是否真 T+0 —— `search` 返回**搜索池崩塌**（4/5 引擎 `breaker_open`、结果全是 VPN/汇率的品牌撞名噪声），而**直连通路没坏**（`curl https://www.sse.com.cn/` = **200 / 0.64s**；szse 302、csrc 301）⇒ 是**通路（搜索池）坏了，⛔ 不是源没了**；我**未取到规则原文** ⇒ 按 AUDIT_BRIEF.md §2 D10 标未核。本仓现存冲突：docs/audit-2026-09-13-findings.md:188「T+0 ETF 豁免正确」vs docs/evidence-20260919-defect-trading.md:71 记的冲突（该审计只看 daemon 层）。等什么：① 制度前提用**一手原文**钉死；② 交易路径闸门政策裁决。与 91 同一对象两个编号（不合并、加交叉引用）。"
+    },
+    {
+      "uid": "bugfix-1#91",
+      "id": "91",
+      "decision": "later",
+      "basis": "同 T9（同一对象的第二份编号）",
+      "first_step": "",
+      "if_wrong": "同 T9。",
+      "note": "等什么：**同 T9**（同一对象、同一等什么：① 制度前提用一手原文钉死；② 交易路径闸门政策裁决）。重复登记。⚠ 同上：外部制度前提（511/513/518 是否真 T+0）**未核**，且我记了失败通路是搜索池、不是源。"
+    },
+    {
+      "uid": "bugfix-1#1",
+      "id": "1",
+      "decision": "do_now",
+      "basis": "本条 uid 自标 **P0「污染结论」**（会让系统存下来的因子结论失真）+ docs/design-llm-factor-5layer-20260923.md §5.7:335-339（探针侧为空；「接了线」≠「在工作」）+ docs/factor-composite-framework.md §6（因子层是当前主阶段目标）",
+      "first_step": "只读复现 + 定位抢锁对手（⛔ 不写库）：跑一条两列对账 —— `SELECT date FROM stock_daily WHERE date>='2026-09-01' GROUP BY date ORDER BY date DESC LIMIT 15` 与 `SELECT date FROM observation_factor_pnl WHERE date>='2026-09-01' GROUP BY date ORDER BY date DESC LIMIT 15`（只读连接 `file:<EXCLUDED_DATA_ROOT>/database/market_data.db?mode=ro`），比出**缺行日**；入口符号 = src/utils/job_lock.py（尚不存在，待建）与 src/agent/factor_pnl_tracker.py::rebuild",
+      "if_wrong": "若本不该现在动，最坏是往一条 14.7GB 生产库的数据管线加锁、在抢锁对手未查清时把 rebuild 卡得更久（缺行日更多）—— 所以我给的第一步是**只读诊断 + 把判据改成不可空满足**，⛔ 不是加锁。",
+      "note": "⭐ 我实测：① `ls src/utils/job_lock.py` ⇒ **不存在** ⇒ 治本补丁 3（跨进程锁）确实从未落地；② 只读复量 `observation_factor_pnl` = **31229 行 / 2607 个日期 / MIN 2016-01-04 MAX 2026-09-23**，而 `stock_daily` 在 **2026-09-24 有 7069 行（是交易日）**而该表 09-24 **无任何行**；09-23 只有 8 个 factor（常态 12）⇒ 「单日缺行」**现测仍在**；③ ⚠ 本条自己的判据有病（AUDIT_BRIEF.md §2 **D9① 可被空满足**）：「按日 `COUNT(DISTINCT factor)` 看是否仍有单日为 0」—— **缺行的那天根本不出现在 `GROUP BY date` 里**（我第一版就这么跑，返回「0 个」= **恒真**）⇒ 判据必须改成与 `stock_daily` 逐交易日对账。判 do_now 的理由：它**不开启任何新路径**（`observation_factor_pnl` 的写入方是既有管线，本条治本是「让失败要响」）、症状**现测仍在**（不是潜伏）、且它是用户点名的当前主阶段目标（因子进化）的输入。"
+    },
+    {
+      "uid": "bugfix-1#58",
+      "id": "58",
+      "decision": "later",
+      "basis": "src/agent/trading_daemon.py::TradingDaemon._execute_trading_cycle 的 anomaly 信号构造 [锚 '\"confidence\": 0.45'] + docs/design-llm-factor-5layer-20260923.md §5.1:255（LLM 只产假设与解释；准入层为确定性判决）+ docs/capability-map.md §D1b（信号构造在 20 道闸之内）",
+      "first_step": "",
+      "if_wrong": "若该现在改，最坏是 `confidence` 这个单点值继续被下游（分级 / 仓位缩放 / 学习记录）当概率用 ⇒ 仓位缩放失真；但今日所有 BUY 都止于闸门，失真不会变成成交。",
+      "note": "⭐ 我实测（只读 market_data.db）：`pre_gate_signals WHERE strategy_name='anomaly' AND signal_type='BUY'` = **667 行**，其中 `confidence<>0.45` = **0 行**（全表 anomaly=2766，**全部** 0.45）⇒ 机制原样成立，而账本格的「330」是 08-27 单日快照（**已腐烂**）。代码自己那条注释**只声明** 0.45 是 **ranking 兜底**，⛔ 没有声明 confidence 语义正确 ⇒ 修法要在 (a) 按 |chg|/量分位标定真置信度 与 (b) 显式标 `confidence_source='fallback_uncalibrated'` 之间选一个。等什么：confidence 语义口径定下 + 交易路径闸门政策裁决。⚠ 判据取**分布**，⛔ 不取写死的数。"
+    },
+    {
+      "uid": "bugfix-1#64",
+      "id": "64",
+      "decision": "do_now",
+      "basis": "⭐ 我读码实测 rollback_300438.py::main —— `amount = sum(r[2] for r in trades) if trades else 19832.67` 与 `c.execute(\"UPDATE sim_portfolios SET cash=cash+? WHERE name='portfolio_2'\", (amount,))`（**无条件**）而 DELETE 是**条件**（`placed_at LIKE '2026-08-14T15:05%'`）+ 该脚本自律闸只有 `FINAGENT_SCHEDULED=1`（只挡调度、**不挡手动重跑**）",
+      "first_step": "按该条自己的 verify 在**临时副本**上演练：拷一份 market_data.db 到临时路径、把脚本里的 DB 常量指过去、**连跑两次**，断言第二次现金**不变**（改前会 +19832.67）—— ⛔ 不在生产库上验。入口符号 = rollback_300438.py::main 的 `amount = ...` 那一行。",
+      "if_wrong": "若判错（不该现在动），最坏是白改一个一次性脚本；但**不改**的更坏后果是：任何一次手动重跑给鳄鱼账户凭空加 ¥19,832.67，而脚本末尾**无条件** `print(\"✅ 回滚完成\")` ⇒ 谁也不知道它重复加了钱。",
+      "note": "我读码复核成立：结尾 `print(\"✅ 回滚完成\")` 无条件（答不出「什么输入下它不报成功」）；持仓那段的 `elif pos:` 分支第二跑还会再 `-300` 股。⇒ 本条**现在是纯脚枪**（回滚已执行过 ⇒ 重跑必定走常量分支）。修法是**脚本侧**（幂等化 / 前置确认），⛔ **不含任何对生产库的写**；我判的是「该不该做」，⛔ 不设计做法。"
+    },
+    {
+      "uid": "bugfix-1#65",
+      "id": "65",
+      "decision": "do_now",
+      "basis": "⭐ 我读码实测 clean_test_orders.py::main —— `DELETE FROM pending_orders WHERE status='pending'`（WHERE 逐字**无账户/来源判别**）+ 其自律闸只见 `FINAGENT_SCHEDULED=1`（AUDIT_BRIEF.md §8 **D9③ 单向守卫**：只挡自动调度这一条入口）+ docs/capability-map.md §D3（pending_orders 里放的是两个真账户的挂单）",
+      "first_step": "只读预演：把 DELETE 换成**同 WHERE** 的 `SELECT portfolio, COUNT(*) FROM pending_orders WHERE status='pending' GROUP BY portfolio`（⛔ 不删）⇒ 看到两个真账户各自的行数；之后给脚本加账户判别 / `--portfolio` 必填 + 默认 dry-run（⛔ 本步只改脚本，不删任何行）。入口符号 = clean_test_orders.py::main",
+      "if_wrong": "若判错，最坏是白改一个清理脚本；不改则任何一次人工直跑会删光**两个真账户**的挂单，且它只 print 一个总行数、无账户维度 ⇒ 事后**无法归因**是谁的单被删了。",
+      "note": "⭐ 我实测量化（只读）：`pending_orders` 共 **149 行**、`GROUP BY status` = **cancelled 68 / filled 81**、**当前 0 行 pending** ⇒ 本条**现在不发作**，是「运行即引爆」（AUDIT_BRIEF.md §3 K12：被 0 行挡着）。这是账本 F 类订正「已加调度闸，但 test/live 判别仍缺」的**代码侧残余**（K5 **半个修复**）。"
+    },
+    {
+      "uid": "bugfix-1#86",
+      "id": "86",
+      "decision": "later",
+      "basis": "⭐ **tushare 官方文档** https://tushare.pro/document/2?doc_id=103（我 `force_refresh` 复取、`cached:false`、HTTP 200）逐字：`cash_div` = 每股分红（**税后**）· `cash_div_tax` = 每股分红（**税前**）—— ⚠ 与本仓 src/simulation/corporate_action.py:4,8,71 逐字自陈的「cash_div 是**税前**口径」**相反**（AUDIT_BRIEF.md §8 D8/D11 族 + K9 判据本身腐烂）+ docs/capability-map.md §D5（执行轨 = 唯一活的下单路径，真金账本 exec_account.cash）",
+      "first_step": "",
+      "if_wrong": "若照官方文档判「cash_div 已税后 ⇒ apply_dividends 多扣一次税」而生产实际返回税前值，最坏是**改错真金账本的入账额**；反向我说错也一样 —— 所以本条必须等**一手样本**，⛔ 不能只凭我这一条文档下判决。",
+      "note": "⭐ 本条原本卡住的就是这一句口径，我这一轮**真的外查了**（就是 AUDIT_BRIEF.md §5 要求的那一步）：官方文档说 cash_div **已税后** ⇒ 若属实，`src/simulation/execution_ledger.py::apply_dividends`（gross→tax→net，且把 net 入 exec_account.cash）是**重复扣税**，而**不扣税**的那两路（corporate_action.py:269 / cash_flow_planner.py:162 直接 `cash_div * qty`）反而是对的 —— 这与本条的假设**方向相反**。⚠ 但口径**仍未钉死**：我只有官方文档这一条通路，本仓 `corporate_actions` 表**只有 `cash_div` 一列**（无 `cash_div_tax`）⇒ 无法用库内样本互证。等什么：① 口径用**一手样本**钉死（须先在拉取侧补 `cash_div_tax` 列 —— 那一步要打网络源）；② 口径钉死后再单列（它改的是 `execution_ledger` 真金账本 = 唯一活的下单路径，阶段未收口 ⇒ 现在不动）。"
+    },
+    {
+      "uid": "bugfix-1#95",
+      "id": "95",
+      "decision": "later",
+      "basis": "我逐处读码复核（⛔ 不转述 APPLY-G5）：src/agent/goal_ledger.py::validate_buy_intent（追高闸 fail-open，AUDIT_BRIEF.md §8 **D9③ 单向守卫**）· src/agent/trading_daemon.py::_execute_trading_cycle（conf 未写回 sig）· src/simulation/execution_ledger.py::_lot_size vs src/simulation/constraints.py::get_board_lot_rule · src/agent/trading_daemon.py::_force_liquidate_hunter [锚 'qty = int(pos.available_qty or pos.total_qty']",
+      "first_step": "",
+      "if_wrong": "若现在只挑其中几项动手，最坏是把「收紧的」（③ fail-open 闸）与「放松的」（⑤ 挂单永久阻塞）**分开**改了 ⇒ 造出 K5 半个修复 + 又一个单向守卫（本仓已栽过一次：改一处 ≠ 治好一类）。",
+      "note": "我逐条读码的实测状态（7 项）：**①** `available_qty or total_qty` 回退 **仍在**（会造 T+1 违规单，被拒故无损，但 `/position-lifecycle` 的「T+1 safe」声明不实）· **②** `_get_stop_loss_pct` docstring 与代码反 **仍在**（docstring 逐字 \"whichever is tighter\"，代码 `max(floor, min(0.10, atr*1.5))` 取**更松**）⇒ 修法是**改文案**，⛔ 不要改 `max()` · **③** 追高闸 fail-open **仍在**（用 `re.search` 从**人类可读 reason** 里抠「数字+%」⇒ reason 里无「%」的 BUY 得 `chg=0.0` ⇒ **一律放行**；权威量应是 sig 里的涨跌幅）· **④** conf 调整未写回 `sig[\"confidence\"]` **仍在**（下游 `conf = sig.get(\"confidence\", 0.5)` 读**旧值**）· **⑤** `_has_pending_buy` 的 SQL 无 `created_at` 条件 **仍在**，⚠ 我实测量化：`pending_orders` 149 行 / status 仅 cancelled 68 + filled 81 / **当前 0 pending** ⇒ **潜伏非现行** · **⑥** `redeem_repos` 缺 `AND redeemed=0` ⇒ ⭐ **实测【已修】**（`execution_ledger.py::redeem_repos` 的 SELECT 逐字含 `AND redeemed=0`，随后 `UPDATE exec_repos SET redeemed=1`）· **⑦** `_lot_size` 两套实现 **仍在**（`execution_ledger.py::_lot_size` 对 688 回 200，`constraints.py::get_board_lot_rule` 对 688 回 `(200, 1)`、对北交所 `(100, 1)`）。等什么：交易路径闸门政策裁决；且 ③（收紧）与 ⑤（放松）必须**同批**判。⚠ **其中 ② 是纯文案（零行为变更）、⑥ 已闭** —— 这两项可**独立于上面那批立刻做**，⛔ 不必等（我把它们单列出来，不埋在 bundle 里）。"
+    },
+    {
+      "uid": "bugfix-1#126",
+      "id": "126",
+      "decision": "later",
+      "basis": "⭐ 我实测（只读）：`PRAGMA table_info(pending_orders)` = **15 列**、**无 `retry_count`**；status 分布 = cancelled 68 / filled 81、**无 failed** + src/simulation/async_orders.py::AsyncOrderManager._init_table（`CREATE TABLE` 的 DDL 里**没有** `retry_count`，三条 `ALTER` **各自被 `except Exception: pass` 包着**）+ 账本 W52 格尾自己写死的**带到期日核对闸 = 2026-09-28** + AUDIT_BRIEF.md §3 **K4**（有到期日 ⇒ 关掉 = 销毁提醒）",
+      "first_step": "",
+      "if_wrong": "若我在 09-28 那次核对**之前**动手改 `_init_table`（把它改成响亮失败），最坏是**改变了 09-28 那次观测本身** ⇒ 把「没试 vs 吞掉」这个二分**永久测不出来**（准则 10：入口条件不成立时它也会红 —— 「没跑」≠「通过」）。",
+      "note": "等什么：⭐ **等 2026-09-28（周一）收盘后的那条只读核对** —— 账本 W52 格尾写死了：预测「下个交易日盘中首个 tick 会构造 `AsyncOrderManager` ⇒ `_init_table` 跑 ⇒ `retry_count` 列应出现」，核对方式 = 一条 `PRAGMA table_info(pending_orders)`。**出现** ⇒ 根因是「没试」（部署时序的一次性产物，自行消解）；**不出现** ⇒ 根因是「吞掉」（ALTER 在生产**会抛**，且**不可自愈**：吞一次 + `_async_orders is None` 守卫 ⇒ 一次瞬时失败 = 永久缺列）。⚠ 今天 09-26（周六）⇒ **核对日还没到** ⇒ 本条现在动不了、也不该动。与 W52 同一对象两个编号；与 #52 同家族（「有年龄上限的保留策略」必须与「失败单能被写入」同批做，否则是准则 13 准入≠清理）。"
+    },
+    {
+      "uid": "bugfix-2#W52",
+      "id": "W52",
+      "decision": "later",
+      "basis": "同 126（同一对象的第二份编号）+ ⭐ 我另实测 W52 自己的「候选方向 ①」可判：`netstat` 显示 8888 上恰一个 LISTENING（PID **46072**）= web_server，daemon 是它**进程内的线程** ⇒ 「AsyncOrderManager 是否真被构造」这条要靠 09-28 的窗口观测，不能在窗口外替它判",
+      "first_step": "",
+      "if_wrong": "同 126。",
+      "note": "等什么：**同 126**（同一对象、同一等什么：⭐ 等 **2026-09-28（周一）** 收盘后那条只读 `PRAGMA table_info(pending_orders)` 核对）。重复登记。⚠ 我**没有**断定「谁该补这一列」；也没有核实 `AsyncOrderManager` 当前是否在跑（`sim_trades` 最新 executed_at = 2026-09-14、`pending_orders` 最新 created_at = 2026-09-13 ⇒ **交易链近两周无写入**，这既可能是「没构造」也可能是「没信号」，**两者我分不开** ⇒ 只报事实，照实标未核）。⇒ 这也正是 09-28 那条核对闸要分开的东西。"
+    },
+    {
+      "uid": "bugfix-1#128",
+      "id": "128",
+      "decision": "later",
+      "basis": "⭐ 我实测 8 个位点**全部**是 `abs(价 - 涨跌停) < 0.01`（「**恰好等于**」语义）：src/agent/orchestrator.py:1661,1662,1784,1785（`_stage_act` 4 处）· src/simulation/paper_broker.py:395,396 · src/simulation/backtester.py:187,188；而 src/simulation/constraints.py 用的是 `>=`/`<=`（本仓**已校准**的写法）+ docs/capability-map.md §D1b（三处下游都喂 `check_circuit_breaker` 并据此 `return False` / `continue` ⇒ 确认是**阻塞闸门**、不是标注）",
+      "first_step": "",
+      "if_wrong": "若该现在收紧，最坏是「越过涨跌停的价」继续被放行 —— 但可达性受数据清洗挡着（AUDIT_BRIEF.md **K12** 形态），且今日无单可下 ⇒ 不是现行故障。",
+      "note": "守卫**已实测存在**：`tests/test_t10_check_price_eq_order_price.py:176` 的 `_KNOWN_TOLERANCE_GATES`（逐字登记这 3 个**函数键**，新增第 4 个函数会红）。等什么：交易路径闸门政策裁决 —— 这是**阻塞闸门语义（拒单）**的变更，8 处 / 3 函数；今日所有下单止于 `paper_broker.py:167` ⇒ 不可达。⚠ 账本自记第一版按行号猜的函数名两个都不存在、真身是 `_stage_act` ⇒ 本条 `where` 用**函数键**，我按内容定位、未用旧行号。"
+    },
+    {
+      "uid": "gapfix-1#52",
+      "id": "52",
+      "decision": "later",
+      "basis": "src/simulation/async_orders.py 模块 docstring 逐字声明三项重构（动态限价 / 分批入场 / 信号后验证）⇒ 跨日 pending **是设计** + docs/capability-map.md §D1（FAST_TRACK_READ_ONLY 闸门关掉了下单入口）",
+      "first_step": "",
+      "if_wrong": "若单独做保留策略而 `failed` 仍写不进去（见 #126/#W52），最坏是做了一条**对空集生效**的回收 —— 它每一秒都看起来在工作、实际没有对象（准则 13 准入≠清理）。",
+      "note": "⭐ 我实测量化（只读）：`pending_orders` 共 149 行、`GROUP BY status` = cancelled 68 / filled 81、**当前 0 行 pending**、`MAX(created_at)` = **2026-09-13T15:30:25** ⇒ 与账本 F 类「当前 0 行 pending 且 09-13 后不再产生」**逐字吻合** ⇒ **被默认值挡着的隐患，不是现行故障**（账本另注：被 `FAST_TRACK_READ_ONLY` 闸门关掉）。等什么：交易路径闸门政策裁决；且必须与 #126/#W52 的「失败单能不能写」**同批**做（否则就是单向守卫 / 对空集生效）。第一步按「有年龄上限的**保留策略**」设计，⛔ 不是一刀切作废。"
+    },
+    {
+      "uid": "gapfix-1#115",
+      "id": "115",
+      "decision": "later",
+      "basis": "⭐ 我实测 src/agent/trading_daemon.py:351 `RESTART_COOLDOWN = 300`，且 :369 有消费（`if hist and now - hist[-1] < self.RESTART_COOLDOWN`）⇒ **是活代码、在交易路径上** + 账本 F 类逐字「交易路径禁改 ⇒ 需裁决」",
+      "first_step": "",
+      "if_wrong": "若现在改这个常量，最坏是改变了 `force_restart` 的频率 ⇒ 与 #E2/#82 那条**代际竞态耦合**（更频繁重建 = 更频繁的旧线程窗口）⇒ 单独改会把一个安全参数变成另一个 bug 的放大器。",
+      "note": "等什么：交易路径闸门政策裁决；且要先确认该常量是不是「**有意钉死**」的（`RESTART_COOLDOWN` 的语义 = **线程级重建的最小间隔**）。⚠ 它与 E2/82 是同一段代码的另一面，必须同批看。"
+    },
+    {
+      "uid": "gapfix-1#A11",
+      "id": "A11",
+      "decision": "later",
+      "basis": "账本 docs/backlog-master-20260917.md 的 A11 行（该行的判据「从 0 ⇒ ≥ 2,322」写在 L167，尾句即「补完并达标后，才**重跑 `ps_ttm`/`pcf_ncf`** 于同口径窗口，再谈改声明」）+ ⭐ 我实查（只读）：`SELECT COUNT(DISTINCT symbol) FROM valuation_baostock_hist WHERE date<'2025-01-01' AND symbol LIKE '6%'` = **2346** ⇒ **超过**该判据 ⇒ **沪市回补已达标**（我实算，非转述）",
+      "first_step": "",
+      "if_wrong": "若现在启动重跑，最坏是在未收口的库里长时间占写锁（负载 1.8h），且若同口径窗口没先钉死，会把 `ps_ttm`/`pcf_ncf` 覆盖成另一口径的数（本仓已有 `SELECT *` + 位置解包静默把估值列置 NULL 的前科）。",
+      "note": "等什么（两个条件须**同时**成立）：① 该库不再有在飞的写者 / 未收口项压着（一次 1.8h 写锁会与它们抢锁）；② `ps_ttm`/`pcf_ncf` 的**同口径窗口**先钉死。⚠ 写的是**生产库** `market_data.db`(14.7GB)；⛔ 本判定不含任何重跑动作。⚠ 账本另记一处**仍未定**（不猜）：深市 2016-2024 有 ~3.0M 行与记忆「未扩」表面矛盾，来源未查明。"
+    },
+    {
+      "uid": "gapfix-2#A37",
+      "id": "A37",
+      "decision": "later",
+      "basis": "⭐ 我实测（只读）：`agent_decisions` = **0 行**；全仓 grep 只有 src/data/storage/models.py（表定义）与 scripts/optimize_db.py（表名列表）提到它 ⇒ **无写者**（该行 F 类订正那句成立）",
+      "first_step": "",
+      "if_wrong": "若现在加写者，最坏是往一个**从未被写过**的表开始灌数据，而**引用键**（决策点能不能拿到订单号）还没定 ⇒ 造出与 `sim_orders` 对不上的孤儿行（本仓已有「状态对不上数据」的先例 = #A62 那 213 笔 FILLED 无 `fill_price`）。",
+      "note": "等什么：① 先只读定下**引用键**（决策点 src/agent/orchestrator.py 能否拿到订单号）；② 这属**新增生产库写路径**，而系统阶段是未收口（用户逐字「现在都没收口…不会认为现在就是一个完全体了吧」）⇒ **阶段不合**。"
+    },
+    {
+      "uid": "gapfix-2#A62",
+      "id": "A62",
+      "decision": "later",
+      "basis": "账本 docs/backlog-master-20260917.md 的 A62 行（该行自己写「④ **值得单独立项**（状态对不上数据的又一实例）」）+ ⭐ 我实测（只读）：`SELECT status, COUNT(*), SUM(fill_price IS NULL) FROM sim_orders GROUP BY status` = `FILLED 336`（其中 `fill_price` 为 NULL **213**）/ `REJECTED 588`（NULL 582）⇒ **213 笔「已成交无成交价」**（该行记 207，**已漂** ⇒ 数要现算）",
+      "first_step": "",
+      "if_wrong": "若现在回填 `fill_price`，最坏是**用推断价冒充成交价**写进 `sim_orders` ⇒ 让「已成交」这个结论更难核 —— 本条自己就是「状态对不上数据」的实例，回填会把证据毁掉。",
+      "note": "等什么：① 先做**只读核对**（取那批 FILLED 但 `fill_price` 为 NULL 的样本 + 定位 `sim_orders.fill_price` 的写点）；② 而写点在 `paper_broker` 侧 = **交易路径** ⇒ 与闸门政策同批。⚠ σ_eta 那半该行已判长期无值（docs/d5-execution-gate-spec.md §八:124「本项目内不可点识别 ⇒ 可能要长期接受无值」）。"
+    },
+    {
+      "uid": "gapfix-2#U4",
+      "id": "U4",
+      "decision": "no",
+      "basis": "⭐ 我实测：scripts/verify_money_flow_scaling_out.txt（mtime **Aug 28 10:07**）逐字「结果: 一致 0 / 不一致 **8** / 无数据 0」「结论: 缩放不一致, 接入前需在 get_flow_by_codes 内对 f184 ÷100(或改 fltt)」+ 我读该输出的比值（−0.126 / 0.008 / 0.187 / −0.161 / 0.034 / −0.014 / 0.025 / −0.107）⇒ **连符号都不同、不是恒定缩放** + src/data/money_flow.py:190 `get_flow_by_codes` 的唯一引用者 = 该脚本自己",
+      "first_step": "",
+      "if_wrong": "若我判错而它其实可接，最坏是继续用 f169 单只接口（多花请求、但数是对的）；反过来若照该行「先跑脚本再决定」直接接入，会把**两种不同的量**混进资金流因子。",
+      "note": "⛔ 我**推翻本条的两个前提**（自己实测，不是转述）：①「该行 08-27 建、全仓零引用 ⇒ **从未跑过**」—— **假**：输出文件在（mtime 08-28 10:07），脚本**跑过**；② 因此 `first_step`「先跑脚本拿结论」**已被回答**，且答案是**不要接**（8/8 不一致，比值从 −0.126 到 0.187，**连 ÷100 都不是一个常量缩放** ⇒ 两个接口根本不是同一个量）。⇒ 「把 `get_flow_by_codes` 接入 daemon」这件事的**收益前提不成立**（省请求的收益换不回数被改坏的代价）⇒ **不该做**。⚠ 残余（若将来要做）= 先在 money_flow.py 内把 f184 的口径修正并**重新出证据**，但那不是本条的诉求；且 daemon 属交易路径。"
+    },
+    {
+      "uid": "gapfix-2#U8",
+      "id": "U8",
+      "decision": "later",
+      "basis": "⭐ 我实测（只读 PRAGMA）：`llm_call_log` 共 **9 列**（id/date/account/llm_tier/thinking_reasoning/reasoning/recommendations_json/executed_json/created_at）—— **无任何「响应长度 / 重复率 / 原始回复」字段** ⇒ 该判据要落盘**必须先动 schema**；且该表**有 19 行**（不是空表）+ docs/design-llm-factor-5layer-20260923.md §5.7:335-339（探针侧当前为空、依赖 ai_select 的 D2/D3 仍 0 行）",
+      "first_step": "",
+      "if_wrong": "若现在加列，最坏是对一张**有数据的生产表**做 schema 变更，而消费这些新字段的探针（D2/D3）还没在跑 ⇒ 加了列也没人读（`work-style-wired-but-never-seen` 同族）。",
+      "note": "等什么：① 先定义字段口径（响应长度 / 重复率怎么算）；② 探针侧（依赖 `ai_select` 的 D2/D3）先在跑起来 —— 否则是为一个**不存在的消费者**改生产 schema；③ 生产库 schema 变更属阶段外动作。⚠ 我另实测 `ai_select` 表**不存在**（`no such table`）⇒ 与设计 §5.7「三表仍 0 行」的记法口径不同，我照实记我的读数。⚠ 该行 F 类订正已把不可再造的『2/37』读数标掉。"
+    },
+    {
+      "uid": "gapfix-2#U9",
+      "id": "U9",
+      "decision": "do_now",
+      "basis": "⭐ 我实读 src/agent/announcement_parser.py 的 `if reparse:` 分支：`UPDATE apocdata_announcements SET summary=NULL, importance=NULL, sentiment_ai=NULL WHERE content IS NOT NULL` 然后 `conn.commit()`，**之后**才去 SELECT 待解析行 ⇒ **先清后写、非原子**（该行判据已给死：「中断后 `summary IS NULL` 的行数 = 0」）",
+      "first_step": "把 src/agent/announcement_parser.py 的 `--reparse` 由「先清后写」改成两阶段（先标记待重跑、写完再清）—— 入口符号 = `announcement_parser.py` 的 `if reparse:` 块（⛔ 按内容定位，不用旧行号）。",
+      "if_wrong": "若判错（不该现在动），最坏是白改一个批量脚本的顺序；不改则任何一次中断都让**旧标注已被清空、新标注还没写** ⇒ 表里留下无法区分「未解析」与「解析被中断」的行。",
+      "note": "本条的改动是**脚本侧的执行顺序**，⛔ **不新增**对生产库的写、⛔ **不是**「现在跑 reparse」。它是 LLM / 公告链（用户点名的当前主阶段未完成项）的输入，故属阶段内。⚠ 该行 F 类订正的文本里有一个**转义残留**（『写U+5B8C再清』= 『写完』被转义工具吃掉）—— 属账本文本瑕疵，仅记录，不在本条射程内。"
+    },
+    {
+      "uid": "gapfix-2#W45",
+      "id": "W45",
+      "decision": "do_now",
+      "basis": "账本 docs/backlog-master-20260917.md 的 A72 行正文（该行自承的未核项，逐字「我的解释不完整 ⇒ 正确说法 = 16:25 那一刻没有 daemon 线程（原因**未核**）；20:23 有」，并自警「我当时把它当成了已解释」）+ ⭐ 我实测对象**在跑**：`netstat` 显示 `0.0.0.0:8888 LISTENING PID **46072**`（= web_server；daemon 是它**进程内的线程**；tasklist 见 python.exe 46072）",
+      "first_step": "对跑着的那个进程做一次**只读探针**：`py-spy dump --pid 46072`（看线程名 / 栈），与历史两次（16:25 无 daemon 线程 / 20:23 有 Thread-3570 → trading_daemon.py:435）对照 ⇒ 把「原因未核」变成有观测的结论。",
+      "if_wrong": "若判错，最坏是一次 py-spy dump 对活进程的开销（采样式、只读、不改状态）—— 可在**非交易时段**做，风险极低。",
+      "note": "⚠ `first_step` 本身是**只读探针**（py-spy dump 不改状态）；但对象是**交易守护进程** ⇒ ⛔ 任何**后续改动**会落在交易路径上，那部分不在本判定内。我另两个独立实测：`cmd.exe` PID **22728** 仍在跑（与 A78 正文记的 PID **逐字相同**）· `.watchdog.lock` mtime = **Sep 26 02:45**，与我执行 `date` 得到的 `Sat Sep 26 02:45:15 2026` **同一分钟** ⇒ 看护活着在循环。"
+    },
+    {
+      "uid": "gapfix-2#W53",
+      "id": "W53",
+      "decision": "later",
+      "basis": "⭐ 我实测该前置**当下成立**：`cmd.exe` PID **22728** 仍在跑（与 A78 正文记的 PID 逐字相同）· `.watchdog.lock` mtime = **Sep 26 02:45**，与我执行 `date` 得到的 `Sat Sep 26 02:45:15 2026` **同一分钟** ⇒ 看护活着在循环 ⇒ A78 正文那句「while 它在跑，改 .bat 会让它读到错位的行」**不是历史陈述** + docs/audit-staleness-20260925/AUDIT_BRIEF.md §3 **K2**（有待点名的动作）",
+      "first_step": "",
+      "if_wrong": "两个方向都坏：早做 = 在没有停机窗口时改一个**活看护**的 .bat（它可能读到错位的行）；晚做 = 看护继续带着未审计的行为跑。",
+      "note": "等什么：(a) 「停守护」这件事**需要人类点名** —— 这是**授权边界**（停掉一个正在跑的看护属「动活系统」；本会话的常设授权面只含「安排队员」，⛔ 不含对外动作 / 动活系统）⇒ 这一条**从设计里推不出来**，我只标它卡在哪；(b) 但**只读的核对 / 登记不需要点名**，那半可以先做：A78 正文 09-24 23:2x 两条里 (a)『对生产状态文件的未审计写』当轮已复位 ⇒ **只需登记**；(b)『#72 接线』= 停守护 ⇒ 卡在上述授权边界。"
+    }
+  ],
+  "summary": {
+    "do_now": 5,
+    "later": 20,
+    "no": 1,
+    "uncertain": 0
+  },
+  "obviously_later": {
+    "count": 14,
+    "ids": ["E2", "82", "T4", "87", "T9", "91", "58", "95", "128", "52", "115", "A37", "A62", "U8"],
+    "note": "14 条：E2 · 82 · T4 · 87 · T9 · 91 · 58 · 95 · 128 · 52 · 115 · A37 · A62 · U8。共同理由（**两条叠加，缺一不可**）：【A. 交易路径当前零影响】两个快轨账户（猎豹 `main_paper` / 鳄鱼 `portfolio_2`）自 **2026-09-05** 起被 `FAST_TRACK_READ_ONLY = True` 硬闸降级为「研究轨」（src/simulation/paper_broker.py:22-28，注释逐字「只产信号、不下单、不改持仓」「故意不放 config」），`place_order` 入口在 :167 一律返回 `status=SKIPPED`，5 个闸位全部生效、无 config/env 覆盖（docs/capability-map.md §D1/§D1b/§D2 实测）；执行轨（`ExecutionLedger`）**不经**这条路。【B. 现在没有有资格下单的对象】唯一生产准入 = 时间门禁（docs/design-llm-factor-5layer-20260923.md §5.5:310-322：阈值 = max(MinBTL 前向观测数, `calendar_floor_months`=24 按频率折算)，日频 ≈484），而 docs/factor-composite-framework.md §4:70 的诚实盘点是 **0 个已验证的维度级正向α源**；docs/d5-execution-gate-spec.md §一:15-21 又逐字写明「D5 只是执行层**前置过滤器**，⛔ 不是生产准入」。⇒ 这些条目绝大多数动作（代际竞态、`_redeploy_cash` 买入、SELL 受理规则、拒单闸门、信号 confidence、挂单过期、重启冷却、决策表写者、成交价回填、LLM 调用日志加列）**今天做了也观测不到任何差别**，且与「只产信号不下单」的设计意图相反 ⇒ **阶段不合**，判 `later`。"
+  },
+  "cross_notes": {
+    "same_object_pairs": ["E2=82", "T4=87", "T9=91", "126=W52"],
+    "pair_rule": "账本两行都逐字写了「⛔ 不合并（按 A77③：同对象多行 = 加交叉引用）」⇒ 我按同一对象给出**同向判定**并加交叉引用，⛔ 不报「应合并」。",
+    "separable_from_bundle": "#95 的 ②（`_get_stop_loss_pct` docstring 与代码反）是**纯文案**、⑥（`redeem_repos`）**已修** ⇒ 这两项可独立于 bundle 立刻做，⛔ 不必等交易路径闸门政策；我把它们从 bundle 里点名拆出来，避免被 `later` 一起埋掉。",
+    "clock_依赖": "#126/#W52 的判定挂在一个**带到期日的核对闸**上：2026-09-28（周一）收盘后一条只读 `PRAGMA table_info(pending_orders)`。⚠ 判据的入口条件不成立时它也会红 ——「没跑」≠「通过」（AUDIT_BRIEF.md §3 K4 要求留下这条提醒，⛔ 不许提前闭）。",
+    "negative_claims": "本文件只有一条否定结论（#U4 = `no`）。按本仓「证伪闸门」规矩点名它的依据：**一手证据 = 我本机现读的产出文件 + 它打印的逐行比值**（scripts/verify_money_flow_scaling_out.txt，mtime Aug 28 10:07，逐字「一致 0 / 不一致 8」），⛔ 不是转述、⛔ 不是「grep 零命中」。"
+  }
+}

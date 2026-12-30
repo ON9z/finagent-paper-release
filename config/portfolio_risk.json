@@ -1,0 +1,13 @@
+{
+  "mode": "shadow",
+  "enforce_accounts": [],
+  "limits": {
+    "max_single": 0.10,
+    "max_industry": 0.30,
+    "max_gross": 0.95,
+    "max_top5": 0.60,
+    "max_hhi": 0.25,
+    "max_var95": 0.03,
+    "min_var_history": 20
+  }
+}

@@ -1,0 +1,390 @@
+{
+  "h": 20,
+  "factors": [
+    "dt_inst_net"
+  ],
+  "per_factor": {
+    "dt_inst_net": {
+      "static": {
+        "coverage_mean": 0.0374,
+        "coverage_min": 0.0126,
+        "coverage_std": 0.0131,
+        "breadth_mean": 16.4,
+        "breadth_min": 5,
+        "ic_mean": -0.0064,
+        "ic_ir": -0.055,
+        "missing_size_ratio": 0.908,
+        "missing_st_ratio": 1.12,
+        "missing_ind_top_rate": 0.089,
+        "missing_ind_top": "机械设备"
+      },
+      "baseline": {
+        "sharpe": 0.3744,
+        "max_dd": 0.4057,
+        "t_nw": 6.219,
+        "net": 0.027985,
+        "keep": 1.0
+      },
+      "tuned": {
+        "dd_off": {
+          "name": "dd_off",
+          "dim": "market",
+          "param": "thr",
+          "tuned": 0.02,
+          "verdict": "boundary",
+          "plateau_frac": 0.111,
+          "primary": "max_dd",
+          "aux": [
+            "sharpe",
+            "t_nw"
+          ],
+          "metrics": {
+            "sharpe": 0.5996,
+            "max_dd": 0.0921,
+            "t_nw": 4.15,
+            "net": 0.05707,
+            "keep": 0.145
+          },
+          "candidates": [],
+          "converged": null,
+          "refined": false
+        },
+        "de_risk": {
+          "name": "de_risk",
+          "dim": "market",
+          "param": "k",
+          "tuned": 12.0,
+          "verdict": "boundary",
+          "plateau_frac": 0.111,
+          "primary": "max_dd",
+          "aux": [
+            "sharpe",
+            "t_nw"
+          ],
+          "metrics": {
+            "sharpe": 0.4344,
+            "max_dd": 0.0827,
+            "t_nw": 4.643,
+            "net": 0.028467,
+            "keep": 0.41
+          },
+          "candidates": [],
+          "converged": null,
+          "refined": false
+        },
+        "ma_filter": {
+          "name": "ma_filter",
+          "dim": "market",
+          "param": "win",
+          "tuned": 115.0,
+          "verdict": "plateau",
+          "plateau_frac": 0.444,
+          "primary": "sharpe",
+          "aux": [
+            "max_dd",
+            "t_nw"
+          ],
+          "metrics": {
+            "sharpe": 0.5107,
+            "max_dd": 0.0641,
+            "t_nw": 6.368,
+            "net": 0.044815,
+            "keep": 0.547
+          },
+          "candidates": [
+            {
+              "param": 115.0,
+              "note": "最优(tiebreak)"
+            },
+            {
+              "param": 94.6429,
+              "note": "平台中心"
+            },
+            {
+              "param": 142.1429,
+              "note": "最小干预(keep最高)"
+            }
+          ],
+          "converged": true,
+          "refined": true
+        },
+        "vol_target": {
+          "name": "vol_target",
+          "dim": "market",
+          "param": "tv",
+          "tuned": 0.4,
+          "verdict": "boundary",
+          "plateau_frac": 0.444,
+          "primary": "sharpe",
+          "aux": [
+            "max_dd",
+            "net"
+          ],
+          "metrics": {
+            "sharpe": 0.3716,
+            "max_dd": 0.658,
+            "t_nw": 6.112,
+            "net": 0.05441,
+            "keep": 1.0
+          },
+          "candidates": [],
+          "converged": null,
+          "refined": false
+        },
+        "vol_band": {
+          "name": "vol_band",
+          "dim": "market",
+          "param": "vmax",
+          "tuned": 0.1,
+          "verdict": "boundary",
+          "plateau_frac": 0.111,
+          "primary": "sharpe",
+          "aux": [
+            "max_dd",
+            "t_nw"
+          ],
+          "metrics": {
+            "sharpe": 0.8511,
+            "max_dd": 0.0741,
+            "t_nw": 4.979,
+            "net": 0.093059,
+            "keep": 0.07
+          },
+          "candidates": [],
+          "converged": null,
+          "refined": false
+        },
+        "kelly": {
+          "name": "kelly",
+          "dim": "own",
+          "param": "f",
+          "tuned": 0.05,
+          "verdict": "plateau",
+          "plateau_frac": 1.0,
+          "primary": "sharpe",
+          "aux": [
+            "max_dd",
+            "t_nw"
+          ],
+          "metrics": {
+            "sharpe": 0.4518,
+            "max_dd": 0.0593,
+            "t_nw": 6.918,
+            "net": 0.018196,
+            "keep": 0.79
+          },
+          "candidates": [
+            {
+              "param": 0.05,
+              "note": "最优(tiebreak)"
+            },
+            {
+              "param": 0.2938,
+              "note": "平台中心"
+            }
+          ],
+          "converged": true,
+          "refined": true
+        },
+        "own_vol_target": {
+          "name": "own_vol_target",
+          "dim": "own",
+          "param": "tv",
+          "tuned": 0.0875,
+          "verdict": "plateau",
+          "plateau_frac": 0.889,
+          "primary": "sharpe",
+          "aux": [
+            "max_dd",
+            "net"
+          ],
+          "metrics": {
+            "sharpe": 0.3671,
+            "max_dd": 0.6415,
+            "t_nw": 6.832,
+            "net": 0.034311,
+            "keep": 0.992
+          },
+          "candidates": [
+            {
+              "param": 0.0875,
+              "note": "最优(tiebreak)"
+            },
+            {
+              "param": 0.1344,
+              "note": "平台中心"
+            }
+          ],
+          "converged": false,
+          "refined": true
+        },
+        "own_dd_off": {
+          "name": "own_dd_off",
+          "dim": "own",
+          "param": "thr",
+          "tuned": 0.05,
+          "verdict": "boundary",
+          "plateau_frac": 0.333,
+          "primary": "max_dd",
+          "aux": [
+            "sharpe",
+            "t_nw"
+          ],
+          "metrics": {
+            "sharpe": 0.9531,
+            "max_dd": 0.0173,
+            "t_nw": 6.592,
+            "net": 0.076298,
+            "keep": 0.117
+          },
+          "candidates": [],
+          "converged": null,
+          "refined": false
+        },
+        "own_ma": {
+          "name": "own_ma",
+          "dim": "own",
+          "param": "win",
+          "tuned": 20.0,
+          "verdict": "boundary",
+          "plateau_frac": 0.111,
+          "primary": "sharpe",
+          "aux": [
+            "max_dd",
+            "t_nw"
+          ],
+          "metrics": {
+            "sharpe": 0.5626,
+            "max_dd": 0.1041,
+            "t_nw": 6.754,
+            "net": 0.046833,
+            "keep": 0.502
+          },
+          "candidates": [],
+          "converged": null,
+          "refined": false
+        },
+        "ema_filter": {
+          "name": "ema_filter",
+          "dim": "market",
+          "param": "span",
+          "tuned": 20.0,
+          "verdict": "boundary",
+          "plateau_frac": 1.0,
+          "primary": "sharpe",
+          "aux": [
+            "max_dd",
+            "t_nw"
+          ],
+          "metrics": {
+            "sharpe": 0.4949,
+            "max_dd": 0.1033,
+            "t_nw": 6.029,
+            "net": 0.043179,
+            "keep": 0.516
+          },
+          "candidates": [],
+          "converged": null,
+          "refined": false
+        },
+        "state_switch": {
+          "name": "state_switch",
+          "dim": "market",
+          "param": "win",
+          "tuned": 20.0,
+          "verdict": "boundary",
+          "plateau_frac": 0.556,
+          "primary": "sharpe",
+          "aux": [
+            "max_dd",
+            "t_nw"
+          ],
+          "metrics": {
+            "sharpe": 0.515,
+            "max_dd": 0.1337,
+            "t_nw": 5.669,
+            "net": 0.047453,
+            "keep": 0.424
+          },
+          "candidates": [],
+          "converged": null,
+          "refined": false
+        },
+        "shrink_kelly": {
+          "name": "shrink_kelly",
+          "dim": "own",
+          "param": "lam",
+          "tuned": 0.0,
+          "verdict": "boundary",
+          "plateau_frac": 1.0,
+          "primary": "sharpe",
+          "aux": [
+            "max_dd",
+            "t_nw"
+          ],
+          "metrics": {
+            "sharpe": 0.4598,
+            "max_dd": 0.2761,
+            "t_nw": 6.909,
+            "net": 0.07233,
+            "keep": 0.787
+          },
+          "candidates": [],
+          "converged": null,
+          "refined": false
+        }
+      },
+      "stack": {
+        "baseline": {
+          "sharpe": 0.3744,
+          "max_dd": 0.4057,
+          "t_nw": 6.219,
+          "net": 0.027985,
+          "keep": 1.0
+        },
+        "selected": [
+          "ma_filter",
+          "kelly"
+        ],
+        "final": {
+          "sharpe": 0.571,
+          "max_dd": 0.0767,
+          "t_nw": 6.903,
+          "net": 0.02683,
+          "keep": 0.465
+        },
+        "attribution": [
+          {
+            "layer": "ma_filter",
+            "sharpe_delta": 0.1363,
+            "maxdd_delta": -0.3416,
+            "cum_sharpe": 0.5107,
+            "cum_maxdd": 0.0641,
+            "keep": 0.547
+          },
+          {
+            "layer": "kelly",
+            "sharpe_delta": 0.0603,
+            "maxdd_delta": 0.0126,
+            "cum_sharpe": 0.571,
+            "cum_maxdd": 0.0767,
+            "keep": 0.465
+          }
+        ],
+        "rejected": {
+          "dd_off": "boundary",
+          "de_risk": "boundary",
+          "vol_target": "boundary",
+          "vol_band": "boundary",
+          "own_vol_target": "maxDD +0.236",
+          "own_dd_off": "boundary",
+          "own_ma": "boundary",
+          "ema_filter": "boundary",
+          "state_switch": "boundary",
+          "shrink_kelly": "boundary"
+        }
+      }
+    }
+  },
+  "cross_plateau": {}
+}

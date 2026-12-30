@@ -1,0 +1,60 @@
+# ============================================================================
+# ⚠⚠ 2026-10-01 实测：本文件在【生产路径上零加载器】—— 改它**看不出差别**。
+#   依据：带 risk_profile 调用配置加载器的地方全仓只有一处，而那一处位于
+#   `src/utils/config_loader.py` 的类文档串「Usage:」示例块内（⛔ 不是代码）；
+#   另一处是 `tests/test_config_loader.py`。⇒ ⛔ 生产不读本文件。
+#   生效的阈值在别处，且与本文件的值**不必相等** —— 见账本 `U2` / `U18`。
+#   ⚠ 本注释**不足以拔掉陷阱**（顾问判）：更强形状是把本文件移出生产配置
+#   命名空间，而仍待裁（⚠ 2026-10-02 实测：原写「会动 profile 加载面」**不成立** —— tests/test_config_loader.py:25-29 只断言 "system" in cfg，而 config_loader.py:131 是 if risk_path.exists() ⇒ 文件不在就静默跳过、该测试照样绿）⇒ 见账本 `U2`。
+#   ✅ 2026-10-05 已执行：本文件已【移出生产配置命名空间】——
+#   原路径 config/risk/default.yaml ⇒ 现路径 tests/fixtures/risk_profile.dead.yaml
+#   （git mv · 历史保留 · 内容 sha256 cfed48d0… 逐字节未变）。
+#   安全性双通路复核：get_config() 全仓 19 处调用【无一】传非默认 risk_profile
+#   （唯一传值处 = tests/test_config_loader.py:27）⇒ 生产零读取。
+#   ⛔ 但本行【仍不主张可闭】：U2 的判决与首标记一个字未动。
+# ============================================================================
+risk:
+  name: "default"
+  display_name: "默认风控"
+  description: "平衡型风控参数，适合日常模拟训练"
+
+  position_limits:
+    max_position_pct: 0.20
+    max_sector_pct: 0.40
+    max_single_stock_value: 200000
+    min_position_pct: 0.01
+
+  drawdown:
+    max_drawdown_halt: 0.15
+    max_daily_loss: 0.05
+    max_weekly_loss: 0.08
+
+  stop_loss:
+    hard_stop_pct: 0.08
+    trailing_stop_pct: 0.05
+    time_stop_days: 60
+
+  take_profit:
+    target_pct: 0.20
+    partial_take_profit_pct: 0.10
+    partial_take_profit_ratio: 0.5
+
+  position_sizing:
+    method: "fractional_kelly"
+    kelly_fraction: 0.5
+    max_bet_pct: 0.05
+
+  concentration:
+    max_correlated_positions: 3
+    max_same_industry: 2
+
+  filters:
+    exclude_st: true
+    exclude_loss_companies: false
+    min_daily_volume: 10000000
+    min_market_cap: 5000000000
+
+  alerts:
+    drawdown_warning: 0.08
+    concentration_warning: 0.30
+    turnover_warning: 2.0

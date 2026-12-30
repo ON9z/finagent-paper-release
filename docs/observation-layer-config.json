@@ -1,0 +1,68 @@
+{
+  "asof": "2026-09-07",
+  "layer": "observation",
+  "status": "record-only, 未接线, 不触发任何订单",
+  "isolation_rule": "本配置是「观察层」规格+预期, 不是实盘接线。禁止写 execution_track / portfolio_2 / main_paper 任何账本, 禁止 place_order。只作 paper 对照基准, 与执行轨完全隔离。",
+  "question": "自动调参引擎(param_tuner.py)发现 dt_inst_net 的 ma_filter(115)×kelly(0.05) 叠加能把风险调整收益再提 ~52%、回撤砍 81%。是否把该叠加冻结成观察层配置, 前向观察 1-3 月再决定进不进执行轨?",
+  "source": "docs/param-tuner-report.md (09-07 自动调参, 回测一次存 npz 后扫参免费)",
+  "factor": {
+    "name": "dt_inst_net",
+    "kind": "event",
+    "direction": "high",
+    "horizon": 20,
+    "claim": "龙虎榜机构席位净买入强度(近 N 日机构净买入/成交额, 稀疏事件子集)",
+    "deploy_gate_status": "FAIL — NW-t 存活(h5/10/20=3.81/3.42/2.09)但 DSR去膨胀<0.95 + 覆盖<20% 双闸 FAIL, 尚未过 10 闸门。观察层叠加改善的是「回测风险调整收益」, 不改变「因子本身未过部署闸」这一事实。"
+  },
+  "overlay": {
+    "mode": "权重相乘(叠加在因子 h=20 超额序列上, 非信号变换, 不回测)",
+    "layers": [
+      {
+        "name": "ma_filter",
+        "dim": "market",
+        "param": "win",
+        "tuned": 115.0,
+        "verdict": "plateau",
+        "plateau_frac": 0.444,
+        "formula": "w = (沪深300昨收 > MA(115)昨收) ? 1 : 0",
+        "role": "市场趋势过滤(只在 300 站上 115 日均线上持仓)"
+      },
+      {
+        "name": "kelly",
+        "dim": "own",
+        "param": "f",
+        "tuned": 0.05,
+        "verdict": "plateau",
+        "plateau_frac": 1.0,
+        "formula": "w = clip(0.05 × 近60日超额均值 / 近60日超额方差, 0, 2)",
+        "role": "分数凯利(按因子自身近期盈亏缩放仓位, 与市场状态正交)"
+      }
+    ],
+    "combination": "w_final = w_ma_filter × w_kelly"
+  },
+  "expected_metrics": {
+    "baseline": {"sharpe": 0.3754, "t_nw": 6.219, "net": 0.028134, "maxDD": 0.4057, "keep": 1.0},
+    "layers": [
+      {"layer": "ma_filter", "sharpe": 0.5114, "maxDD": 0.0641, "keep": 0.551},
+      {"layer": "+kelly", "sharpe": 0.5721, "maxDD": 0.0767, "keep": 0.468}
+    ],
+    "final": {"sharpe": 0.5721, "t_nw": 6.919, "net": 0.026868, "maxDD": 0.0767, "keep": 0.468},
+    "honest_note": "叠加是「去险器」不是「发生器」: net(每 h=20 期超额均值)从 0.0281 微降到 0.0269, Sharpe +52% 几乎全来自波动下降; 真正兑现的是 maxDD 0.406→0.077(砍 81%)。"
+  },
+  "observation_protocol": {
+    "window": "1-3 个月(前向 paper, 未开始)",
+    "track_daily": [
+      "沪深300 昨收 vs MA(115): 今日 ma_filter 权重(0/1)",
+      "因子自身近 60 日 realized paper 盈亏 → 今日 kelly 权重(0..2)",
+      "叠加权重 w_final 及对应的 paper 收益(独立账本, 不碰执行轨)"
+    ],
+    "live_observability_gap": "叠加操作在「回测 h=20 超额序列」上, 没有直接的日频活体对应。前向观察需要先建「日频因子 P&L 追踪器」: 每日重建 dt_inst_net 横截面篮子 → 记篮子日收益 → 套市场过滤 + kelly。这是下一阶段的活体脚手架, 单独立项, 不在本配置内。",
+    "promotion_criteria": "同时满足才可从观察层升执行层: (1) 前向叠加 sharpe/maxDD 落在回测预期容差内; (2) dt_inst_net 先过 10 闸门(NW-t>=2 且 DSR>=0.95 且覆盖>=20%, 当前 FAIL); (3) 用户显式确认。缺一不可。",
+    "abandon_criteria": "前向 3 月叠加 maxDD 显著高于预期 0.077, 或 ma_filter/kelly 平台随 regime 翻转失效, 则废弃本叠加, 保留 baseline。"
+  },
+  "guardrail_note": "护栏(拒绝 boundary / keep<0.30 / maxDD 恶化>0.02)已把「regime 铁律」算法化: size 的 kelly、analyst_upside 的边界陷阱都被自动拒绝, 只有 dt_inst_net 的稳健平台放行。这本身是本配置的成立前提 —— 若未来 regime 翻转导致 ma_filter/kelly 不再是 plateau 而是 boundary, 叠加自动失效。",
+  "related": [
+    "docs/effective-factor-wiring.json (dt_inst_net 条目: 保留作观察项)",
+    "src/agent/param_tuner.py",
+    "docs/param-tuner-report.md"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+ "query": "TITLE:\"concurrent training\" AND (meta-analysis[pt] OR \"meta-analysis\")",
+ "hitCount": 2,
+ "records": [
+  {
+   "pmid": "41011088",
+   "doi": "10.3390/medicina61091697",
+   "title": "Effects of Concurrent Training on Biomarkers, Morphological Variables, and Physical Performance in People with Sarcopenic Obesity: A Meta-Analysis with Meta-Regression.",
+   "authors": "Hernandez-Martinez J, Vásquez-Carrasco E, Cid-Calfucura I, Sandoval C, Herrera-Valenzuela T, Núñez-Espinosa C, Branco BHM, Valdés-Badilla P.",
+   "journal": "Medicina (Kaunas, Lithuania)",
+   "year": "2025",
+   "is_meta": true,
+   "abstract": "<i>Background and Objectives:</i> This systematic review and meta-analysis aimed to analyze the available body of published peer-reviewed randomized controlled trials (RCTs) on the effects of concurrent training (CT) on biomarkers, morphological variables, and physical performance in people with sarcopenic obesity. <i>Materials and Methods:</i> Using six databases-PubMed, Medline, CINAHL Complete, Scopus, Cochrane Library, and Web of Science-a comprehensive literature search was conducted through July 2025. The GRADE, TESTEX, Rob 2, and PRISMA tools were used to assess the methodological quality and certainty. The protocol was registered in PROSPERO (CRD420251052935). <i>Results</i>: Out of 669 records, 8 RCTs with a total of 453 participants (68.9 ± 11.1 years) were included. Fifteen overall and three subgroup meta-analyses revealed significant improvements (<i>p</i> < 0.05) in insulin-like growth factor-1 (ES = 1.01, 95% CI = 0.26 to 1.75, <i>p</i> = 0.008) and leptin (ES = 2.54, 95% CI = 0.07 to 5.01, <i>p</i> = 0.04) levels; significant decreases (<i>p</i> < 0.05) in body mass index (ES = 0.54, 95% CI = 0.12 to 0.97, <i>p</i> = 0.01), waist circumference (ES = 1.80, 95% CI = 0.32 to 2.12, <i>p</i> = 0.008), and body fat (BF, ES = 1.31, 95% CI = 0.53 to 2.09, <i>p</i> = 0.001); and significantly increased (<i>p</i> < 0.05) appendicular skeletal muscle mass/weight (ES = 0.42, 95% CI = 0.14 to 0.71, <i>p</i> = 0.004), walking speed (ES = 1.80, 95% CI = 1.05 to 2.55, <i>p</i> = 0.000), and knee extension (ES = 0.76, 95% CI = 0.09 to 1.42, <i>p</i> = 0.02). However, no significant improvements (<i>p</i> > 0.05) were observed in IL-6, CRP, total cholesterol, triglycerides, trunk fat, BF mass, and MIHS. On the other hand, an important result in the meta-regression revealed that weeks of training can predict decreases in BF (R<sup>2</sup> = 0.32; <i>p</i> = 0.02). <i>Conclusions</i>: CT has been associated with significant clinical improvements in biomarkers related to increased muscle mass and decreased BF percentage."
+  },
+  {
+   "pmid": "30341593",
+   "doi": "10.1007/s40279-018-0999-9",
+   "title": "Adaptations to Concurrent Training in Combination with High Protein Availability: A Comparative Trial in Healthy, Recreationally Active Men.",
+   "authors": "Shamim B, Devlin BL, Timmins RG, Tofari P, Lee Dow C, Coffey VG, Hawley JA, Camera DM.",
+   "journal": "Sports medicine (Auckland, N.Z.)",
+   "year": "2018",
+   "is_meta": false,
+   "abstract": "<h4>Background</h4>We implemented a high-protein diet (2 g·kg<sup>-1</sup>·d<sup>-1</sup>) throughout 12 weeks of concurrent exercise training to determine whether interferences to adaptation in muscle hypertrophy, strength and power could be attenuated compared to resistance training alone.<h4>Methods</h4>Thirty-two recreationally active males (age: 25 ± 5 years, body mass index: 24 ± 3 kg·m<sup>-2</sup>; mean ± SD) performed 12 weeks of either isolated resistance (RES; n = 10) or endurance (END; n = 10) training (three sessions·w<sup>-1</sup>), or concurrent resistance and endurance (CET; n = 12) training (six sessions·w<sup>-1</sup>). Maximal strength (1RM), body composition and power were assessed pre- and post-intervention.<h4>Results</h4>Leg press 1RM increased ~ 24 ± 13% and ~ 33 ± 16% in CET and RES from PRE-to-POST (P < 0.001), with no difference between groups. Total lean mass increased ~ 4% in both CET and RES from PRE-to-POST (P < 0.001). Ultrasound estimated vastus lateralis volume increased ~ 15% in CET and ~ 11% in RES from PRE-to-POST (P < 0.001), with no difference between groups. Wingate peak power relative to body mass displayed a trend (P = 0.053) to be greater in RES (12.5 ± 1.6 W·kg BM<sup>-1</sup>) than both CET (10.8 ± 1.7 W·kg BM<sup>-1</sup>) and END (10.9 ± 1.8 W·kg BM<sup>-1</sup>) at POST. Absolute VO<sub>2peak</sub> increased 6.9% in CET and 12% in END from PRE-to-POST (P < 0.05), with no difference between groups.<h4>Conclusion</h4>Despite high protein availability, select measures of anaerobic power-based adaptations, but not muscle strength or hypertrophy, appear susceptible to 'interference effects' with CET and should be closely monitored throughout training macro-cycles. Trials Registry: This trial was registered with the Australian-New Zealand Clinical Trials Registry (ACTRN12617001229369)."
+  }
+ ]
+}

@@ -1,0 +1,781 @@
+{
+ "source_index": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\INDEX.md",
+ "n_reports": 117,
+ "total_chars": 424605,
+ "shards": [
+  {
+   "id": "S01",
+   "files": [
+    {
+     "rel": "session-36378bd5/agent-adead-map-fc89d31c415a277a.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-adead-map-fc89d31c415a277a.md",
+     "chars": 27232,
+     "desc": "Build falsified-territory map"
+    },
+    {
+     "rel": "session-36378bd5/agent-ap6-state-c2be3a08c0b9f290.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-ap6-state-c2be3a08c0b9f290.md",
+     "chars": 2152,
+     "desc": "Probe #6 limit-band state"
+    },
+    {
+     "rel": "session-bdd4595b/agent-aqfq-rootcause-5c5a94bb6295594f.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-aqfq-rootcause-5c5a94bb6295594f.md",
+     "chars": 1959,
+     "desc": "Find qfq cross-code write root cause"
+    },
+    {
+     "rel": "session-36378bd5/agent-astress-5layer-df612af82f16047d.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-astress-5layer-df612af82f16047d.md",
+     "chars": 1597,
+     "desc": "Stress-test the 5-layer gate design"
+    },
+    {
+     "rel": "session-bdd4595b/agent-ap0-naked-rejected-c4183078a2d91b2c.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-ap0-naked-rejected-c4183078a2d91b2c.md",
+     "chars": 1464,
+     "desc": "P0-7 naked rejected status writer"
+    },
+    {
+     "rel": "session-36378bd5/agent-acapability-gap-55529aba3adc48d9.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-acapability-gap-55529aba3adc48d9.md",
+     "chars": 853,
+     "desc": "Audit reflection learning improvisation and propose innovations"
+    }
+   ],
+   "total_chars": 35257
+  },
+  {
+   "id": "S02",
+   "files": [
+    {
+     "rel": "session-36378bd5/agent-allm-factor-design-f100ed7cd3ebefa4.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-allm-factor-design-f100ed7cd3ebefa4.md",
+     "chars": 21710,
+     "desc": "Design LLM+factor selection mechanism"
+    },
+    {
+     "rel": "session-bdd4595b/agent-amechanism-oss-audit-e15b921441c9212c.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-amechanism-oss-audit-e15b921441c9212c.md",
+     "chars": 2775,
+     "desc": "Audit yesterday's mechanisms and OSS readiness"
+    },
+    {
+     "rel": "session-bdd4595b/agent-aetf-chain-346b4ce9a4fd3fb8.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-aetf-chain-346b4ce9a4fd3fb8.md",
+     "chars": 2559,
+     "desc": "ETF source chain and anti-ban"
+    },
+    {
+     "rel": "session-bdd4595b/agent-amairui-and-liveness-3dce870be8d6b78c.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-amairui-and-liveness-3dce870be8d6b78c.md",
+     "chars": 2240,
+     "desc": "Wire mairui scheduling and add liveness sentinel"
+    },
+    {
+     "rel": "session-36378bd5/agent-aclaim-audit-cb7575d46767517c.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-aclaim-audit-cb7575d46767517c.md",
+     "chars": 2046,
+     "desc": "Audit this session's over-claims"
+    },
+    {
+     "rel": "session-bdd4595b/agent-afix-factor-stats-8158f234b7dea3ed.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-afix-factor-stats-8158f234b7dea3ed.md",
+     "chars": 1644,
+     "desc": "因子统计层缺陷批量修复"
+    },
+    {
+     "rel": "session-36378bd5/agent-agh-4-007c36322785a579.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-agh-4-007c36322785a579.md",
+     "chars": 1314,
+     "desc": "Ghost census: real-todo blocks"
+    },
+    {
+     "rel": "session-bdd4595b/agent-ap0-dsr-ntrials-b3f41c71320a25c3.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-ap0-dsr-ntrials-b3f41c71320a25c3.md",
+     "chars": 1190,
+     "desc": "P0-8 DSR n_trials drift"
+    }
+   ],
+   "total_chars": 35478
+  },
+  {
+   "id": "S03",
+   "files": [
+    {
+     "rel": "session-36378bd5/agent-aeval-honesty-ac843d63c61cfcbd.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-aeval-honesty-ac843d63c61cfcbd.md",
+     "chars": 17845,
+     "desc": "Audit backtest honesty gates"
+    },
+    {
+     "rel": "session-36378bd5/agent-adig-a5e1-44694cdd86076901.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-adig-a5e1-44694cdd86076901.md",
+     "chars": 3643,
+     "desc": "Digest transcripts a5e1752e and 35a72903"
+    },
+    {
+     "rel": "session-36378bd5/agent-averify-temporal-gate-4362dd5fd0489d1c.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-averify-temporal-gate-4362dd5fd0489d1c.md",
+     "chars": 2922,
+     "desc": "Verify temporal-gate thresholds and new sources"
+    },
+    {
+     "rel": "session-bdd4595b/agent-asrcmap-7fce761124f4f76c.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-asrcmap-7fce761124f4f76c.md",
+     "chars": 2611,
+     "desc": "Build data source map from memory"
+    },
+    {
+     "rel": "session-36378bd5/agent-atr-A-262cc2c548fbaf1d.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-atr-A-262cc2c548fbaf1d.md",
+     "chars": 2353,
+     "desc": "Triage batch A1"
+    },
+    {
+     "rel": "session-bdd4595b/agent-aquant-knowledge-4d00afdce26987ed.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-aquant-knowledge-4d00afdce26987ed.md",
+     "chars": 1986,
+     "desc": "Map quant knowledge pipeline"
+    },
+    {
+     "rel": "session-36378bd5/agent-agh-2-6ba9b07c1af5e0d2.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-agh-2-6ba9b07c1af5e0d2.md",
+     "chars": 1591,
+     "desc": "Ghost census: A-block part 2"
+    },
+    {
+     "rel": "session-36378bd5/agent-avf-A-608eebfa5988635c.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-avf-A-608eebfa5988635c.md",
+     "chars": 1436,
+     "desc": "Verify ghost batch A"
+    },
+    {
+     "rel": "session-36378bd5/agent-amem-audit-w-c697a3a523296fa1.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-amem-audit-w-c697a3a523296fa1.md",
+     "chars": 941,
+     "desc": "Audit memory for unverified assertions B"
+    }
+   ],
+   "total_chars": 35328
+  },
+  {
+   "id": "S04",
+   "files": [
+    {
+     "rel": "session-36378bd5/agent-atr-D-a501320b3d221411.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-atr-D-a501320b3d221411.md",
+     "chars": 15788,
+     "desc": "Triage batch A4 long tail"
+    },
+    {
+     "rel": "session-36378bd5/agent-agap-silent-084c27ead1acc695.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-agap-silent-084c27ead1acc695.md",
+     "chars": 3668,
+     "desc": "Judge the 22 silent-default candidates"
+    },
+    {
+     "rel": "session-bdd4595b/agent-ak18-pcf-probe-23f2863554aa83fa.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-ak18-pcf-probe-23f2863554aa83fa.md",
+     "chars": 3020,
+     "desc": "K18 PCF 可行性探针"
+    },
+    {
+     "rel": "session-36378bd5/agent-agh-3-97f5ee368b880ee3.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-agh-3-97f5ee368b880ee3.md",
+     "chars": 2617,
+     "desc": "Ghost census: audit sections"
+    },
+    {
+     "rel": "_no-team/agent-a98bc09518948c323.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\_no-team\\agent-a98bc09518948c323.md",
+     "chars": 2452,
+     "desc": "Audit scheduler wiring"
+    },
+    {
+     "rel": "_no-team/agent-ac9229b5401da39d0.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\_no-team\\agent-ac9229b5401da39d0.md",
+     "chars": 2077,
+     "desc": "Audit dual account order path"
+    },
+    {
+     "rel": "session-36378bd5/agent-aa29-listdate-1dc5a0b176791363.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-aa29-listdate-1dc5a0b176791363.md",
+     "chars": 1719,
+     "desc": "Measure list_date type mixing (A29)"
+    },
+    {
+     "rel": "session-36378bd5/agent-averify-llm-factor-2e777402cba70ec8.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-averify-llm-factor-2e777402cba70ec8.md",
+     "chars": 1611,
+     "desc": "Verify the user's LLM+factor sources"
+    },
+    {
+     "rel": "_no-team/agent-a31d0f19c98f3904f.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\_no-team\\agent-a31d0f19c98f3904f.md",
+     "chars": 1425,
+     "desc": "Verify guardian/scheduler defects"
+    },
+    {
+     "rel": "session-bdd4595b/agent-aobs-layer-guard-8aecc25a81bac5b7.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-aobs-layer-guard-8aecc25a81bac5b7.md",
+     "chars": 1060,
+     "desc": "Fix observation-layer silent loss"
+    }
+   ],
+   "total_chars": 35437
+  },
+  {
+   "id": "S05",
+   "files": [
+    {
+     "rel": "session-36378bd5/agent-atr-C-3b19dc375218e8b1.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-atr-C-3b19dc375218e8b1.md",
+     "chars": 14591,
+     "desc": "Triage batch A3"
+    },
+    {
+     "rel": "session-36378bd5/agent-afix-ledger-cells-79cfe8f544227077.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-afix-ledger-cells-79cfe8f544227077.md",
+     "chars": 4448,
+     "desc": "Repair 18 malformed ledger rows"
+    },
+    {
+     "rel": "session-bdd4595b/agent-afactor-system-19cf4525b0757213.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-afactor-system-19cf4525b0757213.md",
+     "chars": 3191,
+     "desc": "Assess factor system readiness"
+    },
+    {
+     "rel": "session-bdd4595b/agent-afix-guard-infra-4055b2b580a94e23.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-afix-guard-infra-4055b2b580a94e23.md",
+     "chars": 2689,
+     "desc": "调度守卫基建缺陷修复"
+    },
+    {
+     "rel": "session-36378bd5/agent-arecon-feishu-e2b21e7e0d6807e6.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-arecon-feishu-e2b21e7e0d6807e6.md",
+     "chars": 2520,
+     "desc": "飞书简报连锁排查"
+    },
+    {
+     "rel": "session-36378bd5/agent-asweep-docs-b16acefc0cd7ac1a.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-asweep-docs-b16acefc0cd7ac1a.md",
+     "chars": 2117,
+     "desc": "Scan docs for unregistered pending items"
+    },
+    {
+     "rel": "_no-team/agent-a901a117a10b4b93b.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\_no-team\\agent-a901a117a10b4b93b.md",
+     "chars": 1804,
+     "desc": "Inventory existing gates in finagent"
+    },
+    {
+     "rel": "session-bdd4595b/agent-amech-fixes-fa4c3ed92ceb7ba4.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-amech-fixes-fa4c3ed92ceb7ba4.md",
+     "chars": 1568,
+     "desc": "Fix the four mechanism defects"
+    },
+    {
+     "rel": "_no-team/agent-aa04e41db5659b1d6.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\_no-team\\agent-aa04e41db5659b1d6.md",
+     "chars": 1464,
+     "desc": "Verify backup/disk defects"
+    },
+    {
+     "rel": "session-36378bd5/agent-allm-distill-1d68896539ba34a0.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-allm-distill-1d68896539ba34a0.md",
+     "chars": 885,
+     "desc": "Research LLM distillation and advanced engineering roadmap"
+    }
+   ],
+   "total_chars": 35277
+  },
+  {
+   "id": "S06",
+   "files": [
+    {
+     "rel": "_no-team/agent-a7aefde38ecf922ee.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\_no-team\\agent-a7aefde38ecf922ee.md",
+     "chars": 13645,
+     "desc": "Find all self-check guard scripts"
+    },
+    {
+     "rel": "_no-team/agent-a92e3a2560f8f81b6.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\_no-team\\agent-a92e3a2560f8f81b6.md",
+     "chars": 4596,
+     "desc": "Recon LLM knowledge line"
+    },
+    {
+     "rel": "session-bdd4595b/agent-afactor-audit-l24-eaf5e6c1083391a6.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-afactor-audit-l24-eaf5e6c1083391a6.md",
+     "chars": 3519,
+     "desc": "Factor pipeline layers 2-4 deep audit"
+    },
+    {
+     "rel": "_no-team/agent-a6776bfc0cfc299b8.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\_no-team\\agent-a6776bfc0cfc299b8.md",
+     "chars": 2744,
+     "desc": "Sweep conversation for unregistered items"
+    },
+    {
+     "rel": "session-36378bd5/agent-alearn-llm-agent-factor-af219d78a2104f4c.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-alearn-llm-agent-factor-af219d78a2104f4c.md",
+     "chars": 2552,
+     "desc": "LLM/因子/Agent 外部学习"
+    },
+    {
+     "rel": "session-bdd4595b/agent-afinagent-mech-audit-cd107cfd604aea4f.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-afinagent-mech-audit-cd107cfd604aea4f.md",
+     "chars": 2177,
+     "desc": "Audit FinAgent runtime mechanism layer"
+    },
+    {
+     "rel": "_no-team/agent-aa718a0629d28a96b.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\_no-team\\agent-aa718a0629d28a96b.md",
+     "chars": 2075,
+     "desc": "Memory library read-only census"
+    },
+    {
+     "rel": "session-36378bd5/agent-als-audit-503251aba2d597ea.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-als-audit-503251aba2d597ea.md",
+     "chars": 1702,
+     "desc": "Audit lessons for staleness and mechanization"
+    },
+    {
+     "rel": "session-bdd4595b/agent-afutures-cup-prep-600d8698ffec7b90.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-afutures-cup-prep-600d8698ffec7b90.md",
+     "chars": 1256,
+     "desc": "Futures competition preparation"
+    },
+    {
+     "rel": "session-36378bd5/agent-aa30-bat-f966023724658849.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-aa30-bat-f966023724658849.md",
+     "chars": 1237,
+     "desc": "Verify bat cmd parse-ability (A30)"
+    }
+   ],
+   "total_chars": 35503
+  },
+  {
+   "id": "S07",
+   "files": [
+    {
+     "rel": "session-36378bd5/agent-afactor-audit-48ff0ef227785f4a.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-afactor-audit-48ff0ef227785f4a.md",
+     "chars": 13519,
+     "desc": "Audit factor domain status"
+    },
+    {
+     "rel": "session-36378bd5/agent-afix-72-watchdog-73ab9084dcde4d25.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-afix-72-watchdog-73ab9084dcde4d25.md",
+     "chars": 4739,
+     "desc": "Wire watchdog.bat to watchdog_ctl"
+    },
+    {
+     "rel": "session-bdd4595b/agent-afactor-audit-l01-f571e7f8fd51b4a6.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-afactor-audit-l01-f571e7f8fd51b4a6.md",
+     "chars": 3395,
+     "desc": "Factor pipeline layers 0-1 deep audit"
+    },
+    {
+     "rel": "session-bdd4595b/agent-acapped-sources-ff2436d92af366d8.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-acapped-sources-ff2436d92af366d8.md",
+     "chars": 2790,
+     "desc": "Backfill unused endpoints from mairui and tqsdk"
+    },
+    {
+     "rel": "_no-team/agent-a533e697dbd297dd1.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\_no-team\\agent-a533e697dbd297dd1.md",
+     "chars": 2599,
+     "desc": "Trace disk-full behavior in writers"
+    },
+    {
+     "rel": "session-36378bd5/agent-allm-audit-685cd04687414f3c.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-allm-audit-685cd04687414f3c.md",
+     "chars": 2271,
+     "desc": "Audit LLM usage and trading-time capability chain"
+    },
+    {
+     "rel": "session-36378bd5/agent-arecon-external-learn-4824522083e1ec9a.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-arecon-external-learn-4824522083e1ec9a.md",
+     "chars": 1997,
+     "desc": "外部学习素材收集"
+    },
+    {
+     "rel": "session-bdd4595b/agent-ap0-factorpnl-lock-c36fe34411a3fbb8.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-ap0-factorpnl-lock-c36fe34411a3fbb8.md",
+     "chars": 1658,
+     "desc": "P0-1 factor_pnl lock root cause"
+    },
+    {
+     "rel": "session-bdd4595b/agent-ap0-357-bridge-c52e80074ff23dfd.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-ap0-357-bridge-c52e80074ff23dfd.md",
+     "chars": 1395,
+     "desc": "P0-9 migrate_357 bridge blind UPDATE"
+    },
+    {
+     "rel": "_no-team/agent-aa9b15857ca25a962.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\_no-team\\agent-aa9b15857ca25a962.md",
+     "chars": 1121,
+     "desc": "Verify data-layer defects"
+    }
+   ],
+   "total_chars": 35484
+  },
+  {
+   "id": "S08",
+   "files": [
+    {
+     "rel": "session-36378bd5/agent-avf-B-e19bb423eac0b97c.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-avf-B-e19bb423eac0b97c.md",
+     "chars": 12678,
+     "desc": "Verify ghost batch B"
+    },
+    {
+     "rel": "session-36378bd5/agent-avf-C-6d73171be594b53b.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-avf-C-6d73171be594b53b.md",
+     "chars": 5374,
+     "desc": "Verify ghost batch C"
+    },
+    {
+     "rel": "_no-team/agent-a85c9a4dfa78171f2.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\_no-team\\agent-a85c9a4dfa78171f2.md",
+     "chars": 3597,
+     "desc": "Inventory discipline rule carriers"
+    },
+    {
+     "rel": "_no-team/agent-af5a6b7756ee21702.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\_no-team\\agent-af5a6b7756ee21702.md",
+     "chars": 2868,
+     "desc": "Audit risk and position sizing"
+    },
+    {
+     "rel": "session-bdd4595b/agent-acapmap-31e1f19ce276be53.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-acapmap-31e1f19ce276be53.md",
+     "chars": 2530,
+     "desc": "Build capability map what exists and what does not"
+    },
+    {
+     "rel": "session-bdd4595b/agent-asentiment-coverage-4c1d327b3e32a983.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-asentiment-coverage-4c1d327b3e32a983.md",
+     "chars": 2208,
+     "desc": "情绪指标缺口影响分析"
+    },
+    {
+     "rel": "session-36378bd5/agent-allm-factor-space-15a4cf6a1f998035.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-allm-factor-space-15a4cf6a1f998035.md",
+     "chars": 2053,
+     "desc": "LLM×因子组合空间枚举"
+    },
+    {
+     "rel": "session-bdd4595b/agent-adisk-and-stale-diag-a37db4efc8337aab.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-adisk-and-stale-diag-a37db4efc8337aab.md",
+     "chars": 1685,
+     "desc": "Diagnose disk-full and stale table"
+    },
+    {
+     "rel": "session-36378bd5/agent-aprov-sweep-251eeff63ffa5d2c.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-aprov-sweep-251eeff63ffa5d2c.md",
+     "chars": 1294,
+     "desc": "Sweep provenance for #5/#6"
+    },
+    {
+     "rel": "session-36378bd5/agent-atr-B-1ca4dc26a5d1225d.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-atr-B-1ca4dc26a5d1225d.md",
+     "chars": 1215,
+     "desc": "Triage batch A2"
+    }
+   ],
+   "total_chars": 35502
+  },
+  {
+   "id": "S09",
+   "files": [
+    {
+     "rel": "session-36378bd5/agent-aaccrual-orthogonality-21559195b8a16eb9.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-aaccrual-orthogonality-21559195b8a16eb9.md",
+     "chars": 9268,
+     "desc": "Measure accrual factor orthogonality"
+    },
+    {
+     "rel": "session-36378bd5/agent-aagent-audit-d79fe2fcc5864272.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-aagent-audit-d79fe2fcc5864272.md",
+     "chars": 5457,
+     "desc": "Audit Agent domain status"
+    },
+    {
+     "rel": "session-36378bd5/agent-afactor-layer-repair-cba85b00c5785a1c.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-afactor-layer-repair-cba85b00c5785a1c.md",
+     "chars": 4443,
+     "desc": "因子层缺陷连锁设计优化"
+    },
+    {
+     "rel": "session-36378bd5/agent-averify-honest-eval-33a3e619c8d48f1e.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-averify-honest-eval-33a3e619c8d48f1e.md",
+     "chars": 3104,
+     "desc": "Verify the oracle-Sharpe-35 leakage claim"
+    },
+    {
+     "rel": "session-bdd4595b/agent-aguardian-a7-impl-38f944b888571418.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-aguardian-a7-impl-38f944b888571418.md",
+     "chars": 2685,
+     "desc": "Implement A7 guardian fixes"
+    },
+    {
+     "rel": "session-bdd4595b/agent-adefect-census-aa594b3c93ebe17f.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-adefect-census-aa594b3c93ebe17f.md",
+     "chars": 2492,
+     "desc": "FinAgent defect census and classification"
+    },
+    {
+     "rel": "session-36378bd5/agent-afix-a16-621d514217e2258b.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-afix-a16-621d514217e2258b.md",
+     "chars": 2097,
+     "desc": "Fix A16 root symptom zero-output-reports-ok"
+    },
+    {
+     "rel": "_no-team/agent-a279263c04a0d9f46.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\_no-team\\agent-a279263c04a0d9f46.md",
+     "chars": 1931,
+     "desc": "Recon C-line gate authority"
+    },
+    {
+     "rel": "session-36378bd5/agent-arecon-local-model-3a30a35459c20e6c.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-arecon-local-model-3a30a35459c20e6c.md",
+     "chars": 1487,
+     "desc": "本地模型训练规划"
+    },
+    {
+     "rel": "session-36378bd5/agent-alearn-quant-eae516740dde452c.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-alearn-quant-eae516740dde452c.md",
+     "chars": 1414,
+     "desc": "Quant research on PBO flip rejection and factor mining"
+    },
+    {
+     "rel": "session-36378bd5/agent-an10-review-e297745ba51c83ad.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-an10-review-e297745ba51c83ad.md",
+     "chars": 967,
+     "desc": "Independent review of the N10 trading-path fix"
+    }
+   ],
+   "total_chars": 35345
+  },
+  {
+   "id": "S10",
+   "files": [
+    {
+     "rel": "session-36378bd5/agent-aaccrual-factor-48985b809a0b1cb2.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-aaccrual-factor-48985b809a0b1cb2.md",
+     "chars": 7955,
+     "desc": "Backtest accrual factor honestly"
+    },
+    {
+     "rel": "session-2412cf7b/agent-askill-survey-4a65b50d2637bf97.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-2412cf7b\\agent-askill-survey-4a65b50d2637bf97.md",
+     "chars": 6484,
+     "desc": "Map FinAgent skills and staleness"
+    },
+    {
+     "rel": "session-36378bd5/agent-amem-audit-f-ba47ef3f8d9a6fc1.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-amem-audit-f-ba47ef3f8d9a6fc1.md",
+     "chars": 4556,
+     "desc": "Audit memory for unverified assertions A"
+    },
+    {
+     "rel": "session-bdd4595b/agent-alimitup-gap-fill-e56ec57437dbaeba.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-alimitup-gap-fill-e56ec57437dbaeba.md",
+     "chars": 3204,
+     "desc": "涨停池缺口探查与补数方案"
+    },
+    {
+     "rel": "session-bdd4595b/agent-afactor-defects-4790de0cab1c5461.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-afactor-defects-4790de0cab1c5461.md",
+     "chars": 2724,
+     "desc": "Fix factor-side defects"
+    },
+    {
+     "rel": "session-bdd4595b/agent-astale-tables-4244aa2bca568814.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-astale-tables-4244aa2bca568814.md",
+     "chars": 2514,
+     "desc": "Fix the three stale tables"
+    },
+    {
+     "rel": "session-bdd4595b/agent-afactor-design-audit-b08a0700aab66e23.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-afactor-design-audit-b08a0700aab66e23.md",
+     "chars": 2132,
+     "desc": "Factor design and weighting audit"
+    },
+    {
+     "rel": "session-bdd4595b/agent-afix-data-layer-69faa50e63f302b5.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-afix-data-layer-69faa50e63f302b5.md",
+     "chars": 1747,
+     "desc": "数据层缺陷批量修复"
+    },
+    {
+     "rel": "session-bdd4595b/agent-afix96-and-small-d0ac7b5502b2f875.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-afix96-and-small-d0ac7b5502b2f875.md",
+     "chars": 1657,
+     "desc": "Fix 96 table read and remaining small items"
+    },
+    {
+     "rel": "session-bdd4595b/agent-afreshness-sentinel-fix-1cb2a0f1245a1c14.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-afreshness-sentinel-fix-1cb2a0f1245a1c14.md",
+     "chars": 1387,
+     "desc": "Fix freshness sentinel misclassification"
+    },
+    {
+     "rel": "_no-team/agent-af5f0ece79a110f4d.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\_no-team\\agent-af5f0ece79a110f4d.md",
+     "chars": 1129,
+     "desc": "Verify A16 ghost item"
+    }
+   ],
+   "total_chars": 35489
+  },
+  {
+   "id": "S11",
+   "files": [
+    {
+     "rel": "session-36378bd5/agent-agap-star-cf595ab38aaf86c1.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-agap-star-cf595ab38aaf86c1.md",
+     "chars": 7872,
+     "desc": "Census the SELECT-star unpack class"
+    },
+    {
+     "rel": "_no-team/agent-a7a1fcde2a9ad0a90.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\_no-team\\agent-a7a1fcde2a9ad0a90.md",
+     "chars": 6614,
+     "desc": "OSS readiness secret scan"
+    },
+    {
+     "rel": "session-36378bd5/agent-allm-audit-2-4f45b85046f8f448.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-allm-audit-2-4f45b85046f8f448.md",
+     "chars": 4495,
+     "desc": "Audit LLM domain status"
+    },
+    {
+     "rel": "session-36378bd5/agent-adig-small-5eaab48ec4fc1aaa.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-adig-small-5eaab48ec4fc1aaa.md",
+     "chars": 3381,
+     "desc": "Digest the seven small transcripts"
+    },
+    {
+     "rel": "session-36378bd5/agent-arecon-factor-sides-c97fce49dec7b97a.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-arecon-factor-sides-c97fce49dec7b97a.md",
+     "chars": 2622,
+     "desc": "因子单侧挖掘现状"
+    },
+    {
+     "rel": "_no-team/agent-a0bc7378f11ed5a9b.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\_no-team\\agent-a0bc7378f11ed5a9b.md",
+     "chars": 2458,
+     "desc": "Verify trading/execution defects"
+    },
+    {
+     "rel": "session-36378bd5/agent-ap5-state-14a3f6c937c34cf7.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-ap5-state-14a3f6c937c34cf7.md",
+     "chars": 2104,
+     "desc": "Probe #5 state and tests"
+    },
+    {
+     "rel": "_no-team/agent-a97e980755f988be4.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\_no-team\\agent-a97e980755f988be4.md",
+     "chars": 1876,
+     "desc": "Audit execution quality"
+    },
+    {
+     "rel": "session-bdd4595b/agent-areview-fixes-independent-25a3ac3ffab11a79.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-areview-fixes-independent-25a3ac3ffab11a79.md",
+     "chars": 1528,
+     "desc": "Independent review of my fixes"
+    },
+    {
+     "rel": "session-36378bd5/agent-apin-cutoff-d1-5a2c0973caffea62.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-apin-cutoff-d1-5a2c0973caffea62.md",
+     "chars": 1464,
+     "desc": "Pin down the LLM knowledge cutoff (D1)"
+    },
+    {
+     "rel": "session-bdd4595b/agent-adeadmap-27447f604eb164ff.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-adeadmap-27447f604eb164ff.md",
+     "chars": 643,
+     "desc": "Build falsified registry from memory"
+    }
+   ],
+   "total_chars": 35057
+  },
+  {
+   "id": "S12",
+   "files": [
+    {
+     "rel": "session-36378bd5/agent-agh-1-9df76589772dafbb.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-agh-1-9df76589772dafbb.md",
+     "chars": 7760,
+     "desc": "Ghost census: A-block part 1"
+    },
+    {
+     "rel": "session-36378bd5/agent-atq-recon-2638fe68acfedf90.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-atq-recon-2638fe68acfedf90.md",
+     "chars": 7636,
+     "desc": "tqsdk catch-up feasibility recon"
+    },
+    {
+     "rel": "session-36378bd5/agent-averify-arch-layer-4ff8b086064b364f.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-averify-arch-layer-4ff8b086064b364f.md",
+     "chars": 4274,
+     "desc": "Verify the architectural anti-leakage layer"
+    },
+    {
+     "rel": "_no-team/agent-a3a6412cdef7ad2b1.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\_no-team\\agent-a3a6412cdef7ad2b1.md",
+     "chars": 2937,
+     "desc": "Verify scheduler/hook defects"
+    },
+    {
+     "rel": "session-36378bd5/agent-alearn-agent-8b2279128ab182b5.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-alearn-agent-8b2279128ab182b5.md",
+     "chars": 2616,
+     "desc": "LLM agent architecture research for A38/A26"
+    },
+    {
+     "rel": "session-36378bd5/agent-arecon-llm-factor-ab146fa0e9282b7f.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-arecon-llm-factor-ab146fa0e9282b7f.md",
+     "chars": 2402,
+     "desc": "LLM+因子设计状态盘点"
+    },
+    {
+     "rel": "session-bdd4595b/agent-adocs-en-translate-c8f4c94504e90cb6.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-adocs-en-translate-c8f4c94504e90cb6.md",
+     "chars": 2077,
+     "desc": "Translate the two docs to English"
+    },
+    {
+     "rel": "session-36378bd5/agent-averify-d5-exec-fa63f1fc77459391.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-averify-d5-exec-fa63f1fc77459391.md",
+     "chars": 1715,
+     "desc": "Verify D5 execution gate parameters"
+    },
+    {
+     "rel": "session-36378bd5/agent-adig-e2ab-f19be739b32c5e79.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-36378bd5\\agent-adig-e2ab-f19be739b32c5e79.md",
+     "chars": 1555,
+     "desc": "Digest transcript e2aba827"
+    },
+    {
+     "rel": "_no-team/agent-adfcdd0aa2179a415.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\_no-team\\agent-adfcdd0aa2179a415.md",
+     "chars": 1393,
+     "desc": "Verify 5 真待办 items"
+    },
+    {
+     "rel": "session-bdd4595b/agent-allm-design-776d3cebc784aef1.md",
+     "abs": "C:/Users/<USER>\\finagent\\docs\\handoff-20260925\\session-bdd4595b\\agent-allm-design-776d3cebc784aef1.md",
+     "chars": 1083,
+     "desc": "Locate and audit the LLM design"
+    }
+   ],
+   "total_chars": 35448
+  }
+ ]
+}

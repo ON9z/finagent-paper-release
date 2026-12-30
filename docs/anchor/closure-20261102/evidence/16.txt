@@ -1,0 +1,77 @@
+COMMAND:
+sqlite3 mode=ro: stock_daily 前沿 + 四张 observation_* 的 MAX(date),COUNT(*)
+
+OUTPUT:
+edge(stock_daily close>0) = 2026-10-30
+observation_plate_boom: MAX(date)=2026-10-28 COUNT(*)=1222
+observation_daban_opportunity: MAX(date)=2026-10-30 COUNT(*)=1571
+observation_sentiment: MAX(date)=2026-10-30 COUNT(*)=48
+observation_overseas_macro: MAX(date)=2026-10-30 COUNT(*)=24
+
+══ 2026-11-02 14:5x 追加（本线一手只读复算 · 零 GPU 零 API）══
+COMMAND: python -X utf8 logs/tmp/_closure/_cadence_xcheck_20261102.py
+口径：cadence 的权威分类器 = scripts/freshness_sentinel.py::CADENCE（7 桶），⛔ 不自造类别。
+OUTPUT:
+==============================================================================
+① 权威分类器
+==============================================================================
+  CADENCE 桶计数: {'DAILY': 9, 'EVENT_GATED': 1, 'UNVERIFIED': 1}
+  CADENCE 里 observation_* = 11 张 · 生产库 observation_* = 14 张
+
+==============================================================================
+② 左夹：库里有、分类器没有（漏表）
+==============================================================================
+  漏表 = ['observation_ai_report', 'observation_deadzone_env_state', 'observation_deadzone_state']
+
+==============================================================================
+③ 右夹：分类器有、库里没有（配置过期）
+==============================================================================
+  过期 = 无（0 张）
+
+==============================================================================
+④ 相容性：CADENCE 语义 vs 实测（只判矛盾，不重定级）
+==============================================================================
+  参照 stock_daily 前沿 2026-10-30 · 近窗交易日 24 天
+
+  表                              CADENCE           实测max          近窗天   非交易  判定
+  observation_ai_report          (未登记)             -                -     -  无业务日期列（状态表）
+  observation_auction            DAILY             2026-11-02      24     1  ⚠ 有非交易日行 ⇒ 与 DAILY 矛盾
+  observation_daban_opportunity  DAILY             2026-10-30      23     0  相容
+  observation_deadzone_env_state (未登记)             -                -     -  无业务日期列（状态表）
+  observation_deadzone_state     (未登记)             -                -     -  无业务日期列（状态表）
+  observation_factor_pnl         DAILY             2026-10-30      24     0  相容
+  observation_overseas_macro     DAILY             2026-11-02      24     1  ⚠ 有非交易日行 ⇒ 与 DAILY 矛盾
+  observation_plate_boom         EVENT_GATED       2026-10-28      14     0  相容（稀疏即预期，lag 无意义）
+  observation_plate_rank         DAILY             2026-10-30      24     0  相容
+  observation_policy_events      UNVERIFIED        2026-10-19       5     0  判不了（写者未核）—— 本脚本不改判
+  observation_seal_quality       DAILY             2026-10-30      23     0  相容
+  observation_sentiment          DAILY             2026-10-30      23     0  相容
+  observation_ths_hot            DAILY             2026-10-30      24     0  相容
+  observation_uplimit_reason     DAILY             2026-10-30      24     0  相容
+
+  与所属桶矛盾的表 = ['observation_auction', 'observation_overseas_macro']
+
+
+==============================================================================
+⛔ 2026-11-02 15:0x 订正（本文件上文 ④ 段的「非交易日」列是【代理量】错，非事实）
+==============================================================================
+上文 ④ 段的「近窗天 / 非交易」两列，用的是 stock_daily 的 date 集合当【交易日历】——
+⚠ 那是**代理量**：stock_daily 今天（2026-11-02）尚未落行（14:33 时点，收盘 15:00 未到），
+   于是它把**今天这个真交易日**算成了「非交易日」。
+
+⭐ 用仓里自己的日历复核（src/utils/calendar.py:15 的缓存 <EXCLUDED_DATA_ROOT>/trading_calendar.json）：
+   2026-11-02 ∈ 日历 = **True**（2026-11-03 也 True；2026-10-30 True；2026-09-12 False）
+   ⇒ ⛔ **上文 ④ 段那句「与所属桶矛盾的表 = ['observation_auction', 'observation_overseas_macro']」作废**：
+   · observation_auction 的 2026-11-02（5,561 行）= **今天的正常行**，与 DAILY **不矛盾**；
+   · observation_overseas_macro 剩 1 条真非交易日行：**2026-09-12（周六）仅 1 行** ——
+     ⚠ 海外宏观（金价/美债收益率）在周六有值本身合理 ⇒ 更像该表应为 CALENDAR_DAILY 而非 DAILY，
+     ⛔ 本笔不改 freshness_sentinel.py 的定级（那是代码改动，须排期）。
+
+⚠ 上文 ①②③ 段的结论不受影响：11 张已登记 / 14 张实存 / **漏登记 3 张** / 过期 0 张。
+   漏登记的三张实测列名：observation_ai_report（35 行，有 created_time / collected_at，无逐业务日 date）、
+   observation_deadzone_env_state（56 行，有 last_date / updated_at）、
+   observation_deadzone_state（4 行，同）
+   ⇒ 三张都是**状态快照 / 事件流**，无「逐业务日一行」的日期列 ⇒ 结构性 NON_SENSOR（⛔ 不是「表坏了」）。
+
+复算命令（只读）：
+  python -X utf8 -c "import json;d=json.load(open(r'<EXCLUDED_DATA_ROOT>/trading_calendar.json',encoding='utf-8'));print('2026-11-02' in set(d['dates']))"  => True

@@ -1,0 +1,16 @@
+{"factor": "fpit_ap_days", "verdict": "FAIL", "state": "dead", "judged_on": "2026-10-31", "expires_at": "2027-10-31", "months": 12, "who": "A3-step3-20261031"}
+{"factor": "fpit_cash_ratio", "verdict": "FAIL", "state": "dead", "judged_on": "2026-10-31", "expires_at": "2027-10-31", "months": 12, "who": "A3-step3-20261031"}
+{"factor": "fpit_fin_exp_ratio", "verdict": "FAIL", "state": "dead", "judged_on": "2026-10-31", "expires_at": "2027-10-31", "months": 12, "who": "A3-step3-20261031"}
+{"factor": "fpit_icf_ratio", "verdict": "FAIL", "state": "dead", "judged_on": "2026-10-31", "expires_at": "2027-10-31", "months": 12, "who": "A3-step3-20261031"}
+{"factor": "fpit_intang_ratio", "verdict": "FAIL", "state": "dead", "judged_on": "2026-10-31", "expires_at": "2027-10-31", "months": 12, "who": "A3-step3-20261031"}
+{"factor": "fpit_inv_income_dep", "verdict": "FAIL", "state": "dead", "judged_on": "2026-10-31", "expires_at": "2027-10-31", "months": 12, "who": "A3-step3-20261031"}
+{"factor": "fpit_ncf_ratio", "verdict": "FAIL", "state": "dead", "judged_on": "2026-10-31", "expires_at": "2027-10-31", "months": 12, "who": "A3-step3-20261031"}
+{"factor": "fpit_nonop_dep", "verdict": "FAIL", "state": "dead", "judged_on": "2026-10-31", "expires_at": "2027-10-31", "months": 12, "who": "A3-step3-20261031"}
+{"factor": "fpit_sale_exp_ratio", "verdict": "FAIL", "state": "dead", "judged_on": "2026-10-31", "expires_at": "2027-10-31", "months": 12, "who": "A3-step3-20261031"}
+{"factor": "fpit_sq_np_yoy", "verdict": "FAIL", "state": "dead", "judged_on": "2026-10-31", "expires_at": "2027-10-31", "months": 12, "who": "A3-step3-20261031"}
+{"factor": "fpit_sq_rev_yoy", "verdict": "FAIL", "state": "dead", "judged_on": "2026-10-31", "expires_at": "2027-10-31", "months": 12, "who": "A3-step3-20261031"}
+{"factor": "fpit_sue", "verdict": "FAIL", "state": "dead", "judged_on": "2026-10-31", "expires_at": "2027-10-31", "months": 12, "who": "A3-step3-20261031"}
+{"factor": "fpit_wc_ratio", "verdict": "FAIL", "state": "dead", "judged_on": "2026-10-31", "expires_at": "2027-10-31", "months": 12, "who": "A3-step3-20261031"}
+{"factor": "amihud_illiq", "verdict": "FAIL", "state": "dead", "judged_on": "2026-12-07", "expires_at": "2027-12-07", "months": 12, "who": "auto:sync_factor_registry"}
+{"factor": "asset_growth", "verdict": "FAIL", "state": "dead", "judged_on": "2026-12-07", "expires_at": "2027-12-07", "months": 12, "who": "auto:sync_factor_registry"}
+{"factor": "idio_skewness", "verdict": "FAIL", "state": "dead", "judged_on": "2026-12-07", "expires_at": "2027-12-07", "months": 12, "who": "auto:sync_factor_registry"}

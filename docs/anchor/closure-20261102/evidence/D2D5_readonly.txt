@@ -1,0 +1,12 @@
+== market_data.db :: llm_calls
+  列 = ['id', 'ts', 'provider', 'model', 'ok', 'error_type', 'error_msg', 'prompt_chars', 'response_chars', 'finish_reason', 'empty_content', 'usage_json', 'task', 'account', 'origin']
+  总行 = 10185
+  [origin / rows / taskNULL] -> [('unknown', 9298, 7113), ('production', 887, 59)]
+  [近14日 日×origin] -> [('2026-10-30', 'production', 74, 5), ('2026-10-30', 'unknown', 2, 0), ('2026-10-29', 'production', 68, 5), ('2026-10-29', 'unknown', 1, 0), ('2026-10-28', 'production', 66, 2), ('2026-10-28', 'unknown', 2, 0), ('2026-10-27', 'production', 69, 5), ('2026-10-27', 'unknown', 1, 0), ('2026-10-26', 'production', 10, 6), ('2026-10-26', 'unknown', 2, 0), ('2026-10-23', 'production', 64, 2), ('2026-10-23', 'unknown', 731, 729), ('2026-10-22', 'production', 67, 5), ('2026-10-22', 'unknown', 2, 0), ('2026-10-21', 'production', 66, 2), ('2026-10-21', 'unknown', 483, 481), ('2026-10-20', 'production', 55, 2), ('2026-10-20', 'unknown', 2, 0), ('2026-10-19', 'production', 35, 5), ('2026-10-19', 'unknown', 1, 0)]
+  [近30日 task 失败面] -> [(None, 6946, 1, 20, 24), ('offline_shadow', 1725, 0, 0, 0), ('announcement_parser', 864, 0, 0, 0), ('briefing', 30, 1, 0, 0), ('factor_generator', 15, 0, 1, 2), ('attribution', 15, 0, 0, 1), ('strategist', 14, 0, 7, 7), ('factor_researcher', 12, 0, 3, 7), ('futures_cup_review', 10, 1, 8, 9), ('weekly_summary', 8, 0, 8, 8), ('learning_officer', 8, 0, 2, 5), ('ctx_probe', 7, 0, 0, 0), ('reflector', 4, 0, 2, 4), ('smoke_ctx', 3, 0, 0, 0), ('probe', 3, 0, 2, 2), ('a129_evidence', 3, 0, 0, 0), ('shadow_probe', 1, 0, 0, 0), ('futures_cup_vol_target_review', 1, 0, 0, 1), ('futures_cup_energy_review', 1, 0, 0, 1)]
+  [近7日 总/失败/空/截断] -> [(295, 0, 8, 20)]
+== minute_bars.db :: timestamp 两格式（#202 ⑨ 判据）
+  [总/无秒/带秒] -> [(21067896, 9363464, 11704432)]
+  [近12日 日×格式] -> [('2026-10-20', 0, 16418), ('2026-10-21', 0, 16081), ('2026-10-22', 0, 7528), ('2026-10-23', 0, 16334), ('2026-10-26', 0, 16678), ('2026-10-27', 0, 16411), ('2026-10-28', 0, 16061), ('2026-10-29', 0, 16398), ('2026-10-30', 0, 1896)]
+== ollama 端口（W72 前提，只读 GET）
+  http=ERR URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>

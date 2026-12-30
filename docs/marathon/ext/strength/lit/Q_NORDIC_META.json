@@ -1,0 +1,116 @@
+{
+ "query": "\"nordic hamstring exercise\" AND (meta-analysis[pt] OR \"meta-analysis\") AND (injury OR rate)",
+ "hitCount": 11,
+ "records": [
+  {
+   "pmid": "42460513",
+   "doi": "10.1177/19417381261463404",
+   "title": "Effect of Hamstring Exercises on Morphological Parameters of the Hamstring Muscle: A Systematic Review With MRI and USI Findings.",
+   "authors": "Arin-Bal G, Comlekci M, Pakoz B, Uysal O, Bayrakci-Tunay V.",
+   "journal": "Sports health",
+   "year": "2026",
+   "is_meta": false,
+   "abstract": "<h4>Context</h4>Hamstring muscle strain is a common sports injury associated with significant time loss and high recurrence rates among athletes. Eccentric exercises, particularly the Nordic hamstring exercise (NHE), are effective in reducing injury incidence, yet their morphological adaptations remain underexplored.<h4>Objective</h4>To examine exercise-induced morphological adaptations of the hamstring muscles and to provide an integrated perspective on changes in muscle architecture and size.<h4>Data sources</h4>In accordance with the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) guidelines, PubMed, Scopus, Cochrane Library, and Web of Science were searched up to December 2024.<h4>Study selection</h4>Randomized controlled trials including adults (≥18 years old), with or without hamstring injuries, that investigated hamstring-strengthening interventions and assessed postintervention muscle morphology using magnetic resonance imaging (MRI) or ultrasonography were included.<h4>Study design</h4>Systematic review.<h4>Level of evidence</h4>Level 1.<h4>Data extraction</h4>Information on sample characteristics, exercise prescription, intervention details, exercise type, assessment device, targeted muscles, measured parameters, and outcomes was extracted.<h4>Results</h4>A total of 14 studies, involving 382 participants, were included. Eccentric exercises demonstrated the most consistent adaptations, particularly increases in fascicle length (FL) and reductions in pennation angle (PA) in the biceps femoris long head (BFlh). Evidence for changes in muscle volume (MV) and cross-sectional area (CSA) was more heterogeneous across intervention types and imaging modalities. Muscle thickness showed limited or inconsistent changes across studies. Ultrasound (US) and MRI assessed different aspects of muscle morphology, limiting direct comparison across modalities. MRI-based studies more consistently demonstrated changes in MV and CSA, whereas US-based studies reported primarily architectural parameters such as FL and PA.<h4>Conclusion</h4>Eccentric and resistance-based training were associated with favorable morphological adaptations in the hamstring muscles. Among these, eccentric strengthening interventions, particularly NHE-based protocols, were associated most consistently with increases in FL and reductions in PA of the BFlh. These findings highlight the importance of targeted exercise prescription and underscore the role of imaging modalities such as US and MRI in monitoring hamstring muscle adaptations."
+  },
+  {
+   "pmid": "40469857",
+   "doi": "10.52082/jssm.2025.406",
+   "title": "Effects of Strength and Plyometric Training on Vertical Jump, Linear Sprint, and Change-of-Direction Speed in Female Adolescent Team Sport Athletes: A Systematic Review and Meta-Analysis.",
+   "authors": "Luo H, Zhu X, Nasharuddin NA, Kamalden TFT, Xiang C.",
+   "journal": "Journal of sports science & medicine",
+   "year": "2025",
+   "is_meta": true,
+   "abstract": "This systematic review and meta-analysis examines the effects of strength training (ST) and plyometric training (PT) on vertical jump (VJ), linear sprint (LS), and change-of-direction speed (CODS) in female adolescent team sport athletes. Additionally, it explores potential moderator variables, such as programming variables and participant characteristics, that may influence these training effects. Eligibility criteria: Randomized controlled trials examining the effects of ST or PT interventions lasting ≥4 weeks on VJ, LS, or CODS in female adolescent team sport athletes (aged 10-19 years) were included. A systematic search was conducted in PubMed, Web of Science, Cochrane, Embase, and SPORTDiscus from inception to August 28, 2024. The risk of bias of the included studies was assessed using the latest version of the Cochrane risk-of-bias tool for randomized trials (ROB-2). Meta-analyses were performed in Stata15.0 using random-effects models. Subgroup analyses were conducted based on the participant characteristics (age, height, weight, and type of sports) and programming variables (duration, frequency, and total sessions). Twenty-six studies involving 705 female adolescent team sport athletes were included. Meta-analyses revealed that ST and PT exhibited significant (<i>p <</i> 0.05) and moderate to large effects on VJ (ST, ES: 0.74, moderate; PT, ES: 0.87, moderate), LS (ST, ES: -1.26, large; PT, ES: -1.23, large), and CODS (ST, ES: -1.16, moderate; PT, ES: -1.20, moderate). Subgroup analysis indicated that for ST, training protocols of ≥ 10 weeks, ≤ 2 sessions/week, or ≤ 20 sessions were more effective. ST also showed greater benefits for athletes > 15 years old (LS), ≥ 163 cm (LS, CODS), ≥ 63 kg, and handball players. For PT, protocols of > 9 weeks, > 14 sessions (VJ), or ≥ 18 sessions (CODS) were more effective, with handball players responding best to PT. The overall risk of bias of the included studies was judged as moderate. The certainty of evidence was rated as moderate to high based on the GRADE approach. Both ST and PT are effective in improving VJ, LS, and CODS in female adolescent team sport athletes. Longer duration, lower frequency, or fewer sessions of ST produce better effects. Older and more mature athletes are better adapted to ST, likely due to increased muscle mass, hormonal factors, and neuromuscular adaptations. Longer duration or more sessions of PT produce better effects. Handball players showed a greater response to both ST and PT than athletes of other sports, according to observed trends."
+  },
+  {
+   "pmid": "33588644",
+   "doi": "10.1177/1941738121993479",
+   "title": "Combining the Copenhagen Adduction Exercise and Nordic Hamstring Exercise Improves Dynamic Balance Among Male Athletes: A Randomized Controlled Trial.",
+   "authors": "Saleh A Al Attar W, Faude O, Husain MA, Soomro N, Sanders RH.",
+   "journal": "Sports health",
+   "year": "2021",
+   "is_meta": false,
+   "abstract": "<h4>Background</h4>Copenhagen adduction exercise (CAE) and Nordic hamstring exercise (NHE) reduce the incidence of groin and hamstring injuries. Efficient dynamic balance can improve motor performance and reduce the risk of injuries in athletes. However, the effects of these exercises on dynamic balance have not been investigated.<h4>Hypothesis</h4>CAE and NHE, as well as a combination of both exercises, would improve dynamic balance among amateur male athletes.<h4>Study design</h4>Randomized controlled trial.<h4>Level of evidence</h4>Level 1.<h4>Methods</h4>A total of 200 male athletes aged 21.9 ± 2.4 years were included in the study and randomly assigned to 4 groups: CAE group (n = 50), NHE group (n = 50), CAE and NHE group (n = 50), and a control group (n = 50). A total of 177 male athletes completed the study. The primary outcome measure was the limit of stability (LoS), which was measured using the Biodex Stability System to assess the performance of the dynamic balance. The LoS of the athletes' performance was measured pre- and postintervention after 6 weeks.<h4>Results</h4>The LoS significantly improved in all treatment groups, including CAE (44.5% ± 5.3%), NHE (43.2% ± 5.3%), and CAE + NHE (48.4% ± 5.1%) groups when compared with the control group (28.3% ± 4.8%) after 6 weeks (all <i>P</i>s < 0.01). The improvement of LoS was significantly greater in the CAE + NHE group compared with other groups (CAE, NHE, and control groups).<h4>Conclusion</h4>There was a significant increase in dynamic balance performance postintervention among male athletes. CAE and NHE may improve injury prevention programs.<h4>Clinical relevance</h4>The results of this study provide evidence for athlete trainers and coaches to consider including the CAE and NHE as components of injury prevention programs to improve balance capacity and performance in athletes. Such improvements in balance may prevent injury risk and decrease absenteeism and injury-related financial burdens."
+  },
+  {
+   "pmid": null,
+   "doi": null,
+   "title": "Fifth World Congress of Sports Physical Therapy Scientific Abstracts",
+   "authors": null,
+   "journal": "International journal of sports physical therapy",
+   "year": null,
+   "is_meta": false,
+   "abstract": ""
+  },
+  {
+   "pmid": "35996322",
+   "doi": "10.1177/19417381221118085",
+   "title": "Therapeutic Exercises and Modalities in Athletes With Acute Hamstring Injuries: A Systematic Review and Meta-analysis.",
+   "authors": "Jankaew A, Chen JC, Chamnongkich S, Lin CF.",
+   "journal": "Sports health",
+   "year": "2023",
+   "is_meta": true,
+   "abstract": "<h4>Context</h4>Hamstring strain is a common injury to the lower limbs. Early intervention in the acute phase aids with restoring hamstring function and prevents secondary related injury.<h4>Objective</h4>To systematically review and summarize the effectiveness of exercise-based interventions combined with physical modalities currently used in athletes with acute hamstring injuries.<h4>Data sources</h4>Five databases (EMBASE, Medline, Cochrane Library, SPORTDiscus, and Web of Science) were searched from inception to July 2021.<h4>Study selection</h4>A total of 4569 studies were screened. Nine randomized controlled trials (RCTs) on the effect of therapeutic exercise programs with and without physical agents in athletes with acute hamstring injuries were identified for meta-analysis.<h4>Study design</h4>Systematic review and meta-analysis.<h4>Level of evidence</h4>Level 1.<h4>Data extraction</h4>The studies were screened, and the evidence was rated using the PEDro scale. Nine RCTs with PEDro scores ranging between 3 and 9 were included and extracted pain intensity, time to return to play (TTRTP), and reinjury rate in the study.<h4>Results</h4>Loading exercises during extensive lengthening were shown to facilitate TTRTP at <i>P</i> < 0.0001 but did not prevent recurrence (<i>P</i> = 0.17), whereas strengthening with trunk stabilization and agility exercise did not reduce the duration of injury recurrence (<i>P</i> = 0.16), but significantly reduced the reinjury rate (<i>P</i> < 0.007) at a 12-month follow-up. The results of the stretching programs and solely physical modalities could not be pooled in the statistical analysis.<h4>Conclusion</h4>The meta-analysis indicated that a loading program helps athletes to return to sports on a timely basis. Although strengthening with trunk stabilization and agility exercise cannot significantly reduce recovery time, the program can prevent reinjury. The clinical effects of stretching programs and pure physical modality interventions could not be concluded in this study due to limited evidence.<h4>Prospero registration</h4>CRD42020183035."
+  },
+  {
+   "pmid": "38729628",
+   "doi": "10.1136/bjsports-2023-107878",
+   "title": "Baseline clinical and MRI risk factors for hamstring reinjury showing the value of performing baseline MRI and delaying return to play: a multicentre, prospective cohort of 330 acute hamstring injuries.",
+   "authors": "Zein MI, Mokkenstorm MJK, Cardinale M, Holtzhausen L, Whiteley R, Moen MH, Reurink G, Tol JL, Qatari and Dutch Hamstring Study Group.",
+   "journal": "British journal of sports medicine",
+   "year": "2024",
+   "is_meta": false,
+   "abstract": "<h4>Objectives</h4>Studies identifying clinical and MRI reinjury risk factors are limited by relatively small sample sizes. This study aimed to examine the association between baseline clinical and MRI findings with the incidence of hamstring reinjuries using a large multicentre dataset.<h4>Methods</h4>We merged data from four prospective studies (three randomised controlled trials and one ongoing prospective case series) from Qatar and the Netherlands. Inclusion criteria included patients with MRI-confirmed acute hamstring injuries (<7 days). We performed multivariable modified Poisson regression analysis to assess the association of baseline clinical and MRI data with hamstring reinjury incidence within 2 months and 12 months of follow-up.<h4>Results</h4>330 and 308 patients were included in 2 months (31 (9%) reinjuries) and 12 months (52 (17%) reinjuries) analyses, respectively. In the 2-month analysis, the presence of discomfort during the active knee extension test was associated with reinjury risk (adjusted risk ratio (ARR) 3.38; 95% CI 1.19 to 9.64). In the 12 months analysis, the time to return to play (RTP) (ARR 0.99; 95% CI 0.97 to 1.00), straight leg raise angle on the injured leg (ARR 0.98; 95% CI 0.96 to 1.00), the presence of discomfort during active knee extension test (ARR 2.52; 95% CI 1.10 to 5.78), the extent of oedema anteroposterior on MRI (ARR 0.74; 95% CI 0.57 to 0.96) and myotendinous junction (MTJ) involvement on MRI (ARR 3.10; 95% CI 1.39 to 6.93) were independently associated with hamstring reinjury.<h4>Conclusions</h4>Two clinical findings (the presence of discomfort during active knee extension test, lower straight leg raise angle on the injured leg), two MRI findings (less anteroposterior oedema, MTJ involvement) and shorter time to RTP were independently associated with increased hamstring reinjury risk. These findings may assist the clinician to identify patients at increased reinjury risk following acute hamstring injury.<h4>Trial registration numbers</h4>NCT01812564; NCT02104258; NL2643; NL55671.018.16."
+  },
+  {
+   "pmid": "35201301",
+   "doi": "10.4085/1062-6050-0707.20",
+   "title": "Hamstring Strain Injury Rehabilitation.",
+   "authors": "Hickey JT, Opar DA, Weiss LJ, Heiderscheit BC.",
+   "journal": "Journal of athletic training",
+   "year": "2022",
+   "is_meta": false,
+   "abstract": "Hamstring strain injuries are common among athletes and often require rehabilitation to prepare players for a timely return to sport performance while also minimizing reinjury risk. Return to sport is typically achieved within weeks of the injury; however, subsequent athlete performance may be impaired, and reinjury rates are high. Improving these outcomes requires rehabilitation practitioners (eg, athletic trainers and physical therapists) to understand the causes and mechanisms of hamstring strain injury, know how to perform a thorough clinical examination, and progress loading to the site of injury safely and effectively. This narrative review discusses current clinical concepts related to these aspects of rehabilitation for hamstring strain injury, with the aim of helping practitioners improve athletes' outcomes. Collectively, this knowledge will inform the implementation of evidence-based rehabilitation interventions."
+  },
+  {
+   "pmid": "34305648",
+   "doi": "10.3389/fphys.2021.694604",
+   "title": "The Hamstrings: Anatomic and Physiologic Variations and Their Potential Relationships With Injury Risk.",
+   "authors": "Afonso J, Rocha-Rodrigues S, Clemente FM, Aquino M, Nikolaidis PT, Sarmento H, Fílter A, Olivares-Jabalera J, Ramirez-Campillo R.",
+   "journal": "Frontiers in physiology",
+   "year": "2021",
+   "is_meta": false,
+   "abstract": "The incidence and recurrence of hamstrings injuries are very high in sports, posing elevated performance and financial-related costs. Attempts to identify the risk factors involved in predicting vulnerability to hamstrings injury is important for designing exercise-based programs that aim to mitigate the rate and severity of hamstrings injuries and improve rehabilitation strategies. However, research has shown that non-modifiable risk factors may play a greater role than modifiable risk factors. Recognizing non-modifiable risk factors and understanding their implications will afford the prescription of better suited exercise programs, i.e., that are more respectful of the individual characteristics. In a nutshell, non-modifiable risk factors can still be acted upon, even if indirectly. In this context, an underexplored topic is how intra and inter- individual anatomic and physiologic variations in hamstrings (e.g., muscle bellies, fiber types, tendon length, aponeurosis width, attachment sites, sex- and age-related differences) concur to alter hamstrings injuries risk. Some anatomic and physiologic variations may be modifiable through exercise interventions (e.g., cross-sectional area), while others may not (e.g., supernumerary muscle bellies). This apparent dichotomy may hide a greater complexity, i.e., there may be risk factors that are partially modifiable. Therefore, we explored the available information on the anatomic variations of the hamstrings, providing a deeper insight into the individual risk factors for hamstrings injuries and contributing with better knowledge and potential applications toward a more individualized exercise prescription."
+  },
+  {
+   "pmid": "38112609",
+   "doi": "10.4081/ejtm.2023.12161",
+   "title": "Five Padua days on muscle and mobility medicine (2024Pdm3) 27 February - 2 March, 2024 at Hotel Petrarca, Thermae of Euganean Hills, Padua, and San Luca Hall, Prato della Valle, Padua, Italy.",
+   "authors": "Zampieri S, Bersch I, Smeriglio P, Barbieri E, Ganassi M, Leeuwenburg C, Rosati R, Gargiulo P, Pond A, Sweeney HL, Carraro U.",
+   "journal": "European journal of translational myology",
+   "year": "2023",
+   "is_meta": false,
+   "abstract": "At the end of the 2023 Padua Days of Muscle and Mobility Medicine the next year's meeting was scheduled from 27 February to 2 March 2024 (2024Pdm3). During the summer and autumn the program was confirmed with Scientific Sessions that will take place over five days, starting in the afternoon of February 27, 2024 at the Conference Room of the Hotel Petrarca, Thermae of Euganean Hills (Padua), Italy. As usual, the next day will be spent in Padua, in this occasion at the San Luca Hall of the Santa Giustina monastery in Prato della Valle, Padua, Italy. Collected during Autumn 2023, many more titles and abstracts than expected were submitted, forcing the organization of parallel sessions both on March 1 and March 2 2024 confirming attractiveness of the 2024 Pdm3. The five days will include oral presentations of scientists and clinicians from Argentina, Austria, Belgium, Brazil, Canada, Denmark, Egypt, France, Germany, Iceland, Ireland, Italy, Romania, Russia, Slovenia, Switzerland, UK and USA. Together with the preliminary Program at December 1, 2023, the early submitted Abstracts is e-published in this Issue 33 (4) 2023 of the European Journal of Translational Myology (EJTM). You are invited to join, submitting your Last Minute Abstracts to ugo.carraro@unipd.it by February 1, 2024. Furthermore, with the more generous deadline of May 20, 2024, submit please \"Communications\" to the European Journal of Translational Myology (Clarivate's ESCI Impact factor 2.2; SCOPUS Cite Score: 3.2). See you soon at the Hotel Petrarca in Montegrotto Terme, Padua, on February 27, 2024, but the complete program can be followed from home via zoom connection."
+  },
+  {
+   "pmid": null,
+   "doi": null,
+   "title": "15th YES Meeting – Abstracts",
+   "authors": null,
+   "journal": "Porto biomedical journal",
+   "year": "2021",
+   "is_meta": false,
+   "abstract": ""
+  },
+  {
+   "pmid": "40827134",
+   "doi": "10.4085/1938-162x-58.6s.s-1",
+   "title": "Supplement.",
+   "authors": null,
+   "journal": "Journal of athletic training",
+   "year": "2023",
+   "is_meta": false,
+   "abstract": ""
+  }
+ ]
+}

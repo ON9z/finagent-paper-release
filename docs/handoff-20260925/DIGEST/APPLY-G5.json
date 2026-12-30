@@ -1,0 +1,121 @@
+[
+{"id":"66","lead":"开","verdict":"T-幽","decision":"close","new_lead":"✅","k_rules":[],
+ "reason":"三个 fail-open 洞已全部反向为 fail-loud：rc==3（快照不在 HEAD）与 rc!=0（扫描器崩）两分支都 exit 1；扩展名闸已扩为扫描器读集的超集(py/json/ya?ml/toml/ini/conf)。",
+ "evidence":".githooks/pre-commit 符号 if [ $rc -eq 3 ]（:243 → exit 1）与 if [ $rc -ne 0 ]（:275 → exit 1）；扩展名闸 :198-200；3f1a328 ∈ HEAD（git merge-base --is-ancestor 实跑）"},
+
+{"id":"67","lead":"开","verdict":"T-真","decision":"keep","new_lead":"开","k_rules":[],
+ "reason":"两种时间戳格式实测仍在（sim_trades.executed_at / sim_orders.placed_at 两种分隔符并存）⇒ 真未做。",
+ "evidence":"clean_trades.py:10,12 逐字 LIKE '2026-08-10 15:14%'；上轮实测两种分隔符计数均 >0。⚠ 影响面按实测收窄：BETWEEN/date()/substr() 对两种格式都命中，只有空格字面量 LIKE 会漏 ⇒ 账本原来的『任何 LIKE/BETWEEN/substr 都漏 38%』需改"},
+
+{"id":"68","lead":"开","verdict":"T-幽","decision":"close","new_lead":"✅","k_rules":[],
+ "reason":"项目自有检测器实跑 0 offender，且已知坏样本自证仍会红（非空转）。",
+ "evidence":"本机实跑 pytest tests/test_no_import_time_db_writes.py -q → 5 passed（含 test_detector_flags_known_bad_source 断言 hits==[DELETE,UPDATE,commit] 与 test_no_file_has_unguarded_import_time_db_writes 的 offenders==[]）；3f1a328 ∈ HEAD"},
+
+{"id":"69","lead":"开","verdict":"T-幽","decision":"close","new_lead":"✅","k_rules":[],
+ "reason":"DROP TABLE/VIEW + ALTER TABLE 已进写面正则；to_sql 与 f-string 表名已走 AST 哨兵（插值洞替换成 FSTRING_HOLE），并有 14 条回归锁。",
+ "evidence":"scripts/audit_write_paths.py（写面正则注释 :70-75 · TO_SQL_METHOD :85 · FSTRING_HOLE :94）；本机实跑 pytest tests/test_write_path_guard.py -q → 14 passed"},
+
+{"id":"70","lead":"开","verdict":"T-真","decision":"keep","new_lead":"开","k_rules":[],
+ "reason":"三处构造性真逐条读码确认仍在：realized_vol 跨 5000 行不同股票算（恒 high）；advance_ratio 分母只有指数；无未执行样本判据。",
+ "evidence":"src/agent/review_system.py MarketEcology.analyze（SELECT close FROM minute_bars ... LIMIT 5000 → np.std(np.diff(np.log(prices)))）"},
+
+{"id":"71","lead":"开","verdict":"T-真","decision":"keep","new_lead":"开","k_rules":[],
+ "reason":"9 个 _record_trade_memory 调用点里 7 处仍不传 portfolio_name（默认空串）⇒ 学习栈对鳄鱼账户仍盲。",
+ "evidence":"src/agent/trading_daemon.py 调用点 :1899/:2255 传、781/1991/2764/2794/2825/2898/3131 不传（上轮 AST 扫描）；agent_memories 内 portfolio_2 命中 17 行只来自那 2 个传参点"},
+
+{"id":"72","lead":"🚧","verdict":"T-真","decision":"keep","new_lead":"🚧","k_rules":["K8"],
+ "reason":"A7 行自述『真实剩余只有 #72 = 纯接线缺口』；watchdog.bat 对 watchdog_ctl 的引用实测 = 0，四处 timeout.exe 原样在 ⇒ 工具+测试齐备、无人调用。",
+ "evidence":"上轮实跑 grep -n -E \"watchdog_ctl\" watchdog.bat（0 命中）+ grep timeout.exe（:52/82/84/87）；scripts/watchdog_ctl.py 与 tests/test_watchdog_budget.py 在位；A7 行状态格自述"},
+
+{"id":"77","lead":"开","verdict":"T-真","decision":"keep","new_lead":"开","k_rules":["K5"],
+ "reason":"三条重启分支只修了一条：stopped_stale 带 and not _post_market_active()，crashed/frozen 两条直接 force_restart()/start()；_post_market_active() 自身无上界 ⇒ 半个修复。",
+ "evidence":"src/web_server.py 重启三分支（上轮逐行复核）；§九 :2043 D3 行仍逐字『未修』。⚠ 本片今天唯一真会碰到持仓账本的通路（execution_pipeline.run_postmarket 不碰 paper_broker ⇒ 只读闸盖不住 exec_orders/exec_positions）"},
+
+{"id":"79","lead":"开","verdict":"T-真","decision":"keep","new_lead":"开","k_rules":[],
+ "reason":"days_old > 2 无交易日历/周内感知 ⇒ 周一与长假后首日恒定扣分。",
+ "evidence":"src/web_server.py（MAX(date) FROM stock_daily WHERE close>0 + days_old > 2）；src/agent/fact_checker.py 同一形状"},
+
+{"id":"82","lead":"开","verdict":"T-真","decision":"keep","new_lead":"开","k_rules":[],
+ "reason":"代际校验只在一处（采集块之后），从该点到 _execute_trading_cycle 内的 place_order 之间再无 gen 校验 ⇒ stale tick 仍可带旧价下单。",
+ "evidence":"src/agent/trading_daemon.py（gen_at_entry / 唯一校验点 / 进入 cycle 点，上轮逐行复核）"},
+
+{"id":"85","lead":"开","verdict":"T-幽","decision":"close","new_lead":"✅","k_rules":[],
+ "reason":"因（take_snapshot 必抛 IntegrityError）已修 ⇒ 果亦消；且 daemon 侧连次序也改了（先写成交记忆、再拍快照），记忆被连带吞掉不可能再发生。",
+ "evidence":"§九 :2060 T2′ 行逐字『✅ 已修（幽灵，随 T2 关闭，2026-09-24 23:4x）』；src/simulation/portfolio.py take_snapshot 的 INSERT 列含 cumulative_pnl 与 num_trades_today（注释 #84 修(09-18)）；src/agent/trading_daemon.py:1895-1905（先写记忆, 再拍快照）；本机实跑 pytest tests/test_snapshot_insert_columns.py 通过。⚠ 残留：orchestrator.py:1857 portfolio2.take_snapshot 仍在 except Exception: pass 内（因已修而不可达，形状属 #169/#127 一类）"},
+
+{"id":"86","lead":"开","verdict":"T-幽","decision":"keep","new_lead":"开","k_rules":["K7"],
+ "reason":"§九 T3 的关闭理由『cash_div 不是税后、tax/div 恒 = 1.0000』被证伪：官方文档写 cash_div = 每股分红(税后)、cash_div_tax = 每股分红(税前)；本仓审计产物自己写着实施行 79/172 两列不等且只有 2015 年起才相等；全仓无一处读 cash_div_tax ⇒ 执行轨把税后值当税前再乘一次税率，对『税后<税前』的行是二次扣税（今天只被 first_buy > record_date 前置挡着，准则 20）。",
+ "evidence":"① 2026-09-25 实取 tushare 官方文档 tushare.pro/document/2?doc_id=103（输出参数表逐字）；② scripts/_div_audit.out.txt『实施行里 cash_div != cash_div_tax 的 = 79 / 172』+ 600036.SH 20141231 0.6365 vs 0.67；scripts/_div_audit2.out.txt 年段表『2005-2009 不等 38/39 · 2010-2014 不等 44/44 · 2015 起不等 0/46』；③ 实跑 grep -rn cash_div_tax src/ scripts/ tests/ → src/ 零命中；④ §九 :2061 T3 行（该行仍写『✅ 关闭（前提不成立）』⇒ 需订正）"},
+
+{"id":"87","lead":"开","verdict":"T-真","decision":"keep","new_lead":"开","k_rules":[],
+ "reason":"_session 在 sqlite3 路径确实从未赋值 ⇒ pf._session.commit() 必抛 AttributeError，且异常被 except 吞成 debug ⇒ _redeploy_cash 不可达（死代码）。",
+ "evidence":"src/simulation/portfolio.py __init__（return 早于 self._session = ...）；src/agent/trading_daemon.py（pf._session.commit() → self._redeploy_cash → except Exception 吞掉）"},
+
+{"id":"89","lead":"开","verdict":"T-真","decision":"keep","new_lead":"开","k_rules":[],
+ "reason":"日期口径不匹配实测（%Y%m%d 查 ISO 列恒 0 行）⇒ ratio=0 ⇒ days_below 恒 3 ⇒ panic=True 且无复位路径。",
+ "evidence":"src/agent/risk_manager.py（strftime(\"%Y%m%d\") + global_state.panic_mode = True）；消费点 src/agent/trading_daemon.py（return ⇒ 整 tick 阻断）"},
+
+{"id":"91","lead":"开","verdict":"T-真","decision":"keep","new_lead":"开","k_rules":[],
+ "reason":"daemon 侧 T+0 豁免在，但 portfolio.execute_sell 无条件用 available_qty 卡 ⇒ SELL 被拒，豁免是死的（两套实现不收敛）。",
+ "evidence":"src/agent/trading_daemon.py（is_t0_etf 跳过 T+1 闸）；src/simulation/portfolio.py sqlite3 路径（available_qty < quantity → Insufficient shares；全文件 grep 511/513/518 = 0 命中，上轮实测）"},
+
+{"id":"95","lead":"开","verdict":"T-真","decision":"keep","new_lead":"开","k_rules":["K5"],
+ "reason":"7 项里 1 项已完成、6 项仍在 ⇒ 半个修复。",
+ "evidence":"src/simulation/execution_ledger.py redeem_repos 已带 AND redeemed=0（该项转已完成）；其余 6 项上轮逐项读码（同源可卖数/_get_stop_loss_pct 取更紧/追高闸 fail-open/控盘 conf 未回写/挂单无过期/688 手数两套实现）"},
+
+{"id":"96","lead":"开","verdict":"T-幽","decision":"close","new_lead":"✅","k_rules":[],
+ "reason":"症状（筛选器五个预设全空）已消：唯一生产消费者已改读 stock_daily_qfq，旧表在生产消费者数=0；且有『已知坏路径必须仍返回空』的回归锁。",
+ "evidence":"src/cli/analyze_commands.py latest_qfq_date / get_daily_qfq_by_date（:221-222）→ screen_stocks（:281）；本机实跑 pytest tests/test_screen_data_source.py -q → 21 passed；a2a3fe8 ∈ HEAD；f1ea685 ∈ HEAD。⚠ 残留：stock_daily 四列仍 100% NULL（本机 mode=ro 实跑 11,608,889 行四列非空全 0），该事实仍登记在 repositories.py:96-104 与 :147 的 docstring，数据侧见 #98/#145/sentinel 基线 ⇒ close 不等于『四列已填』。⚠ 同步要求：§九 :2078 D1′ 行仍逐字『未修』，与闭后状态冲突，建议同轮更新该格"},
+
+{"id":"98","lead":"开","verdict":"T-真","decision":"keep","new_lead":"开","k_rules":[],
+ "reason":"『可观测』那半已做；『混用』本身仍在：主源 adjust=qfq 与兜底 Sina 不复权写进同一张 stock_daily（历史行是原始价）。",
+ "evidence":"src/data/market/stocks.py（主源 qfq / 兜底 SinaClient）；src/data/sources/source_chain.py（attrs[\"source\"]）；上轮实测 600519 2016-01-04 原始价 vs qfq 不同 ⇒ 主源对历史窗口重跑会就地覆盖原始价（污染入口）"},
+
+{"id":"99","lead":"开","verdict":"T-真","decision":"keep","new_lead":"开","k_rules":[],
+ "reason":"限流仍是 per-instance（_last_request_time = 0.0 + 循环内新建 client ⇒ 首次 elapsed 巨大 ⇒ 不 sleep）⇒ 全市场回补实际无节流。",
+ "evidence":"src/data/sources/sina_client.py（_last_request_time 与 elapsed 计算）；src/data/market/stocks.py（fetch_stock_daily 内新建 SinaClient(...)）"},
+
+{"id":"100","lead":"开","verdict":"T-设","decision":"keep","new_lead":"开","k_rules":["K1"],
+ "reason":"设计已定（保留本方法、不要再用于估值/市值类筛选）但部署只落在消费侧；本行点名的两处行为原样未动：limit: int = 5000 仍会静默截断且无任何截断告警，docstring 只写『不要用』而没有运行时闸也没有测试锁。",
+ "evidence":"src/data/storage/repositories.py get_daily_by_date（docstring 逐字『保留本方法 … 见 work-style-tier-not-delete』+ limit: int = 5000）；生产消费者 = 0（上轮实测，仅 scripts/_selfproof_fix96.py）。⚠ 用户原话『设计类等没有部署的要留下』"},
+
+{"id":"101","lead":"开","verdict":"T-真","decision":"keep","new_lead":"开","k_rules":[],
+ "reason":"while remaining > 0 无上界，而 is_trading_day 对越界日期恒 False ⇒ 永久热循环（无 sleep）；日历缓存 max = 2026-12-31 且无 horizon 过期判据 ⇒ 永不自愈。",
+ "evidence":"src/utils/calendar.py（无界 while / self._calendar.get(d, False) / _load_cache 只判 dates 非空）；实跑读 <EXCLUDED_DATA_ROOT>\\trading_calendar.json（max = 2026-12-31，上轮）"},
+
+{"id":"102","lead":"开","verdict":"T-真","decision":"keep","new_lead":"开","k_rules":[],
+ "reason":"abs(v) > 1 启发式原样在：原始值 1（应为 0.01%）被返回成 1.0（100×）。",
+ "evidence":"src/data/money_flow.py return round(v / 100, 2) if abs(v) > 1 else round(v, 2)（5 个调用点）"},
+
+{"id":"103","lead":"开","verdict":"T-真","decision":"keep","new_lead":"开","k_rules":["K3"],
+ "reason":"fund_holdings 那半已实测确认（schema 无公告日）；fundamentals 那半未核 ⇒ 判不了不是结论。",
+ "evidence":"上轮实跑 PRAGMA table_info(fund_holdings)（列清单无 ann_date；2,172,948 行）；market_data.db 无 fundamentals 表、models.py 无该类 ⇒ 先定『指哪张表』再补 ann_date/report_date"},
+
+{"id":"105","lead":"开","verdict":"T-幽","decision":"keep","new_lead":"开","k_rules":["K5"],
+ "reason":"本行点名的哨兵原样未动：pipeline.py 单位哨兵仍只查 600519 最新一行（_check_data_quality）、跨源对照仍 5 只 canary × 单 target_date（_CANARY_CODES）；f1ea685 修的是另一个仪器（data_integrity_sentinel.py --full-history 全表 INV 扫描），其 INV 表里没有跨源单位对照 ⇒ 不覆盖 #229 那类单位污染 ⇒ 半个修复（修了别处）。",
+ "evidence":"src/data/pipeline.py _check_data_quality（code='600519' ... ORDER BY date DESC LIMIT 1）+ _CANARY_CODES=(\"600519\",\"688981\",\"300750\",\"000001\",\"601318\") 与 _check_zzshare_crosscheck(target_date) 单日循环；§九 :2087 D10′ 行仍逐字『未修』。⇄ 已做的另一半（我读码确认在位）：scripts/data_integrity_sentinel.py FULL_HISTORY_INV / evaluate_full_history / --full-history + backup_task.bat:47 接线。⚠ 总账 :3101 批次表把 #105 记成『已修』，与被点名的哨兵一行没动冲突"},
+
+{"id":"106","lead":"开","verdict":"T-真","decision":"keep","new_lead":"开","k_rules":["K5"],
+ "reason":"6 项里 1 项已修、5 项仍在 ⇒ 半个修复。",
+ "evidence":"src/data/sources/sina_client.py 新增 _sina_kline_datalen_for（该项已完成）；其余 5 项上轮逐项读码（cache 淘汰算错/itick min(t)/残 bar 写缓存/北交所前缀/akshare 列契约）"},
+
+{"id":"125","lead":"⏳","verdict":"T-裁","decision":"keep","new_lead":"⏳","k_rules":["K2"],
+ "reason":"待用户裁：判据改动会整体移动头条数（⚠ 既是『未收口』也是行内强调）⇒ 不许先改判据再量。",
+ "evidence":"docs/backlog-master-20260917.md §十 125 行逐字（『改它会整体移动头条数 226』）；建议先只读量化两套判据的 delta（按节 +/- 明细），若采纳新判据必须配『无标记 ⇒ 拒绝』的反向格"},
+
+{"id":"126","lead":"⏳","verdict":"T-真","decision":"keep","new_lead":"⏳","k_rules":[],
+ "reason":"failed 终态仍无任何清理路径：清理脚本只删 pending，计数器也只数 pending ⇒ 单调累积（准则 13）。",
+ "evidence":"clean_test_orders.py 逐字 DELETE FROM pending_orders WHERE status='pending'；src/simulation/async_orders.py get_pending_stats → WHERE status='pending'；上轮实跑库状态分布只有 cancelled/filled（今日 failed 尚未开始累积，不是不会累积）"},
+
+{"id":"127","lead":"⏳","verdict":"T-真","decision":"keep","new_lead":"⏳","k_rules":["K5"],
+ "reason":"该类只修了 2 处；按更严的类别判据实跑仍得 13 处（账本 22 处口径更宽，两数不可比）⇒ 半个修复。",
+ "evidence":"上轮 AST 类别扫描（json.load 所在 Try 的 handler 直接 return {}/[]/None/0）→ 13 处；逐点读码 account_optimizer.py（except: return {}）、constraint_judge.py（except: return []）、sqlite_cache.py（return None）。⚠ 建议账本删掉会腐烂的字面量 22、改附命令（账本自己已写『写命令别写数字』）"},
+
+{"id":"128","lead":"⏳","verdict":"T-真","decision":"keep","new_lead":"⏳","k_rules":["K8"],
+ "reason":"状态格自述『⏳ 待办（已上闸）』；8 个行位点一处未改（本轮只登记 + 上闸）。",
+ "evidence":"实跑 grep：orchestrator.py::_stage_act（4 行）、paper_broker.py::_validate_order_for_execution（2 行）、backtester.py::run（2 行）；闸门测试 tests/test_t10_check_price_eq_order_price.py（含双向夹逼）"},
+
+{"id":"129","lead":"🚧","verdict":"T-真","decision":"keep","new_lead":"🚧","k_rules":["K5","K8"],
+ "reason":"本处已修（按列名 + row_factory），但该类未普查：实跑 grep 仍 18 行 SELECT *；同族静默形（INSERT ... SELECT *）另有一处配硬编码 DDL ⇒ 半个修复；状态格刻意用 🚧 自述『有未收 residual』。",
+ "evidence":"上轮实跑 grep -rn \"SELECT \\*\" src/ --include=*.py → 18 行；scripts/backup_factor_pnl_table.py（INSERT INTO nb.T SELECT * FROM main.T）；docs/backlog-master-20260917.md §十 129 行逐字『⚠ 首标记刻意用 🚧 而非 ✅』"}
+]

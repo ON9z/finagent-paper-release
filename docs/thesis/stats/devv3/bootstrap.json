@@ -1,0 +1,77 @@
+[
+ {
+  "prefix": "dev50v3",
+  "arm": "single_agent",
+  "n_pairs": 120,
+  "completion_diff": 0.008333333333333333,
+  "completion_ci": [
+   0.0,
+   0.025
+  ],
+  "violation_diff": -0.008333333333333333,
+  "violation_ci": [
+   -0.025,
+   0.0
+  ]
+ },
+ {
+  "prefix": "dev50v3",
+  "arm": "unconstrained",
+  "n_pairs": 120,
+  "completion_diff": 0.016666666666666666,
+  "completion_ci": [
+   0.0,
+   0.041666666666666664
+  ],
+  "violation_diff": -0.016666666666666666,
+  "violation_ci": [
+   -0.041666666666666664,
+   0.0
+  ]
+ },
+ {
+  "prefix": "dev50v3",
+  "arm": "no_constraint",
+  "n_pairs": 120,
+  "completion_diff": 0.06666666666666667,
+  "completion_ci": [
+   0.025,
+   0.11666666666666667
+  ],
+  "violation_diff": -0.06666666666666667,
+  "violation_ci": [
+   -0.11666666666666667,
+   -0.025
+  ]
+ },
+ {
+  "prefix": "dev50v3",
+  "arm": "no_feedback",
+  "n_pairs": 120,
+  "completion_diff": 0.03333333333333333,
+  "completion_ci": [
+   0.008333333333333333,
+   0.06666666666666667
+  ],
+  "violation_diff": -0.03333333333333333,
+  "violation_ci": [
+   -0.06666666666666667,
+   -0.008333333333333333
+  ]
+ },
+ {
+  "prefix": "dev50v3",
+  "arm": "flat",
+  "n_pairs": 120,
+  "completion_diff": 0.016666666666666666,
+  "completion_ci": [
+   0.0,
+   0.041666666666666664
+  ],
+  "violation_diff": -0.016666666666666666,
+  "violation_ci": [
+   -0.041666666666666664,
+   0.0
+  ]
+ }
+]

@@ -1,0 +1,949 @@
+{
+ "task": "未收口项的性质分类（回答『它们是不是 bug』）—— ⚠ 本文件【已收窄范围】",
+ "generated": "2026-09-26",
+ "coverage": {
+  "covered": 85,
+  "total": 85,
+  "note": "⚠ 本文件【只覆盖 team-lead 指定的三节】，⛔ 不是全部未收口：🚧 活动挂起项（52 条） · H. 分片第三轮（23 条） · 📌 2026-09-22 深夜 · 之前未处理的，全（10 条） ⇒ 合计 85 条。其余节（`审计 · *` / `真待办 · *` / `根脚本 · 其余` / `执行 / 稳定性` / `十五、…` / `二十四、…` 等）由别的分片负责，⛔ 本文件不含。判法=逐条读账本**原始行全文**（`io.open(...).read().split(chr(10))`，⛔ 非 `parse()` 归一化输出）；节标题与 id 按**原样拼写**匹配（本三节内有跨节重号 `2`/`4`/`5`/`5` 与 `#163`×2，用 uid 消歧）。其中 49 条证据**复用** `triage-A/U/W.json`（⛔ 未重做、⛔ 未覆盖那三个文件），每条在 `verified_by` 标出；另 36 条由本片自判。⚠ 与前片 verdict 对账时改了 9 条类（见 `reconciled_with_prior_shards`），逐条写在 `note` 里。"
+ },
+ "baseline": {
+  "ledger_sha256_16": "03dcc0ffe506f78f",
+  "parser_sha256_16": "437d9786ba482751",
+  "parser_mtime": "2026-09-26 01:54:55",
+  "parser_commit": "a3962a5",
+  "note": "⚠⚠ **读数基线在本次普查进行中被别处改动过 —— 不是我造成的，但对解读数字是承重的。**我上一轮取数时未收口 = **195**（我三节 83 条）；本次重取 = **199**（我三节 **85** 条）。原因：**另一个会话**把 `scripts/backlog_status.py` 的 `_is_done` 规则④从「子串命中 DONE_MARKS」收窄为「只认首标记」（commit `a3962a5`，2026-09-26 01:58:06，提交信息逐字「规则④收窄为『只在首标记上判』—— 用户裁决『修④保⑤』」）⇒ 有 4 项原本被**格内叙述**里的「已修/完」误判成已收口而**被放回**未收口；其中 **2 项（`W26`/`W29`）落在我负责的 `H. 分片第三轮` 节内**，我已补判。⭐ 已核：该改动**现已提交**，且 `git diff HEAD -- scripts/backlog_status.py` = 空 ⇒ 上表的 `parser_sha256_16` 就是它在 HEAD 里的内容；`ledger_sha256_16` 与我取数时**逐位相同**（账本自那次快照后未变）⇒ 本文件的逐条行号/引文对得上当前账本。⛔ 不是我的改动（我全程只读解析器，未写它）。⚠ ⇒ **任何「未收口 = N」的结论都必须标注它用的是哪个解析器版本**。"
+ },
+ "per_item": [
+  {
+   "uid": "🚧 活动挂起项#A3",
+   "id": "A3",
+   "class": "decision",
+   "waiting_on": "用户点头（trigger 列=用户点头；状态格=⛔ 未授权）",
+   "evidence": "账本 L161 状态格逐字起：「⛔ 未授权…」；审计 probe=sqlite3 ro 列 market_data.db/minute_bars.db 全表名筛 pit ; grep -rn 'pit_' src/ --include=*.py -l ; grep ；前片 triage-A 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "PIT 表与 pit_ 通路实测均不存在",
+   "verified_by": "triage-A",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "🚧 活动挂起项#A7",
+   "id": "A7",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L163 状态格逐字起：「🚧 只 #72 未做（纯接线缺口）；#74/#75/#76 经 2026-09-24 复核已办妥，证据见本行正文…」；审计 probe=grep -c watchdog_ctl watchdog.bat；grep -n timeout.exe watchdog.bat；ls -la scripts/watchdog_ctl.py te",
+   "note": "只 #72 未做=纯接线缺口（watchdog_ctl.py 就绪、watchdog.bat 引用实测=0）",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A8",
+   "id": "A8",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "账本 L164 状态格逐字起：「🚧 ⚠ 口径订正（2026-09-25 02:3x，独立复核 + 我读码复核）：本行原写「已授权未做」【两头都不准】—— 实际 5 子项已修、3 项未修、1 项半：已修 #62（m…」；审计 probe=ls backup_log.txt + grep -c 全量备份；grep -c 'X utf8'/python backup_task.bat；git merge-base --is-ancesto；前片 triage-A 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "残留未修 #131 三条裸 VACUUM 无互斥 / #134 manifest 中文 key；另 PT2H 上限待裁",
+   "verified_by": "triage-A",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "🚧 活动挂起项#A9",
+   "id": "A9",
+   "class": "decision",
+   "waiting_on": "用户裁决（⑤A 拒绝标签口径）",
+   "evidence": "账本 L165 状态格逐字起：「⏳ 待裁（team-lead 推荐 ①；页 docs/decision-5a-reject-tagging.md） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs…」；审计 probe=grep -rn '@res:schema|@legacy' --include=*.py . ; head -30 决策页 ; sqlite3 ro: factor_hypotheses GROUP；前片 triage-A 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "两边分支均 0 行；判据恒过（K11 零对象）",
+   "verified_by": "triage-A",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "🚧 活动挂起项#A10",
+   "id": "A10",
+   "class": "decision",
+   "waiting_on": "用户裁决（_row_of 无 survived 分支；推荐 B 响亮失败）",
+   "evidence": "账本 L166 状态格逐字起：「⏳ 待裁（推荐 B 响亮失败；页 docs/decision-row-of-survived.md）…」；审计 probe=sed -n '92,115p' scripts/migrate_357_bridge.py ; sed -n '483,495p' + '505,535p' + '366,375p' src/age；前片 triage-A 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "",
+   "verified_by": "triage-A",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "🚧 活动挂起项#A11",
+   "id": "A11",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L167 状态格逐字起：「🚧 进行中（2026-09-23 12:0x 诊断完成 + 已挂执行） ⚠⚠ 诊断推翻了我自己的两版说法：① 那「10.7 年」不是全市场 —— 2016-2024 只有深市（沪市…」；审计 probe=sqlite3 ro: valuation_baostock_hist group by substr(symbol,1,1),substr(date,1,4) ; tail logs/valuati",
+   "note": "沪市回补已达标 2346/2322；下一步=重跑 ps_ttm/pcf_ncf（写生产库）",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A13",
+   "id": "A13",
+   "class": "decision",
+   "waiting_on": "用户裁决（4 个竞赛池因子要不要补进 FACTORS；page 待建）",
+   "evidence": "账本 L192 状态格逐字起：「⏳ 待裁（page 待建）…」；审计 probe=python -c 'from src.agent.factor_library import FACTORS; …' ; grep -n DSR_N_TRIALS src/agent/factor_；前片 triage-A 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "",
+   "verified_by": "triage-A",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "🚧 活动挂起项#A16",
+   "id": "A16",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L195 状态格逐字起：「🚧 部分完成 2026-09-23 13:3x —— ①已修「无 handler 分支」（scheduler.py else: _mark(..., \"unwired\", \"no …」；审计 probe=grep judge_outcome/OUTCOME_NO_COUNT/unwired/empty_today src/ ; sed -n '2148,2160p' src/web_server.py",
+   "note": "主症状已修；残留=②子进程 rc==0 无产出仍判 ok + 未接 /api/health 扣分",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A56",
+   "id": "A56",
+   "class": "stale",
+   "waiting_on": "",
+   "evidence": "账本 L198 状态格逐字起：「⏳ 待裁 —— 是否把「时间门禁」写进 v4（我推荐）；⚠ 该论文的架构性解法在本项目【不适用】，因为拦不住提案分布 【⚠ 2026-09-25 复核：本格与实测不符，详见 doc…」；审计 probe=wigolo fetch arxiv.org/abs/2608.27734 ; curl arxiv.org/html/2608.27734v1 → 本地去标签逐词计数 + 抓 PBO/oracle ；前片 triage-A 判 verdict=completed（证据在该片 items，未重做）",
+   "note": "待裁内容已被 v7/v15 定稿取代；残留=与 A57 的账目状态不相容需统一（K6 依赖 A57）",
+   "verified_by": "triage-A",
+   "prior_verdict": "completed"
+  },
+  {
+   "uid": "🚧 活动挂起项#A57",
+   "id": "A57",
+   "class": "stale",
+   "waiting_on": "",
+   "evidence": "账本 L199 状态格逐字起：「⏳ 待裁 —— 是否按 ⑤ 改 v5 的判决为三值 + 单位改观测数；⚠ 且 MinTRL 的【输入端循环】仍未解（见 A52/A53 讨论：预注册填的预期 Sharpe 来自被知…」；审计 probe=读 scripts/prereg_flow_chase_correction.py 全文关键行；grep -rln '三值' 于 docs/ 与 src/；外部（D10）：curl https://a；前片 triage-A 判 verdict=completed（证据在该片 items，未重做）",
+   "note": "⚠ 订正（读完 triage-A 的核实后改类，原判 decision）：⑤ 判决改三值+单位改观测数已进 §4.3 定稿 ⇒ 格首「⏳ 待裁」未同步=格落后于事实。⭐ 保留 K4：466 交易日≈2028-08 那个到期点已另立 A87（正是为了不因收口 A57 而销毁提醒）；MinTRL 输入端循环已另立 A88。⇒ 本行剩余=记账卫生。⛔ 分歧点写明：若用户要裁的是「§4.3 那句无推导速记能不能落地」，则它仍是 decision。",
+   "verified_by": "triage-A",
+   "prior_verdict": "completed"
+  },
+  {
+   "uid": "🚧 活动挂起项#A58",
+   "id": "A58",
+   "class": "stale",
+   "waiting_on": "",
+   "evidence": "账本 L200 状态格逐字起：「⏳ 待裁 —— v7 三处（④ 降级为「尝试」· ③ 去掉「数切换」改固定观测数下界 · 加前置 D1 钉知识窗截止日）· 0.5 常量拆不拆（一切探针的前置，不涉交易路径、可逆）…」；审计 probe=grep logprob 族 --include=*.py . ; grep -n AI_SELECT_ENABLED src/agent/orchestrator.py ; 读 docs/desig；前片 triage-A 判 verdict=completed（证据在该片 items，未重做）",
+   "note": "四处待裁已落地/被 v15 取代；残留=与六行决定表的不相容断言需统一",
+   "verified_by": "triage-A",
+   "prior_verdict": "completed"
+  },
+  {
+   "uid": "🚧 活动挂起项#A18",
+   "id": "A18",
+   "class": "decision",
+   "waiting_on": "用户裁决（是否加第二个部署窗口）",
+   "evidence": "账本 L203 状态格逐字起：「⏳ 待裁 —— 是否加第二个窗口（如盘前 08:00 + 收盘后 15:30/16:00）？⚠ 权衡：post_market 时段无干净窗口（记忆 finagent-restart…」；审计 probe=powershell Get-ScheduledTask 全量 + 逐任务 Triggers/Actions + Get-ScheduledTaskInfo(Last/Next) ; grep -n ；前片 triage-A 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "",
+   "verified_by": "triage-A",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "🚧 活动挂起项#A20",
+   "id": "A20",
+   "class": "decision",
+   "waiting_on": "用户裁决（③ 换判据形状而非加配额恢复）",
+   "evidence": "账本 L211 状态格逐字起：「⏳ 待裁 —— ⚠ ③ 的治根不是\"加配额恢复\"，而是换判据形状（按\"同一论断重复\"去重，而非按会话总次数） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/au…」；审计 probe=python 加载 scripts/defect_claim_gate.py 后逐词喂 `_absence_claim('实测 src/ 里这个字段<词>')`（不进 Stop 钩子、不碰生产状态文件；前片 triage-A 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "① 已建测试；② 存在性否定已部分命中",
+   "verified_by": "triage-A",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "🚧 活动挂起项#A21",
+   "id": "A21",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L212 状态格逐字起：「⏳ 待办 —— ⚠ 必须逐条读代码，不许凭印象填（09-23 三次\"看着像缺口\"扩大搜索后两次溶解）。我试过 grep 快筛，只拿到文件名列表 ⇒ 那不是证据，故未写结论…」；审计 probe=ls evals/ ; grep -rn '组合-执行联合评估|受控自适应|前瞻性检验' src/ ; **wigolo fetch https://arxiv.org/abs/2609.04917*",
+   "note": "六条证据条件待逐条读代码；审计片因预算判 unverifiable",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A43",
+   "id": "A43",
+   "class": "decision",
+   "waiting_on": "用户裁决（nightly 分支约定：持续用 or 每天一条）",
+   "evidence": "账本 L214 状态格逐字起：「⏳ 待裁 —— ⚠ 我不动分支（合并/改名是你的工作流决定）。要问的只有一件： 「约定是『一条 nightly 分支持续用』还是『每天一条』？」 —— 若是后者，则 09-23 的…」；审计 probe=git rev-parse --abbrev-ref HEAD ; git rev-list --count master..HEAD ; git rev-list --count HEAD..mas；前片 triage-A 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "落后计数已腐烂（169→231）",
+   "verified_by": "triage-A",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "🚧 活动挂起项#A42",
+   "id": "A42",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L215 状态格逐字起：「⏳ 待裁 —— ⚠ 不批量改：三类的处置不同（①补证据 ②裁决 ③实测或降级为\"未核\"）。 ⚠ ②最急：两条记忆不可能同时为真 ⇒ 说明记忆之间从不交叉校验（而 MEMORY.md…」；审计 probe=python -X utf8 scripts/gen_memory_index.py --check ; sed -n '20,26p' memory/finagent-handoff-2026090；前片 triage-A 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "⚠ 订正（原判 stale）：②『两条记忆不可能同时为真』已被实测判【不成立】（是作用域问题），但 ③ 仍在 —— 19 条里只点名 9 条、且 1+2+17=20≠19 ⇒ 判据不可复算，剩余动作=补全名单 + 修引文。有活 ⇒ 按本文件既定约定归 gap（原判 stale 与我自己写的约定不一致，已订正）。",
+   "verified_by": "triage-A",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "🚧 活动挂起项#A41",
+   "id": "A41",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L216 状态格逐字起：「🚧 2026-09-23 13:4x 部分完成 —— ①量具已落地：scripts/_scan_nature_claims.py（扫描「性质词 × 目标词 且无复验标记」的记忆/d…」；审计 probe=python -X utf8 scripts/_scan_nature_claims.py ; 读 memory/work-style-external-research-source-classes",
+   "note": "量具已落；残留=频率/可达性措辞的 N 采样判据落地 + github『不可达』措辞订正",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A40",
+   "id": "A40",
+   "class": "decision",
+   "waiting_on": "用户点头（给蒸馏裁决加注『C2 第5条依据已修复』）",
+   "evidence": "账本 L217 状态格逐字起：「⏳ 待裁 —— ⚠ 另三条腿不受影响、我不倒向另一边：① 格式层上界 ≈ 2 题（已达 22/24）② 无语义 ground truth（「LLM 错」零持久化）③ 成本上界低于人…」；审计 probe=只读 SQL 查 market_data.db 的 apocdata_announcements：parsed 计数 + importance 分布 + sentiment_ai 分布；读 src/a；前片 triage-A 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "判据数字已腐烂（32 篇→115 篇）",
+   "verified_by": "triage-A",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "🚧 活动挂起项#A39",
+   "id": "A39",
+   "class": "decision",
+   "waiting_on": "用户裁决（入口快照修法 ①校验器 / ②派生）",
+   "evidence": "账本 L219 状态格逐字起：「⏳ 待裁 —— 修法有现成先例：与今早修 scheduler 横幅同招（\"写死的列表\"→\"从源头派生\"）： ① 最小 = 加一个检查器，比对「入口列的编号」vs「文档里的标记数」，…」；审计 probe=对 5 份文档逐份 grep -cE '待裁|未核|待办|需用户|待评估|下一步'；grep -n 各入口行在账本内的位置；D9 边界推演（对提案判据做双向检查）；前片 triage-A 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "",
+   "verified_by": "triage-A",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "🚧 活动挂起项#A34",
+   "id": "A34",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L222 状态格逐字起：「⏳ 待办 —— ⚠ 与 work-style-guard-shape-default-deny 同族（白名单形状 ⇒ 名单外永远沉默）。修法：把\"有没有未做事项\"改成默认拒绝的形状…」；审计 probe=grep -n '_mark' scripts/check_pending.py + 读原始字节 ; python 复算该文档 7 词命中 ; grep -nE '^\\|\\s*\\*{0,2}(A26|；前片 triage-A 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "白名单 7 词表→默认拒绝形状；需先定『什么算未做事项』判据",
+   "verified_by": "triage-A",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "🚧 活动挂起项#A35",
+   "id": "A35",
+   "class": "decision",
+   "waiting_on": "用户裁决（knowledge-gf-quant 8 条要不要挂）",
+   "evidence": "账本 L223 状态格逐字起：「⏳ 待裁 —— ⚠ 不批量搬：那 8 条里有待办也有待核，性质不同；⚠ 且该文是卖方金工源清单，其\"待核\"多指源侧未读（⚠ 未读 ≠ 待办）。建议逐条读后再决定（⚠ 不许凭 ID …」；审计 probe=grep -nE '^\\|\\s*\\*{0,2}K[0-9]+' 账本 ; 对 K8/K9/K11/K13b/K14/K16/K17/K18 逐词 grep 并人读每条命中 ; python 读 doc；前片 triage-A 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "",
+   "verified_by": "triage-A",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "🚧 活动挂起项#A36",
+   "id": "A36",
+   "class": "decision",
+   "waiting_on": "用户裁决（MFAST #8/#10/#11 挂不挂）",
+   "evidence": "账本 L224 状态格逐字起：「⏳ 待裁 —— ⚠ 扫描器明说\"挂不挂你定\"。⚠ 我的判断：#11（退市收益回填）最实（与 finagent-survivorship-bse-backfill「幸存者修正后超额转…」；审计 probe=ls docs/mfast-protocol-vs-project-20260923.md ; grep -n 'firm-day|退市收益回填' docs/mfast-protocol-vs-pro；前片 triage-A 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "",
+   "verified_by": "triage-A",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "🚧 活动挂起项#A37",
+   "id": "A37",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L225 状态格逐字起：「⏳ 待办 —— ⚠ 与 D1（闭环缺失）同源：决策落了库、订单也落了库，但两者没有可追溯的引用（⚠ 这正是 A16「跑了但 0 产出没人知道」的上游） 【⚠ 2026-09-25 …」；审计 probe=只读 SQL PRAGMA table_info + count 查 agent_decisions / sim_orders / pending_orders / exec_orders / llm",
+   "note": "建 决策↔订单 引用关系 + L0 评估集量测流程；实测 agent_decisions 0 行且无写者",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A38",
+   "id": "A38",
+   "class": "decision",
+   "waiting_on": "用户定『口径』（方向已裁；口径属 A38 本体，需用户点名）",
+   "evidence": "账本 L226 状态格逐字起：「⏳ ⚠ 口径订正（2026-09-25 02:5x，我逐字复核）：本行原只写「待裁」—— ⛔ 那是个【半个修复】：本条的方向【已裁】，裁决逐字落在【邻居格 A52】里。① 裁决原文…」；审计 probe=python 两通路数 A52 行内 'A38' 出现次数：(a) 正则从 `| **A52** |` 切到 `| **A53** |`；(b) 按行取 `| **A52**` 那一行整行；D7 配对；前片 triage-A 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "AI_SELECT 置真属交易路径",
+   "verified_by": "triage-A",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "🚧 活动挂起项#A26",
+   "id": "A26",
+   "class": "decision",
+   "waiting_on": "用户裁决（AI_SELECT_ENABLED 要不要开）",
+   "evidence": "账本 L227 状态格逐字起：「⏳ 待裁 —— 该问的是「要不要开」，不是「为什么关了」（注释已说明是有意的闸门）。⚠ 若开：它是交易路径，我不自行打开；⚠ 且开之前先答「LLM 出候选进同一套 10 闸门」的口…」；审计 probe=grep -rn AI_SELECT_ENABLED src/agent/orchestrator.py；只读 SQL 三表 count(*) 与 strategy_name like '%ai_se；前片 triage-A 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "",
+   "verified_by": "triage-A",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "🚧 活动挂起项#A27",
+   "id": "A27",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L228 状态格逐字起：「⏳ 待办（低优先） —— ⚠ 我两次说\"记下了\"却只落在对话里，故挂此。⚠ 难点：区分「断言」与「引用」在词表层面做不到（要读懂语义）⇒ 可能的缓解 = 出口更便宜，而不是更准的触…」；审计 probe=grep -n '_CLAIM' scripts/defect_claim_gate.py ; sed -n '574,585p' 同文件 ; grep -n '_freeze_negated|_FR",
+   "note": "主缺陷闸对极性仍失明（『本轮无新增缺陷』被误拦）；修法照 _freeze_negated 先例",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A29",
+   "id": "A29",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L230 状态格逐字起：「⏳ 待办（低优先） —— ⚠⚠ 2026-09-25 02:5x 我实测：本行【两半里有一半已过期】：① 「存量 662 行（list_date 564 + delist_date…」；审计 probe=只读 SQL 查 market_data.db stocks（length+typeof group by）；读 src/data/universe.py 的 today_iso/_UNIVERSE ",
+   "note": "残留=存量迁移归属未定 + get_universe INTEGER<=TEXT 多收加固",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A31",
+   "id": "A31",
+   "class": "decision",
+   "waiting_on": "用户裁决（记忆孤儿 182 个怎么办）",
+   "evidence": "账本 L232 状态格逐字起：「⏳ 待裁 —— ⚠ 不擅自\"把 181 个塞回索引\"（它们出局的原因正是 MEMORY.md 的长度上限，塞回去会挤掉别的：同族 work-style-tier-not-delet…」；审计 probe=python scripts/gen_memory_index.py --check（权威产生器，非自编正则）；前片 triage-A 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "",
+   "verified_by": "triage-A",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "🚧 活动挂起项#A24",
+   "id": "A24",
+   "class": "decision",
+   "waiting_on": "用户裁决（selfcheck 要不要查 Release）",
+   "evidence": "账本 L234 状态格逐字起：「⏳ 待裁 —— ⚠ 我倾向\"不加\"：gh 未登录时它会跳过 ⇒ 又是一道可能静默的闸（本会话刚在 defect_claim_gate 上见过这个形状）；若要加，必须同时定\"gh 不…」；审计 probe=grep -n selfcheck D:/opensource-agent-lessons/install/core.py ; sed -n '1105,1140p' 同文件 ; git -C D:/；前片 triage-A 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "",
+   "verified_by": "triage-A",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "🚧 活动挂起项#A44",
+   "id": "A44",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L235 状态格逐字起：「⏳ 待办 —— ⚠ 不重开 #350/#353 本身（编号体系已断、内容已过期），只修机制： 判据 = 凡在回复里写下 #NNN 编号，必须有落盘处；⚠ 现有编号体系（最大 #36…」；审计 probe=grep -rnF '#350' / '#353' 排除 docs/_digest（*.py/*.md/*.json）；grep -rn 'next_id|next_number|_alloc_id'",
+   "note": "建『编号铸造器』+ 判据『凡写 #NNN 必有落盘处』",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A45",
+   "id": "A45",
+   "class": "decision",
+   "waiting_on": "用户裁决（待办型记忆回收 ①替代链/②复验日/③只报告）",
+   "evidence": "账本 L236 状态格逐字起：「⏳ 待裁 —— 选项：①给 handoff-* 加替代链（新快照生成时自动标注旧的「已替代」并移入 archive/）②给待办型记忆加复验日字段（像 data_source_reg…」；审计 probe=grep -rl '当前待办\\|## 待办\\|待办（去重）' ~/.claude/projects/C--Users-<USER>/memory/ 逐文件列名 ; 对照 entry 点名的 13 个；前片 triage-A 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "判据形状可被改标题满足（准则 21）",
+   "verified_by": "triage-A",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "🚧 活动挂起项#A51",
+   "id": "A51",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L239 状态格逐字起：「🚧 已订正（20:3x） —— 原「根因」作废；真待办 = 查 异常 行为何没进日志（窄） · ✅✅ A51 定案（2026-09-23 22:45，日志自己给出了答案）：回补日志…」；审计 probe=sed -n '115,145p' backfill_valuation_universe.py ; grep -n 'logger.debug|return pd.DataFrame' src/da",
+   "note": "结案；仅剩 ③ 可观测性建议（失败原因走 debug 级）低优先",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A60",
+   "id": "A60",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L240 状态格逐字起：「⏳ 待裁：A 还是 B（我推 A + 「空窗期只约束 LLM 因子」，因为 B 的\"历史\"是低能力模型的历史 ⇒ 用不可信产出换来的作用域等于把门禁扩到一个没有意义的域上） 【⚠ …」；审计 probe=ls digest-20260923/pin-cutoff-d1.md ; grep -n deepseek-v4-flash src/agent/llm_client.py ; sqlite3 ro；前片 triage-A 判 verdict=uncertain（证据在该片 items，未重做）",
+   "note": "⚠ 订正（原判 stale）：待裁的 A/B 已裁（选 B + 判据页）；triage-A 核实后点出【有活】的残留 ① —— 实测 llm_client.py:27/:79 与 llm_router.py:6/:36 仍硬编码已退役名 deepseek-v4-flash（门禁的 C_upper 到底谁在回答【未核】）+ ② llm_calls 台账记请求名 + ③ 漂移哨兵单向。",
+   "verified_by": "triage-A",
+   "prior_verdict": "uncertain"
+  },
+  {
+   "uid": "🚧 活动挂起项#A61",
+   "id": "A61",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L241 状态格逐字起：「⏳ 待裁：① P_max 改成本项目量级下有意义的值 or 明确标注「本判据在现资金量级下不约束」（⛔ 别留一个抄来的 10% 摆在那里——它会看起来在工作）② η 用上界 + 标…」；审计 probe=grep -rn skip_slippage src/ scripts/；sed paper_broker.py 的 _get_impact_cost；grep 全仓 d5_execution_gat；前片 triage-A 判 verdict=uncertain（证据在该片 items，未重做）",
+   "note": "⚠ 订正（原判 decision）：triage-A 核实后判 ①②④ 三项均有裁决记录/文档节/代码逐条覆盖（与 09-25 审计片 S2 的『四条待裁项全部仍开』相反 —— 那一轮没把六行决定表与 ①② 对上）；缺的一条=③『D5 产出改三值+标口径』只在 d5-execution-gate-spec.md:105 作为【要求】存在 ⇒ 剩余动作=落地 ③。",
+   "verified_by": "triage-A",
+   "prior_verdict": "uncertain"
+  },
+  {
+   "uid": "🚧 活动挂起项#A62",
+   "id": "A62",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L242 状态格逐字起：「⏳ 待办（低优先） —— sigma_eta 大概率长期无值；⚠ 而 ④ 那条值得单独立项（它是\"状态对不上数据\"的又一实例） 【⚠ 2026-09-25 复核：本格与实测不符，详…」；审计 probe=sqlite3 ro sim_orders: group by status + count(fill_price) ; count(distinct symbol) where FILLED ; m",
+   "note": "σ_eta 半无完成判据（D12 部分）；④ 207 笔 FILLED 无 fill_price 待查（建议单独立项）",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A52",
+   "id": "A52",
+   "class": "decision",
+   "waiting_on": "用户点名（Step 4 开开关=交易路径）+ Step 3.5 口径待定",
+   "evidence": "账本 L243 状态格逐字起：「🚧 已裁待执行（2026-09-23 用户裁决，格内逐字在） · Step 0–3.5 纯增量可逆 ⇒ 可做；⚠ Step 4（把 AI_SELECT_ENABLED 置为真）是交…」；审计 probe=sed -n '55,64p' src/agent/orchestrator.py ; sed -n '1160,1170p' src/agent/orchestrator.py ; grep -n ",
+   "note": "Step 0-3.5 可逆，Step 2 判据未过",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A53",
+   "id": "A53",
+   "class": "decision",
+   "waiting_on": "用户裁决（残留 ①后半 Prob[OOS<0] 显式量 / ②#352 字段 / ③记忆合并）",
+   "evidence": "账本 L244 状态格逐字起：「🚧 主体已定案（拆名）；残留 ①后半·②③ · ⚠ ① 只答了一半（不引入新触发词 ✅ 由拆名推出：时序维已被 PBO 吸收、干预轴维走 _gate5_signflip；⛔ 而「是…」；审计 probe=grep -n '_gate5_signflip' src/agent/constraint_judge.py ; ls docs/_digest ; ls digest-20260923/ ; 外部",
+   "note": "主体已定案=拆名",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A65",
+   "id": "A65",
+   "class": "decision",
+   "waiting_on": "用户点名（退役入口 run-daily 三选一：(a)注释/(b)确认旗/(c)登记为手工入口）",
+   "evidence": "账本 L250 状态格逐字起：「⏳ 待办（2026-09-24 登记）…」；审计 probe=grep -n 'run-daily' src/cli/app.py + Read src/cli/app.py:60-104 ; powershell Get-ScheduledTask 查三任务状",
+   "note": "",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A84",
+   "id": "A84",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L252 状态格逐字起：「⏳ 待办（_digest 断链需处置：要么把指针改成新路径、要么在账本顶部声明「该目录已移出」） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-st…」；审计 probe=ls docs/_digest + git ls-files docs/_digest + git check-ignore -v；sed 账本 30-48 行看顶部声明；cd D:/opensour",
+   "note": "残留=格里的指针仍指向死路径（_digest 已移出）；另需用户认可搬出",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A80",
+   "id": "A80",
+   "class": "timer",
+   "waiting_on": "到期核查 2027-03-31 或先到条件（K4：关掉=销毁提醒）",
+   "evidence": "账本 L255 状态格逐字起：「⏳ 到期核查（2027-03-31 或先到条件）…」；审计 probe=grep -rn COVERAGE_SPARSE_MIN src/ scripts/ ; ls scripts/_probe_coverage_distribution.py ; sed -n '14",
+   "note": "N2 覆盖率地板 3% 的审查条款；核对命令 scripts/_probe_coverage_distribution.py",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A79",
+   "id": "A79",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L256 状态格逐字起：「⏳ 待办（2026-09-24 自己查出）…」；审计 probe=ls docs/ | grep -iE '^decision|^pending|待'；前片 triage-A 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "并集清单（状态格筛法 ∪ 决策页点名）未出；单数 glob 漏两页已查明",
+   "verified_by": "triage-A",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "🚧 活动挂起项#A88",
+   "id": "A88",
+   "class": "decision",
+   "waiting_on": "用户裁决（是否把此缺口立为待实现项）",
+   "evidence": "账本 L257 状态格逐字起：「⏳ 待裁（是否把此缺口立为待实现项；⚠ 本条只登记「缺口存在」，⛔ 不含实现方案）…」",
+   "note": "本条只登记『MinBTL 输入端缺口存在』，不含实现方案",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A87",
+   "id": "A87",
+   "class": "timer",
+   "waiting_on": "到期核查 466 交易日 ≈2028-08（K4：关掉=销毁提醒）",
+   "evidence": "账本 L258 状态格逐字起：「⏳ 到期核查（466 交易日，≈2028-08）…」",
+   "note": "本条自引 AUDIT-S7:134『K4 这一类按构造永不可闭，留在未收口分母里是结构性偏差』",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A86",
+   "id": "A86",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L259 状态格逐字起：「⏳ 待办（含实测与否定，设计就绪） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S1.json#…」；审计 probe=ls tests/ ; grep -rliE 'ledger|id_space|cells' tests/ ; ls -la + git log -- tests/test_ledger_cell_c",
+   "note": "残留=新增行 id 断言（机制已设计、未实现）；原引据 grep 全角逗号恒空=仪器产物",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A77",
+   "id": "A77",
+   "class": "decision",
+   "waiting_on": "用户点名（①#354 闸门=行为变更 ②别名表须从 dupe-map 派生）",
+   "evidence": "账本 L262 状态格逐字起：「⏳ 待办（2026-09-24 登记） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S3.jso…」；审计 probe=grep -n 'def ' scripts/check_pending.py ; grep -n '#73' docs/backlog-master-20260917.md ; ls docs/ba",
+   "note": "① 已证实 7 条幽灵；编号空间撞车登记待用户定",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A76",
+   "id": "A76",
+   "class": "decision",
+   "waiting_on": "用户点名（两案：(a)--check 差异时 exit 1 / (b)改 docstring）",
+   "evidence": "账本 L263 状态格逐字起：「⏳ 待办（2026-09-24 登记）…」；审计 probe=跑 python -X utf8 scripts/gen_memory_index.py --check 看 rc；grep -n check/CI 该脚本；grep -n 记忆索引过期/gen_me",
+   "note": "有 pre-commit 消费者 ⇒ 授权第三档",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A74",
+   "id": "A74",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L265 状态格逐字起：「⏳ 待办（2026-09-24 登记） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S1.jso…」；审计 probe=cat logs/panda_credit_daily.log（2 行 JSON）+ ls -la mtime ; wc -l + head config/panda_hypothesis_queue",
+   "note": "队列被手工填满 ⇒ 假非空；该去修那条产出链；cron 7 天后过期需改挂 scheduler 日任务",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A73",
+   "id": "A73",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L266 状态格逐字起：「⏳ 待办（2026-09-24 自查登记） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S1.j…」；审计 probe=ast 解析 factor_graveyard.py 与 factor_registry.py 取集合常量（frozenset 走 Call.args）+ 求交集并打印 |bs|/|de| 以排除空满",
+   "note": "真缺口=挡 BUY 的 6 个族名是裸的，需补『为什么/谁/何时』接口",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A71",
+   "id": "A71",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L268 状态格逐字起：「⏳ 待办（2026-09-24 登记）…」；审计 probe=ls -la scripts/_verify_accrual_bs_neutralized.py ; python -c 'from src.agent.factor_library import F",
+   "note": "⑤ vs_best_single 增量未完成（OOM）；⛔ 不得读成「无增量」",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A70",
+   "id": "A70",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L269 状态格逐字起：「⏳ 待办（2026-09-24 登记） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S2.jso…」；审计 probe=读账本 A70 行 desc 全文（①长处 ②缺点 ③正交性 ④组合四臂）；grep -rn accrual_bs src/ scripts/；grep -n accrual_proxy src/ag",
+   "note": "残留=权重只测 ±1（调小未测）+ Sloan 可交易形态本框架测不到",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A68",
+   "id": "A68",
+   "class": "stale",
+   "waiting_on": "",
+   "evidence": "账本 L271 状态格逐字起：「⏳ 待办（2026-09-24 登记） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S1.jso…」；审计 probe=ls + wc -c 三份被引记忆 ; grep 其关键句 ; grep -n '0.95|支配|_domination' src/agent/factor_units.py ; ★读 docs/ha",
+   "note": "『③ 正交性未测』落后于当晚已有产物（四臂对比已做）",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "🚧 活动挂起项#A66",
+   "id": "A66",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L273 状态格逐字起：「⏳ 待办（2026-09-24 登记） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S3.jso…」；审计 probe=ls -la docs/session-findings-20260924.md ; sqlite3 ro: select count(*),min(executed_at),max(executed",
+   "note": "session-findings 25 项待逐条判『已立编号/已办/并入他条』",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「记得挂待办」）#U2",
+   "id": "U2",
+   "class": "decision",
+   "waiting_on": "用户裁决（RiskManager 死路径 + risk/default.yaml 死配置：改注释 or 接线）",
+   "evidence": "账本 L1574 状态格逐字起：「🔴 架构级，待用户裁（建议改注释/接线，不是改逻辑）…」；审计 probe=grep -rn \"ConfigLoader(\" src/ scripts/ tests/ ; grep -rn \"risk=\\\"\" src/ scripts/ tests/ ; grep -rn \"；前片 triage-U 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "",
+   "verified_by": "triage-U",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「记得挂待办」）#U3",
+   "id": "U3",
+   "class": "decision",
+   "waiting_on": "用户裁决（factor_graveyard.py:30 过度概括注释：改注释不改逻辑）",
+   "evidence": "账本 L1575 状态格逐字起：「🟡 待用户裁：建议改注释不改逻辑…」；审计 probe=grep -n \"\" src/agent/factor_graveyard.py | sed -n '24,36p' ; grep -rn \"FACTOR_GRAVEYARD_RECORD_ONLY\"；前片 triage-U 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "",
+   "verified_by": "triage-U",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「记得挂待办」）#U4",
+   "id": "U4",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L1576 状态格逐字起：「🚧 口径订正（2026-09-24 22:2x）—— 保留，不关闭 · 「全死」过强：日频采集活（money_flow_daily 11,356,139 行 / 最新 2026-0…」；审计 probe=只读 SELECT COUNT(*),MIN(date),MAX(date) FROM money_flow_daily ; grep -rn \"get_flow_by_codes\" src/ scr",
+   "note": "真缺口=get_flow_by_codes 已实现但未接 daemon；判据脚本全仓零引用",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「记得挂待办」）#U6",
+   "id": "U6",
+   "class": "decision",
+   "waiting_on": "用户裁决（闸门零触发统计口径；分母不可复算）",
+   "evidence": "账本 L1578 状态格逐字起：「🟠 待裁（只是定性，不必动） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S6.json#U6】…」；审计 probe=grep -rho '_log_gate_rejection(sig, \"[a-z_0-9]*\"' src/agent/trading_daemon.py | sort -u | wc -l ; 只读；前片 triage-U 判 verdict=uncertain（证据在该片 items，未重做）",
+   "note": "已去掉『只是定性不必动』措辞",
+   "verified_by": "triage-U",
+   "prior_verdict": "uncertain"
+  },
+  {
+   "uid": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「记得挂待办」）#U7",
+   "id": "U7",
+   "class": "decision",
+   "waiting_on": "用户裁决（买入侧学习通道 n_buy=0 的冲突认识状态）",
+   "evidence": "账本 L1579 状态格逐字起：「🔴 待裁…」；审计 probe=只读 agent_memory.db 复算（按 memory.py:1128 口径：category='trade_decision' ∧ outcome∈(profitable,loss) ∧ ct；前片 triage-U 判 verdict=uncertain（证据在该片 items，未重做）",
+   "note": "实测 n_buy=0 复现；两份条目冲突未消解（D7）",
+   "verified_by": "triage-U",
+   "prior_verdict": "uncertain"
+  },
+  {
+   "uid": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「记得挂待办」）#U8",
+   "id": "U8",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L1580 状态格逐字起：「🟡 待办：需加「长度/重复率」判据（llm-distill C3 建议） 【⚠ 2026-09-25 订正（F 类，用户点头的「改格即可」）：把「2/37 空响应失败」标为一次性 …」；审计 probe=grep -n \"MIN_CHARS|len(|重复\" src/agent/announcement_parser.py ; sed -n '105,170p' src/agent/announcem",
+   "note": "待办=加『长度/重复率』判据并写进 llm_call_log 落盘",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「记得挂待办」）#U9",
+   "id": "U9",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L1581 状态格逐字起：「🟡 待办：要么写进注释，要么做两阶段 【⚠ 2026-09-25 订正（F 类，用户点头的「改格即可」）：把「要么写进注释，要么做两阶段」收敛成一个做法：做两阶段（先标记待重跑、写…」；审计 probe=sed -n '85,105p' src/agent/announcement_parser.py",
+   "note": "待办=做两阶段（先标记待重跑、写完再清）；判据=中断后 summary IS NULL 行数=0",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「记得挂待办」）#U14",
+   "id": "U14",
+   "class": "decision",
+   "waiting_on": "用户裁决（是否继续调 _SYSTEM 提示词 or 接受『多数中性』）",
+   "evidence": "账本 L1586 状态格逐字起：「🟡 待裁：是否继续调，或接受「多数公告对股价中性」 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-…」；审计 probe=grep -n \"_SYSTEM\" src/agent/announcement_parser.py ; 只读 SELECT sentiment_ai,COUNT(*) FROM apocdata_a；前片 triage-U 判 verdict=uncertain（证据在该片 items，未重做）",
+   "note": "62.9%→65.2%",
+   "verified_by": "triage-U",
+   "prior_verdict": "uncertain"
+  },
+  {
+   "uid": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「记得挂待办」）#U16",
+   "id": "U16",
+   "class": "decision",
+   "waiting_on": "用户裁决（N12 etf_premium 三层静默修法）",
+   "evidence": "账本 L1588 状态格逐字起：「🔴 待裁…」；审计 probe=只读 SELECT date,COUNT(*) FROM etf_premium_daily GROUP BY date ORDER BY date DESC LIMIT 10 ; grep -n \"；前片 triage-U 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "上游接口已移到 push2delay（D10）",
+   "verified_by": "triage-U",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「记得挂待办」）#U17",
+   "id": "U17",
+   "class": "decision",
+   "waiting_on": "用户裁决（limit_board_ladder 消费者 a/b/c）",
+   "evidence": "账本 L1589 状态格逐字起：「🟡 待裁 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S6.json#U17】 【⚠ 2026-…」；审计 probe=grep -rn \"limit_board_ladder\" --include=*.py src/ scripts/ tests/ ; ❗穷举全仓找 a/b/c 的原文：grep -rn \"limit；前片 triage-U 判 verdict=uncertain（证据在该片 items，未重做）",
+   "note": "『无消费者』需拆两半；『三选项原文没写』被原文否证",
+   "verified_by": "triage-U",
+   "prior_verdict": "uncertain"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W29",
+   "id": "W29",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "账本 L4531 状态格逐字起：「我亲自实测（6 日逐日对账 · code 前缀分布 · ORDER BY code 第 2230-2234 名 · 读 _fill() 的提交与异常处理 · 读 adb3a3d 的…」；⚠ 本条因 09-26 解析器规则④变更才首次进入未收口",
+   "note": "⚠ 本条 2026-09-26 才第一次进入未收口 —— 因**另一个会话**改了 scripts/backlog_status.py 的 _is_done 规则④（格内叙述命中 ⇒ 不算已收口）。剩余（本条自陈「仍不闭」）：(b) 找出那个持锁 >120s 的长事务写者【未做 ⇒ 根因仍在，别的写者仍可能被它饿死】· (c) 让中止响亮（现完全静默）· (d) 给 qfq 加完整性闸。已落地：(a) write_chunk_retry（锁/忙类 OperationalError 退避重试 + 记 failed 继续，双向自证 4 passed）· 09-25 补数（+13,955 行，相对 09-21 仅剩 2 只未补）。⇒ 按剩余动作归 bug（根因=一个未修的长事务写者）。",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W26",
+   "id": "W26",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L4534 状态格逐字起：「核实等级：分片实测（.env 键名与长度、两把日志逐条配对、库查询），我未复跑。⚠ 另一个未核：运行时到底哪条 _post 腿在 400（分片只证明三个 webhook 值为空，未…」；⚠ 本条因 09-26 解析器规则④变更才首次进入未收口",
+   "note": "⚠ 本条 2026-09-26 才第一次进入未收口（同上，解析器规则④变更所致）。内容是 W24 的三条补正 + 自己的措辞错误：① 提交信息 967cb1f 把 400 归给飞书是错的（三个 webhook 值长度均为 0 ⇒ 400 来自 ServerChan 腿），⛔ 提交信息禁 amend ⇒ **这半是构造性记录**；② 「11 条」不是休市指纹（09-01/09-07 同为 11 条而是交易日）= 改判据；③ 用户说的「纸面交易信息」今日实测不存在 ⇒ 标未核。⇒ 未核项与判据订正仍有活：哪条 _post 腿在 400（未直读进程 env）· ServerChan 400 机制 · 「纸面」两种读法未证实 ⇒ 归 gap。⭐ 已确认的边界：backlog:4238 早已裁定「10 分钟去重是有意的」⇒ 缺陷只在谓词实现不全，⛔ 别动去重。",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W25",
+   "id": "W25",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L4536 状态格逐字起：「⏳ 实测（我本人读 calendar.py:132 + _load_cache:54 + 磁盘文件）。⛔ 已作废的主张见左。⚠ 未核：JSON 缓存是否与 akshare 当期日历…」；审计 probe=ls -la <EXCLUDED_DATA_ROOT>/trading_calendar.json；读 src/agent/scheduler.py:_is_trading_day 的退避段（:755-795）",
+   "note": "残留风险记录 + 反向优化陷阱；未核=JSON 缓存是否与 akshare 当期日历逐日一致、#2 与 #1 分歧天数",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W36",
+   "id": "W36",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L4539 状态格逐字起：「⏳ 待做（判据：is_loop_stuck/missing_events 的返回值被 health 或 watchdog 消费，且拿已知坏样本喂一遍证明它会红）。出处：docs/a…」；前片 triage-W 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "#80 残余②：is_loop_stuck/missing_events 零自动消费方 ⇒ 接线；判据已给全",
+   "verified_by": "triage-W",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W37",
+   "id": "W37",
+   "class": "timer",
+   "waiting_on": "核对日 2026-09-28（周一）：读当日 freshness_sentinel 对 observation_factor_pnl 的报告行，看是否 ✅→FAIL",
+   "evidence": "账本 L4540 状态格逐字起：「⏳ 待核对（09-28）。核对方式：读当日 freshness_sentinel 对 observation_factor_pnl 的报告行（或它自己的落盘记录），看 status…」",
+   "note": "带到期日的可证伪预测；不成立 ⇒ 哨兵另有未找到的失效路径",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W38",
+   "id": "W38",
+   "class": "stale",
+   "waiting_on": "",
+   "evidence": "账本 L4541 状态格逐字起：「⏳ 待裁（三件）：(a) 总账 L2752-2755 有一段归属未定的外溢内容（看着像因子架构审计的发现清单）；(b) #6 的内容截断 —— 结构已修，但它格尾断在 所以真相是：…」；前片 triage-W 判 verdict=completed（证据在该片 items，未重做）",
+   "note": "⚠ 订正（原判 decision）：用户 09-25 已裁「三件均不合并」且三项均已执行（(a) 已加待归属锚点 · (b) 已改锚点式指针 + 格外续文块 · (c) #163 双登记维持）⇒ 格首仍写「⏳ 待裁（三件）」= 格首未同步。残留=(a) 的锚点仍待找到后才能归属（triage-W 也判 completed 并建议只改首标记）。",
+   "verified_by": "triage-W",
+   "prior_verdict": "completed"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W39",
+   "id": "W39",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L4542 状态格逐字起：「⏳ 待做。⚠ 需先读 A54 正文取该子项原始判据 ⚠⚠ 本条【没有】现成判据可继承：D5 片明确说明它只证明该子项仍活着（拆行前不许关），⛔ 没有替它编 criterion ⇒ …」；前片 triage-W 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "A54 子项 B①：回补 40852 的 py-spy 复测；⛔ 无现成判据，须回 A54 原文取",
+   "verified_by": "triage-W",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W40",
+   "id": "W40",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L4543 状态格逐字起：「⏳ 待做 ⚠⚠ 本条【没有】现成判据可继承：D5 片明确说明它只证明该子项仍活着（拆行前不许关），⛔ 没有替它编 criterion ⇒ 接手的人必须回原文取（⛔ 别以为 D5 的…」；前片 triage-W 判 verdict=uncertain（证据在该片 items，未重做）",
+   "note": "A54 子项 B②：『异常』为何没进日志；先查 A51 是否已覆盖（避免重复立项）",
+   "verified_by": "triage-W",
+   "prior_verdict": "uncertain"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W41",
+   "id": "W41",
+   "class": "decision",
+   "waiting_on": "用户点名（A54 子项 E-1：Step 3.5 口径）",
+   "evidence": "账本 L4544 状态格逐字起：「⏳ 待裁（需用户点名） ⚠⚠ 本条【没有】现成判据可继承：D5 片明确说明它只证明该子项仍活着（拆行前不许关），⛔ 没有替它编 criterion ⇒ 接手的人必须回原文取（⛔ 别…」；前片 triage-W 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "",
+   "verified_by": "triage-W",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W42",
+   "id": "W42",
+   "class": "decision",
+   "waiting_on": "用户点名（A54 子项 E-2：#352 的 29 条字段取哪几条）",
+   "evidence": "账本 L4545 状态格逐字起：「⏳ 待裁（需用户点名） ⚠⚠ 本条【没有】现成判据可继承：D5 片明确说明它只证明该子项仍活着（拆行前不许关），⛔ 没有替它编 criterion ⇒ 接手的人必须回原文取（⛔ 别…」；前片 triage-W 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "与 #354 拆名定案可能相关，先查",
+   "verified_by": "triage-W",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W43",
+   "id": "W43",
+   "class": "uncertain",
+   "waiting_on": "",
+   "evidence": "账本 L4546 状态格逐字起：「⏳ 待做 ⚠⚠ 本条【没有】现成判据可继承：D5 片明确说明它只证明该子项仍活着（拆行前不许关），⛔ 没有替它编 criterion ⇒ 接手的人必须回原文取（⛔ 别以为 D5 的…」；前片 triage-W 判 verdict=uncertain（证据在该片 items，未重做）",
+   "note": "⚠ 订正（原判 gap）：triage-W 核实=【判据不适用/无对象】（容量按设计归 gate 11，judge 层逐股数据不存在 ⇒ 无容量路径可跑）⇒ 我点不出可闭的动作，⛔ 不替它编一个。",
+   "verified_by": "triage-W",
+   "prior_verdict": "uncertain"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W44",
+   "id": "W44",
+   "class": "uncertain",
+   "waiting_on": "",
+   "evidence": "账本 L4547 状态格逐字起：「⏳ 待做。⚠ 需逐条从 A85 正文取原始描述与判据…」；前片 triage-W 判 verdict=uncertain（证据在该片 items，未重做）",
+   "note": "⚠ 订正（原判 gap）：triage-W 核实=A85 子项 (b) 属【对话复述纪律】类，动作对象不存在于任何文件 ⇒ 无「做完」态。⭐ 该片提议照 A67 先例改判为「记录·不再跟踪」—— ⛔ 那是 ledger 层改动，我保留 uncertain 并把提议写明，⛔ 不自作决定。",
+   "verified_by": "triage-W",
+   "prior_verdict": "uncertain"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W45",
+   "id": "W45",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L4548 状态格逐字起：「⏳ 待做…」；前片 triage-W 判 verdict=uncertain（证据在该片 items，未重做）",
+   "note": "A72 子项 K3：『16:25 无 daemon 线程』；与 D1 可能同源，先查命中即合并",
+   "verified_by": "triage-W",
+   "prior_verdict": "uncertain"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W47",
+   "id": "W47",
+   "class": "uncertain",
+   "waiting_on": "",
+   "evidence": "账本 L4550 状态格逐字起：「⏳ 待做 ⚠⚠ 本条【没有】现成判据可继承：D5 片明确说明它只证明该子项仍活着（拆行前不许关），⛔ 没有替它编 criterion ⇒ 接手的人必须回原文取（⛔ 别以为 D5 的…」；前片 triage-W 判 verdict=uncertain（证据在该片 items，未重做）",
+   "note": "⚠ 订正（原判 gap）：同 W44（A85 子项 (d)，无对象）。⭐ triage-W 另点：该盲区有具体技术后果且与 W52 的 retry_count 同源 ⇒ 若处理 W52 时应一并核对，⛔ 别让它随「记录类」一起消失。",
+   "verified_by": "triage-W",
+   "prior_verdict": "uncertain"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W48",
+   "id": "W48",
+   "class": "decision",
+   "waiting_on": "用户点名（存量 5,279 行 Python repr 迁移 = 写生产库 market_data.db）",
+   "evidence": "账本 L4551 状态格逐字起：「⏳ 待做（⚠ 先复核 1823 这个数，再决定修写者还是改列注释） ✅ 已独立复核（2026-09-25，只读 SQL）：生产库 news_sentiments 总行 2,711、…」；前片 triage-W 判 verdict=uncertain（证据在该片 items，未重做）",
+   "note": "⚠ 订正（原判 bug）：缺陷本体已闭环（写者侧 5 处改 json.dumps + 类别闸 tests/test_json_columns_written_as_json.py + 已知坏样本喂靶会红）。残留【只有】存量迁移，而它=写生产库 ⇒ 按本文件约定（唯一完成条件=一条用户点头）归 decision。triage-W 核实：库内 entities_json 非法 1,823 / keywords_json 非法 2,711，与账本逐字一致 ⇒ 存量未动。",
+   "verified_by": "triage-W",
+   "prior_verdict": "uncertain"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W49",
+   "id": "W49",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "账本 L4552 状态格逐字起：「⏳ 待做（先复核：构造 fail>0 跑一次看退出码） ✅ 已独立复核（2026-09-25，读码）：fail 只用于打印（:306/:309/:320/:322），⛔ 不进任何退…」；前片 triage-W 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "collect_concept_boards_ths.py::main 在 fail>0 时仍退 0（fail 只用于打印，不进退出路径）",
+   "verified_by": "triage-W",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W50",
+   "id": "W50",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "账本 L4553 状态格逐字起：「⏳ 待做 ✅ 已独立复核（2026-09-25，读码）：fetch_stock_daily 用 ORM 逐列构造 StockDaily(...)（src/data/market/s…」；前片 triage-W 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "attrs['source']/attrs['adjust'] 只写不读（fetch_stock_daily 用 ORM 逐列构造，全程不读 attrs）",
+   "verified_by": "triage-W",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W51",
+   "id": "W51",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L4554 状态格逐字起：「⏳ 已接线（索引在，判据全文在 tracked 目录）。⚠ 待办：把「有成本/需外部依赖」的判据逐条标注。2026-09-25…」",
+   "note": "D12 批 A 类 49 条判据索引已接线；残留=把『有成本/需外部依赖』的判据逐条标注（4 条未标）",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W52",
+   "id": "W52",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "账本 L4555 状态格逐字起：「⏳ 待做。⚠ 修法至少两件：① 让迁移与交易窗口解耦（或启动时跑一次）② except: pass 改成带类型的告警。⚠ 未核：两者的真因归属。出处：logs/tmp_handof…」；前片 triage-W 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "pending_orders.retry_count 列在生产库不存在 ⇒ 『有界重试→终态 failed』设计从未运行；归属已判=『没试』；另带 2026-09-28 核对闸",
+   "verified_by": "triage-W",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W53",
+   "id": "W53",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L4556 状态格逐字起：「⏳ 待核。判据：逐条读 A78 正文格的子项，活的按 W39–W47 的形状登记（一行一条）；⚠ 重点是那两条「与 #72 接线前置有关」的（W52 是另一件事，⛔ 勿混）。出处：…」",
+   "note": "A78 被改判为 📝 时正文活子项未逐条核；判据=逐条读 A78 正文、活的按 W39–W47 形状登记",
+   "verified_by": "self",
+   "prior_verdict": null
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W54",
+   "id": "W54",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L4557 状态格逐字起：「⏳ 待做（最小改法：在 :34 的注释里补一句「⚠ 且 ACTIVATE_DATE 已过期 ⇒ 取 True 同样 inert」，或把该常量与分支一并删掉）。⚠ 未核：是否有别处仍…」；前片 triage-W 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "factor_graveyard 的 observe-first 档两处都失效而文件只写明一处；修法=补注释或删常量分支",
+   "verified_by": "triage-W",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W56",
+   "id": "W56",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L4559 状态格逐字起：「⏳ 待做。判据：① 普查首格不以 id 形状开头的表行有多少（按节分组）② 逐条判「该不该有编号」③ 该有的补编号（⚠ 本仓「编号不复用」）或降级为散文块（⛔ 别让它继续半吊子）。…」；前片 triage-W 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "『隐形行』类：表行首格是散文而非 id ⇒ 连 unknown 都进不去且无机制报它；判据=普查+逐条判该不该有编号",
+   "verified_by": "triage-W",
+   "prior_verdict": "still_open"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W57",
+   "id": "W57",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "账本 L4560 状态格逐字起：「⏳ 待做。判据：① 把 93 条未核的族定位做完（查登记簿+记忆库）② 48 条已证伪族改判为「记录·不再跟踪」（⚠ 用户已点头的 P3 政策原文是「统一登记 + 写触发条件」⇒ …」；前片 triage-W 判 verdict=still_open（证据在该片 items，未重做）",
+   "note": "P3 普查：212 条已建未使用里 48 条属已证伪族 ⇒ 改判『记录·不再跟踪』；93 条未核族定位；61 条按三分法判",
+   "verified_by": "triage-W",
+   "prior_verdict": "still_open"
+  }
+ ],
+ "summary": {
+  "bug": 5,
+  "decision": 32,
+  "record": 0,
+  "gap": 37,
+  "stale": 5,
+  "timer": 3,
+  "uncertain": 3
+ },
+ "summary_self_verified_only": {
+  "bug": 1,
+  "decision": 6,
+  "record": 0,
+  "gap": 25,
+  "stale": 1,
+  "timer": 3,
+  "uncertain": 0
+ },
+ "constructed_unclosable": {
+  "count": 3,
+  "classes": [
+   "record",
+   "timer"
+  ],
+  "note": "在本三节的 85 条内 = **3 条**（全为 timer）。`timer` = `A80`（2027-03-31 到期核查）· `A87`（466 交易日 ≈2028-08）。`record` = 0：记录类**已被移出未收口**（09-25 的 `🧊 已裁决 / 📝 记录` 标记，D12 批 B 类 13 条）⇒ 分母里已不含。⚠ 另 3 条 `W43`/`W44`/`W47` 前片核实为【判据不适用/无对象】⇒ 我判 `uncertain` 并保留了前片「按 A67 先例改判为记录·不再跟踪」的提议 —— ⚠ **若该提议被采纳，`constructed_unclosable` 会从 3 变成 6**，说明它们不是「等做完」而是「无对象可闭」。"
+ },
+ "reconciled_with_prior_shards": {
+  "changed": [
+   {
+    "id": "A57",
+    "from": "decision",
+    "to": "stale"
+   },
+   {
+    "id": "A42",
+    "from": "stale",
+    "to": "gap"
+   },
+   {
+    "id": "A60",
+    "from": "stale",
+    "to": "gap"
+   },
+   {
+    "id": "A61",
+    "from": "decision",
+    "to": "gap"
+   },
+   {
+    "id": "W38",
+    "from": "decision",
+    "to": "stale"
+   },
+   {
+    "id": "W43",
+    "from": "gap",
+    "to": "uncertain"
+   },
+   {
+    "id": "W44",
+    "from": "gap",
+    "to": "uncertain"
+   },
+   {
+    "id": "W47",
+    "from": "gap",
+    "to": "uncertain"
+   },
+   {
+    "id": "W48",
+    "from": "bug",
+    "to": "decision"
+   }
+  ],
+  "why": "前片 `triage-A/U/W.json` 的 verdict 是 completed/still_open/uncertain（**核实**口径），本文件是 nature 类（**性质**口径），两者不可机械互换；但凡前片核实出「剩余动作是什么」，我按**剩余动作**归类：completed ⇒ 格落后于事实（stale，除仍有活）；uncertain 且判据不适用/无对象 ⇒ uncertain（⛔ 不替它编一个动作）；uncertain 但有具体残留 ⇒ 按残留动作归 bug/gap。"
+ },
+ "answer_to_user": "⚠ **只针对我负责的三节 85 条**（⛔ 不是全部未收口）：真·缺陷（bug）**5 条** · 缺口（gap）**37 条** · 等用户点头/裁决（decision）**32 条** · 格落后于事实（stale）**5 条** · 判不了（uncertain）**3 条** · 按构造不可闭的定时提醒（timer）**3 条**。⇒ **要动手的活 = 42 条**，而其中 **『缺』(gap 37) 远多于『错』(bug 5)，约 7.4:1** —— ⭐ 这三节里 **绝大部分不是 bug，是『该做而未做』**；⛔ 真正的 bug 只有 5 条（逐条由数据生成，⛔ 非我手写）：`W29`(H. 分片第三轮（同日 ) · `W49`(H. 分片第三轮（同日 ) · `W50`(H. 分片第三轮（同日 ) · `W52`(H. 分片第三轮（同日 ) · `A8`(🚧 活动挂起项)。⭐ 另一半最该看的是 **32 条卡在用户点头/裁决上**（其中 22 条是 `🚧 活动挂起项` 的 A 系列）—— 它们不是『遗留过久』，是『等裁决』。⚠ ⛔ 别把这些数当成**全部未收口**的结论（其余节由别的分片出）；⚠ 且『全部未收口』这个分母本身本次已从 195 变成 199（见 `baseline`）。",
+ "classes_added": {
+  "added": [],
+  "why": "⛔ 未新增类别 —— team-lead 给的 7 类（bug/decision/record/gap/stale/timer/uncertain）覆盖本三节全部 85 条。⚠ 语义边界（决定配比，逐条写在 note 里可复核）：`stale` 只用于**『格与事实不符、处置=改格』**的行；一条若同时『前提已变』且『还有要动手的活』，按**剩余动作**归 bug/gap。"
+ }
+}

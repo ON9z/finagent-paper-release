@@ -1,0 +1,125 @@
+{
+  "probe_date": "2026-10-04",
+  "question": "定期报告公告的发布时间戳：免费通路是否带【时分】（决定 Q3d 盘前/盘中/盘后分类能否算）",
+  "routes": [
+    {
+      "id": "cninfo_hisAnnouncement",
+      "kind": "巨潮资讯 上游 API",
+      "url": "http://www.cninfo.com.cn/new/hisAnnouncement/query",
+      "field": "announcementTime（毫秒时间戳）",
+      "n": 72,
+      "granularity": "date_only",
+      "evidence": "72/72 条 ms→东八区 全部 = 00:00:00（3 只股票 × 4 类定期报告 × 2017–2026）",
+      "status": "measured"
+    },
+    {
+      "id": "szse_annList",
+      "kind": "深交所 官方 API",
+      "url": "http://www.szse.cn/api/disc/announcement/annList",
+      "field": "publishTime",
+      "n": 50,
+      "granularity": "date_only",
+      "evidence": "50/50 条 = 「YYYY-MM-DD 00:00:00」",
+      "status": "measured"
+    },
+    {
+      "id": "akshare_cninfo_disclosure",
+      "kind": "第三方库 akshare（巨潮）",
+      "field": "公告时间",
+      "n": 55,
+      "granularity": "date_only",
+      "evidence": "55/55 条字段长度 = 10（仅日期）",
+      "status": "measured"
+    },
+    {
+      "id": "apocdata_upstream",
+      "kind": "第三方上游 API（天启至数 ApocData /announcements）",
+      "field": "publish_time",
+      "n": 3109,
+      "granularity": "date_only",
+      "evidence": "库内 3,109/3,109 行长度 = 10，且与 ann_date 逐行相同；⚠ 该字段由 src/data/market/announcements_apocdata.py:291 原样入库（未归一）⇒ 是上游本来的形态",
+      "status": "measured"
+    },
+    {
+      "id": "sse_queryCompanyBulletinNew",
+      "kind": "上交所 官方 API",
+      "url": "http://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+      "n": 0,
+      "granularity": "unknown",
+      "status": "not_verified",
+      "why": "HTTP 200 但 result 返回 0 条（窗口内 600519 的定期报告应当命中）⇒ 参数或通路未确认 ⇒ 记【未核】，⛔ 不写「上交所没有」"
+    },
+    {
+      "id": "db_census",
+      "kind": "本地库名字枚举普查",
+      "granularity": "date_only",
+      "evidence": "先枚举全库表×列名再筛时间/公告语义：库里唯一带公告语义时间列的是 apocdata_announcements.publish_time（仅日）；fundamental_indicators 只有 report_date / pub_date（仅日）",
+      "status": "measured"
+    }
+  ],
+  "rule_route": {
+    "question": "是否存在一手规则「A 股定期报告须在非交易时段披露」（若存在，方案 B 可用规则替代分类）",
+    "status": "not_verified",
+    "why": "通路降级：① wigolo 检索池 1/5 健康，返回结果与本查询【零词汇重合】（lexical_alignment=0，language=en）⇒ 通路坏；② 内置检索第 1 次综合出「定期报告仅可于披露日的前一交易日收市后提交」，但第 2 次【域限定】检索明说「搜索结果中未出现『前一交易日收市后』…该细节无法确认」 ⇒ 一手依据不成立（那一条是第 1 段综合自己加进去的）",
+    "conclusion": "⛔ 规则前提未成立 ⇒ 方案 B 不可用（⛔ 不写「没有这样的规则」—— 是未核，不是否定）"
+  },
+  "false_independence_note": "cninfo / 深交所官方 API / akshare(巨潮) / 天启至数 四条可能共享同一个因：「交易所披露日本身是日粒度」（巨潮由沪深两所共同运营）⇒ 按本仓规矩「换通路复核只有换掉共因才算数」，这四条【不构成】独立复核，只是四份同源记录。",
+  "conclusion": "测过的 4 条免费通路全部只到【日】；1 条未核（上交所）；规则路未核。⇒ Q3d 维持 not_computable。",
+  "routes_addendum_20261004b": [
+    {
+      "id": "eastmoney_np_anotice_stock",
+      "kind": "东方财富 公告列表 API（第 4 条通路，本节新测）",
+      "url": "https://np-anotice-stock.eastmoney.com/api/security/ann",
+      "field": "display_time（'YYYY-MM-DD HH:MM:SS:mmm'）",
+      "granularity": "datetime_ms_windowed",
+      "granularity_note": "对【首发定期报告】给毫秒级发布时刻，跨沪深主板/创业板/科创板；⚠ 但实测【只在】pub_date >= 2025-07-01 的窗口有值",
+      "window": {
+        "onset": "2025-07-01",
+        "before_2025": "0 条有值",
+        "2025_01_05": "全无",
+        "2025_06": "部分",
+        "from_2025_07": "近似全覆盖"
+      },
+      "n": "105 外生复核匹配 + 2 未命中",
+      "status": "measured",
+      "measured_on": "2026-10-04",
+      "affects_section_D_check": "⛔ 本条【不】写进 routes ⇒ pead_check_closure.py §D 的不变式仍是旧值、rc 不变。⚠ 该不变式是否该改属【判据】问题 ⇒ 归用户裁。"
+    },
+    {
+      "id": "cninfo_nonzero_time_scope",
+      "kind": "巨潮 announcementTime 非零时分的【作用域】订正",
+      "granularity": "datetime_only_for_corrections_on_300_301",
+      "granularity_note": "巨潮带时分的公告【只】出现在创业板 300/301 且【只】对更正/更新/补充类；【首发】定期报告实测恒 00:00:00",
+      "status": "measured",
+      "measured_on": "2026-10-04"
+    }
+  ],
+  "conclusion_addendum": "订正（2026-10-04b）：上一版「测过的 4 条免费通路全部只到【日】」是【把那 4 条的性质读成了免费面的性质】。真相：带毫秒级发布时刻的通路【存在】（东财 display_time，见 routes_addendum_20261004b），只是可得窗口从 2025-07-01 起 ⇒ 覆盖 15,540/86,984 = 17.87% < 100%。⇒ Q3d 仍 not_computable，但阻塞理由是【覆盖不足】，⚠ 不是「世界性缺料」。⚠ 报告 §15.13 的「结构上永远关不掉」据此也不成立：随时间推移覆盖会增长。详见 docs/pead-result-20261002.md §16。",
+"rule_route_addendum_20261004c": {
+    "question": "是否存在一手规则「A 股定期报告须在非交易时段披露」（= 方案 B 的规则前提）",
+    "status": "measured",
+    "measured_on": "2026-10-04c",
+    "source": "上交所官方问答 one.sse.com.cn/list/zj/ssgscjwt/ywcz/c/c_20260610_10821323.shtml（引《上海证券交易所上市公司自律监管指南第2号——业务办理》之《第一号 信息披露业务办理》）",
+    "finding": "披露分四时段：交易日盘后(15:30-19:00·全部类别) · 交易日早间(7:30-8:30·仅 4 类:3301停复牌提示/1002澄清说明/0419签订合同/1599境外融资) · 交易日午间(7:30-12:30·仅 2 类:3301/1002) · 非交易日(13:00-17:00·直通类别)。定期报告【不在】早间/午间可提交类别内 ⇒ 定期报告披露被限制在【交易日盘后】或【非交易日】两窗 ⇒ 【永不落在盘中/早间】。",
+    "flip_vs_prior": "⛔ 订正本节原结论「规则前提未成立 ⇒ 方案 B 不可用」。一手规则【存在】且【支持】该命题。锁同一口径（原问 = 是否存在该规则）⇒ 属【翻转】，不是口径变化。原结论的成因 = 当时检索通路坏（wigolo 池 1/5、lexical_alignment=0）⇒ 把【通路坏】读成了【规则不存在】。",
+    "but_cannot_close_q3d": [
+      "① 规则给的是【窗口】不是【时刻】⇒ 仍需判每个事件落哪一窗（盘后 vs 非交易日）⇒ 对【粗分类】够用，对【精确时刻】不够。",
+      "② 窗口与实测不符：规则盘后窗 = 15:30-19:00，而 round245 经东财 display_time 实测的首发定期报告释放时刻在 20:23 / 21:13 ⇒ 二者至少有一个不是 SSE 真实披露时刻 ⇒ 未核（疑=东财入库时刻滞后）。",
+      "③ 规则口径可覆盖【全量】历史，时刻口径只能覆盖 2025-07 起 ⇒ 若采纳规则口径，覆盖不足这条阻塞会消失。"
+    ],
+    "verdict_impact": "⚠ 若采纳【规则口径】⇒ Q3d 的盘前/盘中/盘后【可算】（定期报告全部落盘后或盘前）⇒ 闭行硬门可能松动。⛔ 但这属【改判据/关记录】⇒ 归用户裁，本轮⛔不改。"
+  },
+  "sse_route_addendum_20261004c": {
+    "id": "sse_queryCompanyBulletinNew",
+    "status": "not_verified",
+    "retested_on": "2026-10-04c",
+    "result": "HTTP 200 但 result.data = [] —— 加 Referer(http://www.sse.com.cn/) 仍空；两个参数组合(productId=600519·2026 窗口 / 2019 窗口)都空 ⇒ 仍是【未核(端点/参数不通)】，⛔ 不写「上交所没有」。",
+    "why_it_matters": "上交所官方 API 若带『披露时段/时刻』字段，可【直接】支撑 Q3d 分类（见 rule_route_addendum_20261004c）⇒ 该通路值得再试，本轮两式均空。"
+  },
+  "eastmoney_window_recheck_20261004c": {
+    "id": "eastmoney_np_anotice_stock",
+    "status": "measured",
+    "measured_on": "2026-10-04c",
+    "result": "2019-03..05 窗口 17 条：display_time 【全空】；notice_date 有值 ⇒ 再证 2025-07 之前该通路无时刻（与 round245 的窗口边界一致）。"
+  }
+}

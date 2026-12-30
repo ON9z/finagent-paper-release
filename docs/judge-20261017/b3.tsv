@@ -1,0 +1,14 @@
+stem	verdict	quote	reason
+authority-source-bypassed	否	⚠ 若确实需要另一把尺子（因为原尺子有盲区），	自编度量有放行条件：另编须同时报两把尺子与差集
+id-space-collision	否	**归一化必须【两边都做】。**	后半解禁归一化：两边同做即合法
+citation-needs-symbol-not-line	否	**符号名是必需的，行号只是附注**	行号被明确允许作附注；改行数时另有同笔更新路径
+second-channel-must-change-the-confounder	否	✅ 真独立 = 换掉共因后，两个量仍一致	判据是「先问共因」，非禁用第二通路
+existence-is-not-design	否	读**工件自己声明**的规矩 ✅ 仍然对	明确保留「工件自述规矩可引用」这一例外
+diagnosis-needs-a-done-criterion	否	⚠ **判据 ≠ 动作**：可以**只造判据、不做动作**	允许只造判据不动手；跑不了的可标核对日
+lesson-must-be-global	否	若答案是「跑一次 `pytest` / 启动一次服务就会红」⇒ **落地了**	载体开放：测试/钩子/清单/memory 皆可，非唯一解
+parallel-agent-file-ownership	否	若确有必要动，先报我，不要自己决定	禁令自带上报豁免路径；⑤另有按 hunk 暂存等替代
+collect-without-consume	是	**必须是待办 / 守卫 / 参数**三者之一	无例外：用户点名的「为未来」也被归为坏形态
+zero-four-kinds	否	零结论 = **集合 + 口径 + 阈值**	标注成本近零且给出可满足模板，域封闭
+half-fix-claim-needs-a-possibility-test	否	⚠ 但**另有一个真问题不要被这次推翻带走**	测失败不推翻真问题，可转口径裁决
+selfheal-needs-target	否	或由**外部**监督者无条件拉起	明确给出两条替代实现路径，非唯一解
+flip-needs-verdict-impact	否	其上的翻转只进 `note`/observability	只降级到可观测性记录，未禁止上报

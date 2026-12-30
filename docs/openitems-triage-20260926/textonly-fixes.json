@@ -1,0 +1,306 @@
+{
+ "task": "gap 类 text_only 的可执行改法（实测 29 条，不是 17 条 —— 见 summary.note）",
+ "generated": "2026-09-26",
+ "precheck_run": true,
+ "per_item": [
+  {
+   "uid": "09-19 新发现的缺陷（未处置，见下）#N5",
+   "id": "N5",
+   "verdict": "ready",
+   "where": "docs/factor-environment-map.json（生产者 src/agent/factor_env_map.py:run，入口 :539 __main__）",
+   "old_text": "",
+   "new_text": "",
+   "verify": "python -m src.agent.factor_env_map run ; ls -la --time-style=+%Y-%m-%d_%H:%M:%S docs/factor-environment-map.json docs/factor-environment-map.md",
+   "note": "一手实测 mtime=2026-09-11_15:31:06（距 09-26 = 15 天）。生产者入口已核实存在：模块 docstring :17 逐字给的就是这条命令，run() 在 :117，__main__ 在 :539。⚠ 本项是【重新生成产物】不是文本编辑 ⇒ old_text/new_text 不适用。⚠ 格内「零消费者」那半是 design 决策，格自己写「不要混进本次刷新」。"
+  },
+  {
+   "uid": "真待办 · P1（可观测性 / 静默累积）#18",
+   "id": "18",
+   "verdict": "uncertain",
+   "where": "docs/backlog-master-20260917.md:行首格 `18`（真待办 · P1 节）",
+   "old_text": "",
+   "new_text": "",
+   "verify": "python -X utf8 scripts/negation_precheck.py --file docs/backlog-master-20260917.md --grep \"| 18 |\"",
+   "note": "未产出改法，三条理由：① 第一动作是判「残留机制」性质（这些标记还应存在吗、09-09 后为何不再写），不是文本编辑；② 格内 D12 判据缺失（无「做完判据」）⇒ 按账本自己口径永不可闭，要先补判据；③ 它是账本格编辑而账本正被多片并发写。⚠ precheck 实测命中 1 处 [残留]，但那是格自己的描述词（「残留机制」），不是我该采信的否定声明。"
+  },
+  {
+   "uid": "真待办 · P1（可观测性 / 静默累积）#19",
+   "id": "19",
+   "verdict": "uncertain",
+   "where": "docs/backlog-master-20260917.md:行首格 `19`（真待办 · P1 节）",
+   "old_text": "",
+   "new_text": "",
+   "verify": "python -X utf8 scripts/negation_precheck.py --file docs/backlog-master-20260917.md --grep \"| 19 |\"",
+   "note": "同 #18：格尾自己写「先分开『没人跑』与『没变化』再定 do_it」，两义完全不同 ⇒ 是研究动作不是可粘文本。precheck 零命中（⚠ 零命中不等于可断言）。"
+  },
+  {
+   "uid": "真待办 · P2（研究/接线）#27",
+   "id": "27",
+   "verdict": "ready",
+   "where": "work-style-edited-is-not-loaded.md:文末（用户记忆目录，追加新小节）",
+   "old_text": "  ⇒ 参见 [[work-style-vacuous-criterion-census]]。",
+   "new_text": "  ⇒ 参见 [[work-style-vacuous-criterion-census]]。\n\n---\n\n## ⚠ 产出侧的镜像：**长跑脚本必须在启动时把代码签名写进输出**（2026-09-26 立）\n\n**事故（#366）**：PID 69584 是 09-16 22:42 启动的长跑回补；`factor_backtester.py` 在它启动后\n（同 09-16，但改动未 commit）改过 `SPLIT_TUNE`。进程**不会热重载**已 import 的模块 ⇒\n它产出的**所有行都缺新字段**，而**输出里没有任何东西能告诉你这一点**。\n\n**⇒ 判据**：**任何长跑脚本（数小时以上、或产出落盘供后续消费的），启动时必须把代码签名\n（`mtime` + `commit`，取得到就都写）写进【每一行输出】或【文件头】。**\n\n- 理由：**判「这份产出是哪份代码生成的」不能靠事后猜** —— 事后 `git log` 只能证明「改过」，\n  证明不了「跑着的是哪一份」。\n- 反例（本条的反面）：靠**事后读 mtime** 反推（`_fix_366_split_field.py` 头注就是这么做的：\n  「mtime 是唯一权威」）—— 那是一次性补救，**下一次还是得重新推一遍**。\n- 与 [[work-style-edited-is-not-loaded]] 同族：那条讲**改完要不要重启**，本条讲**产出自证是哪个版本产的**。\n- 与 [[work-style-claim-of-verification-must-be-run]] 同族：**可核对性要写进产出里，不是写进记忆里**。",
+   "verify": "grep -rlF \"代码签名\" \"C:/Users/<USER>/.claude/projects/C--Users-<USER>/memory\" ; echo 'expect >=1 file'",
+   "note": "一手实测：`_fix_366` / `长跑脚本` / `代码签名` 三条固定串在该记忆目录各 grep 一次 = **0 / 0 / 0 文件** ⇒ 「未沉淀」成立。载体选择理由 = 同族（「动作≠状态」族；该文件已讲『跑着的那份是旧内容』，本条补【产出侧自证】）。⚠ 另一候选 `docs/lessons-taxonomy.md`（tracked）我没选，因它是类型表、本条归属哪个类型需人来定。"
+  },
+  {
+   "uid": "未接线项（记忆库挖出）#29",
+   "id": "29",
+   "verdict": "already_ok",
+   "where": "docs/backlog-master-20260917.md:行首格 `29`（未接线项 · 记忆库挖出节）",
+   "old_text": "",
+   "new_text": "",
+   "verify": "python -X utf8 -c \"import io;t=open('docs/backlog-master-20260917.md',encoding='utf-8').read().split(chr(10));print([l[:80] for l in t if '合并三处重复登记' in l])\"",
+   "note": "一手读到账本 L1657（孤儿待办回收#4）逐字写「并**合并三处重复登记**（本行 / #29 / §四的同一对象行）—— 这是重复登记不是矛盾，**建议合并非新增**」。⇒ **本行不需要任何改法**。⚠ 这是「本行不单独开工」，⛔ **不是**「这件事已完成」；活挂在 #4 名下。"
+  },
+  {
+   "uid": "Bug · 其他手查#40",
+   "id": "40",
+   "verdict": "already_ok",
+   "where": "docs/backlog-master-20260917.md:行首格 `40`（Bug · 其他手查节）",
+   "old_text": "",
+   "new_text": "",
+   "verify": "python -X utf8 -c \"t=open('docs/backlog-master-20260917.md',encoding='utf-8').read().split(chr(10));print([l[:90] for l in t if '同一对象两个编号' in l])\"",
+   "note": "同 #29：账本 F 类 O4 行逐字写「⚠ 与『Bug · 其他手查#40』同一对象两个编号」⇒ 本行不需要改法。⚠ 标 already_ok = 「本行不单独做」，⛔ 不是「不做这件事」。"
+  },
+  {
+   "uid": "环境#60",
+   "id": "60",
+   "verdict": "uncertain",
+   "where": "docs/backlog-master-20260917.md:行首格 `60`（环境节）",
+   "old_text": "",
+   "new_text": "",
+   "verify": "gh auth status",
+   "note": "无文本改法：闭项条件是**用户侧 `gh auth login`**（凭证类，人工交付）⇒ ⛔ 代码无法自行满足。⛔ 我不索取、不记录任何 token。precheck 零命中。"
+  },
+  {
+   "uid": "审计 · 因子研究 / 学习（中低）#113",
+   "id": "113",
+   "verdict": "ready",
+   "where": "src/agent/backtest_overfit.py:模块 docstring 第 9 行 + 第 155 行注释（两处，逐字）",
+   "old_text": "Gate 3(单次 60/40)\n@@ 第二处 @@\n# 过拟合: 前半段正漂移、后半段负漂移（单次 60/40 切分可能漏判, CPCV 应报高 PBO）",
+   "new_text": "Gate 3(单次 70/30)\n@@ 第二处 @@\n# 过拟合: 前半段正漂移、后半段负漂移（单次 70/30 切分可能漏判, CPCV 应报高 PBO）",
+   "verify": "python -X utf8 -c 'import ast,subprocess;f=\"src/agent/backtest_overfit.py\";o=subprocess.run([\"git\",\"show\",\"HEAD:\"+f],capture_output=True,text=True,encoding=\"utf-8\").stdout;n=open(f,encoding=\"utf-8\").read();s=lambda t:[setattr(x,\"value\",\"S\") for x in ast.walk(t) if isinstance(x,ast.Constant) and isinstance(x.value,str)] and t;print(\"skel_equal=\",ast.dump(s(ast.parse(o)))==ast.dump(s(ast.parse(n))),\"raw_equal=\",ast.dump(ast.parse(o))==ast.dump(ast.parse(n)))'",
+   "note": "⚠ **本条是【两处不相邻】的替换**（docstring 第 9 行 + 第 155 行注释）⇒ old_text / new_text 里用 `@@ 第二处 @@` 作分隔符（⛔ 它不是文件内容，`---` 我也验过不在该文件里）。脚本请按它 split 后**各自独立**精确匹配。★ 两个字面量都**逐字命中**（我用只读核对脚本跑过：各 count=1）。AST 双向夹逼自证（我实跑过）：`skel_equal=True` 且 `raw_equal=False`。⚠ 这两个读数**必须一起看** —— raw_equal=False 容易被误判成「改了代码」，实因第 9 行在模块 docstring 里（字符串常量）；skel_equal=True 才证明「只改了字符串、零逻辑改动」。真值来源：`src/agent/factor_backtester.py:161-162` 逐字 `SPLIT_TRAIN = 0.50` / `SPLIT_TUNE = 0.70`；且同模块 :1063 的同族告警**已经**写「单次 70/30 切分可能漏判」⇒ 本文件是**唯一漏改处**。⚠ Gate 编号已核：docstring :965-970 的第 3 条 =「train 与 test 超额同号」= 单次切分；第 4 条 =「子区间符号一致率」且 `_stability(r, k=4)` ⇒ 「4 连续块」**是对的，⛔ 不要一起改**。"
+  },
+  {
+   "uid": "十七、09-18 凌晨追加（只增不改）##160",
+   "id": "160",
+   "verdict": "uncertain",
+   "where": "docs/backlog-master-20260917.md:行首格 `#160`（十七节）",
+   "old_text": "",
+   "new_text": "",
+   "verify": "python -X utf8 scripts/negation_precheck.py --file docs/backlog-master-20260917.md --grep \"| **#160** |\"",
+   "note": "第一动作是【盘点调研】（盘 src/data/news/** + policy_position.py + news_articles/news_sentiments 各自被谁消费、产出过什么可验证信号）⇒ 无可粘的 old/new。precheck 零命中。⚠ 格自带禁令：结论⛔ 不能写成「无价值」了事（须先证伪「无价值」）。"
+  },
+  {
+   "uid": "二十四、09-20 追加（只增不改）—— 卖方金工知识档的可执行条目 K1–K7#K1",
+   "id": "K1",
+   "verdict": "uncertain",
+   "where": "docs/backlog-master-20260917.md:行首格 `K1`（二十四节）",
+   "old_text": "",
+   "new_text": "",
+   "verify": "python -X utf8 scripts/negation_precheck.py --file docs/backlog-master-20260917.md --grep \"| **K1** |\"",
+   "note": "是【换通路抓取】的动作（S3 与 S5/S6 都是 JS/反爬，需带浏览器会话的通路重试），不是文本改法。⚠ 格自带正确框定：「抓不到」≠「不存在」，须写明哪条通路失败 + 用什么替代复核过。"
+  },
+  {
+   "uid": "二十四、09-20 追加（只增不改）—— 卖方金工知识档的可执行条目 K1–K7#K2",
+   "id": "K2",
+   "verdict": "uncertain",
+   "where": "docs/backlog-master-20260917.md:行首格 `K2`（二十四节）",
+   "old_text": "",
+   "new_text": "",
+   "verify": "python -X utf8 scripts/negation_precheck.py --file docs/backlog-master-20260917.md --grep \"| **K2** |\"",
+   "note": "要【新建】一张 PIT 对照表（读 §三 + factor_registry 的 available_since 清单）⇒ 是内容产出，不是我能在只读下逐字定出的 old/new。⚠ 格写明须**与 S5 合并后**开工（单闭其一 = 假收口）。"
+  },
+  {
+   "uid": "E. 分片回交后追加（同日 12:0x，只增不改）—— 三条核验结论 + 一条新缺陷#W7",
+   "id": "W7",
+   "verdict": "uncertain",
+   "where": "tests/test_tick_path_network_registry.py:模块 docstring(:1-60)",
+   "old_text": "",
+   "new_text": "",
+   "verify": "sed -n '1,60p' tests/test_tick_path_network_registry.py",
+   "note": "判不了就是判不了：结论取决于「推翻」指**集合级**（实测已有 :146 与 :158 两条）还是**标签级**（缺）。⚠ 格自己把这条标为「本片**最不确定**的一处」⇒ 必须先读该测试 docstring 的自我边界才能定，而那是**判断**不是改法。"
+  },
+  {
+   "uid": "🚧 活动挂起项#A21",
+   "id": "A21",
+   "verdict": "uncertain",
+   "where": "docs/backlog-master-20260917.md:行首格 `A21`（🚧 活动挂起项）",
+   "old_text": "",
+   "new_text": "",
+   "verify": "python -X utf8 scripts/negation_precheck.py --file docs/backlog-master-20260917.md --grep \"| **A21** |\"",
+   "note": "要产出一张「六条 -> 满足/不满足/未核」表，但**判据本身没定义**（格自陈 09-23 三次「看着像缺口」扩大搜索后两次溶解）⇒ ⛔ 不是我判不了，是缺可判定判据。无可粘 old/new。"
+  },
+  {
+   "uid": "🚧 活动挂起项#A42",
+   "id": "A42",
+   "verdict": "uncertain",
+   "where": "docs/backlog-master-20260917.md:行首格 `A42`（🚧 活动挂起项）",
+   "old_text": "",
+   "new_text": "",
+   "verify": "python -X utf8 scripts/gen_memory_index.py --check",
+   "note": "⭐ 我一手复跑权威源（`scripts/gen_memory_index.py --check`）：**409 文件 / 点名 227 / 未点名 182**。对照：TRIAGE 片报 408/226/182，09-25 报 404/222/182 ⇒ **数在分钟级漂**。⇒ 我的建议是【写命令别写数字】（记忆 work-style-authority-source-bypassed：人手维护的数必然腐烂），但那是对格内容的**判断**，且账本格编辑受并发写约束 ⇒ 不列为 ready。⚠ ③「补 19 条名单」现不可执行：格自陈「本行【没有名单】」且 1+2+17=20≠19。"
+  },
+  {
+   "uid": "🚧 活动挂起项#A41",
+   "id": "A41",
+   "verdict": "ready",
+   "where": "work-style-external-research-source-classes.md:文末「⚠ 教训（这才是要记的）」块（用户记忆目录）",
+   "old_text": "> ⚠ **前者是\"没测就写\"，后者是\"测过就不再看\"** —— 两种都要复验日。",
+   "new_text": "> ⚠ **前者是\"没测就写\"，后者是\"测过就不再看\"** —— 两种都要复验日。\n\n**⚠ 追加判据（2026-09-26，来源 `A41`）—— 频率/可达性措辞必须 N 次采样才可判翻转：**\n> 凡写「**常常** / **时不时** / **容易** / **经常** / **不可达** / **慢** / **易封**」这类\n> **频率与可达性**措辞，**单次观测不足以判它翻转**（也不足以判它成立）——\n> 判断后必须写明**采样次数 N**；N=1 时结论强度只能是「**某时点观测到**」，\n> ⛔ 不能写成「**它是 X**」。\n> 反例（已实伤）：`github.com` 的「不可达」当初**实测过一次**，后来翻转，**没人复验** ⇒\n> 单次实测 + 无复验日 = 一条**没有到期日的判决**。",
+   "verify": "grep -rlF \"N 次采样\" \"C:/Users/<USER>/.claude/projects/C--Users-<USER>/memory\" ; echo 'expect >=1 file'",
+   "note": "一手实测该文件 `常常` / `时不时` / `容易` / `经常` / `N 次采样` / `采样` **六个词各 grep = 全 0**（逐词固定串）⇒ 「N 采样判据这半没落进记忆」成立。另半（github 措辞订正）**已完成**：:27 / :37 / :77 三处已带作废标记 + 文末订正如实。⚠ 插入点选在该文件已有教训块的**正下方**，属最小改动。"
+  },
+  {
+   "uid": "🚧 活动挂起项#A34",
+   "id": "A34",
+   "verdict": "uncertain",
+   "where": "scripts/check_pending.py:模块级 `_mark` 正则（按符号定位，⛔ 不按格内旧行号）",
+   "old_text": "",
+   "new_text": "",
+   "verify": "python -X utf8 -c \"import io;print([ (i+1,l[:70]) for i,l in enumerate(open('scripts/check_pending.py',encoding='utf-8')) if '未执行' in l ][:3])\"",
+   "note": "⛔ 格**明写「别急着改」**（该行自陈「什么算未做事项难定义 ⇒ 需先想清判据，别急着改」）⇒ ⛔ 我不替用户做这个决定。附我的一手复量：那 7 词正则（`未执行/未做/待建/未接线/待接线/建议的第一步/下一步`）仍在 `scripts/check_pending.py`（我按符号定位；格内旧行号 :645 已漂）。"
+  },
+  {
+   "uid": "🚧 活动挂起项#A44",
+   "id": "A44",
+   "verdict": "uncertain",
+   "where": "scripts/check_pending.py:既有报告通道",
+   "old_text": "",
+   "new_text": "",
+   "verify": "python -X utf8 scripts/negation_precheck.py --file scripts/check_pending.py --grep \"报告\"",
+   "note": "要**接进一段代码**（把编号幽灵普查判据接进 check_pending.py 的既有报告通道）⇒ 是代码变更不是文本改法，**risk=text_only 在此不准确**。⚠ 好的那一面：该 criterion 已写好（`docs/audit-staleness-20260925/D12-OUT-D5.json` 的 A44 条），自带已知坏样本 #350/#353、双向、有真值；接法建议沿用既有通道（⛔ 不新造入口）。落地时要带双向自证。"
+  },
+  {
+   "uid": "🚧 活动挂起项#A51",
+   "id": "A51",
+   "verdict": "uncertain",
+   "where": "src/data/sources/baostock_client.py:模块级 logger 调用（第 583 行）",
+   "old_text": "",
+   "new_text": "",
+   "verify": "sed -n '580,586p' src/data/sources/baostock_client.py ; grep -c 'logger.debug' src/data/sources/baostock_client.py",
+   "note": "⚠⚠ **risk 标签存疑**：本条要改的是 `logger.debug(...)` -> `logger.warning(...)`，**会改变线上输出行为** ⇒ 我**不**把它算作 text_only（若要做应按代码改动走 + 双向自证）。一手复量：第 583 行逐字是 `logger.debug(\"baostock 估值查询失败或错位 %s: %s %s\", code, getattr(rs, \"error_code\", \"?\"), getattr(rs, \"error_msg\", \"\"))`；全文件 `logger.debug` 现 **13 处**（格内引的「同族 8 处」我未复现出该数 ⇒ 标未核）。⚠ precheck 命中 [已知]（该行自陈「失败不是缺陷，10002007 是已知源抖动」）⇒ 只剩可观测性这半。"
+  },
+  {
+   "uid": "🚧 活动挂起项#A84",
+   "id": "A84",
+   "verdict": "uncertain",
+   "where": "docs/backlog-master-20260917.md（多处 `docs/_digest` 指针，格自陈 28 处）",
+   "old_text": "",
+   "new_text": "",
+   "verify": "ls docs/_digest ; grep -c \"docs/_digest\" docs/backlog-master-20260917.md",
+   "note": "⛔ 是**账本批量改写**（格内自陈 28 处），而账本今日被多片并发在写 ⇒ 按本仓「并发会话共写同一账本」的教训，**飞行中不批量改格**。格自己的 first_step 就是「等账本解冻后」⇒ 本轮无可粘 old/new。（⚠ 那个 grep -c 的数是会腐烂的，⛔ 别把它写进格。）"
+  },
+  {
+   "uid": "🚧 活动挂起项#A79",
+   "id": "A79",
+   "verdict": "ready",
+   "where": "docs/backlog-master-20260917.md:行首格 `A79`（🚧 活动挂起项）",
+   "old_text": "⇒ ⚠ **准则 07（一条通路下否定结论）的教科书形状**：我**只走了一条 glob** 就宣布「只有 A9/A10 有页」。",
+   "new_text": "⇒ ⚠ **准则 07（一条通路下否定结论）的教科书形状**：我**只走了一条 glob** 就宣布「只有 A9/A10 有页」。⭐ **③ 本行只记了两类命名，我实测还有第三类**：① 单数 `docs/decision-*.md` = **7 页**；② 复数 `docs/decisions-pending-*.md` = **2 页**（单数 glob 漏它）；③ **第三类 `docs/pending-decisions-*.md` = 1 页**（`docs/pending-decisions-20260925.md`）—— 单数/复数**两个 glob 都漏它**。另测 `docs/待*` = **0 页**（本行未记该类结果）。⇒ 三类并集 = **10 页**，须再与「状态格筛法」取并集。",
+   "verify": "python -X utf8 -c \"import glob;print(len(glob.glob('docs/decision-*.md')),len(glob.glob('docs/decisions-*.md')),len(glob.glob('docs/pending-decisions-*.md')))\" ; echo 'expect 7 2 1'",
+   "note": "一手实测三类（见 verify，期望 7 / 2 / 1）；另 `ls docs/` 里 `待*` = 0 行。⚠⚠ **本格是账本格**：⛔ 文本内**不得含裸竖线 U+007C**（我这行已按断言自检过，用「/」与「与」取代），且账本正被并发写 ⇒ 落地须等解冻。⚠ 我**不改**格内既有的 ③④（那两条是转录 D13，不是我的判断）。"
+  },
+  {
+   "uid": "🚧 活动挂起项#A66",
+   "id": "A66",
+   "verdict": "uncertain",
+   "where": "docs/session-findings-20260924.md（五节共 25 项）",
+   "old_text": "",
+   "new_text": "",
+   "verify": "ls -la --time-style=+%Y-%m-%d_%H:%M:%S docs/session-findings-20260924.md",
+   "note": "要**逐条判 25 项的归属**（已立编号 / 已办 / 并入他条）—— 那是 25 次判断，不是一段可粘文本。⚠ 格自带正确框定：多项目注已自标落地（如 §一 #4/#5）⇒ ⛔ 别整批当新发现。"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W26",
+   "id": "W26",
+   "verdict": "uncertain",
+   "where": "（运行中进程的环境变量，非文本文件）",
+   "old_text": "",
+   "new_text": "",
+   "verify": "python -X utf8 scripts/negation_precheck.py --file src/utils/notify.py --grep WEBHOOK",
+   "note": "要读【跑着进程】的 env（⛔ 绝不整对象打印，只白名单键名）⇒ 是**取证动作**不是文本改法。⚠ 残留定义得很准：`.env` 文件 != 进程所见（本仓「改了文件≠行为变了」族）。⚠ precheck 命中 [有意]：10 分钟去重是有意的，⛔ 别动去重 —— 本项射程不含它。"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W25",
+   "id": "W25",
+   "verdict": "uncertain",
+   "where": "src/utils/calendar.py:is_trading_day 与 <EXCLUDED_DATA_ROOT>/trading_calendar.json",
+   "old_text": "",
+   "new_text": "",
+   "verify": "ls -la --time-style=+%Y-%m-%d_%H:%M:%S <EXCLUDED_DATA_ROOT>/trading_calendar.json ; python -X utf8 scripts/negation_precheck.py --file src/utils/calendar.py --grep is_trading_day",
+   "note": "要跑**逐日 diff** 量出与调度器 #2 的分歧天数 ⇒ 是测量不是文本改法。⚠ 格内最值钱的是**反向优化陷阱**（告警必须键在与「采集该不该发生」同一个判据 #2 上，⛔ 别顺手换成 #1）。⚠ precheck 命中 [设计如此]（#117(b) 周几兜底已裁决）⇒ ⛔ 消除兜底 = 推翻已裁决设计，不在射程内。"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W39",
+   "id": "W39",
+   "verdict": "already_ok",
+   "where": "（复测对象 = PID 40852，非文件）",
+   "old_text": "",
+   "new_text": "",
+   "verify": "tasklist //FI \"PID eq 40852\"",
+   "note": "复测对象**已不存在**（09-23 20:27 启动的一次性进程）⇒ 无对象可改、无文本可改。⚠ 格自己逐字写「归 no（无对象），⛔ **不是**『做完了』」⇒ 若真正关心的是回补是否收尾（A29/A50 的验收），那是**另一个条目**，⛔ 别挂在 W39 名下。"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W40",
+   "id": "W40",
+   "verdict": "already_ok",
+   "where": "docs/backlog-master-20260917.md:行首格 `A51`（活已归此名下）",
+   "old_text": "",
+   "new_text": "",
+   "verify": "python -X utf8 scripts/negation_precheck.py --file docs/backlog-master-20260917.md --grep \"| **A51** |\"",
+   "note": "与 A51 同题且已被覆盖：A51 行四轮已定位两条不同消息（`backfill_valuation_universe.py` 的 print 与 `baostock_client.py:583` 的 logger.debug）并明确写下「我的决定：停止追这一条」⇒ 本项**重复立项**，无独立改法。⚠ 可做的窄残留（失败原因走 debug 级 ⇒ 升 warning）**已归在 A51 名下**。"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W51",
+   "id": "W51",
+   "verdict": "ready",
+   "where": "docs/audit-staleness-20260925/D12-BRIEF.md:文末（末节 §7.3 之后追加 `### 7.4`）",
+   "old_text": "✅ 替代通路优先级：**本机 `curl` / 官方页直连 / 读本机已安装库的源码**（S3/S4/S5 都靠这条拿到过一手证据）。",
+   "new_text": "✅ 替代通路优先级：**本机 `curl` / 官方页直连 / 读本机已安装库的源码**（S3/S4/S5 都靠这条拿到过一手证据）。\n\n### 7.4 ⚠ 每条判据必须带「**成本**」与「**外部依赖**」两个标注字段（2026-09-26 立）\n\n⚠ **起因（W51）**：D12 批要求「逐条标注成本 / 外部依赖」，但**本文件当时没有定义这两个字段**\n（实测：本文件 `成本` / `cost` / `外部依赖` / `--live` **零命中**）⇒ 判据写了却没有统一口径。\n\n**⇒ 从下一批起，A 类判据的 JSON 增加两个必填键：**\n\n```\n\"cost\":    \"small 或 medium 或 large —— 且写明【量级依据】（几步 / 几分钟 / 是否要跑全量）\",\n\"ext_dep\": \"none 或 <列出外部依赖> —— 例如：网络 / 特定源可达 / 用户凭证 / 运行中的进程\",\n```\n\n- ⛔ **不接受空串或「低」这类无量纲词**：`cost` 必须能回答「为什么是这一档」。\n- ⚠ 若 `ext_dep` 不是 `none`，**必须写明该依赖当前是否可用**（不可用 ⇒ 该判据当前**跑不了**，\n  应判 C 类或标「未核」，⛔ 不能当作已过）。\n- ⚠ 与 §7.3 同族：**「跑不了」不等于「不成立」** —— 但在这里要显式写在 `ext_dep` 里。\n- ⚠ 回填范围：D12-OUT-D1..D5 共 **63 条**（实测 14/14/14/14/7）；⚠ 格内写的「A 类 49 条」是**另一个口径**，\n  ⛔ 两者不可相加、不可互替。\n\n> ⚠ **一条自查纪律**：我曾用一个「文本里含不含成本/cost」的普查得 58/63 —— ⛔ **那是代理量**，\n> 不等于该行「4 条未标」那个口径。⇒ **口径未定义时，先定义口径，别先跑代理量。**",
+   "verify": "grep -c '外部依赖' docs/audit-staleness-20260925/D12-BRIEF.md ; grep -c '成本' docs/audit-staleness-20260925/D12-BRIEF.md ; echo 'expect both >0'",
+   "note": "一手实测本文件 `成本` / `cost` / `外部依赖` / `--live` **全部零命中**（用 `grep -qE` 的**退出码**核；⛔ 不用管道后接 head 再读 $? —— 那读的是 head 的退出码，我第一版就踩了这个）。⇒ 「标注口径没定义」成立。⚠ 63 条我只读了三个 JSON 的 len 相加，**未独立复算**（标未核）。"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W54",
+   "id": "W54",
+   "verdict": "ready",
+   "where": "src/agent/factor_graveyard.py:模块级常量 `FACTOR_GRAVEYARD_ACTIVATE_DATE`（第 34 行）",
+   "old_text": "FACTOR_GRAVEYARD_ACTIVATE_DATE = \"2026-09-06\"  # inert: RECORD_ONLY=False 时 _record_only() 短路, 此值不再被读取",
+   "new_text": "FACTOR_GRAVEYARD_ACTIVATE_DATE = \"2026-09-06\"  # inert: RECORD_ONLY=False 时 _record_only() 短路, 此值不再被读取\n# ⚠ 且此日期已过期(2026-09-06 早于当前日期) ⇒ 即便 RECORD_ONLY 取 True, _record_only() 仍返回 False ⇒ 同为 inert。\n# 生效开关只有 FACTOR_GRAVEYARD_RECORD_ONLY; 它全仓唯一的【条件】读取点 = 本模块 _record_only()。",
+   "verify": "python -X utf8 -c 'import ast,subprocess;f=\"src/agent/factor_graveyard.py\";o=subprocess.run([\"git\",\"show\",\"HEAD:\"+f],capture_output=True,text=True,encoding=\"utf-8\").stdout;n=open(f,encoding=\"utf-8\").read();print(\"raw_ast_equal=\",ast.dump(ast.parse(o))==ast.dump(ast.parse(n)))'",
+   "note": "★ 逐字命中。AST 自证：注释**不进** AST ⇒ 改完 `raw_ast_equal` 必须为 **True**（我实跑过 = True）⇒ 零逻辑改动。真值已一手复核：`_record_only()` = `RECORD_ONLY and today < ACTIVATE_DATE`；今日 2026-09-26 > 2026-09-06 ⇒ 取 True 仍返 False（我实跑 Python 验过）。⭐ **并把格内那条「未核」答掉了**：全仓 grep `FACTOR_GRAVEYARD_RECORD_ONLY`，**代码级**出现只 3 处 —— 定义处、`_record_only()`、`trading_daemon.py:23` 的 **import**（⚠ 该名字在 daemon 里**从未被引用**，是死导入）；`trading_daemon.py:1231` 是**注释**。⚠ 措辞按格内自己给的处方（「补一句『⚠ 且 ACTIVATE_DATE 已过期 ⇒ 取 True 同样 inert』」）。⚠ precheck 命中 [record_only] ⇒ 该分支是**有意废弃**，⛔ 不报成隐患，只补写没写下来的那半。"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W56",
+   "id": "W56",
+   "verdict": "uncertain",
+   "where": "docs/backlog-master-20260917.md（普查口径，非单点文本）",
+   "old_text": "",
+   "new_text": "",
+   "verify": "python -X utf8 -c \"t=open('docs/backlog-master-20260917.md',encoding='utf-8').read().split(chr(10));print([l[:90] for l in t if 'macro_data' in l and '从不消费' in l])\"",
+   "note": "要**先定义「哪些节算条目区」**再普查 —— 定义本身是要人定的口径（格自陈抽样里 672 条绝大多数是普通数据表行，⛔ 拿 672 当答案是**坏代理量**）。⇒ 无可粘 old/new。⚠ 暴露的那条具体行在账本（首格是散文、行尾自带 W56 自指）；另有两条同对象重复登记。"
+  },
+  {
+   "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W57",
+   "id": "W57",
+   "verdict": "uncertain",
+   "where": "docs/audit-staleness-20260925/P3-CENSUS.json（是个 list）",
+   "old_text": "",
+   "new_text": "",
+   "verify": "python -X utf8 -c \"import json;d=json.load(open('docs/audit-staleness-20260925/P3-CENSUS.json',encoding='utf-8'));print(type(d).__name__,len(d))\"",
+   "note": "要**从 P3-CENSUS 现算四个桶**（212 / 48 / 93 / 61），而格自陈「我未独立复算、标转述」⇒ 四个数必须现算（格内引数不可用）。⚠ 格内 ② 要改的是**分类**（记录·不再跟踪）不是补触发条件；③ 61 条要按记忆 finagent-mairui-unused-endpoints 的三分法判，而该记忆自己写明「勿当已否决」。⇒ 是**重算 + 改分类**的判断动作，不是可粘文本。"
+  }
+ ],
+ "summary": {
+  "ready": 7,
+  "already_ok": 4,
+  "uncertain": 18,
+  "total": 29,
+  "note": "⚠ 实到 **29** 条（gapfix-1 的 12 条 + gapfix-2 的 17 条），不是 17 条。⚠ 且 29 条里只有一部分是「可粘文本」：K1 / K2 / A21 / A66 / W25 / W26 / W56 / W57 / #160 / #18 / #19 / W7 的第一动作是**调研或重算**；A44 / A51 是**代码改动**（`risk=text_only` 对这两条不准确，A51 改日志级别会改变线上输出）。⇒ 「text_only」= 低代码风险，**不等于**「有可机械化的文本改法」。⚠ 本 summary 的三个数是我**从 per_item 现算**的（⛔ 不是手填后不复核 —— 我第一版手填 6/19，与现算 7/18 不符，已订正）。",
+  "ready_ids": ["N5", "27", "113", "A41", "A79", "W51", "W54"],
+  "ready_ids_note": "⚠ 其中 N5 是【重新生成产物】不是文本编辑 ⇒ old_text/new_text 为空，改法就是 verify 里那条命令。其余 6 条都有逐字 old_text 与可直接粘的 new_text。"
+ }
+}

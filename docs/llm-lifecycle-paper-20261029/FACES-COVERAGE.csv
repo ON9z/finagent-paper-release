@@ -1,0 +1,21 @@
+﻿# 本表 16 面 = `/goal` §五 的 15 面 + 仪器单列的「部署」。
+# 依据：`python -X utf8 scripts/_lifecycle_formalism_conformance_20261026.py --json` ⇒ `denominator_faces: 16`（行序即本表顺序）。
+# `paper_has_reading` = PAPER §2.2 的 reading 列有没有该面自己的数（分母 15，`设计` 不在该表 ⇒ n/a）；`instrument_producer` = 仪器 `producer` 字段（分母 16）；`has_producer` = 本表自己的严格判据「有没有东西产出该面自己声明的那个量」。⛔ 三轴不可相减。
+# 本行不是表头；解析时跳过 `#` 开头的行。
+face,marathon_analogy,what_we_measured,claim_ids,paper_has_reading,instrument_producer,has_producer,gap_type,one_line_status
+设计,赛前订训练计划：先写下哪些轴必须超、哪些只要不退化、哪些不管（⛔ 不订名次）,"16 面中严格口径 2 面、结构口径 7 面（需并入 5 处手填订正）、判据格可解析 5 面 / 9 格为空；四条判据分别给 9/4/4/5；禁止列标签 2/2/4/7/1；判据件存在 5/16、在自动通路上 0/16〔C02–C04, C51, C52, C85〕",C01 C02 C03 C04 C05 C06 C29 C30 C51 C52 C56 C85,n/a,yes,no,no-producer,头部那个 2/16 在文件里是硬编码常量、打印一次、程序里无人计算〔C56〕；结构口径的 7 需并入 5 处手填订正〔C52〕；判据件 0/16 在自动通路上〔C85〕⇒ 面自己声明的那个数没有生产者
+蒸馏,教练示范 → 运动员模仿：示范传得过去的是动作，不是教练的身体状态,"240 题上 base 171 / teacher 136（both 102、only-base 69、only-teacher 34、neither 35）；第三票口径下 teacher 113 次失败中 112 次命名 query_iwencai_stocks；去掉该工具失败项后 145 题上 teacher 136 vs base 107；teacher 312 次失败中 188 次、base 616 次中 84 次命名该工具〔C71–C73, C77, C81〕",C01 C71 C72 C73 C75 C77 C81 C94,no,no,no,no-producer,面自己的量（目标里教师派生的份额 / 软标签 / KL）无生产者；有数的是学生 vs 教师的赛后对比，不是该面的量。⚠ 论文 §2.2 那句「0 hits」不在 ledger 里
+结构,运动员的天赋容量（VO₂max）：容量轴能不能被单独改变,—（ledger 无该面的数；PAPER:131 的「六个字段同时变」挂在 [C01]，C01 正文不含）,C01,no,no,no,no-producer,0 读数：两个配置档同时改 6 个字段 ⇒ 任何差异都归因不到容量轴
+部署,比赛日装备与场地：鞋合不合脚、这条赛道允不允许上这套装备,—（ledger 无；PAPER:135 的 bf16 28 vs nf4 25（N=32）挂在 [C01]，C01 正文不含该数）,C01,no,no,no,no-producer,无 serving 装置 ⇒ 时延/吞吐/内存无生产者；量化半只给精度代价，且该读数不在 ledger〔C01〕。仪器自报 producer=false、judge_state=none
+语料构建,训练量（跑量）；⚠ 在本装置里改语料 ≡ 改训练长度,"1212 行里算术余量只有 3 行 = 0.25%；纯重复率实验在构造上做不出来；全 Python 树扫描只有 --repeat，且它控采样不控重复；124 文件 → 402 段（单位不同）；步长乘子符号两个写者、零读者〔C08, C11, C12, C41, C58〕",C01 C08 C11 C12 C41 C58,yes,no,yes,number-without-replication,有生产者也有数，但「语料版本 → 步数」的换算件是 2 写者 / 0 读者〔C41〕⇒ 换语料时步数不会自动跟着变
+对齐/RLHF,教练的反馈回路：每次跑完给评价，按评价改下一次训练,—（0）,C106,no,no,no,no-producer,只有 SFT：无偏好对、无 DPO、无奖励模型 ⇒ 面关
+推理/解码,配速 / 能量分配：同样的腿，按什么节奏跑完,"224 题上 k 16→48 使 acc 9.38%→89.73%；76% 的 180 题增益来自 16→24 一步；按骨架簇计 11/10/6 簇改善、0 恶化（p=9.8e-4 / 2.0e-3 / 3.1e-2）；57 件产物共用同一解码三元组；合规产物 103→105〔C33, C35–C38, C48, C82〕",C33 C34 C35 C36 C37 C38 C48 C82,yes,no,yes,none,唯一「生产者 + 数 + 跨簇复核」三样都齐的面；⚠ 预算 k 的正式口径仍只写在记忆里，评测件里没有硬断言
+评测/课程,计时赛（time trial）+ 课程表：先练什么、后练什么,"设计已实例化并 rc=0 打印 adjacent_pairs=3 / eval_N=240 / clusters=8（设计 16）/ seeds=6 / alpha_eff=0.0250 / mde=0.1477；四臂 0/256/496/768、预测峰在 L31；ruler 自报 MDE=0.147657；±11.17 = 1.96×sd×√2 可复现（四 seed 220/213/222/216，sd=4.0311），t 版本 18.14（⚠ 2026-10-31 订正，见 C74）；同 240 题两表 +22 / −18；一个合计格 316 vs 317；K 集 906 上 744 vs 783（p=0.0039）〔C74, C76, C79, C80, C83, C84, C86, C87, C89, C90, C93〕",C24 C66 C74 C76 C78 C79 C80 C83 C84 C86 C87 C89 C90 C91 C92 C93,yes,yes,yes,producer-without-number,主量（Σc·score 的四臂峰）还没有数：D2 在跑、无评测件〔C93〕；有的数是尺子自己的口径（MDE、双表、K 集）。⚠ PAPER:136 的「rc=2、23/24 缺件」不在 ledger
+上下文/记忆,工作记忆 / 间歇长度：一口气能记多远,—（COLINEAR：入口存在，但只与另外五个字段同动，效应不可归因）〔C07〕,C07,no,no,no,no-producer,0 读数：seq 入口不是独立的旋钮，改了它等于同时改了五个别的字段
+量化/压缩,体重级别：降一个级别还能跑多快,—（ledger 无；PAPER:138 的 M_bf16 167 vs M_nf4 145（N=203）挂在 [C01]，C01 正文不含该数）,C01,yes,yes,yes,number-without-replication,读数确实存在于一件产物（full_eval_rest_20261009.json：arms.M_bf16.n_ok=167 / arms.M_nf4.n_ok=145，n=203），但不在 ledger；单 seed · 单量级 · 跨语料未核 ⇒ 不能当泛化用
+持续学习/抗遗忘,停训（detraining）：不练了，旧能力掉不掉,—（ledger 无）,C01,yes,yes,no,no-producer,每条臂都是全量重训，没有连续学习；回放剂量（4b）无生产者
+多模态,交叉训练：游泳 / 骑行对跑步的迁移,—（无跨模态通路）,C106,no,no,no,not-applicable,范围外（不做），⛔ 不是缺口（没做成）：语料与模型皆纯文本，跨模态差额不可定义
+安全/护栏,伤病预防：别练伤,—（模型侧 0）,C106,no,no,no,no-producer,现有闸都是管线安全（自证 / 白名单 / 污染双镜），不是模型的拒答率或红队率 ⇒ 该面的量无生产者
+服务化/观测,比赛日遥测：配速、心率、分段,—（无 serving 装置）,C106,no,no,no,no-producer,无 serving **测量**（⛔ 不是「无装置」）：普查订正文本写「有 HTTP serving 客户端（`evals/run_p3.py:491`）、无计时器（`perf_counter|elapsed|latency` 0 命中）」⇒ 吞吐/延迟无读数；现有观测量的是进程活着，不是产出在推进〔C106〕
+版本管理,比赛日装备配置的版本：哪双鞋、哪个码表,—（ledger 无；PAPER:143 的 nf4 28:11、p=0.0095 挂在 [C01]，C01 正文不含）,C01 C16,yes,yes,yes,number-without-replication,装置存在（sha256 三件 + TRAIN_MANIFEST；快照被改过又回滚〔C16〕），但该面的配对不一致读数不在 ledger
+硬件/拓扑,赛道表面 / 海拔 / 器材精度,7B、4-bit、单卡 8 GB〔C49〕；拓扑效应 0 读数,C01 C49,yes,yes,no,no-producer,只有「硬件配置」这个数，没有「硬件效应」；精度半读的是量化对照（本表把它归 量化/压缩），拓扑半无集群可自变量

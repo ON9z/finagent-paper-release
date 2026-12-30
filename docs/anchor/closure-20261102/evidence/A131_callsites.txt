@@ -1,0 +1,5 @@
+无 task= 的 chat 调用点数 = 4
+  ('src\\agent\\orchestrator.py', 3057, 'chat', ['max_tokens', 'prompt', 'system', 'temperature'])
+  ('src\\agent\\orchestrator.py', 1052, 'chat', ['max_tokens', 'prompt', 'system', 'temperature'])
+  ('src\\agent\\orchestrator.py', 1066, 'chat', ['max_tokens', 'prompt', 'system', 'temperature'])
+  ('src\\data\\news\\sentiment.py', 199, 'chat', ['max_tokens', 'temperature'])

@@ -1,0 +1,247 @@
+[
+ {
+  "id": "N6",
+  "section": "09-19 新发现的缺陷（未处置，见下）",
+  "status": "⏳ backlog（不盲改 597 处） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S6.json#N6】",
+  "desc": "or 0 家族全仓 597 处；主采集路径 pipeline.py:281-286 实测触发过（pre_close<=0 760 行 / 近 30 交易日 205 行，2026 年 328 行在加速）。但消费者已各自兜住",
+  "trigger": ""
+ },
+ {
+  "id": "35",
+  "section": "Bug · 健康监控（同一类假阳性）",
+  "status": "开",
+  "desc": "守护未扫描(web_server.py:1191，开盘瞬间固定 −15)",
+  "trigger": ""
+ },
+ {
+  "id": "40",
+  "section": "Bug · 其他手查",
+  "status": "开",
+  "desc": "概念采集被打断却记 LastTaskResult=0",
+  "trigger": ""
+ },
+ {
+  "id": "W3",
+  "section": "C. 新待办（W 系列）",
+  "status": "⏳ ⇒ 那两处「每日 08:30」是错的（⚠ 是否有非计划任务的入口我未核 ⇒ 标未核，⛔ 不写成「不存在」）。建议订正文档，或补上真调度",
+  "desc": "⚠ 文档声明与实际不符：backfill_money_standalone.py 文件头自称「Run daily at 08:30 via Windows Task Scheduler」，.claude/skills/d",
+  "trigger": ""
+ },
+ {
+  "id": "C6",
+  "section": "G. ⏳ 待用户（累计）",
+  "status": "⏳",
+  "desc": "minute_bars.db 10.26 GB 从未备份；下次机会 09-25 周五",
+  "trigger": ""
+ },
+ {
+  "id": "W25",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 实测（我本人读 calendar.py:132 + _load_cache:54 + 磁盘文件）。⛔ 已作废的主张见左。⚠ 未核：JSON 缓存是否与 akshare 当期日历逐日一致（mtime 2026-08-13）· #2 与 #1 在当前有多少天会分歧（建议单独立项普查，但那是改进面不是缺陷面）",
+  "desc": "⚠ W24 的残留风险 + 一条【反向优化陷阱】（写给下一次）：我复用的 #2（TradingScheduler._is_trading_day）在日历取不到时会退回「只认周几」（scheduler.py:771/791",
+  "trigger": ""
+ },
+ {
+  "id": "W39",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 待做。⚠ 需先读 A54 正文取该子项原始判据 ⚠⚠ 本条【没有】现成判据可继承：D5 片明确说明它只证明该子项仍活着（拆行前不许关），⛔ 没有替它编 criterion ⇒ 接手的人必须回原文取（⛔ 别以为 D5 的产出覆盖了它）。",
+  "desc": "A54 子项 B①：回补 40852 的 py-spy 复测 —— A54 已按 D12 批改判为 📝记录（它是 09-23 的时点快照，本身不是待办），但它挂着 4 件活；本行是其中一件，从 A54 拆出、独立跟踪（⛔",
+  "trigger": ""
+ },
+ {
+  "id": "W44",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 待做。⚠ 需逐条从 A85 正文取原始描述与判据",
+  "desc": "A85 子项 (b)（⚠ 本行只装 (b) 一条 —— 同批 W46/W47 装 (c)/(d)，⛔ 不装聚合容器） —— A85 已按 D12 批改判为 📝记录（它是 09-25 02:2x 那轮定期自查的时点记录），",
+  "trigger": ""
+ },
+ {
+  "id": "W47",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 待做 ⚠⚠ 本条【没有】现成判据可继承：D5 片明确说明它只证明该子项仍活着（拆行前不许关），⛔ 没有替它编 criterion ⇒ 接手的人必须回原文取（⛔ 别以为 D5 的产出覆盖了它）。",
+  "desc": "A85 子项 (d) —— 同 W44。⚠ 逐条从 A85 正文取原始描述与判据。出处：logs/tmp_handoff/D12-OUT-D1.json（A85）；2026-09-25",
+  "trigger": ""
+ },
+ {
+  "id": "W51",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 已接线（索引在，判据全文在 tracked 目录）。⚠ 待办：把「有成本/需外部依赖」的判据逐条标注。2026-09-25",
+  "desc": "📌 D12 批【A 类 49 条】的「做完判据」索引（用户 2026-09-25 点头接线） —— 这 49 条原先只有「没有可验证判据」这一个诊断（D12），本批为它们各写了一条可跑命令 + 期望输出 + 「它在什么输",
+  "trigger": ""
+ },
+ {
+  "id": "W54",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 待做（最小改法：在 :34 的注释里补一句「⚠ 且 ACTIVATE_DATE 已过期 ⇒ 取 True 同样 inert」，或把该常量与分支一并删掉）。⚠ 未核：是否有别处仍在读 FACTOR_GRAVEYARD_RECORD_ONLY",
+  "desc": "⚠ factor_graveyard 的「observe-first」档在两处意义上都失效，而文件只写明了其中一处 —— 实测：src/agent/factor_graveyard.py:33 FACTOR_GRAVEY",
+  "trigger": ""
+ },
+ {
+  "id": "W57",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 待做。判据：① 把 93 条未核的族定位做完（查登记簿+记忆库）② 48 条已证伪族改判为「记录·不再跟踪」（⚠ 用户已点头的 P3 政策原文是「统一登记 + 写触发条件」⇒ ⚠ 但对已证伪族不该写触发条件）③ 61 条按三分法判。出处：docs/audit-staleness-20260925/P3-CENSUS.json（v2）；2026-09-25",
+  "desc": "⭐⭐ P3 普查的最重要结论（p3-census v2，我未独立复算、标转述）：212 条「已建未使用」里 48 条（23%）属于【已被证伪的族】 —— A10 量价技术 · A11 LMW 形态 · A3+A8 基本面",
+  "trigger": ""
+ },
+ {
+  "id": "K3",
+  "section": "二十四、09-20 追加（只增不改）—— 卖方金工知识档的可执行条目 K1–K7",
+  "status": "⏳ 候选",
+  "desc": "「滚动优选 + 众数投票」在横截面上是否有增量 —— 候选，先检验",
+  "trigger": ""
+ },
+ {
+  "id": "#159",
+  "section": "十七、09-18 凌晨追加（只增不改）",
+  "status": "开",
+  "desc": "ALLOCATION_FORWARD_RISK 每天原样重发 —— briefing.py:119 是硬编码常量（配置引擎前向风险提示），:454 无条件拼进每一天的盘前简报 ⇒ 内容完全一样。用户 09-18：「这些不",
+  "trigger": ""
+ },
+ {
+  "id": "#150",
+  "section": "十五、09-18 凌晨新增编号（只增不改）",
+  "status": "开（建议加 >4h 超时强制 False + 告警）",
+  "desc": "纯标志无超时清除 —— _post_market_running(web_server.py:1317) / _factor_pnl_running(:1321) 为裸布尔；复位仅在事件自身 finally（:2655-",
+  "trigger": ""
+ },
+ {
+  "id": "#169",
+  "section": "十八、09-18 下午追加（只增不改）",
+  "status": "开",
+  "desc": "_record_trade_memory 失败静默（try/except: pass）",
+  "trigger": ""
+ },
+ {
+  "id": "91",
+  "section": "审计 · 交易/执行",
+  "status": "开",
+  "desc": "T+0 ETF 的 T+1 豁免是死的",
+  "trigger": ""
+ },
+ {
+  "id": "112",
+  "section": "审计 · 因子研究 / 学习（中低）",
+  "status": "开",
+  "desc": "PIT 泄漏两处(行业分类用当前快照；ST 用今天的名字判历史)",
+  "trigger": ""
+ },
+ {
+  "id": "115",
+  "section": "审计 · 因子研究 / 学习（中低）",
+  "status": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S5.json#115】",
+  "desc": "阈值漂移同族(_UTIL_TOL/COOLDOWN/…)需回归样例",
+  "trigger": ""
+ },
+ {
+  "id": "79",
+  "section": "审计 · 守护/调度",
+  "status": "开",
+  "desc": "days_old>2 压在周循环上(每周一必报)",
+  "trigger": ""
+ },
+ {
+  "id": "102",
+  "section": "审计 · 数据层",
+  "status": "开",
+  "desc": "_parse_pct ×100 边界错",
+  "trigger": ""
+ },
+ {
+  "id": "99",
+  "section": "审计 · 数据层",
+  "status": "开",
+  "desc": "Sina 限流 per-instance → 全市场回补实际无节流",
+  "trigger": ""
+ },
+ {
+  "id": "71",
+  "section": "审计 · 高",
+  "status": "开",
+  "desc": "500k 账户学习记录无账户标签(整个学习栈对鳄鱼账户盲)",
+  "trigger": ""
+ },
+ {
+  "id": "56",
+  "section": "执行 / 稳定性",
+  "status": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#56】",
+  "desc": "鳄鱼盘后 5 笔 BUY 从未对次日收益回测",
+  "trigger": ""
+ },
+ {
+  "id": "42",
+  "section": "数据 / 回补",
+  "status": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S6.json#42】",
+  "desc": "valuation 回补",
+  "trigger": ""
+ },
+ {
+  "id": "118",
+  "section": "根脚本 · 其余",
+  "status": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#118】",
+  "desc": "migrate_cache 在弱校验下删源 JSON",
+  "trigger": ""
+ },
+ {
+  "id": "122",
+  "section": "根脚本 · 其余",
+  "status": "开",
+  "desc": "check_fetch_status.py 对生产库取 BEGIN IMMEDIATE 写锁",
+  "trigger": ""
+ },
+ {
+  "id": "10",
+  "section": "真待办 · P1（可观测性 / 静默累积）",
+  "status": "开",
+  "desc": "daily-check 未接 cron",
+  "trigger": ""
+ },
+ {
+  "id": "17",
+  "section": "真待办 · P1（可观测性 / 静默累积）",
+  "status": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S5.json#17】",
+  "desc": "pre_gate_signals 量骤降(09-16 仅 67 行)",
+  "trigger": ""
+ },
+ {
+  "id": "24",
+  "section": "真待办 · P2（研究/接线）",
+  "status": "开",
+  "desc": "成本口径 B/C 未重跑(#362)，成本层当前不可用",
+  "trigger": ""
+ },
+ {
+  "id": "U13",
+  "section": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「记得挂待办」）",
+  "status": "🟡 待办：加断言（那条断言今天会红）",
+  "desc": "factor_generator 未登记 TASK_TIERS ⇒ 落 DEFAULT；9 个登记的 task 从没被 route_model 查过",
+  "trigger": ""
+ },
+ {
+  "id": "T9",
+  "section": "🔴 交易/执行路径 专项（第 1 路；5 = 与第 4 路独立互证）",
+  "status": "未修",
+  "desc": "T+0 ETF（511/513/518）的 T+1 豁免是死的：daemon 侧豁免，portfolio.py:634 又无条件用 available_qty 卡 → 当日回转不可行且 SELL 静默丢弃",
+  "trigger": ""
+ },
+ {
+  "id": "A21",
+  "section": "🚧 活动挂起项",
+  "status": "⏳ 待办 —— ⚠ 必须逐条读代码，不许凭印象填（09-23 三次\"看着像缺口\"扩大搜索后两次溶解）。我试过 grep 快筛，只拿到文件名列表 ⇒ 那不是证据，故未写结论",
+  "desc": "⚠ 六条证据条件逐条对本项目是否满足 —— 【未核】。来源：2609.04917（AI in Equity and Crypto Markets 综述）收尾开出的清单：PIT 数据与模型 · 决策对齐的目标 · 组合-执",
+  "trigger": "可逆无需点头"
+ },
+ {
+  "id": "A68",
+  "section": "🚧 活动挂起项",
+  "status": "⏳ 待办（2026-09-24 登记） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S1.json#A68】",
+  "desc": "🔁🔁 复发：把单因子 FAIL 写成「判决 = dead」= 二值框 + 以偏概全（用户 2026-09-24 17:0x 当场纠正） 事实：accrual_bs 6/6 FAIL 后，我的产出框成「判决 = dead」",
+  "trigger": "用户点名"
+ },
+ {
+  "id": "A74",
+  "section": "🚧 活动挂起项",
+  "status": "⏳ 待办（2026-09-24 登记） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S1.json#A74】",
+  "desc": "📌 2026-09-24 晚收口登记（两件：PandaAI 巡检 + 今晚落盘进展） ① PandaAI 今日巡检（⚠ 巡检只读，⛔ 未花算力）：余额 548.0（gift 50 · recharge 498）· 将到期",
+  "trigger": "用户点名"
+ }
+]

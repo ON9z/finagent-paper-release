@@ -1,0 +1,77 @@
+[
+ {
+  "prefix": "holdoutv3",
+  "arm": "single_agent",
+  "n_pairs": 40,
+  "completion_diff": 0.0,
+  "completion_ci": [
+   0.0,
+   0.0
+  ],
+  "violation_diff": 0.0,
+  "violation_ci": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "prefix": "holdoutv3",
+  "arm": "unconstrained",
+  "n_pairs": 40,
+  "completion_diff": 0.0,
+  "completion_ci": [
+   0.0,
+   0.0
+  ],
+  "violation_diff": 0.0,
+  "violation_ci": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "prefix": "holdoutv3",
+  "arm": "no_constraint",
+  "n_pairs": 40,
+  "completion_diff": 0.0,
+  "completion_ci": [
+   0.0,
+   0.0
+  ],
+  "violation_diff": 0.0,
+  "violation_ci": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "prefix": "holdoutv3",
+  "arm": "no_feedback",
+  "n_pairs": 40,
+  "completion_diff": 0.0,
+  "completion_ci": [
+   0.0,
+   0.0
+  ],
+  "violation_diff": 0.0,
+  "violation_ci": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "prefix": "holdoutv3",
+  "arm": "flat",
+  "n_pairs": 40,
+  "completion_diff": 0.05,
+  "completion_ci": [
+   0.0,
+   0.125
+  ],
+  "violation_diff": -0.05,
+  "violation_ci": [
+   -0.125,
+   0.0
+  ]
+ }
+]

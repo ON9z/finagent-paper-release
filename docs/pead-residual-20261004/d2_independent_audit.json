@@ -1,0 +1,44 @@
+{
+  "artifact": "D-2 独立只读审计（账本 id 45 · 缺陷 D-2：pit_audit_pass 构造上恒真）",
+  "date": "2026-10-04",
+  "defect_id": "D-2",
+  "kind": "independent_audit",
+  "source_hashes": {
+    "analysis_script": "fcff5b89e6a50e9f",
+    "main_result_json": "219810d39b92f923",
+    "prereg": "5697f712c460ea4e",
+    "panel_cache": {
+      "path": "logs/tmp/_r75_panel.pkl",
+      "bytes": 1255164741
+    },
+    "db": {
+      "path": "<EXCLUDED_DATA_ROOT>\\database\\market_data.db",
+      "bytes": 14821769216
+    }
+  },
+  "scope": "超集：全部有 pub_date 的事件行（entry_date 只依赖 pub_date ⇒ 超集上 false=0 蕴含脚本子集上 false=0；⛔ 不是复现脚本那 163,826 条）",
+  "tdays_source": "stock_daily_qfq 的 DISTINCT date（code 首字符 ∈ 036849）",
+  "tdays_n": 2611,
+  "universe_rows_raw": 179330,
+  "n_rows": 179330,
+  "dropped_pub_ge_last_tday": 0,
+  "original_expression_true_count": 179330,
+  "independent_audit_false_count": 0,
+  "synthetic_positive_control_false_count": 5,
+  "synthetic_negative_control_true_count": 5,
+  "mechanism_level_control": {
+    "variant": "searchsorted(side='left')（= 已知坏构造）",
+    "false_count": 143805,
+    "note": ">0 证明表达式能红；原构造红不了是【够不着】"
+  },
+  "independent_recheck": {
+    "bisect_right_full_agree": true,
+    "brute_force_sample_n": 3000,
+    "brute_force_mismatch": 0
+  },
+  "overwrote_original_outputs": false,
+  "rerun_main": false,
+  "changed_decision": false,
+  "verdict": "pass",
+  "failures": []
+}

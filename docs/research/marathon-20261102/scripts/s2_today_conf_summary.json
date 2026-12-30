@@ -1,0 +1,32 @@
+{
+  "summary": {
+    "denominator_faces": 16,
+    "judge_none": 8,
+    "judge_partial": 3,
+    "judge_present": 5,
+    "judge_unparsed": 0,
+    "producer_present": 7,
+    "diff_present": 7,
+    "ban_falsifiable": 11,
+    "revival_stated": 14,
+    "judge_files_named": 5,
+    "judge_files_missing": 0
+  },
+  "have_file": {
+    "推理/解码": [
+      "scripts/mc4_decode_guard.py"
+    ],
+    "评测/课程": [
+      "four_arm_verdict.py"
+    ],
+    "持续学习/抗遗忘": [
+      "four_arm_verdict.py"
+    ],
+    "服务化/观测": [
+      "_serving_guard_readout_20261031.py"
+    ],
+    "版本管理": [
+      "version_face_reading.py"
+    ]
+  }
+}

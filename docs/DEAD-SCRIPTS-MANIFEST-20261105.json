@@ -1,0 +1,352 @@
+{
+  "measured_at": "2026-11-05 02:42:43",
+  "ledger_item": "123",
+  "caliper": "消费者 = 非 docs/ 非 logs/ 的代码与配置里出现该文件名（不含 .py），且不是它自己",
+  "why_docs_excluded": "账本 123 那格逐字点名了这 28 个 ⇒ 计入 docs 是自指，不是消费者（准则 31）",
+  "scan_files": 2444,
+  "n_total": 28,
+  "n_delete": 26,
+  "n_keep": 2,
+  "items": [
+    {
+      "name": "check_000063",
+      "path": "check_000063.py",
+      "calibers": [
+        "readiness"
+      ],
+      "bytes": 1664,
+      "sha256": "ec9928f832165bbb1624b924e49938893c0ef6ed5690bf8b9576c07c30cf7b08",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "check_300438",
+      "path": "check_300438.py",
+      "calibers": [
+        "readiness"
+      ],
+      "bytes": 975,
+      "sha256": "e281d37662ee0bb78b81bce634025cf1a2e7d3822b7074a955e5c0a54fbccab0",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "check_301080",
+      "path": "check_301080.py",
+      "calibers": [
+        "readiness"
+      ],
+      "bytes": 799,
+      "sha256": "cf7c9ffabefcf80a82c005c2c066ad8e0d46e663fa412db7894ff57792016a8b",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "check_db_now",
+      "path": "check_db_now.py",
+      "calibers": [
+        "readiness"
+      ],
+      "bytes": 2908,
+      "sha256": "18145e6e6f1c96b8e2c57f6f26e053737c1226f62a2b49f55aa89060a01e5f7f",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "check_dirty_dates",
+      "path": "check_dirty_dates.py",
+      "calibers": [
+        "readiness"
+      ],
+      "bytes": 720,
+      "sha256": "a6c1084572735b0e6ccb913da0474eece6b8981535dde20dbcc434cea821d608",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "check_etf_minute",
+      "path": "check_etf_minute.py",
+      "calibers": [
+        "readiness"
+      ],
+      "bytes": 2563,
+      "sha256": "16688f27f6bcc56b7a6516a1b7d1fb973f5f4071f4a97cc0d77fd7eec613d60d",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "check_etf_pool_source",
+      "path": "check_etf_pool_source.py",
+      "calibers": [
+        "readiness"
+      ],
+      "bytes": 1593,
+      "sha256": "a8eceded18c17ab3b156e68abffd160f98255d81f314f50d92d3358fbce04b72",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "check_fund",
+      "path": "check_fund.py",
+      "calibers": [
+        "readiness"
+      ],
+      "bytes": 803,
+      "sha256": "c0920e6f91d0b0e527f7cc1ea155349df567c4f4e62dce594b4c8c9186bee413",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "check_news_date",
+      "path": "check_news_date.py",
+      "calibers": [
+        "readiness"
+      ],
+      "bytes": 891,
+      "sha256": "a94114fc19b591adfdfe1cbb8e167c4d1e1410307a4580bebf236a9de0cc0698",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "check_today_status",
+      "path": "check_today_status.py",
+      "calibers": [
+        "readiness"
+      ],
+      "bytes": 1602,
+      "sha256": "f46d323720ba8b5ca42ab10ea1c12c3a3f3bb5b1fde64e0b188345afce91b87a",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "check_today_trade",
+      "path": "check_today_trade.py",
+      "calibers": [
+        "readiness"
+      ],
+      "bytes": 1149,
+      "sha256": "a52e7117048f48de4c5dbb7ebed95fabd9a753f741f6c7343ea76acc2d8f958a",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "verify_alternatives",
+      "path": "verify_alternatives.py",
+      "calibers": [
+        "readiness"
+      ],
+      "bytes": 3111,
+      "sha256": "8a1de17c864f971803f6a3beb004e34eff5e319a9a70a19ce3164474f585c46a",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "verify_collection",
+      "path": "verify_collection.py",
+      "calibers": [
+        "readiness"
+      ],
+      "bytes": 717,
+      "sha256": "1548dc2aab88a9bd316dff4947a6b0a4282619560e3748b7f6a73a60b148d0c3",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "verify_final",
+      "path": "verify_final.py",
+      "calibers": [
+        "readiness"
+      ],
+      "bytes": 1539,
+      "sha256": "a71c809d6bdc2f0ce0ff92412c278a2262a02a9bb1af51de505ca0b894c68f06",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [
+        "evals/run_p3.py"
+      ],
+      "verdict": "KEEP"
+    },
+    {
+      "name": "verify_margin",
+      "path": "verify_margin.py",
+      "calibers": [
+        "readiness"
+      ],
+      "bytes": 1426,
+      "sha256": "ba8bfc1d936e4390036f3cac840e791dd0bc8ce3e6613f23e6f456cf019b49c4",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "verify_margin2",
+      "path": "verify_margin2.py",
+      "calibers": [
+        "readiness"
+      ],
+      "bytes": 1456,
+      "sha256": "375334398de786bbc22b98d9e0cd25a7d1325e89c2daaef6e5ae969d688200aa",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "verify_margin3",
+      "path": "verify_margin3.py",
+      "calibers": [
+        "readiness"
+      ],
+      "bytes": 1770,
+      "sha256": "751f6e0a10e099d2e0d1b91df31d588de27084c373ff7ad2d27346bc90186a7d",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "verify_market",
+      "path": "verify_market.py",
+      "calibers": [
+        "readiness"
+      ],
+      "bytes": 3604,
+      "sha256": "52c75da8abeed95a5655c83a39ee1d83d3dd8ea095ce997158ef3a8124192f0f",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "verify_overnight",
+      "path": "verify_overnight.py",
+      "calibers": [
+        "readiness"
+      ],
+      "bytes": 2514,
+      "sha256": "99ff31cdb6a87167d522bb2f0b47683544700df23aff5c04581a89431100dd80",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "verify_unlock",
+      "path": "verify_unlock.py",
+      "calibers": [
+        "readiness"
+      ],
+      "bytes": 1721,
+      "sha256": "084e177b341d6f1e6ad2c0f40f2ada50c2ed9fd133b829612ea34df818516114",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "verify_unlock2",
+      "path": "verify_unlock2.py",
+      "calibers": [
+        "readiness"
+      ],
+      "bytes": 1443,
+      "sha256": "ae646b181f9c9dcef9265a85aa38565fdc1f290c849df1b8ad20158e9763e858",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "backtest_moneyflow_5yr",
+      "path": "backtest_moneyflow_5yr.py",
+      "calibers": [
+        "moneyflow"
+      ],
+      "bytes": 3837,
+      "sha256": "e7b757bf47306e367221004b681adb327946735399d4bbfcdea6f22319a4d223",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "flow_corr",
+      "path": "flow_corr.py",
+      "calibers": [
+        "moneyflow"
+      ],
+      "bytes": 3932,
+      "sha256": "7c1f63c890cb0580d39c5cb6f84dbb14bd83d50d16d8d432339a4c937e47ef8a",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "money_flow_edge",
+      "path": "money_flow_edge.py",
+      "calibers": [
+        "moneyflow"
+      ],
+      "bytes": 7509,
+      "sha256": "62aebec74f86d30d62f842a2b1a4703c6e2f2cb6d46112f2d7aa3296ef87a42c",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "backfill_change_pct",
+      "path": "backfill_change_pct.py",
+      "calibers": [
+        "backfill"
+      ],
+      "bytes": 3340,
+      "sha256": "f217278e66832273af7e1f70a0d09aad777303ac780aebb2cdc9cfdcb6d899f6",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "backfill_dragon_tiger",
+      "path": "backfill_dragon_tiger.py",
+      "calibers": [
+        "backfill"
+      ],
+      "bytes": 835,
+      "sha256": "1837b8f9c4ef9154e05e14f5f8c44dd4e5260bd7669ecc90647ecb93cda9157b",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [
+        "backfill_dragon_tiger_full.py"
+      ],
+      "verdict": "KEEP"
+    },
+    {
+      "name": "backfill_dragon_tiger_full",
+      "path": "backfill_dragon_tiger_full.py",
+      "calibers": [
+        "backfill"
+      ],
+      "bytes": 2451,
+      "sha256": "3aabef9ed8b7cb197c20c6f786c6935195401531267a4fca5d3a22dad2e0b775",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    },
+    {
+      "name": "backfill_loop",
+      "path": "backfill_loop.py",
+      "calibers": [
+        "backfill"
+      ],
+      "bytes": 822,
+      "sha256": "a63350589b749dac0c9eecae4459ba06608021bc7e41a44c9605ef3aaadb9087",
+      "git_tracked": true,
+      "refs_outside_docs_and_logs": [],
+      "verdict": "DELETE"
+    }
+  ]
+}

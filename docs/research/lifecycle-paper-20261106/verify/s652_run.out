@@ -1,0 +1,12 @@
+=== ① 唯一骨架数（数字抹掉后） ===
+  程序打印 v10process_n200（盘上跑过的过程臂）             行  200 · 唯一骨架    5 · 0.025 种/行
+      sk_v8compute_avg_close         1
+      sk_v8compute_max_dd            1
+      sk_v8compute_max_drop          1
+      sk_v8compute_med_close         1
+      sk_v8compute_up_streak         1
+  老师逐字 _s318_teacher_traces                  行  200 · 唯一骨架  194 · 0.970 种/行
+
+=== ② 中间值自洽（max_dd，P-1 臂 601 条 raw） ===
+  中间值 == 它自己的答案：122 · 不等：0 · 抠不出：0
+  其中 ok=True：0（分母 122）

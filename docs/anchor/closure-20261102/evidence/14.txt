@@ -1,0 +1,5 @@
+COMMAND:
+sqlite3 mode=ro minute_bars.db: COUNT(*) futures_minute
+
+OUTPUT:
+futures_minute rows=57244700  symbols=88  ts=2016-01-04 21:00:00 .. 2026-10-31 02:30:00

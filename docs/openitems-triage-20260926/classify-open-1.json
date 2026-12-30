@@ -1,0 +1,496 @@
+{
+ "shard": "1",
+ "generated": "2026-09-26",
+ "coverage": {
+  "covered": 57,
+  "assigned": 57,
+  "note": "负责「除 🚧活动挂起项 / H.分片第三轮 / 📌2026-09-22深夜 及 triage-A/W/U 已分类 52 项之外的全部节的【前一半】」。⚠ **口径在飞行中变过，实测原因是解析器被并发改、⛔ 不是账本被改**（我的第一版推断是「账本被改」，已复算推翻）：并发 agent 把 `scripts/backlog_status.py` 的 `_is_done()` **规则④** 由「扫全文」收窄为「只认首标记」（diff 头逐字「用户裁决「修④保⑤」」）。我拿 `git show HEAD:` 版与工作区版各跑一遍 parse() 逐条对差：`done->open` **恰好 4 条**、反方向 0 条、未收口 **195 → 199**（与 diff 自记的 195→199 吻合）；账本文件本身 `git status` **干净**。这 4 条里只有 A3 落在本片前一半 ⇒ 派单脚本在我开工时给 **112 ⇒ 前一半 56**（派单文本亦写 56），收尾复算给 **114 ⇒ 前一半 57**。⇒ 本片覆盖 = 派单时的 56 + 飞行中进入前一半的 A3 = **57/57**（covered=assigned=已读=已判）。⚠ **合账时请用 199 而不是 195**（195 是规则④收窄前的旧口径）；本片的 57 是按新口径的前一半。⛔ 我**没有**用「按位置逐位相等」断言（一有增删就全错位），改用**集合差**自证：`{本片 uid} == {本轮前一半 uid} − {A3}` —— 通过 ⇒ 除 A3 外，前一半没有别的项目被增删/换位。uid 按 (节标题#id) 原样拼写，⛔ 不归一化编号；与 triage-A/W/U 的 52 个 uid 交集 = 0（已核）。⚠ 本片 57 项与审计分片 AUDIT-S1..S8 的 join 用 id+节 精确匹配：50 项直接命中；D1/D3/E2/T4/T7/T9 六项因审计的 sec 字段是**截断改写**（`🔴 守护/调度 专项（第 4 路）` vs 账本全文 `…（第 4 路；D=调度 E=daemon B=假阴性）`）被子串匹配漏掉（**是数出来的缺口、不是看出来的**），已逐项手工读取补齐 ⇒ 56/56 有审计依据；第 57 条 A3 **没有可用的审计依据**（同 id 的 AUDIT-S3#A3 是另一个对象）。",
+  "added_class_false_open": "⚠ **我加了一个类**：`false_open` = 格内逐字已标「已修」/已含完成证据，却仍被计进「未收口」名单（差别的来源是**首标记位置**或叙述性格，不是事实）。**为什么加**：派单的 7 类（bug/decision/record/gap/stale/timer/uncertain）**没有一类能装它** —— 它不是 bug（无错）、不是 gap（不缺）、不是 decision（不等人）、不是 timer、`stale` 说的是「前提已变、该收口没改」而它是「已经改完了、只是计数器没认出来」——两者对**下一步该做什么**的处方不同。本片这类 = **1 条**（`🔴 最高优先…#A3`）。⛔ 它与审计的 D2（虚低：格说闭了事实没闭）**方向相反**：D2 是「格说闭、事实没闭」，本条是「事实(格尾)说闭、计数器没读到」。",
+  "audit_verdict_distribution": {
+   "ok": 39,
+   "stale": 14,
+   "unverifiable": 3
+  },
+  "audit_stale_but_class_not_stale": "14 条审计 verdict=stale 中，本片只有 6 条判 stale；另 8 条（N6 / 孤儿#3 / D1 / P1#14 / 回补#44 / 回补#45 / 执行#58 / 审计#65）按「对象层面还剩什么」归类 —— 审计的 stale 说的是【格与实测不符】，本分类说的是【剩余工作的性质】。⛔ 合账时 ⛔ 不可把这两个数当同一个数（两者口径不同，相加/顶替都会错）",
+  "d12_hits": 12,
+  "d12_note": "账本自己把 D12（无判据 ⇒ 永不可闭）称作「遗留过久」的**结构性根因**（README §8 逐字「注定永久躺在未收口里」）。本片 56 项中 12 项命中 D12：N6 · 真待办P1#2 · 真待办P1#14 · 真待办P1#18 · 真待办P2#24 · 真待办P2#25 · Bug其他#40 · 执行#53 · 执行#55 · 执行#56 · 执行#57 · 审计交易#86。⛔ 这不是本片新增的类，是审计 `class` 数组里的既有字段 —— 单列出来是因为它**直接回答「为什么这些收不了口」**；⚠ 按 README §11.3，D12 与 D9①（空满足）**故意同条计** ⇒ D12 的条数略高于「纯无判据」的直觉值",
+  "duplicate_registrations": "本片 56 项里有 8 组「同一对象两个编号、两条都占名额」：(H1,#34) (H2,#35) (O2,#38) (O4,#40) (D3,#77) (E2,#82) (D1,#72) (孤儿#4, 未接线#29)；另有 (审计交易#86, 交易/执行#T3) 同题两条（T3 不在本片）。⇒ 这两条 uid 的重复计数 ≈ 8–9 个名额，占本片 56 的约 15%",
+  "parse_dropped_open_rows": "⚠ 覆盖缺口（与「195 是不是【全部】待收口」直接相关）。本片 21 个节里 `backlog_status.parse()` 丢弃 6 个原始表行：N1b · A1′ · A2′ · A3′ · B2/B3 · T2′。根因**已真跑复核**（⛔ 不是推断）：parse 的 id 正则 `^#?[A-Z]?\\d+$` 只认 `[A-Z]?\\d+` 形态 ⇒ 带后缀的行（`b` / `′` / `/B3`）静默丢弃 —— 我对每个 id 实跑 `re.match`：N1b/A2′/A3′/B2/B3/T2′/A1′ 全 False，N1/T2 为 True。逐条核对后：T2′/A1′ 状态已是 ✅ 已修（丢弃无害）；A2′≡#78·B2/B3≡#80（两条都已被核可关）、A3′≡#79（#79 已在册）⇒ 丢弃无害。⇒ **本片净漏 1 条未收口**：`N1b`（book:L403，逐字「`trading_daemon.py:3018-3028`「冲高未涨停尾巴过滤」丢 BUY **只记数、不写 `gate_rejections`** ⇒ 归因**不可见**」，状态「⏳ 同上（低风险纯观测补丁）」）。我按 `gate_rejections` / `冲高未涨停` / `尾巴过滤` 全账本 grep，**未找到它的孪生行**。⛔ **边界**：我只普查了本片 21 个节；同一机制对其余节的净影响**未核** ⇒ 全账本漏数可能 > 1"
+ },
+ "per_item": [
+  {
+   "uid": "🧭 2026-09-23 夜场产出入口（⚠ 本节是快照，不是索引 —— 见 A39）#6",
+   "id": "6",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "book:L86 状态格逐字「🚧 **部分完成 2026-09-24 01:1x**」＋「⛔ **未做**（⚠ 这些才是前向影子的其它部分）：**数据接入** · **悲观填充** · **涨停日按未成交不计观测** · **剔除 >15% 报告 / >30% 审查** · **D5 的挂载点**」；L87-110 是 `<!-- #6-cont -->` 续文块（W38 行说明格尾断在「所以真相是：」）· AUDIT-S5.json#6（sec=🧭…）verdict=ok k_rules=[K1]，why 逐字「仍开（K1：数据侧与 D5 挂载点均未做）」",
+   "note": "最小可判核心已落（`src/agent/forward_shadow_gate.py` + 12 测试）；剩余=设计已定未实现 ⇒ gap。⚠ 内含 timer 子件：白名单 2–4 周闸门有 durable 核对日 2026-10-08（cron e5efcd43）/ 决策日 2026-10-22（cron 54cf6402），核对命令 `python scripts/wl_audit_metrics.py`（样本 0 ⇒ 退出码 1 = 不决策）—— 是子件，不是本条主性质"
+  },
+  {
+   "uid": "09-19 新发现的缺陷（未处置，见下）#N5",
+   "id": "N5",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "book:L407 逐字「`docs/factor-environment-map.json` 停更 8 天（09-11）+ **零消费者**」/「⏳ 待办（元模式第 3 次复发）」 · AUDIT-S6.json#N5 verdict=ok class=[none,D5,D11] k_rules=[K8]",
+   "note": "该更新没更新 + 该接线没接线，无「代码有错」的判定 ⇒ gap。D5：格内「8 天」已过期（审计实测 14 天）；D11：模块 docstring 自称 32 因子 vs 实际 FACTORS=44（行为版矛盾）；K8 条目自声明要继续跟踪"
+  },
+  {
+   "uid": "09-19 新发现的缺陷（未处置，见下）#N6",
+   "id": "N6",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "book:L408 逐字「`or 0` 家族全仓 **597 处**；主采集路径 `pipeline.py:281-286` 实测**触发过**（`pre_close<=0` 760 行 / 近 30 交易日 205 行，2026 年 328 行**在加速**）」/「⏳ backlog（**不盲改 597 处**）」 · AUDIT-S6.json#N6 verdict=stale class=[D3,D5,D6,D9,D11,D12] action=update_cell，why 逐字「修法已被局部绕过 —— 09-19 #104 **只改了 turnover**，其余 6 个字段仍 `or 0`」",
+   "note": "主采集路径把缺数据静默兜成 0 ⇒ 代码层有错，且只修了一处（K5 半个修复）⇒ bug。⚠ 与审计 verdict=stale 的分歧：那里说的是【格】脱节（597 复现不出→最宽口径 496、行号已漂），我这里说的是【对象】仍在。格自写「不盲改」⇒ 无做完判据（D12）"
+  },
+  {
+   "uid": "📄 2026-09-22 晚：孤儿待办回收（建入口，用户点破「做了又丢」）#3",
+   "id": "3",
+   "class": "decision",
+   "waiting_on": "用户点头：是否启用问财（iwencai）选股路径 —— 需提供 IWENCAI_API_KEY 并打开 `src/agent/orchestrator.py` 的 AI_SELECT_ENABLED 闸门",
+   "evidence": "book:L1655 状态格（F 类订正后）逐字「⇒ 改成「未做 = 打开闸门的前置条件未满足」」；同格逐字「已有显式**默认拒绝闸门**（src/agent/orchestrator.py 的 AI_SELECT_ENABLED）」 · AUDIT-S6.json#3 verdict=stale class=[D1,D3,D6,D10] k_rules=[K1,K2]",
+   "note": "原写「资讯路径未接线 / .env 无 key ⇒ 选股路径不可用」已被实测否证（工具已注册、有免 key 通路、控制机制已被 09-23 闸门取代）⇒ 该收口没改（审计 verdict=stale）。剩下的动作是打开闸门 + 供 key ⇒ ⛔ 不是改代码 ⇒ decision"
+  },
+  {
+   "uid": "📄 2026-09-22 晚：孤儿待办回收（建入口，用户点破「做了又丢」）#4",
+   "id": "4",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "book:L1656 逐字「**`macro_data` 落库 1767 条但 `regime.py` 未消费**」/「⬜ 未做（记忆自承）」＋F 类订正「数字 1767 → **1774**…并**合并三处重复登记**（本行 / #29 / §四的同一对象行）」 · AUDIT-S6.json#4 verdict=ok class=[none] k_rules=[K1]",
+   "note": "接线缺口（表在库、零消费方），判据可证伪（审计逐字「regime.py 出现 macro 消费即闭」）⇒ gap。⚠ 与「未接线项#29」是**同一对象的重复登记** —— 两条 uid 都算在 195 里"
+  },
+  {
+   "uid": "H. 健康监控 —— 同一类假阳性，三个实例#H1",
+   "id": "H1",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "book:L1985 逐字「**pre-commit 死锁**：钩子用 `git show HEAD:<snapshot>` 取基准 → **刷新快照的那次提交永远过不了**」/「**未修**」 · AUDIT-S7.json#H1 verdict=ok class=[none] action=keep，why 逐字「判据逐字复现：`_load_prev` 仍以 HEAD 为唯一基准，无 staged 回退 ⇒ 「刷新快照的那次提交永远过不了」的死锁仍在。真缺陷、仍开」",
+   "note": "真代码缺陷仍开 ⇒ bug。⚠ 与「Bug · 健康监控#34」是**同一缺陷的两个编号**（同一文件同一函数 `_load_prev`），审计逐字「⭐ **应合并**」—— 两条 uid 都占 195 的名额"
+  },
+  {
+   "uid": "H. 健康监控 —— 同一类假阳性，三个实例#H2",
+   "id": "H2",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "book:L1986 逐字「`守护未扫描`：daemon 刚切 `trading` 时 `last_scan` 必为 `None`（只在扫描完成时更新）→ **每个交易日开盘瞬间固定扣 15 分**」/「**未修**」 · AUDIT-S7.json#H2 verdict=ok class=[D9] action=keep，why 逐字「判据（`last_scan is None` + `status=='trading'` 无时长维度 ⇒ 瞬态正常态被当成异常）**逐字复现**…⇒ 开盘瞬间必扣 15」",
+   "note": "真判据缺陷（瞬态正常态被当异常）⇒ bug。D9③ **单向**：−15 只能扣分、对「漏判真停摆」完全失明，且这条判据只可能产生假阳性。⚠ 与「Bug · 健康监控#35」是同一缺陷的两个编号（审计逐字「⭐ 应合并」）"
+  },
+  {
+   "uid": "O. 其他#O2",
+   "id": "O2",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "book:L1997 逐字「锁是**裸 PID 文件**，无进程身份校验 → **PID 复用**会让当日采集误判「已在跑」并静默跳过」/「未修」 · AUDIT-S6.json#O2 verdict=ok class=[none] action=keep，why 逐字「实测比格描述的还弱一点 —— 连 PID 边界都没定（子串匹配）⇒ 未修成立」",
+   "note": "真代码缺陷（静默跳过采集，只有一行 print、无告警、无退出码非 0）⇒ bug。⚠ 与「Bug · 其他手查#38」是同一对象的两个编号 —— 两条 uid 都占名额"
+  },
+  {
+   "uid": "O. 其他#O4",
+   "id": "O4",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "book:L1999 逐字「蓝屏打断但 schtasks 报成功 → 若下游有「看返回码判完成」逻辑会误判采全」/「未修」＋F 类订正「改看**产物**（当日 concept_board 相关表行数 > 0 且 date = 今日）」 · AUDIT-S6.json#O4 verdict=ok class=[none] k_rules=[K1]；AUDIT-S7.json#40 class=[D9,D12] k_rules=[K12]，why 逐字「**至今没出事全靠「下游没有任何消费者读 LastTaskResult」这一个事实挡着** —— 我实测全仓只有 3 处注释、零读取点」",
+   "note": "缺一条完成判定守卫（零消费方 ⇒ 潜伏），是「缺」不是「错」⇒ gap。K12 被默认值挡着 + D9① 危害句是条件句（零对象下也「通过」）+ D12 无做完判据。⚠ 与「Bug · 其他手查#40」同一对象两个编号"
+  },
+  {
+   "uid": "🔴 守护/调度 专项（第 4 路；D=调度 E=daemon B=假阴性）#D1",
+   "id": "D1",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "book:L2066 逐字「**watchdog 重启风暴**：`watchdog.bat` 用 `timeout.exe` 做节拍…」＋F 类订正「① 状态格**目前是空的** ⇒ 补成与 #72 一致的口径（🚧 工具已建、接线未做）；② …本片实测节拍 = 60s（无风暴）⇒ 删掉「告警疲劳已成立」这个当前时态结论；③ 与 #72 合并」 · AUDIT-S8.json#D1 verdict=stale class=[D1,D3,D6,D7] k_rules=[K1,K2,K5,K12] action=update_cell，why 逐字「机制(无重启预算+timeout.exe 零防御)为真且未接线…真实剩余=接线」",
+   "note": "真实剩余 = 把 `scripts/watchdog_ctl.py` 接进 `watchdog.bat`（工具 9469B + `tests/test_watchdog_budget.py` 16 passed 已就绪，对 ctl 的引用实测=0）⇒ gap。⚠ 证据半句已被项目自己（`docs/evidence-20260919-defect-guardian.md:17`）重归因为 **OS 关机窗口**（D3）；与「审计·守护/调度#72」同对象且断言不相容（D7）"
+  },
+  {
+   "uid": "🔴 守护/调度 专项（第 4 路；D=调度 E=daemon B=假阴性）#D3",
+   "id": "D3",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "book:L2071 逐字「**盘后窗口无上界**，三条重启路径里两条不看 `_post_market_running`」/「**未修**」 · AUDIT-S8.json#D3 verdict=ok class=[D8] k_rules=[K12,K2] action=update_cell，why 逐字「逐半句核对成立：①盘后窗口无上界 —— flag 分支无任何时长上限，只在 post_market 事件 finally 复位；②三条( crashed/frozen/stopped_stale )里两条不看 ⇒ 正是 crashed+frozen。缺陷仍活」",
+   "note": "真代码缺陷仍活 ⇒ bug。D8：条目隐含的修法（给盘后窗口加硬上界）与 `src/web_server.py:_post_market_active` **自己 docstring 声明的设计相反** —— 硬窗口正是 09-04 database-is-locked 的成因，故刻意改用显式标志 ⇒ 照原样修会复现旧故障；K12 今天被「post_market 事件通常会跑完」挡着。⚠ 与「审计·守护/调度#77」同对象"
+  },
+  {
+   "uid": "🔴 守护/调度 专项（第 4 路；D=调度 E=daemon B=假阴性）#E2",
+   "id": "E2",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "book:L2077 逐字「代际校验只在采集块后一个点 → stale tick 仍可带旧价下单」/「**未修**」＋「⚠ 与 `82` 是【同一个对象、两份编号】，详见 `82` 行。⛔ 不合并。」 · AUDIT-S8.json#E2 verdict=ok class=[D6] action=keep，why 逐字「与描述逐字一致：校验点确实只有一个（采集块后）…该窗口未堵。缺陷活，格写未修准确」",
+   "note": "真代码缺陷（同一交易时段内 force_restart 后旧线程跑完扫描并用旧价下单）⇒ bug。D6：条目路线（补代际校验点）已被 #75 的协作停止信号（`_stop_evt`+join+拒绝重启）部分取代，但该信号只在循环顶被观察 ⇒ 残余仍在。⚠ 与「审计·守护/调度#82」同一对象两个编号"
+  },
+  {
+   "uid": "🔴 交易/执行路径 专项（第 1 路；5 = 与第 4 路独立互证）#T4",
+   "id": "T4",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "book:L2090 逐字「`trading_daemon.py:1743` `pf._session.commit()` 在 sqlite 路径抛 `AttributeError`（`__init__` 在 :131 提前 return，`_session` 从未赋值）→ `_redeploy_cash` 是**不可达死代码**，被 `except: debug` 吞掉」/「**未修**」；同格全文普查逐字「③ ⛔ `src/agent/trading_daemon.py:1996` `pf._session.commit()` …**无守卫**、异常被 `:2002-2003` 的 `logger.debug` **吞** ⇒ **本条是这一类唯一剩下的实例**」 · AUDIT-S8.json#T4 verdict=ok class=[D7] action=keep，why 逐字「缺陷活, 格写未修准确」",
+   "note": "真代码缺陷 ⇒ bug。D7：与本仓 `#142`（08-13 `000063` radar_redeploy 经 `_auto_prune_positions` 触发两次、各 1700 股，库内 `sim_trades` id176/177 坐实）**断言不相容** —— 审计逐字「两条 id 都报」"
+  },
+  {
+   "uid": "🔴 交易/执行路径 专项（第 1 路；5 = 与第 4 路独立互证）#T7",
+   "id": "T7",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "book:L2093 逐字「`risk_manager.py:369` **宽度恐慌恒触发并锁存**：用 `%Y%m%d` 比 `stock_daily.date`（实为 ISO `2026-09-16`，查得 0 行）→ ratio=0 → `days_below=3` → `panic=True` → `global_state.panic_mode=True`，**无任何路径复位**，而 `trading_daemon.py:593` 据此**阻断全部交易**」 · AUDIT-S8.json#T7 verdict=ok class=[D9] k_rules=[K12] action=keep，why 逐字「两条都复核为真…是一颗「无人触碰即不响」的雷 —— 被「调用者只有测试脚本」这个默认值挡着（准则 20），一旦接进盘前流程即阻断全部交易」",
+   "note": "真代码缺陷（格式错配 ⇒ 恐慌恒真且锁存 ⇒ 一旦接线即阻断全部交易）⇒ bug。K12：当前被「唯一调用方是 `scripts/_test_lastmile.py`」挡着；D9① 零行时空满足（把「没有数据」判成「市场恐慌」）"
+  },
+  {
+   "uid": "🔴 交易/执行路径 专项（第 1 路；5 = 与第 4 路独立互证）#T9",
+   "id": "T9",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "book:L2095 逐字「T+0 ETF（511/513/518）的 T+1 豁免**是死的**：daemon 侧豁免，`portfolio.py:634` 又无条件用 `available_qty` 卡 → 当日回转不可行且 SELL **静默丢弃**」/「**未修**」 · AUDIT-S8.json#T9 verdict=ok class=[D7] k_rules=[K3] action=keep，why 逐字「两侧判据确实相反…当日买入的 511/513/518 当日卖出 100% 被拒（返回 success:False）。缺陷活，格写未修准确」",
+   "note": "真代码缺陷（两侧判定相反 ⇒ 静默丢弃 SELL）⇒ bug。D7：与本仓 `docs/audit-2026-09-13-findings.md:188`「T+0 ETF 豁免正确」不相容（冲突已被项目自己记在 `docs/evidence-20260919-defect-trading.md:71`）。⚠ 外部制度前提（SSE 页）审计**查证失败**（stage_timeout、域限 research 0 源）⇒ 未核，审计未计入 D10"
+  },
+  {
+   "uid": "真待办 · P0（污染结论 — 判据：会让「系统存下来的结论/证据」失真）#1",
+   "id": "1",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "book:L2180 逐字「🔴🔴 **`factor_pnl` 是【活的】**—— 09-16 那次修完后又复发，且 **09-24 整场失败**」＋证据①「`2026-09-22` **12** 个 factor、**`09-23` 只剩 8**」＋②「同表 `09-24` 当日 factor 数 = **0**；日志逐字 `Event error: ... ['-m','src.agent.factor_pnl_tracker','rebuild'] timed out after 3600 seconds`」＋③「`src/utils/job_lock.py` **不存在**（`ls` 实测）」 · AUDIT-S5.json#1 verdict=ok class=[D9] k_rules=[K2] action=keep，why 逐字「三条证据逐条只读实测吻合 ⇒ 无脱节、仍开且仍在复发」",
+   "note": "真数据管线缺陷且仍在复发（观察层数据停更=结论断档）⇒ bug。K2：治本补丁 3（跨进程锁 `job_lock.py`）是**新机制 + 动数据管线**，账本自己写「归用户裁」⇒ 需用户点名，但完成条件仍是写代码（≠ decision 的定义）。⚠ 格尾自承「我最初写成「该哨兵对此【失明】」—— 四查后更正」⇒ 未核项：`observation_factor_pnl` 被归到哪个 cadence"
+  },
+  {
+   "uid": "真待办 · P1〔研究/开发 — 原 P0 下移〕#2",
+   "id": "2",
+   "class": "decision",
+   "waiting_on": "用户裁决：「第 0 层输入扩充」取哪几条字段（29 条里选哪几条）—— 且依赖「真待办·P1#12」（PandaData 模块是否购买）",
+   "evidence": "book:L2214 状态格逐字「#352 死磕因子挖掘(第 0 层输入扩充)」/「开」 · AUDIT-S5.json#2（sec=真待办·P1〔研究/开发〕）verdict=ok class=[D12] k_rules=[K2,K6] action=keep，why 逐字「⛔ 不闭：依赖 #12（K6，未闭），且「29 条字段取哪几条」待用户裁（K2）」",
+   "note": "阻断点是用户裁（字段选择）+ 依赖未闭项 #12 ⇒ decision。D12：条目无「做完判据」（审计判永不可闭）。K6：依赖「真待办·P1#12」（PandaData 未购买）"
+  },
+  {
+   "uid": "真待办 · P1〔研究/开发 — 原 P0 下移〕#4",
+   "id": "4",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "book:L2216 状态格逐字「`factor_registry` seed 自动同步」/「设计·待排期」 · AUDIT-S5.json#4（sec=真待办·P1〔研究/开发〕）verdict=ok class=[] k_rules=[K1] action=keep，why 逐字「「唯一调用方是 CLI、零程序化调用」实测成立 ⇒ 未脱节，仍是设计项（K1：有意未自动化，等排期）」",
+   "note": "设计已定、待排期实施 ⇒ gap（K1）。审计注明这是**有意为之**（不是漏洞）"
+  },
+  {
+   "uid": "真待办 · P1〔研究/开发 — 原 P0 下移〕#6",
+   "id": "6",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "book:L2218 状态格逐字「#344 研究轨信号日志出口」/「开」 · AUDIT-S5.json#6（sec=真待办·P1〔研究/开发〕）verdict=ok class=[] k_rules=[K1] action=keep，why 逐字「「全只读 ⇒ 无观察层出口」实测成立 ⇒ 未脱节、仍开。K1：完成后会新建 INSERT 写路径，账本已自记须重跑 `audit_write_paths.py`」",
+   "note": "该建而未建的观察层出口 ⇒ gap（K1）。⚠ 落地时会新建 INSERT 写路径 ⇒ 须重跑 `audit_write_paths.py`（账本已自记）"
+  },
+  {
+   "uid": "真待办 · P1（可观测性 / 静默累积）#10",
+   "id": "10",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "book:L2224 状态格逐字「`daily-check` 未接 cron」/「开」；细述逐字「仍是纯手动 skill，无 .bat/.ps1，无计划任务。7c 检测因此每天不会被跑」 · AUDIT-S5.json#10 verdict=ok class=[] action=keep，why 逐字「「无 .bat/.ps1、无计划任务、7c 因此每天不会被跑」三条实测成立 ⇒ 未脱节、仍开」",
+   "note": "该接而未接的调度 ⇒ gap"
+  },
+  {
+   "uid": "真待办 · P1（可观测性 / 静默累积）#12",
+   "id": "12",
+   "class": "decision",
+   "waiting_on": "用户决定是否购买 PandaData 模块（花钱的决定，「未购买」是唯一阻断点）",
+   "evidence": "book:L2226 状态格逐字「PandaData 模块未购买」/「开」；细述逐字「panda_data 登录 OK 但 **0 模块**」 · AUDIT-S5.json#12 verdict=ok class=[] k_rules=[K3,K6] action=keep，why 逐字「本仓侧证据（scripts 清单为空 + 零代码 + doc-only 契约）与「未购买/未接线」完全一致 ⇒ 无脱节。⚠ 账户侧「0 模块」未核…⛔ 不闭：它是 #2（#352 第 0 层输入）的前置（K6），且上游 tqsdk 2026-09-29 到期只剩 4 天」",
+   "note": "完成条件 = 用户购买模块（⛔ 不是改代码）⇒ decision。⚠ K6：它是「真待办·P1#2」的前置。⚠ 旁注：上游 tqsdk 2026-09-29 到期（审计实测时剩 4 天）—— 该日期属 tqsdk 不属本条，本条格内**无**核对日 ⇒ 不计 timer"
+  },
+  {
+   "uid": "真待办 · P1（可观测性 / 静默累积）#14",
+   "id": "14",
+   "class": "decision",
+   "waiting_on": "用户是否立项「期货日内时序因子」（格内逐字「未立项」）—— ⚠ 审计把它标为 K1（设计已定未部署），与「未立项」两种读法并存；本类按格内逐字判，并把分歧如实记下",
+   "evidence": "book:L2228 状态格逐字「699 万根期货分钟线无人消费(未立项)」/「开」 · AUDIT-S5.json#14 verdict=stale class=[D3,D6,D7,D12] k_rules=[K1,K8] action=update_cell，why 逐字「「无人消费」这条**真意仍成立**，但判据数字「699 万根」已被实测推翻 8 倍 ⇒ D3（判据腐烂）。⛔ 不闭：期货日内时序因子仍未立项（K1）」",
+   "note": "⚠ **本类是我最不确定的一处**：审计 k_rules 写 K1（设计已定），而格内逐字写「未立项」—— 本仓「立项」是用户动作（见节「21.2 用户批准立项（09-19 11:4x「都要」）」）⇒ 我按用户动作判 decision，并记下这个两读。⛔ **未核**：期货因子是否真「设计已定」我没有独立取证。实测：审计只读 `minute_bars.db` `futures_minute` = 56,632,579 行（格内 699 万已被推翻 8 倍）"
+  },
+  {
+   "uid": "真待办 · P1（可观测性 / 静默累积）#16",
+   "id": "16",
+   "class": "stale",
+   "waiting_on": "",
+   "evidence": "book:L2230 状态格逐字「观察表普遍落后(plate_boom −5d / daban −2d / sentiment −1d / overseas_macro 1 行)」/「开」 · AUDIT-S5.json#16 verdict=stale class=[D3,D6,D8,D9] k_rules=[K8] action=update_cell，why 逐字「「观察表**普遍**落后」的「普遍」已被实测推翻：4 条里 3 条到 09-24；plate_boom 是唯一仍落后者，且幅度是 3 天不是 5 天；overseas_macro 从 1 行变 4 行 ⇒ 四个判据数全过期」",
+   "note": "格内四个判据数**全部**与实测不符 ⇒ 该收口没改 ⇒ stale。⚠ 活口：plate_boom 仍落后（3 天不是 5 天）⇒ 不许闭（K8：可观测项自声明继续跟踪）"
+  },
+  {
+   "uid": "真待办 · P1（可观测性 / 静默累积）#17",
+   "id": "17",
+   "class": "stale",
+   "waiting_on": "",
+   "evidence": "book:L2231 状态格逐字「`pre_gate_signals` 量骤降(09-16 仅 67 行)」/「开」 · AUDIT-S5.json#17 verdict=stale class=[D3,D5,D6,D9] k_rules=[K8] action=update_cell，why 逐字「「量骤降」**当前不成立**（最近两个交易日 329/411，是该表正常量级），而描述里的判据数「09-16 仅 67 行」是 9 天前的快照 ⇒ D3/D5」",
+   "note": "条目的前提（量骤降）已不成立 ⇒ 该收口没改 ⇒ stale。K8：它是「冻结同现」的哨兵指标（账本 :619 记低位与冻结同现）⇒ 应留不闭"
+  },
+  {
+   "uid": "真待办 · P1（可观测性 / 静默累积）#18",
+   "id": "18",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "book:L2232 状态格逐字「`.pipeline_done_*` 标记停在 09-09(残留机制)」/「开」 · AUDIT-S5.json#18 verdict=ok class=[D6,D9,D12] action=keep，why 逐字「账本的日期与实测逐字吻合 ⇒ 未脱节、仍开」",
+   "note": "残留机制待清理/待判定 ⇒ gap。D12：格内无「做完判据」⇒ 按账本自己的口径永不可闭"
+  },
+  {
+   "uid": "真待办 · P1（可观测性 / 静默累积）#19",
+   "id": "19",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "book:L2233 状态格逐字「`structural_validation_state.json` 停在 09-07(红利低波防御 consec_fail=2)」/「开」 · AUDIT-S5.json#19 verdict=ok class=[] action=keep，why 逐字「三个判据（文件、日期、consec_fail=2）全对 ⇒ 未脱节、仍开」",
+   "note": "状态文件停更、该更新没更新 ⇒ gap"
+  },
+  {
+   "uid": "真待办 · P2（研究/接线）#24",
+   "id": "24",
+   "class": "uncertain",
+   "waiting_on": "",
+   "evidence": "book:L2243 状态格逐字「成本口径 B/C 未重跑(#362)，成本层当前不可用」/「开」 · AUDIT-S5.json#24 verdict=unverifiable class=[D3,D9,D12] k_rules=[K3] action=keep，why 逐字「「#362 的 B/C 成本口径是哪两套」本片**无法从任何通路确定**（编号零引用、无同名产物、无符号）⇒ 判不了 ⇒ 按作业单写 `unverifiable`，⛔ 不写 `ok`」",
+   "note": "判不了 ⇒ uncertain。**缺什么**：`#362` 的引用链（该编号在账本里零引用、无同名产物、无对应符号）⇒ 无法确定「B/C 成本口径」指哪两套。⚠ 审计另记一处**反向张力**（未核）：成本层确有 verdict 门在消费 net_t ⇒ 若「不可用」成立则该门是空转"
+  },
+  {
+   "uid": "真待办 · P2（研究/接线）#25",
+   "id": "25",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "book:L2244 状态格逐字「等权偏小盘 + selection=0.10 固定」/「开」；细述逐字「#198 部分扫，市值权/逆波动率权未做全」 · AUDIT-S5.json#25 verdict=ok class=[D12] action=keep，why 逐字「「selection=0.10 固定」+「市值权/逆波动率权未做」两半实测成立 ⇒ 未脱节、仍开」",
+   "note": "该做而未做全的权重方案 ⇒ gap。D12 无做完判据。⚠ 审计未核「#198 部分扫」这半"
+  },
+  {
+   "uid": "真待办 · P2（研究/接线）#27",
+   "id": "27",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "book:L2246 状态格逐字「`_fix_366_split_field` 教训未沉淀(长跑脚本应写代码签名)」/「开」 · AUDIT-S5.json#27 verdict=ok class=[] action=keep，why 逐字「「未沉淀」实测成立（教训只活在当事脚本的头注里 = 一次性载体）⇒ 未脱节、仍开」",
+   "note": "该沉淀而未沉淀（教训只活在一次性载体里）⇒ gap"
+  },
+  {
+   "uid": "未接线项（记忆库挖出）#29",
+   "id": "29",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "book:L2253 状态格逐字「`macro_data` 1767 行 `regime.py` 从不消费」/「开」＋F 类订正「与 #4 合并（同一对象重复登记，断言相容）；数字 1767 → **1774**；接线与否的决定并入 M10」 · AUDIT-S6.json#29 verdict=ok class=[none] k_rules=[K1] action=keep，why 逐字「与 #4 是同一对象的重复登记、断言相容 ⇒ D7 不中。结论实测成立，只数 1767→1774」",
+   "note": "接线缺口 ⇒ gap。⚠ 与「孤儿待办回收#4」同一对象**重复登记** —— 两条 uid 都占 195 的名额（账本自己建议合并非新增）"
+  },
+  {
+   "uid": "未接线项（记忆库挖出）#32",
+   "id": "32",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "book:L2256 状态格逐字「忘记曲线 `decay_importance` 未接线」/「开」 · AUDIT-S6.json#32 verdict=ok class=[none] k_rules=[K1] action=keep，why 逐字「定义在、调用方零 —— 逐字命中」",
+   "note": "接线缺口（`src/agent/memory.py:936` 唯一定义处、全仓无消费者）⇒ gap。⚠ 审计诚实边界：grep 是**文本通路**，`getattr` 动态派发看不见（本项目未用该模式）"
+  },
+  {
+   "uid": "Bug · 健康监控（同一类假阳性）#34",
+   "id": "34",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "book:L2263 状态格逐字「pre-commit 钩子死锁（`audit_write_paths.py:386` 用 HEAD 作基准）」/「开」 · AUDIT-S7.json#34 verdict=ok class=[none] action=keep，why 逐字「与 H1 判定相同：死锁仍在。⭐ **应合并：#34 与 H1 是同一缺陷**（同一文件同一函数 `_load_prev`），两个编号空间各记一份 ⇒ 正是 `W32` 的结构性根因②」",
+   "note": "真代码缺陷 ⇒ bug。⚠ **重复登记**：与「H.健康监控#H1」同一缺陷两个编号（同一文件同一函数）⇒ 两条 uid 都占名额；审计建议「只留一个 ID 继续跟踪、另一处标别名指向（⛔ 不各维护一份）」"
+  },
+  {
+   "uid": "Bug · 健康监控（同一类假阳性）#35",
+   "id": "35",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "book:L2264 状态格逐字「`守护未扫描`(`web_server.py:1191`，开盘瞬间固定 −15)」/「开」 · AUDIT-S7.json#35 verdict=ok class=[D9] action=keep，why 逐字「与 H2 判定相同：缺口原样、无时长维度、2026-09-20 新增的 frozen 分支（修 #78）挡的是另一半。⭐ **应合并：#35 与 H2 是同一缺陷**」",
+   "note": "真判据缺陷 ⇒ bug（D9③ 单向，只能扣分、对漏判失明）。⚠ 重复登记：与「H.健康监控#H2」同一缺陷两个编号"
+  },
+  {
+   "uid": "Bug · 其他手查#37",
+   "id": "37",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "book:L2271 状态格逐字「`chase_filters.py:35` 注释「时间止损 15 天」代码无此常量」/「开(已标 skill)」 · AUDIT-S7.json#37 verdict=ok class=[D6] action=keep，why 逐字「判据逐字复现：注释里的「最长15天」在代码中无对应常量 ⇒ 注释与代码不符，仍开」＋「D6=条目所述处置「已标 skill」**已被绕过/推进**：`.claude/skills/chase-filter.md:47` 已重写为「早期版本此处写『时间止损 15 天』——该数字来自 `chase_filters.py:35` 的**注释**，非强制常量」…⇒ skill 侧已自行订正，而**代码注释一字未改**」",
+   "note": "源码注释断言一个不存在的常量（注释与代码不符）⇒ bug。K5 **半个修复**：skill 侧已订正而代码注释未改 ⇒ 「半个修复比没有修复更误导」（准则 17）"
+  },
+  {
+   "uid": "Bug · 其他手查#38",
+   "id": "38",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "book:L2272 状态格逐字「概念板块锁是裸 PID 文件 → PID 复用会静默跳过采集」/「开」 · AUDIT-S7.json#38 verdict=ok class=[none] action=keep，why 逐字「裸 PID 文件 + 仅存在性判定 ⇒ PID 复用（Windows PID 会回收）时会把「别的进程」认成「自己」，当日采集**静默跳过**（只有一行 print，无告警、无退出码非 0）。真缺陷、仍开」",
+   "note": "真代码缺陷（静默跳过采集）⇒ bug。⚠ 重复登记：与「O.其他#O2」是同一对象的两个编号"
+  },
+  {
+   "uid": "Bug · 其他手查#40",
+   "id": "40",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "book:L2274 状态格逐字「概念采集被打断却记 `LastTaskResult=0`」/「开」 · AUDIT-S7.json#40 verdict=ok class=[D9,D12] k_rules=[K12] action=keep，why 逐字「机制仍真（schtasks 的 rc 语义与「任务是否跑完」不等价）⇒ 格准确。K12 命中：**至今没出事全靠「下游没有任何消费者读 LastTaskResult」这一个事实挡着**」",
+   "note": "缺一条完成判定守卫（潜伏）⇒ gap。K12 被默认值挡着 + D9① 条件句空满足（零对象也「通过」）+ D12 无判据。⚠ 重复登记：与「O.其他#O4」同一对象两个编号"
+  },
+  {
+   "uid": "数据 / 回补#42",
+   "id": "42",
+   "class": "stale",
+   "waiting_on": "",
+   "evidence": "book:L2281 状态格逐字「`valuation` 回补」/「开」 · AUDIT-S6.json#42 verdict=stale class=[D1,D3,D6,D9,D11] k_rules=[K9] action=update_cell，why 逐字「D1/D3：判据指错表 —— 四列确 100% NULL，但**估值数据已在库 11.27M 行/10 年**（另两表）⇒ 属「回补已发生、写进别的表」…⇒ K9（判据命错对象 ⇒ 判据改对前不算闭）」",
+   "note": "回补**已发生**、只是写进了别的表（审计只读：`valuation_baostock_hist`=11,270,883 行 / `daily_basic_monthly`=477,306 行）⇒ 对象层面没有剩余工程，该收口的是「判据命错表」⇒ stale"
+  },
+  {
+   "uid": "数据 / 回补#44",
+   "id": "44",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "book:L2283 状态格逐字「ETF 日线回补后用真 ETF 重跑网格/情绪反转」/「开」＋F 类订正「前提已被推翻：「未回补 ETF」→ 实测 ETF 日线**已覆盖 2016-01-04→2026-09-24**（489 码 / pre-2026 = 475,757 行）⇒ 把「回补后用真 ETF 重跑」改成「**回补已U+5B8C成**（2016 起）；残项 = 用真 ETF 重跑网格/情绪反转」」 · AUDIT-S6.json#44 verdict=stale class=[D1,D3,D6,D9,D11] k_rules=[K1,K9] action=update_cell，why 逐字「后半句（用真 ETF 重跑网格/情绪反转）**我没找到重跑产物** ⇒ 半个完成 ⇒ K1/K9」",
+   "note": "残项 = 用真 ETF 重跑网格/情绪反转（审计**未找到重跑产物**）⇒ 该做没做 ⇒ gap。⚠ 前提「未回补 ETF」已被实测推翻；⚠ **同一条错注释在 `src/agent/grid_backtester.py` 也要同改**（它逐字说用指数代理 ETF beta）"
+  },
+  {
+   "uid": "数据 / 回补#45",
+   "id": "45",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "book:L2284 状态格逐字「PEAD 补 `ann_date` 后重测」/「开」＋F 类订正「前提**已U+5B8C成**：「PEAD 补 ann_date」→ 等价列 pub_date **在库 10 年**（非空 179,330/211,842，2016-04-08→2026-08-31）且已被 src/agent/factor_backtester.py 接线 ⇒ 改成「信息已就位（列名不同：pub_date）；残项 = PEAD 重测本身」」 · AUDIT-S6.json#45 verdict=stale class=[D1,D6,D9,D11] k_rules=[K1] action=update_cell，why 逐字「残项 = PEAD 重测本身 ⇒ K1」",
+   "note": "残项 = PEAD 重测本身（未做）⇒ gap。⚠ 前提已完成；⚠ 另需修 `diag_pead.py` 的单通路判据（它只按字段名 `ann_date` 找、**没换词找等价列**）"
+  },
+  {
+   "uid": "执行 / 稳定性#52",
+   "id": "52",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "book:L2296 状态格逐字「挂单无过期/自动作废机制 → 永久 pending」/「开」＋F 类订正「① 「无过期机制」成立，但**当前 0 行 pending 且 09-13 后不再产生** ⇒ 属**被默认值挡着的隐患**（下单入口被 FAST_TRACK_READ_ONLY 闸门关掉），不是现行故障；② 修法必须写成「有年龄上限的**保留策略**」，⛔ 不是一刀切作废 …跨日 pending **是设计**」 · AUDIT-S8.json#52 verdict=ok class=[D8] k_rules=[K12,K2] action=update_cell，why 逐字「无过期机制逐字核实 ⇒ 缺一条「年龄上限」守卫成立; 但当前 0 行 pending…不是现行故障」",
+   "note": "缺一条年龄上限守卫（潜伏，非现行故障）⇒ gap（「缺」不是「错」）。D8：条目隐含的一刀切作废与 `src/simulation/async_orders.py` **自己 docstring 声明的三项重构**（动态限价/分批入场/信号后验证）相反 ⇒ 修法须重定义；K12 被 `FAST_TRACK_READ_ONLY` 闸门挡着"
+  },
+  {
+   "uid": "执行 / 稳定性#53",
+   "id": "53",
+   "class": "stale",
+   "waiting_on": "",
+   "evidence": "book:L2297 状态格逐字「`sim_trades` 26 只净额≠0 但无持仓(未验证)」/「开」 · AUDIT-S8.json#53 verdict=stale class=[D3,D9,D12] k_rules=[K11] action=update_cell，why 逐字「「26 只净额≠0」在两种口径下都复现不出（数量口径全 0；金额口径 68 组且量级只是手续费残差）⇒ 该不一致状态已不可复现。**更要注意**：sim_positions 整表为空 ⇒ 这条判据现在是**空满足**（零对象），对象一出现就会被激活，所以不许 close」",
+   "note": "条目断言的状态**已不可复现** ⇒ 该收口没改 ⇒ stale。K11：`sim_positions` 整表为空 ⇒ 零对象，一出现即激活；D12 判据现在永不可红 ⇒ **谁也关不掉它**"
+  },
+  {
+   "uid": "执行 / 稳定性#55",
+   "id": "55",
+   "class": "stale",
+   "waiting_on": "",
+   "evidence": "book:L2299 状态格逐字「新闻无实体映射(词典缺口)」/「开」 · AUDIT-S8.json#55 verdict=stale class=[D1,D3,D11,D12] k_rules=[K9] action=update_cell，why 逐字「「无实体映射」被实测推翻：存在 stock_code 抽取器，只是极稀疏（2.4% 文章）—— 「词典缺口」这半对、字面的「无」不对。另发现同类腐烂：列名 *_json 但内容不是 JSON ⇒ 任何按 json.loads 消费它的代码会直接抛错」",
+   "note": "字面断言「无」已被证伪 ⇒ 该收口没改 ⇒ stale。⚠ 真实残项 = 覆盖率够不够（**无任何阈值** ⇒ D12 永不闭）；⚠ 审计另**新发现**一条本账未登记的真缺陷：`*_json` 列名与内容不符 ⇒ 按 `json.loads` 消费会直接抛错"
+  },
+  {
+   "uid": "执行 / 稳定性#56",
+   "id": "56",
+   "class": "uncertain",
+   "waiting_on": "",
+   "evidence": "book:L2300 状态格逐字「鳄鱼盘后 5 笔 BUY 从未对次日收益回测」/「开」 · AUDIT-S8.json#56 verdict=unverifiable class=[D1,D3,D6,D12] k_rules=[K3,K6] action=update_cell，why 逐字「①「从未回测」作为一般陈述已被推翻 —— 「每日落盘 + T+N 对账」两件机制都已落地并有 15 条回填记录；②但「鳄鱼盘后 5 笔 BUY」这个**具体集合我定位不到**（portfolio_2 无 hour≥15 的 BUY；决策行无账户标签）⇒ 无法证实/证伪…且无账户标签本身是 #71 未闭项 ⇒ 不许 close」",
+   "note": "定不了 ⇒ uncertain。**缺什么**：账户标签（决策行无账户标签 ⇒ 定位不到那 5 笔具体集合）—— 该缺口本身即未闭项「审计·高#71」"
+  },
+  {
+   "uid": "执行 / 稳定性#57",
+   "id": "57",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "book:L2301 状态格逐字「猎豹全宇宙扫描是未测的行为变更(需 replay 回测)」/「开」 · AUDIT-S8.json#57 verdict=ok class=[D3,D6,D11,D12] action=update_cell，why 逐字「条目本身准确且**仍未满足**：猎豹确实在跑全宇宙轮转扫描，而重放引擎的「宇宙对齐」把猎豹建模成「固定有界池、非 750 轮转」⇒ 用它做的 replay 回测**并不覆盖这个行为变更**。⭐ 且我发现拦路的那条判据本身已腐烂：src/replay/universe.py 的宇宙模型是 `_acct_tick` 之前的旧行为…⇒ 先修 universe.py 的宇宙模型，replay 回测才算数」",
+   "note": "未做的验证工作（replay 回测）⇒ gap。⚠ 阻断它的是一个真代码缺陷：`src/replay/universe.py:9-11` 断言「猎豹稳态只跑核心扫描」，而现码每 10 tick 轮转 750 只 ⇒ **该模型作废**（D11）—— 记在此备下一轮单独立项；D12 格内没写「测什么/几天/什么算过」"
+  },
+  {
+   "uid": "执行 / 稳定性#58",
+   "id": "58",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "book:L2302 状态格逐字「330 笔 BUY 异常全硬编码 confidence 0.45」/「开」 · AUDIT-S8.json#58 verdict=stale class=[D3] k_rules=[K9] action=update_cell，why 逐字「机制逐字成立（硬编码 0.45 仍在，且实测 667 笔全为 0.45）；但「330」是 08-27 单日的快照（实测当日 331），现总量已 667 ⇒ 数字已腐烂。按本项目规矩，判据应改成派生命令而不是写死数字」",
+   "note": "硬编码 confidence 使这批 BUY 的信度失效 ⇒ 代码层有错且机制**仍在** ⇒ bug。⚠ 与审计 verdict=stale 的分歧：那里说的是【格】的数字腐烂（330→667，K9 判据改对前不算闭），我这里说的是【对象】仍在"
+  },
+  {
+   "uid": "环境#60",
+   "id": "60",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "book:L2309 状态格逐字「`gh` CLI 未认证(无 PAT)」/「开」 · AUDIT-S6.json#60 verdict=ok class=[none] action=keep，why 逐字「D1–D13 逐条过，均不中…逐字命中，未认证状态未变」＋evidence 逐字「本轮实跑 `gh auth status` 输出（未登录任何 GitHub host）」",
+   "note": "环境配置缺口（该认证没认证）⇒ gap。⚠ 判据可证伪（`gh auth status` ⇒ 已登录即闭）；补齐需用户提供 GitHub PAT（凭证，属人工交付，⛔ 无法由代码自行满足）"
+  },
+  {
+   "uid": "审计 · 最高优先#64",
+   "id": "64",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "book:L2318 状态格逐字「**`rollback_300438.py` 重跑凭空造 ¥19,832.67 现金**」/「开」 · AUDIT-S4.json#64 verdict=ok class=[D9] action=keep，why 逐字「缺陷【原样实测仍在】：重跑即凭空造 ¥19,832.67 现金，机制就是 :38 的假值兜底 + :57 的无条件加款（准则13/15 的精确形态：清理脚本可重入而加款不可逆）…⭐ 且本轮只读实测坐实它现在是**纯脚枪**：回滚已执行过，重跑必定走常量分支再加一次 ¥19,832.67」",
+   "note": "真代码缺陷（可重入清理脚本 + 不可逆加款）⇒ bug。D9② 恒真：`:76` 无条件 `print(\"✅ 回滚完成\")` ⇒ 问「什么输入下它不报成功？」**答不出**。⛔ 审计只读、未运行（它写生产库）"
+  },
+  {
+   "uid": "审计 · 最高优先#65",
+   "id": "65",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "book:L2319 状态格逐字「`clean_test_orders.py` 会删全部 live 挂单」＋F 类订正「补记「已加调度闸（FINAGENT_SCHEDULED），但 test/live 判别仍缺 ⇒ 人工直接运行仍会删光两个真账户挂单」」 · AUDIT-S4.json#65 verdict=stale class=[D1,D9] k_rules=[K1,K5] action=update_cell，why 逐字「核心缺陷**实测未修**：WHERE 子句只按 status，没有账户/来源判别 ⇒ 手动运行一次仍会删光两个真账户的挂单（半修只挡住了『自动调度』这一条入口）」",
+   "note": "真代码缺陷（人工直接运行即删光两账户挂单）⇒ bug。D9③ **单向守卫**：`FINAGENT_SCHEDULED` 只挡自动调度这一条入口，对**人工直接运行**完全失明；K5 半修"
+  },
+  {
+   "uid": "审计 · 高#67",
+   "id": "67",
+   "class": "stale",
+   "waiting_on": "",
+   "evidence": "book:L2326 状态格逐字「同一列两种时间戳格式(`T` vs 空格，≈38% 成交被查询漏掉)」/「开」 · AUDIT-S4.json#67 verdict=stale class=[D3,D9,D11] k_rules=[K9,K2] action=update_cell，why 逐字「格式混用=真（实测）。但格里的因果『≈38% 成交被查询漏掉』已被 09-19 的逐消费点复核**证伪**（12 个消费点 …对两格式等价，无一丢行）⇒ 那是『潜在』不是『当前 0 行被漏』」＋「［§8 二遍·stale 已自证］…本轮**自己 grep 复算**…⇒ 无一消费者格式敏感 ⇒ `stale` 现在由我自己的测量支撑」",
+   "note": "格里的因果（≈38% 成交被漏）已被审计**自己 grep 复算证伪** ⇒ 该收口没改 ⇒ stale。⚠ 格式混用本身仍在（审计只读实跑：`sim_trades`=342 / `%T%`=213 / 空格=129）；审订正后判据为「当前 0 行受影响；潜在」"
+  },
+  {
+   "uid": "审计 · 高#70",
+   "id": "70",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "book:L2329 状态格逐字「学习层多个指标「构造性真」(realized_vol 恒 high / 涨跌比 n=3 / 准确率样本全未执行)」/「开」 · AUDIT-S4.json#70 verdict=ok class=[D9] action=keep，why 逐字「『构造性真』实测坐实且找到了更精确的机制：不是阈值不对，是**分子的价序列跨标的混合**（缺 WHERE code=?）⇒ 该指标无经济含义。另 advance_ratio 也只在指数行上算（n 极小）…⚠ 而它喂 `_assess`…与 `encode_scenario` 的 scenario_key ⇒ 是**决策输入**」",
+   "note": "真代码缺陷（缺 WHERE ⇒ 指标恒 high，且是决策输入）⇒ bug。D9② 恒真**已用真实数据证明**（实测 vol=17.34 vs 真实 0.01~0.11）；⚠ 该指标的历史分布**不可观测**（`self._library`/`_week_scores` 只在内存、不落表）"
+  },
+  {
+   "uid": "审计 · 高#71",
+   "id": "71",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "book:L2330 状态格逐字「500k 账户学习记录无账户标签(整个学习栈对鳄鱼账户盲)」/「开」 · AUDIT-S4.json#71 verdict=ok class=[none] action=keep，why 逐字「缺陷实测仍在且数字与 09-19 逐位吻合（trade_decision 从 77 涨到 85，但两个非猎豹账户标签**仍是 0**）⇒ 整个学习栈对 500k 鳄鱼账户盲 + 跨账户记忆污染，判定成立」",
+   "note": "真代码缺陷（无账户标签 ⇒ 学习栈对鳄鱼盲 + 跨账户污染）⇒ bug。⚠ 审计建议 update_cell 时用**符号级**写法（不要写数字），否则下一轮又腐烂；⚠ 仪器坑：表在 `agent_memory.db`，⛔ 不是 `market_data.db`（审计本轮踩过一次）"
+  },
+  {
+   "uid": "审计 · 守护/调度#72",
+   "id": "72",
+   "class": "gap",
+   "waiting_on": "",
+   "evidence": "book:L2336 状态格逐字「🚧 **工具已建、接线未做（2026-09-24 23:0x 订正）**」＋自承「⚠ **本行原标 `✅ 已修`（9920292+beca847）是我【过度声明】**」＋「⭐ **真实剩余 = 把 `watchdog_ctl` 接进 `watchdog.bat`**」 · AUDIT-S5.json#72 verdict=ok class=[] k_rules=[K1,K2] action=keep，why 逐字「账本三处细节（引用=0 / 四处 timeout / 16 tests）逐条实测吻合 ⇒ 无脱节。⛔ 不许 close：设计已定且预备件已备但未部署（K1）」",
+   "note": "设计已定 + 预备件（`scripts/watchdog_ctl.py` 9469B + `tests/test_watchdog_budget.py` 16 passed）就绪但**未部署** ⇒ gap（K1）。K2：改的是看护行为、A78 已记「cmd.exe 按字节偏移读 .bat ⇒ 边跑边改会跳进垃圾」⇒ 落地须先停守护 = 待用户点名。⚠ 与「守护/调度#D1」同对象"
+  },
+  {
+   "uid": "审计 · 守护/调度#77",
+   "id": "77",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "book:L2341 状态格逐字「盘后窗口无上界，重启路径两条不看 `_post_market_running`」/「开」 · AUDIT-S5.json#77 verdict=ok class=[D8,D9] action=keep，why 逐字「复核原判：账本说两条重启路径不看 _post_market_running —— 实测 watchdog.bat 两条路径确实无该判定，符号只存在于 Python 侧 ⇒ 未脱节、仍开。⚠ 另一半「盘后窗口是否仍无上界」本片未单独 probe（只在 web_server /api 分支旁读到「timeout 提到 60min」的注释）」",
+   "note": "真代码缺陷仍活 ⇒ bug。⚠ 与「守护/调度#D3」是同一对象的两个编号（D3 格内逐字含「三条重启路径里两条不看 `_post_market_running`」）⇒ 两条 uid 都占名额。⚠ **未核**：本片未单独 probe「盘后窗口是否仍无上界」这半"
+  },
+  {
+   "uid": "审计 · 守护/调度#79",
+   "id": "79",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "book:L2343 状态格逐字「`days_old>2` 压在周循环上(每周一必报)」/「开」 · AUDIT-S5.json#79 verdict=ok class=[D9] action=keep，why 逐字「阈值(>2) + 被判对象(stock_daily) + 更新节奏(盘后写) 三者实测一致 ⇒ 结构上「周一早上 MAX=上周五 ⇒ days_old=3 ⇒ 必扣 -20」成立，未脱节、仍开。⚠ 我**未复现**周一当天的 health 输出「每周一必报」是结构推导，不是当日实测」",
+   "note": "真判据缺陷（阈值 vs 周循环 ⇒ 每周一固定 −20 假阳性）⇒ bug（D9② 恒真）。⚠ 审计诚实边界：未复现周一当天输出，「每周一必报」是**结构推导**。⚠ 与之同对象的是被 `parse()` 静默丢弃的 `A3′`（book:L2073，状态「未修」）"
+  },
+  {
+   "uid": "审计 · 守护/调度#82",
+   "id": "82",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "book:L2346 状态格逐字「代际校验只在采集块后一个点 → stale tick 可带旧价下单」/「开 ⚠ 与 `E2` 是【同一个对象、两份编号】：两者指的同一处源码（`trading_daemon.py:564` 唯一代际校验点 + `_execute_trading_cycle`）。⛔ 本行与 `E2` **不合并**（按 `A77③` 的裁决：同对象多行 = 加交叉引用，⛔ 不机械合并）」 · AUDIT-S5.json#82 verdict=ok class=[] action=keep，why 逐字「「只有一个校验点」实测成立 ⇒ 未脱节、仍开。⚠ 半句更新：:989 那次抓取现已有 30s 超时 ⇒ stale 窗口比 09-17 记录时更窄（但非零，且校验点仍在它**之前**）」",
+   "note": "真代码缺陷 ⇒ bug。⚠ 与「守护/调度#E2」同一对象两个编号 ⇒ 两条 uid 都占名额。⚠ 账本自己声明「⛔ 不合并」= **加交叉引用**（按 `A77③`），**不是**「只登记不立项」⇒ 本条⛔ **不是** record 类（这正是子串分类会踩的坑）"
+  },
+  {
+   "uid": "审计 · 交易/执行#86",
+   "id": "86",
+   "class": "bug",
+   "waiting_on": "",
+   "evidence": "book:L2355 状态格逐字「执行轨分红双重扣税(−36%)」/「开」 · AUDIT-S4.json#86 verdict=unverifiable class=[D8,D12] k_rules=[K9,K2] action=unverifiable，why 逐字「代码层【双扣税语义】实测仍在（且 docstring『税前』与代码矛盾）⇒ ⛔不许闭。但格里的量级『−36%』来自 09-19 的 tushare 实测…该数字【本轮未复跑】⇒ 转述，标未核」",
+   "note": "代码层语义/文档冲突（`docstring` 写『税前』而 `execution_ledger.py:651-652` 逐字 gross→扣税→net）**实测仍在** ⇒ bug。⚠ 量级 −36% **未核**（审计 verdict 从严 stale 改判 `unverifiable`）；D12「正确应记多少」无判据。⚠ 与「交易/执行#T3」（执行轨分红被双重扣税）是同题两条"
+  },
+  {
+   "uid": "🔴 最高优先（已复核，影响「系统告诉你的事实」）#A3",
+   "id": "A3",
+   "class": "false_open",
+   "waiting_on": "",
+   "evidence": "book:L2045（节 `🔴 最高优先（已复核，影响「系统告诉你的事实」）`）能力格**逐字**「备份可能缺当日成交；checkpoint 进行中拷贝是 SQLite 明示的不安全场景 · ✅ **已修 2026-09-19 15:5x**（`68d6cef`）：`.db` 走 `_copy_sqlite()`（在线 backup API）并显式切回 `journal_mode=DELETE` 产出**单文件**备份。**实测量化**：`PRAGMA wal_checkpoint(PASSIVE)` 当日报 **(0, 187, 0)** ⇒ 187 帧（≈770 KB）已提交未落主库，裸拷会丢且**连读都读不出来**。4 条测试含已知坏版本」 ⇒ ⭐ **✅ 出现在格中段，⛔ 不在格首**；而 `backlog_status.parse()` 本次**把它算进了「未收口」名单**（我直接读到它出现在 `not done` 过滤后的前一半里 —— 这是**观察**，不是对状态机的推断）。=== 它为什么从「已收口」变成「未收口」——**实测，非推断** ===⚠ 我第一版写的是「格在飞行中被并发改过」，**那是错的**（已按准则 02 复算推翻）：账本 `docs/backlog-master-20260917.md` 的 `git status --porcelain` 是**干净的**（内容一字未动）。真因在**解析器**：并发 agent 改了 `scripts/backlog_status.py` 的 `_is_done()` **规则④**（diff 头逐字「2026-09-26 修（用户裁决「修④保⑤」）」），把 `any(m in status for m in DONE_MARKS)` **收窄为** `_lead_mark(status) in DONE_MARKS`。我拿 `git show HEAD:scripts/backlog_status.py` 与工作区版**各跑一遍 parse() 逐条对差**（同一账本文件）：`done->open` 恰好 **4 条** = `🔴最高优先#A3` · `十四…#140` · `H.分片第三轮#W29` · `H.分片第三轮#W26`；反方向 0 条；未收口总数 **195 → 199**（与 diff 里自记的「195 → 199（+4）」逐字吻合）。⇒ ⭐ 这 4 条里**只有 A3 落在本片前一半**（另两条在 `H.分片第三轮` = 本片跳过的节；`#140` 落在后一半），故本片前一半 **56 → 57** ✅ —— 与「本片可分配池 112 → 114」自洽。",
+   "note": "⛔ **本条的类不在派单给的 7 类里，是我加的**（说明见 coverage.added_class_false_open）。它按构造回答用户那句「195 里都是待收口的吗」：**至少这一条，格内逐字说自己已于 2026-09-19 15:5x 修完（`68d6cef`）**，却仍被计在未收口里 —— 差别**不是事实变了**，是**计数器对「格内叙述里的完成词」的处理改了**（见 evidence 里的实测）。⚠ **未核**：`68d6cef` 这个提交与那 4 条测试我**没有复核**，⛔ 本条只报「我读到的正文事实」；⇒ 若要据此把它从 199 里扣掉，**必须先复核那个提交与测试**（准则 02/08）。⚠ 另注一处**编号空间撞车**：`AUDIT-S3.json` 也有一条 id=A3，但它的 sec=`🚧 活动挂起项` = **另一个对象**，⛔ 本条的判定**没有**引用那条审计（按 README §6.3「绝不归一化编号」）。"
+  }
+ ],
+ "summary": {
+  "bug": 23,
+  "decision": 4,
+  "record": 0,
+  "gap": 21,
+  "stale": 6,
+  "timer": 0,
+  "uncertain": 2,
+  "false_open": 1
+ },
+ "constructed_unclosable": {
+  "count": 0,
+  "classes": [
+   "record",
+   "timer"
+  ],
+  "note": "本片 record=0 / timer=0 ⇒ 按构造不可闭 = 0。判据：⛔ **没有用子串匹配定类** —— 全片 56 格扫 `只登记|不立项|仅登记|不合并|登记用|留底` 只 2 命中（E2 / #82 的「⛔ 不合并」），而账本自己写明「不合并」= **加交叉引用**、⛔ 不机械合并（引 `A77③`），⇒ 是子串假阳性、⛔ **不是** record。全片 56 格扫 `核对日|到期日|决策日|复核日|核对命令|定时提醒` 只 1 命中（🧭#6），而它属**子件**（沙箱白名单 2–4 周闸门：核对日 2026-10-08 cron e5efcd43 / 决策日 2026-10-22 cron 54cf6402，两者均 durable、自带核对命令）⇒ 本条主性质仍是 gap，⛔ 不计 timer。⚠ 若把审计的 D12 也算作「按构造不可闭」，本片另有 12 条（见 `coverage.d12_hits`）—— 但那是**另一套机制**，⛔ 不并入此计数"
+ }
+}

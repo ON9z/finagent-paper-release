@@ -1,0 +1,11 @@
+[
+  {
+    "factor": "dt_inst_net:ma_filter:h60",
+    "died_at": "2026-11-30",
+    "oos_sr": -0.986449641944233,
+    "oos_se": 0.20608884686298026,
+    "n_bets": 35,
+    "anchor": 0.5176,
+    "action": "生死簿死亡证: 阻断未来接线(观察层 record-only, 未碰执行账本)"
+  }
+]

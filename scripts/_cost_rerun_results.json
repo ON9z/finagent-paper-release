@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-10-05 22:28:37",
+  "code_commit": "4e701693",
+  "data_version": "2026-09-30|rows=11206815",
+  "calibers_run": [
+    "production"
+  ],
+  "exploratory": true,
+  "n_measurements": 16,
+  "n_comparisons": 16,
+  "comparison_status_counts": {
+    "zero_object:no_same_caliber_baseline": 15,
+    "same_caliber_flip": 1
+  },
+  "true_flips": 0,
+  "task": {
+    "task_id": "cost_caliber_rerun_script",
+    "state": "DONE",
+    "deliverable": [
+      "scripts/reverify_cost.py",
+      "scripts/_cost_rerun_measurements.jsonl",
+      "scripts/_cost_rerun_comparisons.jsonl"
+    ],
+    "claim": "脚本已补；已跑口径 = ['production']；因子集 = 5 live(exploratory)",
+    "NOT_claimed": "成本层 B/C 数据【完整】重跑（⚠ 仅跑了上述范围）"
+  },
+  "blockers": [
+    {
+      "id": "cost_caliber_rerun_script_missing",
+      "state": "RESOLVED",
+      "resolved_by": "scripts/reverify_cost.py"
+    },
+    {
+      "id": "capacity_min_amount_falsified(C13)",
+      "state": "OPEN",
+      "note": "与成本口径无关的第二阻塞"
+    }
+  ],
+  "downstream_gate_W59": {
+    "state": false,
+    "false_due_to": [
+      "capacity_min_amount_falsified(C13)"
+    ],
+    "not_due_to": [
+      "cost_caliber_rerun_script_missing"
+    ]
+  }
+}

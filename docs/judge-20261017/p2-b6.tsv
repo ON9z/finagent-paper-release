@@ -1,0 +1,12 @@
+stem	verdict	Q1_quote	Q2_reason
+work-style-list-domain-files-before-grep	YES	进任何域之前先【列出该域的文件名/章节名】，⛔ 不要用 grep 一个关键词去找	只按头条会先列名单再 grep；10-01 已把「仓里有没有 X」改成先 grep 使用者、后列真名，09-29 逐字 ⛔「不是 grep 前先 ls 这句口号」。
+work-style-guard-must-fail-on-known-bad	NO	新写的测试/守卫必须拿**已知坏版本**喂一遍证明它会 FAIL	后文（09-29 双向喂靶、09-27 两层、10-10 夹具取真件）全是加严，没有一句把某类守卫豁免出「必须喂靶」。
+work-style-no-overfalsification	YES	产出里**不许出现**「dead / 死了 / 没用 / 判死」这类**二值判决措辞**	按头条会把冻结口径裁决里的 PASS/FAIL 也当二值判决禁掉；10-16 收窄句明写冻结裁决按冻结件形态走、二值三值皆可。
+work-style-edited-is-not-loaded	NO	必须从「跑着的那一方」核对，不能从文件系统核对	后文只限制代理量（mtime 双向不可靠、产物没变有两种因），没有一句把「从跑着的那一方核对」设为不适用。
+work-style-status-vs-body-desync	NO	总账「状态列」与「正文/执行记录」不同步 ⇒ backlog_status 的未收口数系统性偏高	后文（09-30 读整格、10-01 只许减、10-02 第六介质）都是加严或换介质，未豁免任何「状态列不可信」的场合。
+work-style-done-marker-only-for-terminal-jobs	NO	「完成标记」短路滞后检查只对**终态**job 成立	头条自带「只对终态」的限定，周期性 job 明确被排除 ⇒ 只按它去做不会把短路用到周期 job 上。
+work-style-fixing-test-can-hide-defect	NO	把一个失败测试改绿之前, 先问「它是测试写错, 还是抓到了生产缺陷」	头条是条件句（若是后者才算掩盖）；09-26 补的「已裁决决定 ⇒ 必须改测试」与它同向，不是禁止动作。
+work-style-subagent-citation-format	NO	转述分身/子代理的结论必须用四种格式之一标注验证状态	四种格式含「无法核实」已覆盖全情形；后文只加「标注≠不转述」，属加严，没有豁免场合。
+work-style-half-closed-gate-has-no-symptom	NO	判「某缺口已关闭」必须同问它的输入从哪来	后文轮 94 只是把判据扩到合取项逐项问，未出一句把「同问输入」判为不适用。
+work-style-net-positive-hides-per-item-regressions	NO	「净额为正 / WIN / 变好了」是关于【和】的断言，⛔ 不是关于【每一项】的	后文只要求逐项差与数两个方向，没给「某项可由净额代表」的例外 ⇒ 照头条做不会撞到禁止动作。
+work-style-baseline-snapshot-timing	NO	对比两次重算的结果, 基线快照必须紧随第一次重算	后文的「晚了就明说该窗口未检验」是兜底不是豁免，且未禁止按头条重做基线。

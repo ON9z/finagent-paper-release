@@ -1,0 +1,249 @@
+{
+  "date": "2026-12-26",
+  "grades": {
+    "ret": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "rel_ret": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "sector_ret": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "sector_rel_ret": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "turnover_avg": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "turnover_zscore": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "vol_ratio": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "close_pos": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "ret_vol": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "gap": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "pe_ttm": {
+      "ma": "symmetric_none",
+      "dd": "symmetric_neg"
+    },
+    "pb": {
+      "ma": "symmetric_none",
+      "dd": "symmetric_none"
+    },
+    "size": {
+      "ma": "robust_pos",
+      "dd": "one_sided_pos"
+    },
+    "ps_ttm": {
+      "ma": "symmetric_none",
+      "dd": "symmetric_none"
+    },
+    "pcf_ncf": {
+      "ma": "symmetric_none",
+      "dd": "symmetric_neg"
+    },
+    "dt_inst_net": {
+      "ma": "robust_pos",
+      "dd": "robust_pos"
+    },
+    "insider_net": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "block_premium": {
+      "ma": "symmetric_none",
+      "dd": "symmetric_neg"
+    },
+    "block_inst_net": {
+      "ma": "symmetric_none",
+      "dd": "symmetric_neg"
+    },
+    "main_net_flow": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "super_large_flow": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "roe": {
+      "ma": "symmetric_neg",
+      "dd": "sign_flip"
+    },
+    "roa": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "net_margin": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "revenue_growth": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "profit_growth": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "debt_to_asset": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "fpit_sq_rev_yoy": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "fpit_sale_exp_ratio": {
+      "ma": "symmetric_none",
+      "dd": "symmetric_neg"
+    },
+    "fpit_cash_ratio": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "fpit_sq_np_yoy": {
+      "ma": "symmetric_none",
+      "dd": "symmetric_none"
+    },
+    "fpit_fin_exp_ratio": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "fpit_inv_income_dep": {
+      "ma": "symmetric_none",
+      "dd": "symmetric_neg"
+    },
+    "fpit_nonop_dep": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "fpit_wc_ratio": {
+      "ma": "symmetric_none",
+      "dd": "symmetric_neg"
+    },
+    "fpit_ap_days": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "fpit_intang_ratio": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "fpit_icf_ratio": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "fpit_ncf_ratio": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "fpit_sue": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "analyst_rating": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "analyst_upside": {
+      "ma": "symmetric_none",
+      "dd": "symmetric_none"
+    },
+    "rating_upgrade": {
+      "ma": "symmetric_none",
+      "dd": "symmetric_none"
+    },
+    "moneyflow_surge": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "smart_analyst": {
+      "ma": "one_sided_pos",
+      "dd": "one_sided_pos"
+    },
+    "holder_change": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "max_ret_20": {
+      "ma": "symmetric_none",
+      "dd": "symmetric_none"
+    },
+    "idio_vol": {
+      "ma": "symmetric_none",
+      "dd": "symmetric_none"
+    },
+    "idio_skewness": {
+      "ma": "symmetric_none",
+      "dd": "one_sided_pos"
+    },
+    "amihud_illiq": {
+      "ma": "symmetric_none",
+      "dd": "one_sided_pos"
+    },
+    "updown_vol_ratio": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "accrual_proxy": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "asset_growth": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "equity_growth": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "current_ratio": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "quick_ratio": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "operating_margin": {
+      "ma": "symmetric_neg",
+      "dd": "symmetric_neg"
+    },
+    "bm_ttm": {
+      "ma": "symmetric_none",
+      "dd": "symmetric_none"
+    },
+    "sp_ttm": {
+      "ma": "symmetric_none",
+      "dd": "symmetric_none"
+    },
+    "bm_lf": {
+      "ma": "symmetric_none",
+      "dd": "symmetric_none"
+    },
+    "ev_ebit_lyr": {
+      "ma": "symmetric_none",
+      "dd": "symmetric_neg"
+    }
+  }
+}

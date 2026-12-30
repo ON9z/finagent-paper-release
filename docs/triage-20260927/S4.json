@@ -1,0 +1,228 @@
+{
+ "shard": "S4",
+ "count": 37,
+ "items": [
+  {
+   "id": "86",
+   "section": "审计 · 交易/执行",
+   "desc": "执行轨分红双重扣税(−36%)",
+   "status_head": "⏳ 待做 —— ⚠⚠ 2026-09-26 我曾误闭本行，现已【撤回】（窗口 857d5316）。误闭依据 = 别名行 T3 的三条通道证伪了「−36% / 同一次分红被扣两次」这个量级与框架。⚠ 但那不关闭本条：docs/audit-staleness-20260925/AUDIT-S4.json 对 86 逐字 v"
+  },
+  {
+   "id": "87",
+   "section": "审计 · 交易/执行",
+   "desc": "_redeploy_cash 是不可达死代码(_session 从未赋值)",
+   "status_head": "开"
+  },
+  {
+   "id": "89",
+   "section": "审计 · 交易/执行",
+   "desc": "risk_manager 宽度恐慌恒触发且无复位，⚠ 但零生产调用者 ⇒ 本意恐慌保护从未生效（⚠ 影响面 = 0，反方向）。⚠ 2026-09-26 两通路实测（账本旧断言「→ 阻断全部交易」已证伪）：① 全仓 gre",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S4.json#89】 【⭐⭐ 2026-09-26 P0 级分歧已定案（两方各对一半，两条通路实跑）：① 全仓 grep check_market_breadth 的调用者 ⇒ 只有 s"
+  },
+  {
+   "id": "91",
+   "section": "审计 · 交易/执行",
+   "desc": "T+0 ETF 的 T+1 豁免是死的",
+   "status_head": "开"
+  },
+  {
+   "id": "95",
+   "section": "审计 · 交易/执行",
+   "desc": "交易路中低 7 项(止损 docstring 反 / 追高闸 fail-open / 挂单永久阻塞 / redeem_repos 双记 / _lot_size 两套实现…)",
+   "status_head": "开"
+  },
+  {
+   "id": "125",
+   "section": "审计 · 交易/执行",
+   "desc": "⚠ backlog_status._is_done 对状态格做子串匹配 ⇒ 正文写着「仍留」的行被判【已完成】（2026-09-25 实测：T6 行状态格逐字「⚠ 虚报已修；自伤写锁仍留」⇒ _is_done 返回 Tr",
+   "status_head": "⏳ 待裁 —— ⚠⚠ 2026-09-26 我曾误闭本行，现已【撤回】（窗口 857d5316）。⚠ 误闭的形状值得单独记：我先查了审计否决票（AUDIT-S4.json 逐字 action=keep · k_rules=[K1,K9]，why「⛔ 不许 close（K1：改判据=改判决数，⛔ 需用户点名；K9：判据未"
+  },
+  {
+   "id": "126",
+   "section": "审计 · 交易/执行",
+   "desc": "⚠⚠ #4 的 failed 终态【没有任何清理路径】⇒ 单调累积（准则 13：只做准入、没有回收的守卫）。全仓唯一的清理脚本 clean_test_orders.py:10 逐字 DELETE FROM pending",
+   "status_head": "⏳ 待办（⚠ 修法不能是\"让 clean_test_orders 也删 failed\" —— 该脚本本身已因\"无 test/live 判别\"被记为 A5 危险项；应在 AsyncOrderManager 内做有年龄上限的保留策略并配一个计数告警） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/aud"
+  },
+  {
+   "id": "127",
+   "section": "审计 · 交易/执行",
+   "desc": "⚠⚠ 「读状态失败 ⇒ 静默返回默认值」这一类只修了 2 处（#7）。判据（类别，⛔ 不是形状）：被读回来做决策 + 读侧把解析失败当成合法默认值（except: return {} / [] / None / 0）。⚠",
+   "status_head": "⏳ 待办（复算命令：扫 src/+scripts/ 的 json.load 后 8 行内 except 直接返回默认值 —— ⚠ 写命令别写数字，数字会腐烂） 【⚠ 2026-09-25 订正（F 类，用户点头的「改格即可」）：标注「格内 22 条清单是形状法产物，含类别不符项 ⇒ ⛔ 不可作基线、也不可作 delta"
+  },
+  {
+   "id": "128",
+   "section": "审计 · 交易/执行",
+   "desc": "⚠⚠ T10 的同一类还有【手写判据】那一批，T10 那次按形状（*1.005）复查漏掉了它们（2026-09-25 01:5x，只读探查分片指出、我逐条复核）：一批阻塞闸门用 abs(价 - 涨跌停) < 容差（\"恰好",
+   "status_head": "⏳ 待办（已上闸）：默认拒绝普查已在 tests/test_t10_check_price_eq_order_price.py 落地 —— ⭐ 新增第 9 处会红（集合必须恰好等于已登记的 3 个函数键；⛔ 不是\"断言等于 0\"那种既红又掩盖规模的写法），改对/改错都有反向夹逼（>= 不得误报）"
+  },
+  {
+   "id": "129",
+   "section": "审计 · 交易/执行",
+   "desc": "⚠⚠ SELECT * + 位置解包 = 加列即线上崩（2026-09-25 实伤，pending_orders）。process_pending 是 SELECT * + 15 个位置变量；加 retry_count（",
+   "status_head": "🚧 本处已修，但该类未普查（按列名取值 + row_factory=sqlite3.Row）；⚠ 其余表未查 —— 全仓仍有多处 SELECT *，需按表名 grep 一次（INSERT ... SELECT * / 位置解包）⇒ ⚠ 首标记刻意用 🚧 而非 ✅：本行有未收 residual，⛔ 不许靠叙述里的\"已修\""
+  },
+  {
+   "id": "10",
+   "section": "真待办 · P1（可观测性 / 静默累积）",
+   "desc": "daily-check 未接 cron",
+   "status_head": "开"
+  },
+  {
+   "id": "12",
+   "section": "真待办 · P1（可观测性 / 静默累积）",
+   "desc": "PandaData 模块未购买",
+   "status_head": "开"
+  },
+  {
+   "id": "14",
+   "section": "真待办 · P1（可观测性 / 静默累积）",
+   "desc": "699 万根期货分钟线无人消费(未立项)",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S5.json#14】"
+  },
+  {
+   "id": "16",
+   "section": "真待办 · P1（可观测性 / 静默累积）",
+   "desc": "观察表普遍落后(plate_boom −5d / daban −2d / sentiment −1d / overseas_macro 1 行)",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S5.json#16】 保留原文与既有【2026-09-25 复核】指针不动，在格尾叠层追加：【⚠ 2026-09-26 订正（我一手复算，只读连生产库）：①「普遍落后」的「普遍」不成立 "
+  },
+  {
+   "id": "17",
+   "section": "真待办 · P1（可观测性 / 静默累积）",
+   "desc": "pre_gate_signals 量骤降(09-16 仅 67 行)",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S5.json#17】 保留原文与既有指针，格尾叠层追加：【⚠ 2026-09-26 订正（我一手复算）：「09-16 仅 67 行」已过期；当前 max(date)=2026-09-24"
+  },
+  {
+   "id": "18",
+   "section": "真待办 · P1（可观测性 / 静默累积）",
+   "desc": ".pipeline_done_* 标记停在 09-09(残留机制)",
+   "status_head": "开"
+  },
+  {
+   "id": "19",
+   "section": "真待办 · P1（可观测性 / 静默累积）",
+   "desc": "structural_validation_state.json 停在 09-07(红利低波防御 consec_fail=2)",
+   "status_head": "开"
+  },
+  {
+   "id": "52",
+   "section": "执行 / 稳定性",
+   "desc": "挂单无过期/自动作废机制 → 永久 pending",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#52】 【⚠ 2026-09-25 订正（F 类，用户点头的「改格即可」）：补两件：① 「无过期机制」成立，但当前 0 行 pending 且 09-13 后不再产生 ⇒ "
+  },
+  {
+   "id": "53",
+   "section": "执行 / 稳定性",
+   "desc": "sim_trades 26 只净额≠0 但无持仓(未验证)",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#53】 保留原文与既有指针，格尾叠层追加：【⚠ 2026-09-26 订正（我一手复算，只读连生产库）：「26 只净额≠0」复现不出 —— 数量口径下 sim_trades"
+  },
+  {
+   "id": "55",
+   "section": "执行 / 稳定性",
+   "desc": "新闻无实体映射(词典缺口)",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#55】 保留原文与既有指针，格尾叠层追加：【⚠ 2026-09-26 订正（我一手复算）：「无实体映射」不成立 —— 抽取器存在，是极稀疏：src/data/news/nl"
+  },
+  {
+   "id": "56",
+   "section": "执行 / 稳定性",
+   "desc": "鳄鱼盘后 5 笔 BUY 从未对次日收益回测",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#56】"
+  },
+  {
+   "id": "57",
+   "section": "执行 / 稳定性",
+   "desc": "猎豹全宇宙扫描是未测的行为变更(需 replay 回测)",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#57】"
+  },
+  {
+   "id": "58",
+   "section": "执行 / 稳定性",
+   "desc": "330 笔 BUY 异常全硬编码 confidence 0.45",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#58】"
+  },
+  {
+   "id": "117",
+   "section": "根脚本 · 其余",
+   "desc": "weekend_pipeline 无 timeout + 交易日 fallback 过弱 + 按端口杀进程",
+   "status_head": "开"
+  },
+  {
+   "id": "119",
+   "section": "根脚本 · 其余",
+   "desc": "optimize_db/vacuum_db 单库锁失败即中止全部",
+   "status_head": "开 【⭐⭐ 2026-09-26 取证（分身 recon-dbmaint，报告 docs/handoff-20260926/recon-dbmaint.md，已入库 bd7525d；⚠ 我未逐条复核）—— ⛔ 五处推翻，其中两处决定「修了有没有用」】① ⛔ 推翻「脚本仍以退出码 0 结束」/「跳过是静默的」：⭐ 实测未"
+  },
+  {
+   "id": "120",
+   "section": "根脚本 · 其余",
+   "desc": "backfill_task.bat 每日跑无交易日守卫 + 名实不符",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#120】 保留原文与既有指针，格尾叠层追加：【⚠ 2026-09-26 订正（我一手复算，两条独立通路）：「每日跑」这个前提不成立 ——① backfill_task.ba"
+  },
+  {
+   "id": "121",
+   "section": "根脚本 · 其余",
+   "desc": "launch_backfills.py 硬编码 PID 等待(Windows 会复用 PID)",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#121】 【⚠ 2026-09-25 订正（F 类，用户点头的「改格即可」）：把「等的是两个已消失的 PID（本片实测 tasklist 对 27416 / 2516 均无"
+  },
+  {
+   "id": "122",
+   "section": "根脚本 · 其余",
+   "desc": "check_fetch_status.py 对生产库取 BEGIN IMMEDIATE 写锁",
+   "status_head": "开"
+  },
+  {
+   "id": "123",
+   "section": "根脚本 · 其余",
+   "desc": "死/重复脚本(6 个 readiness checker、5 个 money-flow 写入方、7 个 backfill 变体)",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#123】"
+  },
+  {
+   "id": "#147",
+   "section": "十五、09-18 凌晨新增编号（只增不改）",
+   "desc": "自愈模式 =「存在才检查」⇒ web_server 内部两处零自愈 —— TradingDaemon(web_server.py:1669) 与 TradingScheduler(:2658) 均在 try/except",
+   "status_head": "开；修复方向见 docs/selfheal-audit.md §5（建议先 C 告警、再 A 若不存在则创建） 【⭐⭐ 2026-09-26 取证（分身 recon-ws，报告已入库 587e0a7）—— ⛔ 「两处」现在只剩【一处】】Daemon 那半【已修】（_spawn_daemon() 唯一创建点 + _hea"
+  },
+  {
+   "id": "#148",
+   "section": "十五、09-18 凌晨新增编号（只增不改）",
+   "desc": "sector_ret/sector_rel_ret 的行业分类无 PIT ⇒ look-ahead —— factor_backtester._load_industry():543 读 stocks.industry_",
+   "status_head": "开（优先级高于 D1/D2/D3） 【⭐⭐ 2026-09-26 处置记录（#112 = #148，同一对象的两条断言 ⇒ 一次记两条，⛔ 不分裂收口）】① 泄漏属实，我一手复算过：src/agent/factor_backtester.py::_load_industry 逐字 SELECT code, indust"
+  },
+  {
+   "id": "#150",
+   "section": "十五、09-18 凌晨新增编号（只增不改）",
+   "desc": "纯标志无超时清除 —— _post_market_running(web_server.py:1317) / _factor_pnl_running(:1321) 为裸布尔；复位仅在事件自身 finally（:2655-",
+   "status_head": "开（建议加 >4h 超时强制 False + 告警） 【⭐ 2026-09-26 取证（分身 recon-ws，报告已入库 587e0a7）】✅ 仍在：web_server.py::_post_market_running 是模块级裸布尔；赋值仅 3 处（初值 / post_market 分支置 True / fina"
+  },
+  {
+   "id": "#151",
+   "section": "十五、09-18 凌晨新增编号（只增不改）",
+   "desc": "MECHANISM_FAMILY 缺登记且静默 —— 实测因子 33 vs 登记 32，缺 holder_change；env_map_one 用 .get(factor,\"\") 返回空串不报警（同文件的方向漏登记却有 ",
+   "status_head": "开 【⚠ 2026-09-26 部分完成 ⇒ 本行【不闭】】⚠ 先订正本行自己的一个数：它逐字写「实测因子 33 vs 登记 32，缺 holder_change」—— ⭐ 我按处方给的【现算命令】逐字跑（ast 取 FACTORS 与 MECHANISM_FAMILY 的键差集）得 FACTORS=44 / MECH"
+  },
+  {
+   "id": "#152",
+   "section": "十五、09-18 凌晨新增编号（只增不改）",
+   "desc": "死因子记录三处不一致 —— factor_registry.DEAD_EVIDENCE(28条) / factor_graveyard.DEAD_BUY_SOURCES(6 源名) / factor_resurrecti",
+   "status_head": "开 【⚠⚠ 2026-09-26 新增：子项 #170 的处方【不可安全执行】—— 它会写生产库】分片 bugfix-2#170 给的修法是「在 factor_resurrection_registry 里加 check_drift() 比对 JSON 键集与 dead_factors() 的 factor 集，不一致"
+  },
+  {
+   "id": "T4",
+   "section": "🔴 交易/执行路径 专项（第 1 路；5 = 与第 4 路独立互证）",
+   "desc": "trading_daemon.py:1743 pf._session.commit() 在 sqlite 路径抛 AttributeError（init 在 :131 提前 return，_session 从未赋值）→ ",
+   "status_head": "未修【⚠ 2026-09-25 全文普查（我做的，替下一个人省一趟）——「use_sqlite3 路径上碰 ORM 三件套」这一类】全仓只有 3 处外部访问，真正有问题的只有 1 处：① src/simulation/paper_broker.py:62-66 有守卫（if not getattr(portfolio,"
+  },
+  {
+   "id": "T7",
+   "section": "🔴 交易/执行路径 专项（第 1 路；5 = 与第 4 路独立互证）",
+   "desc": "risk_manager.py:369 宽度恐慌恒触发并锁存：用 %Y%m%d 比 stock_daily.date（实为 ISO 2026-09-16，查得 0 行）→ ratio=0 → days_below=3 →",
+   "status_head": "未修"
+  },
+  {
+   "id": "T9",
+   "section": "🔴 交易/执行路径 专项（第 1 路；5 = 与第 4 路独立互证）",
+   "desc": "T+0 ETF（511/513/518）的 T+1 豁免是死的：daemon 侧豁免，portfolio.py:634 又无条件用 available_qty 卡 → 当日回转不可行且 SELL 静默丢弃",
+   "status_head": "未修"
+  }
+ ]
+}

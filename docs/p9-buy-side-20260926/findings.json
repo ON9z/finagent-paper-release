@@ -1,0 +1,76 @@
+{
+  "task": "P9 falsify-why-buy-side-empty",
+  "read_only": true,
+  "investigated_at": "2026-09-26T23:40+08:00",
+  "premise_refuted": true,
+  "authoritative_measurement": {
+    "source": "src/agent/memory.py::AgentMemory.compute_tn_signal_accuracy (run on a copy of agent_memory.db; live db untouched)",
+    "window_days": 30,
+    "n": 20, "n_buy": 5, "n_sell": 15,
+    "overall_accuracy": 0.3, "buy_accuracy": 0.2, "sell_accuracy": 0.333,
+    "note": "n_buy=5 >= _MIN_N_REPORT=5 and n=20 >= _MIN_N_WEIGHT=20 => perf['momentum'] will be filled and update_strategy_weights called on the next run"
+  },
+  "calibers": {
+    "A_fill_side": {"writer": ["src/agent/trading_daemon.py:2445-2452", "src/simulation/async_orders.py:512-519"],
+                    "context_arg": "omitted -> None (memory.py:435-447)", "visible_to_learning_loop": false,
+                    "backfillable": false, "why": "memory.py:1049-1058 continues when symbol/direction/check_date/signal_date missing"},
+    "B_recommendation_side": {"writer": "src/agent/reflector.py:170-183", "context_arg": "json with direction",
+                              "visible_to_learning_loop": true}
+  },
+  "counts": {
+    "all_time": {"content_BUY": 28, "content_SELL": 55, "ctx_direction_BUY": 7, "ctx_direction_SELL": 16, "ctx_missing_direction": 62},
+    "cross_tab_content_x_ctx": {"SELL/None": 39, "BUY/None": 21, "SELL/SELL": 16, "BUY/BUY": 7, "None/None": 2},
+    "window_30d_from_2026-08-27": {"BUY_visible": 7, "BUY_invisible": 15, "SELL_visible": 16, "SELL_invisible": 13}
+  },
+  "candidates": [
+    {"id": 1, "name": "fill-side record has no context.direction",
+     "mechanism": "smart_remember(category='trade_decision', ...) omits context => NULL => compute_tn_signal_accuracy and backfill_tn_outcomes both skip it",
+     "evidence": ["src/agent/trading_daemon.py:2445-2452", "src/simulation/async_orders.py:512-519", "src/agent/memory.py:1049-1058", "read-only SQL: 62 rows lack ctx.direction, 21 of them are BUY"],
+     "verdict": "EXPLAINS (learning caliber) -- mechanical cause, the real target of option (A)"},
+    {"id": 2, "name": "factor_graveyard.block_dead_buys gate (the lead's starting point)",
+     "mechanism": "block_dead_buys removes direction==BUY whose strategy_name/source is in DEAD_BUY_SOURCES; SELL always passes",
+     "gate_is_live": {"FACTOR_GRAVEYARD_RECORD_ONLY": false, "_record_only()": false, "ACTIVATE_DATE": "2026-09-06 (expired)", "source": "src/agent/factor_graveyard.py:33-43"},
+     "runtime_evidence": {"table": "market_data.db::gate_rejections (writer-written, not recomputed)",
+                          "graveyard_rejections": 3084, "graveyard_BUY_share": "100%", "first_date": "2026-09-07", "last_date": "2026-09-24",
+                          "per_date_totals": {"2026-09-07": 271, "2026-09-08": 227, "2026-09-09": 113, "2026-09-10": 91, "2026-09-11": 108, "2026-09-14": 208, "2026-09-15": 249, "2026-09-16": 295, "2026-09-17": 110, "2026-09-18": 589, "2026-09-21": 16, "2026-09-22": 321, "2026-09-23": 279, "2026-09-24": 207},
+                          "other_gates_total": 496, "other_gates_BUY": 87},
+     "verdict": "EXPLAINS execution-side BUY stop; DOES NOT explain the learning-side n_buy=0",
+     "counter_evidence": ["gate has a single call site: src/agent/trading_daemon.py:1243 (daemon signal chain only)", "caliber B (orchestrator recommendations) never passes this gate and produced 7 BUYs on 09-22", "last fill-side BUY = 09-03, gate live = 09-06 => 3 days apart, different events"]},
+    {"id": 3, "name": "name-default coupling: _scan_signals BUYs are unnamed and default to 'momentum'",
+     "mechanism": "5 append sites in _scan_signals write no source/strategy_name; normalize sets strategy_name = sig.get('source','momentum') and 'momentum' is a DEAD_BUY_SOURCES member",
+     "evidence": ["src/agent/trading_daemon.py:3365", "src/agent/trading_daemon.py:3369", "src/agent/trading_daemon.py:3373", "src/agent/trading_daemon.py:3366", "src/agent/trading_daemon.py:3368", "src/agent/trading_daemon.py:1231-1232", "src/agent/factor_graveyard.py:46-53"],
+     "two_sided_test": {"scan_BUY_after_normalize_default": "kept=0 dead=1", "scan_BUY_no_name": "kept=1 dead=0", "news_event_BUY": "kept=1 dead=0", "SELL_labelled_momentum": "kept=1 dead=0"},
+     "verdict": "EXPLAINS (daemon signal side), 100% of _scan_signals BUY output in every regime branch is blocked",
+     "scope_limit": "only _scan_signals; 82 momentum BUYs reached chase_tail_filter (added after line 1243 or another path) => NOT a claim that all BUYs system-wide are blocked"}],
+  "non_candidates": [
+    {"id": 4, "name": "regime-conditional BUY generation", "verdict": "DOES NOT EXPLAIN (explains why it looked structural)",
+     "evidence": ["all records 09-11..09-18 and 09-24 have reason 'bear-market bounce +X%, retail should cut' => orchestrator.py:2643 BEAR branch", "09-22/09-23 records have reason 'strong rally +X%, trend following' => orchestrator.py:2616 BULL branch"]},
+    {"id": 5, "name": "execution switches (FAST_TRACK_READ_ONLY / safe_mode / _is_trading_time)", "verdict": "DOES NOT EXPLAIN signal emptiness",
+     "evidence": ["src/simulation/paper_broker.py:22-28 FAST_TRACK_READ_ONLY=True for main_paper/portfolio_2", "src/agent/orchestrator.py:1640 safe_mode BUY reject", "src/agent/orchestrator.py:1648 non-trading-hours BUY reject", "src/agent/memory.py:1148-1167 does NOT filter on executed"],
+     "side_value": "FAST_TRACK_READ_ONLY effective 09-05 matches the fill-side record cutoff (last fill 09-03) better than the 09-06 gate"},
+    {"id": 6, "name": "_MIN_N_WEIGHT=20 threshold scope", "verdict": "DOES NOT EXPLAIN; explains why the loop looked dead",
+     "evidence": ["src/agent/orchestrator.py:1943-1944", "src/agent/orchestrator.py:1973 (n=n_buy+n_sell gate)", "src/agent/orchestrator.py:1984 (n_buy>=5 per-direction fill)", "config/learning_params.yaml mtime 2026-09-03 23:48, momentum: 1.25"],
+     "consequence": "15 SELL samples unlock a BUY-derived weight update backed by only 5 BUY samples (n==20 exactly)"}],
+  "timeline_key_points": {
+    "2026-09-03": "last fill-side BUY record",
+    "2026-09-05": "FAST_TRACK_READ_ONLY=True -> fill-side records stop",
+    "2026-09-06": "graveyard ACTIVATE_DATE -> daemon BUY signals blocked",
+    "2026-09-22_23": "regime turns BULL -> 7 visible BUY records (all unexecuted)",
+    "2026-09-25": "evening backfill of the 09-22 BUYs -> n_buy 0 -> 5 (matches ledger W31 prediction)",
+    "2026-09-25_26": "non-trading days per _is_trading_day_cached"
+  },
+  "unverified": [
+    "2 BUY records (09-23 signals, check_date=2026-09-26) are still pending at 23:40; agent_memory.db mtime 2026-09-26 13:28 and -wal is 0 bytes => today's 20:00 evening backfill left no trace. Whether the job did not run or ran with skipped_no_data is UNCHECKED.",
+    "2026-09-25 was a non-trading day yet one chase_tail_filter rejection exists => daemon ran some path; which path is UNCHECKED.",
+    "No live-process observation was performed; all runtime claims come from writer-produced DB tables, not from the running daemon.",
+    "'momentum weight will be set to 0.85 on the next run' is a code-path inference, NOT executed.",
+    "BUY entry points outside _scan_signals (redeploy_cash / overnight_gap / panic_rebalance) were not enumerated."
+  ],
+  "channel_audit": {
+    "path_1": "hand-rolled read-only SQL over context/content",
+    "path_2": "repo's own compute_tn_signal_accuracy on a copy",
+    "shared_confounder": "paths 1 and 2 both depend on the same db and the same context semantics => NOT mutually independent",
+    "path_3": "code structure (enumerate _scan_signals append sites) + two-sided gate test => independent of the db",
+    "path_4": "gate_rejections table written by the daemon itself => replaced caliber, independent of my recomputation"
+  }
+}

@@ -1,0 +1,6 @@
+COMMAND:
+curl -s -m 3 -o NUL -w %{http_code} http://127.0.0.1:11434/api/tags ; powershell Get-Process ollama
+
+OUTPUT:
+curl http://127.0.0.1:11434/api/tags -> http_code=000
+ollama process count=0

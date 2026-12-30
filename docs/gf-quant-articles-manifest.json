@@ -1,0 +1,112 @@
+{
+ "generated_at": "2026-09-30T00:31:18",
+ "archive_root": "<EXCLUDED_DATA_ROOT>\\gf-quant-articles",
+ "note": "⭐ git 只放本 manifest；正文/HTML 在数据目录（⚠ 第三方研报全文，无再分发许可）",
+ "sources": [
+  {
+   "source_id": "S1",
+   "url": "https://news.sohu.com/a/1074968057_121118711",
+   "fetched_at": "2026-09-30T00:31:08",
+   "http_status": 200,
+   "bytes": 20221,
+   "file_sha256": "031d83038204ef1daad93d3460e8841e74f04a1a497a9ce53aa3a5f687cd1867",
+   "stable_fingerprint": "83d8c24adccb864b3893fb73f61f80dc1f6350b7ba4e968e05286157abce17e0",
+   "text_len": 714,
+   "archive_path": "<EXCLUDED_DATA_ROOT>\\gf-quant-articles\\S1.html",
+   "text_path": "<EXCLUDED_DATA_ROOT>\\gf-quant-articles\\S1.txt",
+   "result": "unverified",
+   "neg": [],
+   "pos": []
+  },
+  {
+   "source_id": "S2",
+   "url": "https://baijiahao.baidu.com/s?id=1864429334811258010",
+   "fetched_at": "2026-09-30T00:31:09",
+   "http_status": 200,
+   "bytes": 121394,
+   "file_sha256": "ede81ce4e775d47f85f846b5e15af0c280b5cd291ba89fcac647856a339fd5f4",
+   "stable_fingerprint": "0e79137591fddb183b4619c51fbb86e3b2009631f29ba1c0bb9587b55f0c32e5",
+   "text_len": 5546,
+   "archive_path": "<EXCLUDED_DATA_ROOT>\\gf-quant-articles\\S2.html",
+   "text_path": "<EXCLUDED_DATA_ROOT>\\gf-quant-articles\\S2.txt",
+   "result": "ok",
+   "neg": [],
+   "pos": [
+    "版权归广发证券所有",
+    "本微信号及其推送内容"
+   ]
+  },
+  {
+   "source_id": "S3",
+   "url": "https://stock.10jqka.com.cn/20251118/c672545451.shtml",
+   "fetched_at": "2026-09-30T00:31:11",
+   "http_status": 200,
+   "bytes": 97835,
+   "file_sha256": "62c826f4610ae6f045fb544214c66170d13e97356beb6bbae7068ecc7617e9fd",
+   "stable_fingerprint": "6bb34b9fed976cf83587b534bce15df0434d50c846e8ea2cc44d5b61daa208f6",
+   "text_len": 1910,
+   "archive_path": "<EXCLUDED_DATA_ROOT>\\gf-quant-articles\\S3.html",
+   "text_path": "<EXCLUDED_DATA_ROOT>\\gf-quant-articles\\S3.txt",
+   "result": "blocked",
+   "neg": [
+    "报告摘要如下",
+    "摘要如下"
+   ],
+   "pos": [],
+   "blocked_reason": "页面自陈非全文：报告摘要如下 / 摘要如下"
+  },
+  {
+   "source_id": "S4",
+   "url": "https://finance.sina.cn/2025-05-07/detail-inevswwc3821983.d.html",
+   "fetched_at": "2026-09-30T00:31:13",
+   "http_status": 200,
+   "bytes": 81755,
+   "file_sha256": "325ae8a8e7b14216a0a42b4f967a09c2880e3a08e05e8f6caf6b321ab4f0734b",
+   "stable_fingerprint": "9e0935829d452c6d693cd48367ac7fa4e884a3776fe579b8d3c3a4936a3aafc0",
+   "text_len": 6613,
+   "archive_path": "<EXCLUDED_DATA_ROOT>\\gf-quant-articles\\S4.html",
+   "text_path": "<EXCLUDED_DATA_ROOT>\\gf-quant-articles\\S4.txt",
+   "result": "ok",
+   "neg": [],
+   "pos": [
+    "版权归广发证券所有",
+    "本微信号及其推送内容"
+   ]
+  },
+  {
+   "source_id": "S5",
+   "url": "https://baijiahao.baidu.com/s?id=1863774055556603653",
+   "fetched_at": "2026-09-30T00:31:14",
+   "http_status": 200,
+   "bytes": 134118,
+   "file_sha256": "504d1e17a9483ecc75255af2537f77086d2078dcfdb81f216438524bf72fbdcb",
+   "stable_fingerprint": "58301c53496303263896dfb18fb2673dda2e6afdb4758fee51c5d6095e790615",
+   "text_len": 6200,
+   "archive_path": "<EXCLUDED_DATA_ROOT>\\gf-quant-articles\\S5.html",
+   "text_path": "<EXCLUDED_DATA_ROOT>\\gf-quant-articles\\S5.txt",
+   "result": "ok",
+   "neg": [],
+   "pos": [
+    "版权归广发证券所有",
+    "本微信号及其推送内容"
+   ]
+  },
+  {
+   "source_id": "S6",
+   "url": "https://baijiahao.baidu.com/s?id=1845502837319446253",
+   "fetched_at": "2026-09-30T00:31:16",
+   "http_status": 200,
+   "bytes": 103655,
+   "file_sha256": "73da6902c834f273df8bc9e2c8d5279ef1f27c59afbae6445402e2329c15d0d3",
+   "stable_fingerprint": "c8672f0fe77f9271a767e9c11804ce46a60ebf84425413b574d2b46c470cbf3d",
+   "text_len": 4182,
+   "archive_path": "<EXCLUDED_DATA_ROOT>\\gf-quant-articles\\S6.html",
+   "text_path": "<EXCLUDED_DATA_ROOT>\\gf-quant-articles\\S6.txt",
+   "result": "ok",
+   "neg": [],
+   "pos": [
+    "风险提示"
+   ]
+  }
+ ]
+}

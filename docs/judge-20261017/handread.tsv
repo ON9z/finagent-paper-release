@@ -1,0 +1,22 @@
+name	verdict	q1_loc	q1_leadin	exemption_kind	exemption_loc	action_caught	reading	basis	note
+work-style-obvious-vs-must-ask	YES	:29	"能 ⇒"（条件：能推出唯一答案）	body+desc	:50-51 · desc :3	Y	合格分层	实测	body 逐字列四项仍要问：写生产库/对外发布/改权限配置/动交易路径开关
+work-style-authority-source-bypassed	YES	:30	"有 ⇒"（条件：存在权威源）	body	:118-121	Y	合格分层	实测	body 明文：原尺有盲区⇒可另编一把，但必须并报两把数与差集
+work-style-id-space-collision	YES	:92	"⚠ 答不出 ⇒"（条件：命名空间答不出）	无（不构成矛盾）	:235	N	判据误报	实测	判据抽取丢了领起词；:235「归一化必须两边都做」与「答不出⇒精确匹配」不同轴
+work-style-quantized-baseline-detects-corruption	YES	:29	"⇒"（量化字段前提链的结论）	body	:11-13	Y	合格分层	实测	订正逐字：合法原子值尖峰⇒先枚举离散值，⛔ 不许直接判污染
+work-style-select-star-positional-coupling	YES	:41	How-to-apply 第4条	body	:11-13 + :42	Y	合格分层	实测	刷新/更正通路必须 OR REPLACE；OR IGNORE 撞主键静默跳过整行
+work-style-tier-not-delete	YES	:20	独立绝对句	body	:11-13 + :41	Y	合格分层	实测	必须逐次消费的内容（□清单/active规则/闸判据）分层=删除；须改写或显式点名
+work-style-grep-hit-may-be-a-comment	YES	:16-17	"问…时"（作用域）	body	:11-13	Y	合格分层	实测	无注释层的数据型工件（jsonl/表行/.json/.csv/锚点）直接采信命中；.md/.bat 仍有注释层
+work-style-timestamp-each-subtask	YES	:57	"凡…"	body	:146-147	Y	合格分层	实测	引用/转述标日期须读那条消息自己的 timestamp，⛔ 不拿今天代填；desc 未携带该例外
+finagent-regime-beta-timing	YES	:22	"结论："	desc+body	desc :3 + :22	Y	合格分层	实测	限 300>MA200 + buyhold/rotate 三形状；未见其它 regime 信号/择时族
+finagent-minute-data-infeasible	YES	:11	"…定案"	desc+body	desc :3 + :26-35	Y	合格分层	实测	只枚举约4源；近端单日缺口可补（深历史≠近端）
+finagent-factor-family-synthesis-p0	YES	:24	"结论："	仅 desc	desc :3	Y	合格分层（仅 description）	实测	正文无豁免；desc 写明只测等权、加权/正交化/条件/ML 未测、⛔ 非整类
+finagent-p08-dsr-drift-already-fixed	YES	:11	"已于 2026-09-17 修复"	body	:45	Y	合格分层	实测	「已修」与「09-17 产物仍漂移且仍被消费」并存；引用前先问是不是那批产物
+finagent-pcf-source-availability	YES	:19（表格行）	表格单元格	body+desc	:25 + desc :3	Y	合格分层	实测	只证伪 3 端点+公告页，⛔ 非全域；另有 09-23 更正：I_Weight 在文件中 0 次
+work-style-log-is-not-result	YES	:11-12	独立绝对句（「一律」「永远」）	body	:14-18	Y	合格分层	实测	插了闸/过滤器时库答不了「上游还在不在产」⇒ 看生成层运行期证据+正对照，⛔ 不是再 COUNT 一次
+work-style-no-overfalsification	YES	:42	「⛔ 产出里不许出现…」	body+desc	:43-47 · desc :3	Y	合格分层	实测	10-16 收窄：只限【探索/方法论评估】产出；冻结口径裁决按冻结件形态走，二值/三值皆可
+finagent-mc4-residual-is-ruler-not-model	YES	:11	「一手实测…判定：」	body	:21-32	Y	合格分层	实测	:21 逐字自订正「本条曾判『模型无责·纯契约侧』=过强」；A 族=能力/覆盖侧
+finagent-overfalsification-review	YES	:11 + :13-14	标题+触发（病害描述，非规范句）	body	:75-77	Y	合格分层	实测	Q1 是「系统性误杀」的诊断句；:77 逐字「复审不是『推翻所有死』」
+work-style-decided-but-still-flagged-pending	YES	:22	"How to apply：…在写进清单之前三步"	body	:254-259 + :536-540	Y	合格分层	实测	第三步自带前提「代码里已有裁决记录」；10-02 追加鉴别式：裁决在别处找得到才同步，找不到一个字都不动
+work-style-citation-needs-symbol-not-line	YES	desc :3 + :37	「引用代码必须写…」	body	:37 · :104 · :132 · :221	Y	合格分层	实测	Q1 自限「引用代码」；账本/文档指针更严（:132 ⛔绝不写行号）；:221 明示不主张改写全部既有 :NNN
+work-style-counting-guard-must-assert-its-floor	YES	:11	"⛔ 凡「扫出 N 处 / 命中 N 个」这类闸"	body+desc	:106-118 · desc :3	Y	合格分层	实测	鉴别器=合法运动符号（涨⇒下界✓·跌⇒下界=定时炸弹·静态⇒✓）；10-14 实伤 rc=2 而 98==98
+work-style-list-domain-files-before-grep	YES	desc :3 + :28-31	「进任何域…先列出名字」	body	:592-597 · :691-695 · :773-775 · :796-797 · :802-816	Y	合格分层	实测	:592 明文「⛔不是『grep 前先 ls』这句口号」；域还包括依赖库命名空间(:731)与 sqlite_master(:758)

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><title>实时行业热力图</title>
+<style>
+body{font-family:system-ui;background:#0f1419;color:#e7e9ea;padding:20px;}
+h2{color:#1d9bf0;margin-bottom:10px;}
+.bar{margin-bottom:8px;}
+.bar-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:2px;}
+.bar-wrap{height:4px;background:#2f3336;border-radius:2px;}
+.bar-fill{height:100%;border-radius:2px;}
+.up .bar-fill{background:#0b3;}.down .bar-fill{background:#e33;}
+.val{color:#1d9bf0;font-size:11px;}
+.refresh{color:#71767b;font-size:11px;text-align:center;margin-top:10px;}
+</style>
+</head>
+<body>
+<h2>实时行业热力图 <span id="ts" style="font-size:12px;color:#71767b"></span></h2>
+<div id="map"></div>
+<p class="refresh" id="status">加载中...</p>
+<script>
+const SECTORS = {
+"白酒":["600519","000858"],"银行":["600036","000001"],"证券":["600030","300059"],
+"保险":["601318"],"医药":["600276","300015"],"半导体":["688981","002415"],
+"新能源":["300750","601012"],"家电":["000333","000651"],"汽车":["002594","000625"],
+"地产":["000002"],"电力":["600900"],"消费":["600887","000568"],
+"有色":["600111","002475"],"军工":["600893"],"通信":["600050","000063"]
+};
+async function load(){
+  document.getElementById("status").textContent="加载中...";
+  const allCodes=[...new Set(Object.values(SECTORS).flat())];
+  try{
+    const r=await fetch("/api/quote?symbol="+allCodes.join(","));
+    const d=await r.json();
+    if(!d||d.error){document.getElementById("status").textContent=d?.error||"加载失败";return;}
+    const map={}; d.forEach(x=>map[x.code]=x);
+    let sectors=[];
+    for(const [name,codes] of Object.entries(SECTORS)){
+      let chgs=codes.map(c=>map[c]?.change_pct).filter(v=>v!=null);
+      if(!chgs.length) continue;
+      sectors.push({name,chg:chgs.reduce((a,b)=>a+b,0)/chgs.length});
+    }
+    sectors.sort((a,b)=>b.chg-a.chg);
+    let h=""; const max=Math.max(...sectors.map(s=>Math.abs(s.chg)),1);
+    sectors.forEach(s=>{
+      let w=Math.abs(s.chg)/max*100; let cls=s.chg>=0?"up":"down";
+      h+=`<div class="bar ${cls}"><div class="bar-label"><span>${s.name}</span><span>${s.chg>=0?"+":""}${s.chg.toFixed(2)}%</span></div><div class="bar-wrap"><div class="bar-fill" style="width:${Math.min(w,100)}%"></div></div></div>`;
+    });
+    document.getElementById("map").innerHTML=h;
+    document.getElementById("ts").textContent=new Date().toLocaleTimeString();
+    document.getElementById("status").textContent="实时数据";
+  }catch(e){document.getElementById("status").textContent="加载失败: "+e.message;}
+}
+load(); setInterval(load,30000);
+</script>
+</body>
+</html>

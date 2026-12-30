@@ -1,0 +1,772 @@
+[
+ {
+  "id": "A135",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 2,
+  "w": 2,
+  "c": 1,
+  "crit": "下一次定时备份实跑后，备份树里 docs/scripts/src 三项与 .env 的命中数（现 = 0），以及 minute_bars 的备份间隔是否 ≤ 用户所裁上限",
+  "q": ""
+ },
+ {
+  "id": "A109",
+  "bucket": "已挂起",
+  "mine": false,
+  "p": 2,
+  "w": 4,
+  "c": 10,
+  "crit": "⚠ 02:17 订正上句（team-lead 2026-11-01 第二次改判据）：① 「可做／不做／判不了」这三分不是被误用的东西 —— 被作废的只是阈值（30 天事件数、≥2）。",
+  "q": ""
+ },
+ {
+  "id": "A56",
+  "bucket": "上报",
+  "mine": true,
+  "p": 3,
+  "w": 7,
+  "c": 4,
+  "crit": "无（这是一条显示决定，⛔ 不是待办）。⚠ 实质工作（方向件 §10 落盘）已于 11-01 完成、11-02 复核在盘（44,942 B）",
+  "q": "可复制短句：「A56：是否解除『修④保⑤』的保留显示，让本行收口？"
+ },
+ {
+  "id": "A20",
+  "bucket": "上报",
+  "mine": false,
+  "p": 3,
+  "w": 6,
+  "c": 15,
+  "crit": "可复制短句：「A20：出口强度（四路证据 vs 现有钩子）要不要改判据形状？—— 改，归你点名；",
+  "q": "可复制短句：「A20：出口强度（四路证据 vs 现有钩子）要不要改判据形状？"
+ },
+ {
+  "id": "A41",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 3,
+  "w": 2,
+  "c": 31,
+  "crit": "按本格喂靶口径 —— 把一条已知坏样本（记忆里一条『本机不支持 X』类性质断言、无复验日）喂进去必须被扫出，且一条带复验日的必须不被扫出（双向夹逼）",
+  "q": ""
+ },
+ {
+  "id": "A134",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 1,
+  "w": 2,
+  "c": 9,
+  "crit": "拿到源后重跑本条那条四元组 SQL，当 last_on_or_after = delisted 时重立判据（当前读数 439/123/316/0）",
+  "q": ""
+ },
+ {
+  "id": "A38",
+  "bucket": "上报",
+  "mine": false,
+  "p": 0,
+  "w": 6,
+  "c": 2,
+  "crit": "⇒ 把要用户逐字裁的那一问抽成可复制短句（原文出处于本格上方）：A38：此处需定口径（属 A38 本体）—— LLM 前移按哪个口径落地？ ⚠ 判据单原句（docs/audit-20261009/ask-sheet-20261009.md:80，逐字）：A38：LLM 前移按哪个口径落地？。",
+  "q": "可复制短句（原文出处于本格上方）：A38：此处需定口径（属 A38 本体）—— LLM 前移按哪个口径落地？ ⚠ 判据单原句（docs/audit-20261009/ask-sheet-20261009.md:80，逐字）：A38：LLM 前移按哪个口径落地？"
+ },
+ {
+  "id": "A26",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 1,
+  "w": 7,
+  "c": 2,
+  "crit": "grep -n \"^AI_SELECT_ENABLED\" src/agent/orchestrator.py 应得 True，且 .env 里该 key 存在（⚠ 只打 key_len、⛔ 不读值），且 llm_call_log 出现猎豹账户行",
+  "q": ""
+ },
+ {
+  "id": "A27",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 7,
+  "w": 7,
+  "c": 21,
+  "crit": "喂两条靶：一条「这里没有 X」的否定断言必须红，一条带具体反例的必须绿（同上双向）",
+  "q": ""
+ },
+ {
+  "id": "A62",
+  "bucket": "上报",
+  "mine": true,
+  "p": 1,
+  "w": 2,
+  "c": 6,
+  "crit": "AST/grep 扫 src/ 的 sigma_eta 传参命中数（今 = 0）。⚠ 审计 AUDIT-S3 逐字「不许 close」⇒ 要把它移出未收口，须用户先解除该否决",
+  "q": "可复制短句：「A62：这条常驻判据行是否转观察池？AUDIT-S3 的『不许 close』是否解除？"
+ },
+ {
+  "id": "A80",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 1,
+  "w": 1,
+  "c": 8,
+  "crit": "到期日重跑三条通路（AST import 图／%shadow% 表／factor_hypotheses 行数），并在 #6 数据侧解冻时重核 ②",
+  "q": ""
+ },
+ {
+  "id": "A137",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 2,
+  "w": 2,
+  "c": 9,
+  "crit": "第 3 层用真引擎跑出 cov 读数、第 4 层用「并列免疫的选法」重跑后净 t 是否变号有读数（两层各一个数）",
+  "q": ""
+ },
+ {
+  "id": "A95",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 2,
+  "w": 1,
+  "c": 3,
+  "crit": "收尾后在同一台机用守卫外壳跑，记整棵子树 RSS 峰值 < 可用内存/2",
+  "q": ""
+ },
+ {
+  "id": "A87",
+  "bucket": "上报",
+  "mine": true,
+  "p": 1,
+  "w": 1,
+  "c": 6,
+  "crit": "到期日复核，或日历上界延伸后重算 466 交易日",
+  "q": "可复制短句：「A87：466 交易日要不要按现日历上界先重算一次？"
+ },
+ {
+  "id": "A71",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 3,
+  "w": 1,
+  "c": 2,
+  "crit": "逐列改 + 改前/改后逐日 IC 逐位相同（双向夹逼）",
+  "q": ""
+ },
+ {
+  "id": "A70",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 1,
+  "w": 2,
+  "c": 3,
+  "crit": "① 权重格放宽后用 w=-0.25/-0.5 重跑四臂并落表；② 新形态进 _backtest_series 后用它重跑 Sloan 可交易形态并落表",
+  "q": ""
+ },
+ {
+  "id": "A68",
+  "bucket": "上报",
+  "mine": true,
+  "p": 1,
+  "w": 1,
+  "c": 2,
+  "crit": "按所选口径可复跑（并入 ⇒ 以 A20 那条闸的红/绿为准；观察 ⇒ 账本内同形表述的新增条数 = 0）",
+  "q": "可复制短句：「A68：并入 A20 的表述规范，还是转观察池？"
+ },
+ {
+  "id": "A66",
+  "bucket": "上报",
+  "mine": true,
+  "p": 1,
+  "w": 1,
+  "c": 1,
+  "crit": "docs/session-findings-20260924.md 那 25 项逐条有处置标记（现状：多数未处置）",
+  "q": "可复制短句：「A66：25 项未挂项清单，你要『逐条处置』还是『整表转观察池』？AUDIT-S3 的『不许 close』是否解除？"
+ },
+ {
+  "id": "A114",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 4,
+  "w": 2,
+  "c": 13,
+  "crit": "口径写进行为准则后，喂一条漏写作用域的样本必须被指认（喂靶，⛔ 不是「读一遍觉得对」）",
+  "q": ""
+ },
+ {
+  "id": "A118",
+  "bucket": "已挂起",
+  "mine": false,
+  "p": 2,
+  "w": 3,
+  "c": 14,
+  "crit": "④ 可复跑判据见本行末段那三条（git log -1 -S… ×2 + 12 个 id 与 textonly-fixes.json 的包含判定）。",
+  "q": ""
+ },
+ {
+  "id": "N5",
+  "bucket": "上报",
+  "mine": true,
+  "p": 1,
+  "w": 2,
+  "c": 3,
+  "crit": "grep -rln factor-environment-map src/ scripts/ tests/ 的命中数 > 1（出现真消费者），或调度表出现 env 事件",
+  "q": "可复制短句：「N5：这个零消费者且未调度的环境图，接线还是退役？"
+ },
+ {
+  "id": "N6",
+  "bucket": "上报",
+  "mine": true,
+  "p": 1,
+  "w": 2,
+  "c": 4,
+  "crit": "按该判据跑，高危子集 = 0 或逐条有处置标记",
+  "q": "可复制短句：「N6：676 处 or 0，判据定成什么才算处置完？"
+ },
+ {
+  "id": "O4",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 2,
+  "w": 2,
+  "c": 14,
+  "crit": "该判据落进脚本后，对一条「计划任务 0 而产物 0 行」的人为样本能红、对产物 >0 的能绿",
+  "q": ""
+ },
+ {
+  "id": "T4",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 1,
+  "w": 3,
+  "c": 1,
+  "crit": "把 return 挪到 _session 之后，并跑一次 paper 交易路径的单测，AttributeError 不再出现",
+  "q": ""
+ },
+ {
+  "id": "1",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 1,
+  "w": 3,
+  "c": 10,
+  "crit": "用修复后的 rebuild() 回填那两日，且 scripts/_smoke_factor_pnl_horizon_residency.py 的 max_resident=1、回填后两日 factor_pnl 行数 > 0",
+  "q": ""
+ },
+ {
+  "id": "4",
+  "bucket": "上报",
+  "mine": true,
+  "p": 1,
+  "w": 2,
+  "c": 1,
+  "crit": "grep -rn \"seed()\" src/ 出现 CLI 之外的调用点，或调度表出现 seed 的每日事件",
+  "q": "可复制短句：「4：是否解冻加一条 cron 每日同步 factor_registry？"
+ },
+ {
+  "id": "14",
+  "bucket": "上报",
+  "mine": true,
+  "p": 1,
+  "w": 1,
+  "c": 4,
+  "crit": "grep -rn futures_minute --include=*.py . 出现因子/研究消费方",
+  "q": "可复制短句：「14：699 万根期货分钟线无消费者 —— 立项还是退役？"
+ },
+ {
+  "id": "16",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 3,
+  "w": 1,
+  "c": 11,
+  "crit": "本格 ① 自带的那四条 SELECT，在 10-08 与 10-15 两日都得到预期值",
+  "q": ""
+ },
+ {
+  "id": "17",
+  "bucket": "上报",
+  "mine": true,
+  "p": 3,
+  "w": 4,
+  "c": 15,
+  "crit": "改写后须双向：09:30 前不假红、真断流（表停在 T-1）能红",
+  "q": "可复制短句：「17：本行字面新鲜度判据要不要改成『最新交易日存在且 ≥40 行 + 盘前豁免』？"
+ },
+ {
+  "id": "24",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 5,
+  "w": 2,
+  "c": 7,
+  "crit": "同一份产物里 downstream_gate_W59.state = true（⚠ 该产物 28 天未刷新；重跑 reverify_cost.py = 新研究，超出本线）",
+  "q": ""
+ },
+ {
+  "id": "27",
+  "bucket": "已挂起",
+  "mine": false,
+  "p": 3,
+  "w": 3,
+  "c": 11,
+  "crit": "⭐ 判据（可复跑，一行）：断言两张表的键集相等（⚠ 本笔实测：差异 = 空）⇒ ⭐ 它能变假（🌰 有人加了一个 SCHEDULE 项却忘了加预算 ⇒ 集合不等 ⇒ 红）⇒ ⚠ 所以它是一条真不变量，⛔ 不是恒真 ✓；",
+  "q": ""
+ },
+ {
+  "id": "40",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 2,
+  "w": 2,
+  "c": 8,
+  "crit": "同 O4：产物判据接线后对「0 行」样本能红",
+  "q": ""
+ },
+ {
+  "id": "45",
+  "bucket": "已挂起",
+  "mine": false,
+  "p": 11,
+  "w": 12,
+  "c": 27,
+  "crit": "⭐ 2026-11-02 01:07 D2 判据现跑 —— python -X utf8 scripts/pead_check_closure.py ⇒ rc=0，closure_verdict = blocked，阻塞 = Q3d not_computable（条件① D-5 残差 0 · 条件③ 冻结件 hash 未变 True）；",
+  "q": ""
+ },
+ {
+  "id": "52",
+  "bucket": "已挂起",
+  "mine": false,
+  "p": 5,
+  "w": 2,
+  "c": 11,
+  "crit": "⚠ 02:17 订正上句（team-lead 2026-11-01 第二次改判据）：① 「可做／不做／判不了」这三分不是被误用的东西 —— 被作废的只是阈值（30 天事件数、≥2）。",
+  "q": ""
+ },
+ {
+  "id": "53",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 3,
+  "w": 3,
+  "c": 21,
+  "crit": "S1 = 0 且 S2 不红；⚠ 本条 ⛔ 不 close（K11 零对象类，激活前提 = FAST_TRACK_READ_ONLY 设回 False）",
+  "q": ""
+ },
+ {
+  "id": "55",
+  "bucket": "上报",
+  "mine": true,
+  "p": 1,
+  "w": 1,
+  "c": 9,
+  "crit": "选定口径后按所选口径重扫一次并给出命中数",
+  "q": "可复制短句：「55：审计说『97 处经典边角点读』、我说『真缺陷已修且各有回归锁』—— 以哪套口径为准？"
+ },
+ {
+  "id": "56",
+  "bucket": "上报",
+  "mine": true,
+  "p": 1,
+  "w": 1,
+  "c": 2,
+  "crit": "重跑 logs/tmp/_cc44_20261030/t2_remeasure_20261030.py 得 mean/median/win_rate",
+  "q": "可复制短句：「56：82 笔 BUY 的次日收益均值 0.50%，要不要给一条基准或对照组？"
+ },
+ {
+  "id": "57",
+  "bucket": "上报",
+  "mine": true,
+  "p": 1,
+  "w": 1,
+  "c": 1,
+  "crit": "replay 回测含轮转后重跑，与现读数对比",
+  "q": "可复制短句：「57：要不要把 750 轮转分批补进 replay 回测？"
+ },
+ {
+  "id": "60",
+  "bucket": "上报",
+  "mine": true,
+  "p": 2,
+  "w": 1,
+  "c": 5,
+  "crit": "gh auth status 的登录态，以及用到 gh 的闸是否改成「不可用 ⇒ 红」",
+  "q": "可复制短句：「60：gh CLI 要不要登录（PAT）？"
+ },
+ {
+  "id": "95",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 2,
+  "w": 2,
+  "c": 4,
+  "crit": "7 个子项各有独立状态（现状：2 项已修、1 项改标设计如此、其余未动）",
+  "q": ""
+ },
+ {
+  "id": "127",
+  "bucket": "上报",
+  "mine": true,
+  "p": 2,
+  "w": 6,
+  "c": 28,
+  "crit": "选定口径后按所选口径重跑 scripts/failopen_census.py 一次",
+  "q": "可复制短句：「127：剩的口径分歧，按『口径分歧不作缺口』结掉，还是要我按某一口径重跑一次？"
+ },
+ {
+  "id": "106",
+  "bucket": "已挂起",
+  "mine": false,
+  "p": 4,
+  "w": 4,
+  "c": 26,
+  "crit": "④ ⭐ 可复跑（三条，全部只读）：SELECT COUNT(*) FROM daily_basic_monthly WHERE ts_code LIKE '920%' 应 = 12670 · SELECT COUNT(*) FROM daily_basic_monthly WHERE code LIKE '92%' 应 报 no such column（这就是订正的证据）· SELECT COUNT(*) FROM exec_positions WHERE symbol LIKE '92%' 应 = 0。",
+  "q": ""
+ },
+ {
+  "id": "115",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 2,
+  "w": 2,
+  "c": 8,
+  "crit": "COOLDOWN 族每个常量都有对应回归样例，且 AUDIT-S5#115 的 K5 否决由用户解除",
+  "q": ""
+ },
+ {
+  "id": "123",
+  "bucket": "上报",
+  "mine": true,
+  "p": 1,
+  "w": 1,
+  "c": 5,
+  "crit": "三个口径各自的数（审计 57／09-29 点名 28／本轮剔除账本 30）在一份报告里并列且逐条处置",
+  "q": "可复制短句：「123：这批死/重复脚本，删还是留？"
+ },
+ {
+  "id": "A131",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 1,
+  "w": 5,
+  "c": 22,
+  "crit": "SELECT COUNT(*) FROM llm_call_log WHERE origin='production' AND task IS NULL = 0（现 = 59）",
+  "q": ""
+ },
+ {
+  "id": "A133",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 2,
+  "w": 1,
+  "c": 2,
+  "crit": "预注册预测 live ≥ 237 且 0093/0094/0103 全改吐 医药生物，反例 = 任一仍吐 医药 ⇒ RULE_DID_NOT_TRANSFER_N1",
+  "q": ""
+ },
+ {
+  "id": "A139",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 2,
+  "w": 2,
+  "c": 9,
+  "crit": "下一批 _ruler_runs 产物里「kind 为假串 且 无 engine_label_warning」的件数 = 0",
+  "q": ""
+ },
+ {
+  "id": "A140",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 2,
+  "w": 2,
+  "c": 8,
+  "crit": "新产出件里 p_arm_gt_base = 0.0 的件数 = 0，且喂一个 0.0 占位给该守卫必须走「判不了」而不是「格 B」",
+  "q": ""
+ },
+ {
+  "id": "A141",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 2,
+  "w": 2,
+  "c": 7,
+  "crit": "在 audit 件／账本／anchor-handoff 之外的现行 docs 里，不带该定语的 −12 命中 = 0（⚠ 粗 grep 只产候选集，须逐条人读）",
+  "q": ""
+ },
+ {
+  "id": "A142",
+  "bucket": "上报",
+  "mine": true,
+  "p": 1,
+  "w": 4,
+  "c": 2,
+  "crit": "同一条 raw 上补跑 limit＝全集的 B 口径",
+  "q": "可复制短句：「A142：41 是口径 A 的数 —— 官方尺取 A，还是补跑 limit＝全集 的 B？"
+ },
+ {
+  "id": "A143",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 2,
+  "w": 2,
+  "c": 7,
+  "crit": "判决件里出现「K-906 过」或「F-fin 过」而同句无 margin/σ 的件数 = 0",
+  "q": ""
+ },
+ {
+  "id": "A144",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 2,
+  "w": 2,
+  "c": 7,
+  "crit": "两臂各出一次读数并落盘（⚠ 只标「仅评测侧可复现性」的引用在臂跑出来之前不算覆盖训练侧）",
+  "q": ""
+ },
+ {
+  "id": "A145",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 2,
+  "w": 2,
+  "c": 7,
+  "crit": "引用该结论时必须写「已有独立测量（单 seed、单量级）」、⛔ 不再写「不存在」；扫 docs 后逐条人读确认（粗 grep 69 命中无法自动分离）",
+  "q": ""
+ },
+ {
+  "id": "A146",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 2,
+  "w": 2,
+  "c": 7,
+  "crit": "报告件里缺任一数的件数 = 0（⚠ 906 粗 grep 590 命中是候选集，⛔ 不是把 906 当 n 的计数）",
+  "q": ""
+ },
+ {
+  "id": "A147",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 2,
+  "w": 2,
+  "c": 8,
+  "crit": "判决行缺这三个量中任一的件数 = 0",
+  "q": ""
+ },
+ {
+  "id": "A148",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 3,
+  "w": 3,
+  "c": 13,
+  "crit": "喂一个未约定的参数值给下一版尺子必须红（喂靶），⛔ 不是「看一眼 schema 里有 enum」",
+  "q": ""
+ },
+ {
+  "id": "A149",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 2,
+  "w": 2,
+  "c": 7,
+  "crit": "分桶报告的桶和 = 总数，且每桶带「不带该条款」的对照列；缺对照列的件数 = 0",
+  "q": ""
+ },
+ {
+  "id": "A153",
+  "bucket": "已挂起",
+  "mine": false,
+  "p": 1,
+  "w": 2,
+  "c": 8,
+  "crit": "依据（可复跑）：scripts/mc4_qlora_train.py:77-82 的 CONFIGS 里 probe 与 full 各 9 个扁平键，差异 6 个（r/alpha/dropout/seq/lr/epochs），相同 3 个（grad_accum/warmup_ratio/seed）；",
+  "q": ""
+ },
+ {
+  "id": "A154",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 2,
+  "w": 3,
+  "c": 12,
+  "crit": "在 audit 件／账本／anchor-handoff 之外出现 68.9% 而不带重算命令的件数 = 0",
+  "q": ""
+ },
+ {
+  "id": "A157",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 2,
+  "w": 2,
+  "c": 7,
+  "crit": "该臂设计与预注册落盘后跑一次，结论按单变量判（⛔ 不与多变量臂的差混算）",
+  "q": ""
+ },
+ {
+  "id": "A158",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 2,
+  "w": 2,
+  "c": 7,
+  "crit": "判决件里缺三句中任一句的件数 = 0",
+  "q": ""
+ },
+ {
+  "id": "A159",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 2,
+  "w": 2,
+  "c": 7,
+  "crit": "观察池里的读数不带「探索」标签的件数 = 0，且后一次确认性预注册落盘",
+  "q": ""
+ },
+ {
+  "id": "A160",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 2,
+  "w": 2,
+  "c": 7,
+  "crit": "三件齐并全臂重跑后出一次读数；在此之前任何引用必须带「反事实」字样",
+  "q": ""
+ },
+ {
+  "id": "A161",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 2,
+  "w": 2,
+  "c": 7,
+  "crit": "只引一个数的件数 = 0（粗 grep 无法分离『记这个量』与『把它当能力差』⇒ 须逐条人读）",
+  "q": ""
+ },
+ {
+  "id": "A177",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 1,
+  "w": 2,
+  "c": 2,
+  "crit": "Gate G 新增用例「同节撞号且非追加行 ⇒ 红」，并喂一条真撞号样本证明它会红",
+  "q": ""
+ },
+ {
+  "id": "A178",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 1,
+  "w": 1,
+  "c": 1,
+  "crit": "修后 compute_sentiment_from_db 的返回值不再恒等于同一个常数（三处落点已定位，⚠ 本笔不宣称哪一处是唯一成因）",
+  "q": ""
+ },
+ {
+  "id": "#80",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 5,
+  "w": 1,
+  "c": 16,
+  "crit": "落地后对一条人为 stuck-running 样本能报出来",
+  "q": ""
+ },
+ {
+  "id": "K3",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 1,
+  "w": 1,
+  "c": 6,
+  "crit": "扩展样本后过四道闸（覆盖／缺失机制／置换 p<0.05／DSR≥0.95）",
+  "q": ""
+ },
+ {
+  "id": "W59",
+  "bucket": "已挂起",
+  "mine": false,
+  "p": 4,
+  "w": 1,
+  "c": 4,
+  "crit": "」结论的可达性 = 行为变更，本行自己逐字记着「⛔ 未接线三闸的 ①②（…不在本次授权面内）」）· ⛔ 未改首标记 ✓ ⭐ 2026-11-02 01:07 D5 重开判据现量（只读 file:/<EXCLUDED_DATA_ROOT>/database/market_data.db?mode=ro + query_only）—— exec_fills 总行数 = 0 · slippage_bps 非空 = 0（重开条件要求两者 ≥200）⇒ 重开条件不满足，「不重估、不覆盖 CAPACITY_MIN_AMOUNT」继续成立；",
+  "q": ""
+ },
+ {
+  "id": "W9",
+  "bucket": "上报",
+  "mine": true,
+  "p": 2,
+  "w": 2,
+  "c": 4,
+  "crit": "SELECT COUNT(*) FROM news_articles WHERE is_analyzed=1 AND date(publish_time) >= '2026-09-11' 须为 0",
+  "q": "可复制短句：「W9：is_analyzed 列 DROP 不 DROP？"
+ },
+ {
+  "id": "W10",
+  "bucket": "上报",
+  "mine": true,
+  "p": 3,
+  "w": 6,
+  "c": 10,
+  "crit": "git rev-list --all --objects 里数 .env 结尾 ⇒ 0（本格 ⑨ 已记现在应为 0），且处置动作落盘",
+  "q": "可复制短句：「W10：.env（含密钥）要不要移出仓库／存进密码管理器？还是维持现状？"
+ },
+ {
+  "id": "W29",
+  "bucket": "已挂起",
+  "mine": false,
+  "p": 4,
+  "w": 2,
+  "c": 17,
+  "crit": "(b) 直接判据已跑成（此前「被运行守卫拦下」的那条）：第二连接 BEGIN IMMEDIATE+ROLLBACK、busy_timeout=3000 ⇒ 3.12 s 后 database is locked ⇒ 当场存在持锁 ≥3 s 的写者（2026-11-02 00:55 前后，同时跑 weekend_pipeline.py PID 14440 与 backfill_money_flow_sina.py PID 9820）。",
+  "q": ""
+ },
+ {
+  "id": "W26",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 1,
+  "w": 1,
+  "c": 1,
+  "crit": "日志里 400 响应体含「空 webhook」字样 + 定位是哪条 _post 腿",
+  "q": ""
+ },
+ {
+  "id": "W41",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 9,
+  "w": 3,
+  "c": 9,
+  "crit": "grep -rn \"list_score_available_before\" src/ scripts/ 命中 > 0，且 PIT 前提成立；若进实施须守 docs/PENDING_TRADING.md:9-15 的界判据",
+  "q": ""
+ },
+ {
+  "id": "W57",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 1,
+  "w": 1,
+  "c": 9,
+  "crit": "① 41 条 A 档改判 ② 61 条三分法 ③ 93 条未核族定位 —— 三件各有落盘",
+  "q": ""
+ },
+ {
+  "id": "W62",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 1,
+  "w": 1,
+  "c": 3,
+  "crit": "python -X utf8 scripts/mechanism_self_service.py 复量，且读面被量过一次",
+  "q": ""
+ },
+ {
+  "id": "W72",
+  "bucket": "已挂起",
+  "mine": true,
+  "p": 5,
+  "w": 3,
+  "c": 5,
+  "crit": "P2 出一次读数；P4 的测条件达到其自身要求后出读数（⛔ 不是「成立」）",
+  "q": ""
+ }
+]

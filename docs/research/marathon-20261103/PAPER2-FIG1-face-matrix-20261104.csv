@@ -1,0 +1,16 @@
+id,面,三值,记号原文,主张
+1,设计,recomputed,✗,✗
+2,蒸馏,recomputed,△,△
+3,结构,reprinted,✗,✗
+4,语料/数据构建,recomputed,✅,✅
+5,对齐/RLHF,recomputed,✗,✗
+6,推理/解码,recomputed,✅,✅
+7,评测/课程,recomputed,✅✅,✅
+8,上下文/记忆,reprinted,✗,✗
+9,量化/压缩,recomputed,✗,✗
+10,持续学习/抗遗忘,reprinted,△,△
+11,多模态,recomputed,✗,✗
+12,安全/护栏,recomputed,✗,✗
+13,服务化/观测,recomputed,✗,✗
+14,版本管理,recomputed,△,△
+15,硬件/拓扑,recomputed,△,△

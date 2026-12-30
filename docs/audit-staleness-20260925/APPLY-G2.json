@@ -1,0 +1,113 @@
+[
+  {"id":"SEC00-2","lead":"⛔","verdict":"T-设","decision":"keep","new_lead":"⛔","k_rules":["K1","K6"],
+   "reason":"D5 执行层门禁已实现但未接线（零生产消费者）；决定表逐字「逻辑门禁【待前向影子实现后可接】，当前【无处可接】」= 设计已定而未部署，且依赖未闭的 SEC00-6",
+   "evidence":"src/simulation/d5_execution_gate.py:81 def d5_gate（6716 B, 09-23 23:45）; grep -rn \"d5_execution_gate|d5_gate\" --include=*.py src/ scripts/ *.py => 只命中该文件自身 => 零生产消费者; docs/backlog-master-20260917.md:82"},
+
+  {"id":"SEC00-4","lead":"规","verdict":"T-设","decision":"keep","new_lead":"规","k_rules":["K1","K6"],
+   "reason":"P_max 的唯一载体 = 未接线的 D5 门禁模块；「⛔ 不得暴露给 LLM 段」这条约束全仓无守卫（P_max 只出现在该模块内）=> 载体未部署、约束未落地",
+   "evidence":"grep -rn \"P_max|p_max\" --include=*.py src/ scripts/ *.py => 仅 src/simulation/d5_execution_gate.py:17/:35/:57/:89/:129; docs/backlog-master-20260917.md:84"},
+
+  {"id":"SEC00-5","lead":"⚠","verdict":"T-设","decision":"keep","new_lead":"⚠","k_rules":["K1","K6"],
+   "reason":"「24 个月样本外测试」从未跑过（无任何产物）；其机器可判部分 = c_upper 入参，唯一落点也在未接线的 forward_shadow 模块",
+   "evidence":"docs/d1-knowledge-cutoff-20260924.md:20（只把 24 个月当概念写）; grep -rn \"C_upper|c_upper\" --include=*.py src/ => 仅 src/agent/forward_shadow_gate.py:61; find . -maxdepth 3 -iname \"*oos*\" => 只有 docs/factor-library-oos-audit.md(09-15 #310,另一件事); :85"},
+
+  {"id":"SEC00-6","lead":"🚧","verdict":"T-真","decision":"keep","new_lead":"🚧","k_rules":["K1"],
+   "reason":"最小核心已落，但自列 6 项未做（数据接入/悲观填充/涨停日不计观测/剔除报告/D5 挂载点）+ 生产零消费者",
+   "evidence":"docs/backlog-master-20260917.md:86 逐字「⛔ 未做：…」; grep -rn \"forward_shadow\" --include=*.py src/ scripts/ *.py => 空"},
+
+  {"id":"SEC03-N5","lead":"⏳","verdict":"T-真","decision":"keep","new_lead":"⏳","k_rules":[],
+   "reason":"「停更 + 零消费者」两项今日仍成立（账本写 8 天，实测 13 天）",
+   "evidence":"docs/backlog-master-20260917.md:405; os.stat('docs/factor-environment-map.json').st_mtime => 2026-09-11 15:31"},
+
+  {"id":"SEC03-N6","lead":"⏳","verdict":"T-裁","decision":"keep","new_lead":"⏳","k_rules":["K2"],
+   "reason":"「or 0 家族」的处置范围待用户定（只修实测触发的一处 vs 全量 400+ 处）",
+   "evidence":"docs/backlog-master-20260917.md:406; 实测触发点 src/data/pipeline.py:406 逐字 pre_close=float(r.get(\"pre_close\", 0) or 0),（账本写 :281-286 已漂）"},
+
+  {"id":"SEC09-U2","lead":"🔴","verdict":"T-裁","decision":"keep","new_lead":"🔴","k_rules":["K2"],
+   "reason":"「改注释/接线，不改逻辑」待用户点头；死路径已实测复核成立",
+   "evidence":"docs/backlog-master-20260917.md:1546; grep -rn \"check_trade\" => 非测试命中仅 risk_manager.py:21（自身 docstring 示例）"},
+
+  {"id":"SEC09-U3","lead":"🟡","verdict":"T-裁","decision":"keep","new_lead":"🟡","k_rules":["K2"],
+   "reason":"改法待用户确认；那句过度概括逐字仍在",
+   "evidence":"docs/backlog-master-20260917.md:1547; src/agent/factor_graveyard.py:30"},
+
+  {"id":"SEC09-U4","lead":"🚧","verdict":"T-真","decision":"keep","new_lead":"🚧","k_rules":["K8"],
+   "reason":"该行 09-24 22:2x 口径订正逐字「保留，不关闭」；真缺口 = 批量接口已实现但未接 daemon",
+   "evidence":"docs/backlog-master-20260917.md:1548; src/data/money_flow.py:190 def get_flow_by_codes; scripts/verify_money_flow_scaling.py（08-27 建、全仓零调用方）"},
+
+  {"id":"SEC09-U6","lead":"🟠","verdict":"T-裁","decision":"keep","new_lead":"🟠","k_rules":["K2"],
+   "reason":"是否按账本自述「不必动、只改口径」收口待用户确认",
+   "evidence":"docs/backlog-master-20260917.md:1550"},
+
+  {"id":"SEC09-U7","lead":"🔴","verdict":"T-核","decision":"keep","new_lead":"🔴","k_rules":["K3","K4"],
+   "reason":"未核（两条通路给不同诊断）且有核对日 2026-09-26 —— 关掉 = 销毁提醒",
+   "evidence":"docs/backlog-master-20260917.md:1551; 核对命令与预测见 docs/handoff-20260925/DIGEST/TRIAGE-G2.md 节E"},
+
+  {"id":"SEC09-U8","lead":"🟡","verdict":"T-真","decision":"keep","new_lead":"🟡","k_rules":[],
+   "reason":"「长度/重复率」判据仍不存在",
+   "evidence":"docs/backlog-master-20260917.md:1552; grep -c \"重复率|repeat\" src/agent/announcement_parser.py = 0"},
+
+  {"id":"SEC09-U9","lead":"🟡","verdict":"T-真","decision":"keep","new_lead":"🟡","k_rules":[],
+   "reason":"--reparse 先清后写仍不原子，且注释里没写这件事",
+   "evidence":"docs/backlog-master-20260917.md:1553; src/agent/announcement_parser.py:97 逐字 UPDATE apocdata_announcements SET summary=NULL, ..."},
+
+  {"id":"SEC09-U13","lead":"🟡","verdict":"T-真","decision":"keep","new_lead":"🟡","k_rules":["K5"],
+   "reason":"订正：上界半已修（factor_generator 已登记），但下界半只被冻结、未被处置 —— 9 个登记键仍从没被 route_model 查过 => 半个修复。上一轮判 T-幽/✅ 有误",
+   "evidence":"src/agent/llm_router.py TASK_TIERS 仍含 9 个死键; tests/test_llm_router_registry.py:38-44 KNOWN_DEAD_KEYS(9 个) + docstring 逐字「这是冻结的现状，不是正确值——它只保证不再变多」; 本片实跑 pytest tests/test_llm_router_registry.py -q => 4 passed"},
+
+  {"id":"SEC09-U14","lead":"🟡","verdict":"T-裁","decision":"keep","new_lead":"🟡","k_rules":["K2"],
+   "reason":"继续调提示词 vs 接受「多数公告对股价中性」待用户选",
+   "evidence":"docs/backlog-master-20260917.md:1558; 实测 中性 75/115 = 65.2%"},
+
+  {"id":"SEC09-U16","lead":"🔴","verdict":"T-真","decision":"keep","new_lead":"🔴","k_rules":["K2"],
+   "reason":"表仍停在 2026-09-18（4 个交易日未写）；且该行性质格逐字「待裁」（修法未定）",
+   "evidence":"docs/backlog-master-20260917.md:1560; SELECT MAX(date) FROM etf_premium_daily => 2026-09-18"},
+
+  {"id":"SEC09-U17","lead":"🟡","verdict":"T-裁","decision":"keep","new_lead":"🟡","k_rules":["K2"],
+   "reason":"(a) 接消费者 / (b) 标为原料层 / (c) 退役 —— 三选一待用户定",
+   "evidence":"docs/backlog-master-20260917.md:1561"},
+
+  {"id":"SEC11-3","lead":"⬜","verdict":"T-裁","decision":"keep","new_lead":"⬜","k_rules":["K2"],
+   "reason":"三项待用户点头：免 key 资讯路径接不接 / 残留引用清不清 / 工具删不删",
+   "evidence":"docs/backlog-master-20260917.md:1627; .env 无 IWENCAI_API_KEY; docs/plan-20260924-sleep-round.md 作废声明"},
+
+  {"id":"SEC11-4","lead":"⬜","verdict":"T-真","decision":"keep","new_lead":"⬜","k_rules":[],
+   "reason":"macro_data 有生产者、src/ 零读方",
+   "evidence":"docs/backlog-master-20260917.md:1628; grep -rn \"macro_data\" src/ => 空（唯一 src/ 命中是另一个源 mx_macro_data）"},
+
+  {"id":"SEC14-H1","lead":"未","verdict":"T-真","decision":"keep","new_lead":"未","k_rules":[],
+   "reason":"_load_prev() 仍只读 HEAD 版本，账本建议的「优先读 staged」未落实",
+   "evidence":"docs/backlog-master-20260917.md:1957; scripts/audit_write_paths.py:503 逐字 [\"git\",\"show\",f\"HEAD:{...}\"]（无 :path staged 分支）"},
+
+  {"id":"SEC14-H2","lead":"未","verdict":"T-真","decision":"keep","new_lead":"未","k_rules":[],
+   "reason":"开盘瞬间固定扣 15 分仍成立（判据仍无时长维度）",
+   "evidence":"docs/backlog-master-20260917.md:1958（账本写 :1191，实测已漂到 :1241）; src/web_server.py:1241 逐字 elif d.get(\"last_scan\") is None and d.get(\"status\") == \"trading\": score -= 15"},
+
+  {"id":"SEC15-O2","lead":"未","verdict":"T-真","decision":"keep","new_lead":"未","k_rules":[],
+   "reason":"锁仍是裸 PID 文件 + 只判「该 PID 存在」，无进程身份校验",
+   "evidence":"docs/backlog-master-20260917.md:1969; ./collect_concept_boards_ths.py（在仓库根，不在 scripts/）:167 def _pid_running 只用 tasklist /FI \"PID eq {pid}\""},
+
+  {"id":"SEC15-O3","lead":"未","verdict":"T-设","decision":"keep","new_lead":"未","k_rules":["K1","K8"],
+   "reason":"账本主索引自述「设计·待清理」= 自认仍有清理动作未做；三条计划任务实测仍 Disabled；「加注释」只落在 CLAUDE.md（会话侧），工件侧未处理（状态格自述「未处理」）",
+   "evidence":"docs/backlog-master-20260917.md:2245 逐字「39 ... Disabled | 设计·待清理」; :1970 状态格「未处理」; Get-ScheduledTask => FinAgent_PreMarket/PostMarket/NightLearn 三条 State=Disabled"},
+
+  {"id":"SEC15-O4","lead":"未","verdict":"T-核","decision":"keep","new_lead":"未","k_rules":["K3"],
+   "reason":"「被打断却记 0」只读复现不了（需一次可控中断）=> 判不了不是结论（K7 同族：不把「只读复现不了」写成「不成立」）",
+   "evidence":"docs/backlog-master-20260917.md:1971"},
+
+  {"id":"SEC18-D1","lead":"未","verdict":"T-真","decision":"keep","new_lead":"未","k_rules":["K5","K2"],
+   "reason":"工具+测试齐备而 watchdog.bat 零引用 => 接线的另一半未做；且前置需用户点头开一个「停 watchdog -> 改 -> 起」的窗口",
+   "evidence":"docs/backlog-master-20260917.md:2038 + 主索引 :2308 逐字「🚧 工具已建、接线未做（...本行原标 ✅ 已修 是我【过度声明】）」; grep -c \"watchdog_ctl\" watchdog.bat = 0"},
+
+  {"id":"SEC18-D2","lead":"未","verdict":"T-幽","decision":"close","new_lead":"✅","k_rules":[],
+   "reason":"内核级单实例文件锁已在 HEAD 且先于端口探测 => 双实例（= 重复下单）这条路已断；且 :down 分支只在「8888 无人监听」时才被到达（故不存在可被漏杀的活实例），卡住那支走 :hang/:frozen -> :killrestart（有 kill）",
+   "evidence":"git merge-base --is-ancestor 55561b6 HEAD => exit 0 (YES)，提交信息逐字 fix(guard): 单实例闸门从「探测」改成真锁 —— #76 的 TOCTOU; src/web_server.py:1632 _acquire_instance_lock()（:1658 msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)）在 :1792 被调用，先于 :1797 _port_already_serving(PORT); tests/test_single_instance_lock.py; 账本主索引 :2312 已是「✅ 已修（9920292 + 55561b6）」; 本轮自读 watchdog.bat:38-53; 第三层 FAST_TRACK_READ_ONLY=True"},
+
+  {"id":"SEC18-D3","lead":"未","verdict":"T-真","decision":"keep","new_lead":"未","k_rules":["K2"],
+   "reason":"crashed/frozen 两支确实不带 _post_market_active()，窗口函数本身无上界；决策单节6.4 明写「需先定窗口」",
+   "evidence":"docs/backlog-master-20260917.md:2043; src/web_server.py:1539 逐字 if crashed or frozen or stopped_stale:（_post_market_active() 只在 stopped_stale 那一支）; docs/decision-sheet-20260924.md 节6.4"},
+
+  {"id":"SEC18-E2","lead":"未","verdict":"T-真","decision":"keep","new_lead":"未","k_rules":["K2"],
+   "reason":"代际校验仍只有一处（阻塞 I/O 后那一点）；决策单节6.4 明写「要先定位该在哪加校验」",
+   "evidence":"docs/backlog-master-20260917.md:2049; src/agent/trading_daemon.py:439 存入 / :564 唯一校验点; 两处下单入口无 gen 参数"}
+]

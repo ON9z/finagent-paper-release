@@ -1,0 +1,531 @@
+{
+ "alt": "query_iwencai_stocks",
+ "n_candidates": 58,
+ "alt_ok": 0,
+ "alt_fail": 58,
+ "alt_unknown": 0,
+ "items": [
+  {
+   "id": "hv2_tc_0001",
+   "query": "白酒行业股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0002",
+   "query": "白酒行业有哪些股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0005",
+   "query": "白酒行业包含哪些标的",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0006",
+   "query": "白酒行业包含哪些标的",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0007",
+   "query": "白酒行业下的所有个股",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0009",
+   "query": "酒类行业有哪些股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0010",
+   "query": "酒类行业有哪些股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0011",
+   "query": "酒类行业的所有成分股",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0014",
+   "query": "酒类行业包含哪些股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0015",
+   "query": "酒类行业下的所有个股",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0016",
+   "query": "酒类行业下的所有个股",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0018",
+   "query": "半导体行业有哪些股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0021",
+   "query": "半导体行业的股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0025",
+   "query": "芯片行业有哪些股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0026",
+   "query": "芯片行业股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0027",
+   "query": "芯片行业的所有成分股",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0028",
+   "query": "芯片行业的所有成分股",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0029",
+   "query": "芯片行业包含哪些标的",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0030",
+   "query": "芯片行业包含哪些股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0031",
+   "query": "芯片行业下的所有个股",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0032",
+   "query": "芯片行业的全部个股",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0033",
+   "query": "面板行业股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0034",
+   "query": "面板行业股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0037",
+   "query": "面板行业股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0038",
+   "query": "面板行业包含哪些股票标的",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0040",
+   "query": "面板行业下的所有个股",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0041",
+   "query": "新能源行业股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0045",
+   "query": "新能源行业包含哪些股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0046",
+   "query": "新能源行业包含哪些股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0047",
+   "query": "新能源行业下的所有个股",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0049",
+   "query": "光伏行业股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0050",
+   "query": "光伏行业股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0051",
+   "query": "光伏行业所有成分股",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0053",
+   "query": "光伏行业股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0054",
+   "query": "光伏行业的股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0055",
+   "query": "光伏行业下的所有个股",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0056",
+   "query": "光伏行业的所有个股",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0057",
+   "query": "锂电行业的股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0058",
+   "query": "锂电行业有哪些股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0061",
+   "query": "锂电池行业包含哪些股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0062",
+   "query": "锂电池行业概念股",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0070",
+   "query": "电池行业包含哪些股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0085",
+   "query": "券商行业包含哪些股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0086",
+   "query": "券商行业包含哪些股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0114",
+   "query": "中药行业股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0118",
+   "query": "中药行业包含哪些股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0129",
+   "query": "电商行业有哪些股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0130",
+   "query": "电商行业有哪些股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0133",
+   "query": "电子商务行业包含哪些股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0134",
+   "query": "电商行业包含哪些股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0136",
+   "query": "电商行业的所有个股",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0137",
+   "query": "信创行业有哪些股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0138",
+   "query": "信创行业有哪些股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0139",
+   "query": "信创行业的所有成分股",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0140",
+   "query": "信创行业的所有成分股",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0141",
+   "query": "信创行业包含哪些股票",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0142",
+   "query": "信创行业包含哪些标的",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  },
+  {
+   "id": "hv2_tc_0144",
+   "query": "信创行业所有个股",
+   "why": "工具错: 期望 ['get_industry_stocks'] 之一 实得 'query_iwencai_stocks'",
+   "codes": [],
+   "inds": [],
+   "verdict": "ALT_FAIL",
+   "note": "工具返回 0 条 ⇒ 答不上来"
+  }
+ ]
+}

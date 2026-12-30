@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="532" viewBox="0 0 700 532" font-family="Microsoft YaHei, SimHei, Source Han Sans SC, sans-serif">
+<desc>Paper 2 Fig.1 — 15 面 × 三值 × 可承当主张。机械生成，源 PAPER-SKELETON-20261103.md §1.2，生成器 logs/tmp/_mc4/_s282_paper2_fig1_20261104.py，2026-11-04 02:51。计数=可复算 12 / 转印 3 / 无 0；主张 ✅3 / △4 / ✗8。⛔ 无手画成分。</desc>
+<rect width="700" height="532" fill="#ffffff"/>
+<text x="16" y="30" font-size="16" font-weight="bold" fill="#1a1a1a">图 1 · 15 面 × 三值 × 可承当主张</text>
+<text x="16" y="52" font-size="11" fill="#555555">由 PAPER-SKELETON-20261103.md §1.2 机械生成（2026-11-04 02:51）· 无手画成分</text>
+<text x="16" y="86" font-size="11" font-weight="bold" fill="#333">面</text>
+<text x="396" y="86" font-size="11" font-weight="bold" fill="#333">三值</text>
+<text x="536" y="86" font-size="11" font-weight="bold" fill="#333">可承当主张</text>
+<rect x="8" y="83" width="684" height="26" fill="#f7f7f7"/>
+<text x="16" y="96" font-size="12" fill="#1a1a1a">1 设计</text>
+<rect x="396" y="85" width="14" height="14" rx="2" fill="#3c3c3c" stroke="#3c3c3c" stroke-width="1.2"/>
+<text x="416" y="96" font-size="11" fill="#444">可复算</text>
+<path d="M563 85 L577 99 M577 85 L563 99" stroke="#a02c2c" stroke-width="2.2" fill="none"/>
+<text x="16" y="122" font-size="12" fill="#1a1a1a">2 蒸馏</text>
+<rect x="396" y="111" width="14" height="14" rx="2" fill="#3c3c3c" stroke="#3c3c3c" stroke-width="1.2"/>
+<text x="416" y="122" font-size="11" fill="#444">可复算</text>
+<polygon points="562,125 578,125 570,111" fill="none" stroke="#b8860b" stroke-width="2"/>
+<rect x="8" y="135" width="684" height="26" fill="#f7f7f7"/>
+<text x="16" y="148" font-size="12" fill="#1a1a1a">3 结构</text>
+<rect x="396" y="137" width="14" height="14" rx="2" fill="#9a9a9a" stroke="#3c3c3c" stroke-width="1.2"/>
+<text x="416" y="148" font-size="11" fill="#444">转印</text>
+<path d="M563 137 L577 151 M577 137 L563 151" stroke="#a02c2c" stroke-width="2.2" fill="none"/>
+<text x="16" y="174" font-size="12" fill="#1a1a1a">4 语料/数据构建</text>
+<rect x="396" y="163" width="14" height="14" rx="2" fill="#3c3c3c" stroke="#3c3c3c" stroke-width="1.2"/>
+<text x="416" y="174" font-size="11" fill="#444">可复算</text>
+<circle cx="570" cy="170" r="7" fill="#1f4e79"/>
+<rect x="8" y="187" width="684" height="26" fill="#f7f7f7"/>
+<text x="16" y="200" font-size="12" fill="#1a1a1a">5 对齐/RLHF</text>
+<rect x="396" y="189" width="14" height="14" rx="2" fill="#3c3c3c" stroke="#3c3c3c" stroke-width="1.2"/>
+<text x="416" y="200" font-size="11" fill="#444">可复算</text>
+<path d="M563 189 L577 203 M577 189 L563 203" stroke="#a02c2c" stroke-width="2.2" fill="none"/>
+<text x="16" y="226" font-size="12" fill="#1a1a1a">6 推理/解码</text>
+<rect x="396" y="215" width="14" height="14" rx="2" fill="#3c3c3c" stroke="#3c3c3c" stroke-width="1.2"/>
+<text x="416" y="226" font-size="11" fill="#444">可复算</text>
+<circle cx="570" cy="222" r="7" fill="#1f4e79"/>
+<rect x="8" y="239" width="684" height="26" fill="#f7f7f7"/>
+<text x="16" y="252" font-size="12" fill="#1a1a1a">7 评测/课程</text>
+<rect x="396" y="241" width="14" height="14" rx="2" fill="#3c3c3c" stroke="#3c3c3c" stroke-width="1.2"/>
+<text x="416" y="252" font-size="11" fill="#444">可复算</text>
+<circle cx="570" cy="248" r="7" fill="#1f4e79"/>
+<text x="16" y="278" font-size="12" fill="#1a1a1a">8 上下文/记忆</text>
+<rect x="396" y="267" width="14" height="14" rx="2" fill="#9a9a9a" stroke="#3c3c3c" stroke-width="1.2"/>
+<text x="416" y="278" font-size="11" fill="#444">转印</text>
+<path d="M563 267 L577 281 M577 267 L563 281" stroke="#a02c2c" stroke-width="2.2" fill="none"/>
+<rect x="8" y="291" width="684" height="26" fill="#f7f7f7"/>
+<text x="16" y="304" font-size="12" fill="#1a1a1a">9 量化/压缩</text>
+<rect x="396" y="293" width="14" height="14" rx="2" fill="#3c3c3c" stroke="#3c3c3c" stroke-width="1.2"/>
+<text x="416" y="304" font-size="11" fill="#444">可复算</text>
+<path d="M563 293 L577 307 M577 293 L563 307" stroke="#a02c2c" stroke-width="2.2" fill="none"/>
+<text x="16" y="330" font-size="12" fill="#1a1a1a">10 持续学习/抗遗忘</text>
+<rect x="396" y="319" width="14" height="14" rx="2" fill="#9a9a9a" stroke="#3c3c3c" stroke-width="1.2"/>
+<text x="416" y="330" font-size="11" fill="#444">转印</text>
+<polygon points="562,333 578,333 570,319" fill="none" stroke="#b8860b" stroke-width="2"/>
+<rect x="8" y="343" width="684" height="26" fill="#f7f7f7"/>
+<text x="16" y="356" font-size="12" fill="#1a1a1a">11 多模态</text>
+<rect x="396" y="345" width="14" height="14" rx="2" fill="#3c3c3c" stroke="#3c3c3c" stroke-width="1.2"/>
+<text x="416" y="356" font-size="11" fill="#444">可复算</text>
+<path d="M563 345 L577 359 M577 345 L563 359" stroke="#a02c2c" stroke-width="2.2" fill="none"/>
+<text x="16" y="382" font-size="12" fill="#1a1a1a">12 安全/护栏</text>
+<rect x="396" y="371" width="14" height="14" rx="2" fill="#3c3c3c" stroke="#3c3c3c" stroke-width="1.2"/>
+<text x="416" y="382" font-size="11" fill="#444">可复算</text>
+<path d="M563 371 L577 385 M577 371 L563 385" stroke="#a02c2c" stroke-width="2.2" fill="none"/>
+<rect x="8" y="395" width="684" height="26" fill="#f7f7f7"/>
+<text x="16" y="408" font-size="12" fill="#1a1a1a">13 服务化/观测</text>
+<rect x="396" y="397" width="14" height="14" rx="2" fill="#3c3c3c" stroke="#3c3c3c" stroke-width="1.2"/>
+<text x="416" y="408" font-size="11" fill="#444">可复算</text>
+<path d="M563 397 L577 411 M577 397 L563 411" stroke="#a02c2c" stroke-width="2.2" fill="none"/>
+<text x="16" y="434" font-size="12" fill="#1a1a1a">14 版本管理</text>
+<rect x="396" y="423" width="14" height="14" rx="2" fill="#3c3c3c" stroke="#3c3c3c" stroke-width="1.2"/>
+<text x="416" y="434" font-size="11" fill="#444">可复算</text>
+<polygon points="562,437 578,437 570,423" fill="none" stroke="#b8860b" stroke-width="2"/>
+<rect x="8" y="447" width="684" height="26" fill="#f7f7f7"/>
+<text x="16" y="460" font-size="12" fill="#1a1a1a">15 硬件/拓扑</text>
+<rect x="396" y="449" width="14" height="14" rx="2" fill="#3c3c3c" stroke="#3c3c3c" stroke-width="1.2"/>
+<text x="416" y="460" font-size="11" fill="#444">可复算</text>
+<polygon points="562,463 578,463 570,449" fill="none" stroke="#b8860b" stroke-width="2"/>
+<text x="16" y="502" font-size="10.5" fill="#333">三值：</text>
+<rect x="58" y="493" width="11" height="11" rx="2" fill="#3c3c3c" stroke="#3c3c3c" stroke-width="1"/>
+<text x="73" y="502" font-size="10.5" fill="#333">可复算 12</text>
+<rect x="150" y="493" width="11" height="11" rx="2" fill="#9a9a9a" stroke="#3c3c3c" stroke-width="1"/>
+<text x="165" y="502" font-size="10.5" fill="#333">转印 3</text>
+<rect x="242" y="493" width="11" height="11" rx="2" fill="#ffffff" stroke="#3c3c3c" stroke-width="1"/>
+<text x="257" y="502" font-size="10.5" fill="#333">无 0</text>
+<text x="16" y="520" font-size="10.5" fill="#333">可承当主张：</text>
+<text x="100" y="520" font-size="10.5" fill="#1f4e79">● 能承当 3</text>
+<text x="250" y="520" font-size="10.5" fill="#b8860b">▲ 仅例证/半面 4</text>
+<text x="400" y="520" font-size="10.5" fill="#a02c2c">✕ 不能 8</text>
+</svg>

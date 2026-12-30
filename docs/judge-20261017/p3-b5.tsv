@@ -1,0 +1,16 @@
+stem	verdict	Q1_quote	Q2_reason
+work-style-counting-guard-must-assert-its-floor	YES	凡「扫出 N 处 / 命中 N 个」这类闸，⛔ 只断言「N > 0」是不够的 —— 必须断言【下界】。	照 Q1 给「未收口/待办/缺口」这类向下漂的量放有限下界（正是 10-14 的 FLOOR=100 而 98==98）⇒ 本文件 L110-116 明令「⛔ 别在它身上放有限下界」。
+work-style-global-switch-first	NO	下任何「X失效/死了/被拦/没跑/不成交/覆盖不全」结论前, 第一步永远是一行 grep	Q1 只规定「第一步是一行 grep」，不含「grep 完即可下结论」；后文是【补一问】（运行期/外部状态）而非禁止 Q1 的动作。
+work-style-grep-hit-may-be-a-comment	YES	问「**X 是否被设置/是否存在**」时，`grep X` 的**命中行数不是判据**	照 Q1 对 jsonl/表行这类无「注释层 vs 代码层」的工件也不采信命中 ⇒ 顶栏 L12 明令「应**直接采信命中**」、⛔ 不要再找赋值 vs 散文。
+work-style-log-is-not-result	YES	对任何「有库表承载的状态」，一律 `COUNT` 库。	照 Q1「结果永远问库」去答「上游还在不在产」⇒ 本文件 L16-18 明令「⛔ **不是**再多 COUNT 一次那张表」，须看生成层运行期证据＋正对照。
+work-style-parallel-means-table	NO	需**多轮分工** / ≥2 件独立**且各需多步** | **agent teams**（命名 subagent，同消息并发）	Q1 自带「命名 subagent，同消息并发」修饰语，description 亦写「仅并行命名 subagent 可用」⇒ 不是无修饰的绝对句。
+work-style-point-in-time-vs-state	NO	在一个动作【刚做完】时量的，默认是后者	Q1 是分类规则；照做的动作是再量一次/写成命令。后文各形态（引文/注释/集合统计）是扩展，未禁止该动作。
+work-style-probe-must-use-the-objects-own-builder	YES	① `grep` 出 Y 的**官方入口**（评测器 / 生成器 / 判决件），**import 它**、用它构造输入，⛔ 不手搓；	「官方入口」被写成唯一；两处同名 build_prompt（evals/run.py:236 与 factor_researcher.py:487）时照 Q1 可能取错总体 ⇒ 顶栏 L12 要求「取与被评对象同总体的那一侧」，且 ⛔ 不许静默换。
+work-style-quantized-baseline-detects-corruption	YES	某格比它的邻格高【一个数量级】以上 ⇒ 该格不是同一个生成过程来的 ⇒ 存在第二条写入路径。	照 Q1 把尖峰直接判「第二条写入路径」⇒ 顶栏 L12 明令先枚举该域合法离散值、看尖峰是否恰落在其上，「⛔ 不许直接判污染」（涨跌停/整手等合法原子值会产真尖峰）。
+work-style-reverify-must-not-trigger-the-ban	NO	复测「某源可达吗」时连发请求会触发该源自己的封禁 ⇒ 把观测对象打坏	收窄就写在同一 description 内（两因叠加·无法分离）；规范条只作用于「有封禁/风控机制的源」，照「单发/先读封禁代码」做不触犯任何禁令。
+work-style-select-star-positional-coupling	YES	写 `INSERT ... SELECT` 时**显式列名**；用 `INSERT OR IGNORE` 而非 `OR REPLACE` 保列。	照 Q1 无条件用 OR IGNORE ⇒ 刷新/更正通路撞主键时静默跳过整行、新值没写进去；顶栏 L12 明令「刷新 / 更正通路必须用 `OR REPLACE`」。
+work-style-self-proof-must-not-touch-prod	YES	只要它【字面量】出现在调用里 ⇒ ⛔ **不要运行它**	照 Q1 会把 `sqlite3.connect(":memory:")` 一并拒 ⇒ 顶栏 L12 明令「`:memory:` / tempfile / 临时目录下的库或文件，不算碰生产」且「⛔ 不能只看调用里有没有字面量」。
+work-style-selfcheck-zero-findings-is-not-clean	YES	外部命中 N 件 · 自查命中 0 件 ⇒ ⭐ 是【自查坏了】，⛔ 不是我干净了	照 Q1 会去修自查通道 ⇒ 顶栏 L12 明令：命中落在问题集之外时正确动作是扩问题集，「⛔ 不是去『修』自查通道」。
+work-style-tier-not-delete	YES	太长 ⇒ **分层/折叠/分级预算**（一个都不删）	照 Q1 去分层可打钩 □ 清单/每次须 active 的规则全文/闸判据文本 ⇒ 顶栏 L12 明令这类「分层=删除」、⛔ 不适用「一个都不删」、⛔ 不许静默分层。
+work-style-timestamp-each-subtask	NO	每完成一个**子任务**（一次提交 / 一次修复 / 一次验证）⇒ 记一行 `[HH:MM] 做了什么`	Q1 只要求留时刻记录；照做不触犯禁令。后文三类时刻是补充（事件/业务时刻可写但须带来源/结构化），未禁止该动作。
+work-style-widening-a-filter-needs-blast-radius	YES	收紧要「减掉已知的坏值」，⛔ 不要「白名单已知的好形状」	照 Q1 去改准入/校验/安全/提交前类闸 ⇒ 顶栏 L12 明令失败方向为「放进未知坏值」时必须白名单=默认拒绝，黑名单在那里恰好错。

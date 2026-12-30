@@ -1,0 +1,247 @@
+[
+ {
+  "id": "N5",
+  "section": "09-19 新发现的缺陷（未处置，见下）",
+  "status": "⏳ 待办（元模式第 3 次复发）",
+  "desc": "docs/factor-environment-map.json 停更 8 天（09-11）+ 零消费者",
+  "trigger": ""
+ },
+ {
+  "id": "34",
+  "section": "Bug · 健康监控（同一类假阳性）",
+  "status": "开",
+  "desc": "pre-commit 钩子死锁（audit_write_paths.py:386 用 HEAD 作基准）",
+  "trigger": ""
+ },
+ {
+  "id": "38",
+  "section": "Bug · 其他手查",
+  "status": "开",
+  "desc": "概念板块锁是裸 PID 文件 → PID 复用会静默跳过采集",
+  "trigger": ""
+ },
+ {
+  "id": "W2",
+  "section": "C. 新待办（W 系列）",
+  "status": "⏳ 建议登记为类别（⛔ 不逐个改代码）；或加一道只读巡检：「每个手写 INSERT 点名的列 ⊇ 该表 NOT NULL 且无默认的列」。⚠ 形状须与 A86 一致：只看新增行，否则一上线就红一片",
+  "desc": "⚠ 另 7 张 ORM 表的同类（default= 无 server_default= 的 NOT NULL 列）—— 目前没有被手写 INSERT 漏点名 ⇒ 属潜伏",
+  "trigger": ""
+ },
+ {
+  "id": "W9",
+  "section": "E. 分片回交后追加（同日 12:0x，只增不改）—— 三条核验结论 + 一条新缺陷",
+  "status": "⏳ 核实等级：分片实测（含 mode=ro 库查询与两通路 grep），我未复跑。⚠ 归属：is_analyzed 的下游用途属账本 #160（新闻链路价值评估，用户 09-18 定调「学习价值偏低，基本都是污染」） 的口径范围 ⇒ ⛔ 先别修，等 #160 的口径定了再动（否则是「给一个可能被判死的通路做体检」）",
+  "desc": "🔴 新缺陷（本轮核验挖出，不是我原先那条）：is_analyzed 这个列在另一条写者上已经坏了 —— src/data/pipeline.py:1037 的 article.is_analyzed = True 打在一",
+  "trigger": ""
+ },
+ {
+  "id": "H2",
+  "section": "H. 健康监控 —— 同一类假阳性，三个实例",
+  "status": "未修",
+  "desc": "web_server.py:1191",
+  "trigger": ""
+ },
+ {
+  "id": "W37",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 待核对（09-28）。核对方式：读当日 freshness_sentinel 对 observation_factor_pnl 的报告行（或它自己的落盘记录），看 status 是否由 ✅ 变 FAIL。出处：docs/audit-staleness-20260925/AUDIT-S5.json#1（D9），2026-09-25",
+  "desc": "📌 带到期日的预测（核对日 = 2026-09-28 周一） —— audit-S5 的 D9 明细结掉了账本自己标「未核」的一问：observation_factor_pnl 在 src/analysis/freshn",
+  "trigger": ""
+ },
+ {
+  "id": "W43",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 待做 ⚠⚠ 本条【没有】现成判据可继承：D5 片明确说明它只证明该子项仍活着（拆行前不许关），⛔ 没有替它编 criterion ⇒ 接手的人必须回原文取（⛔ 别以为 D5 的产出覆盖了它）。",
+  "desc": "A69 带出的「容量闸当前状态未核」 —— A69 已改判为 📝记录，但它带出的这一件不属该登记的动作；分片没有替它编判据（只上报）⇒ 本行独立跟踪。⚠ 先查 A51/A69 正文里是否已有该闸的名字，命中即合并。出处：",
+  "trigger": ""
+ },
+ {
+  "id": "W46",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 待做",
+  "desc": "A85 子项 (c) —— 同 W44（A85 已改判 📝记录，其未标 ✅ 的子项拆出独立跟踪）。⚠ 逐条从 A85 正文取原始描述与判据。出处：logs/tmp_handoff/D12-OUT-D1.json（A85）",
+  "trigger": ""
+ },
+ {
+  "id": "W50",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 待做 ✅ 已独立复核（2026-09-25，读码）：fetch_stock_daily 用 ORM 逐列构造 StockDaily(...)（src/data/market/stocks.py），全程不读 attrs ⇒ 口径标记在这条写路上被丢弃。⚠ 未核：stock_daily 是否还有别的写路也带 attrs。",
+  "desc": "⚠ attrs['source'] / attrs['adjust'] 只写不读 —— D3 片实测：这两个口径标记只有写者（source_chain._tag_source / sina_client），而 stock",
+  "trigger": ""
+ },
+ {
+  "id": "W53",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 待核。判据：逐条读 A78 正文格的子项，活的按 W39–W47 的形状登记（一行一条）；⚠ 重点是那两条「与 #72 接线前置有关」的（W52 是另一件事，⛔ 勿混）。出处：A78 行（#### A12.1 节）· 平行会话 <USER>-18 的实测 · KS-OUT-2.json。2026-09-25",
+  "desc": "⚠ A78 被改判为 📝（记录）时，它正文里的活子项没有被逐条核过 —— 由平行会话 <USER>-18 当场指出（它实测「A78 现在被静默闭掉了」并追问是谁改的）。我核的结果：那条 📝 是我自己按 D12 批的 B 类",
+  "trigger": ""
+ },
+ {
+  "id": "W56",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 待做。判据：① 普查首格不以 id 形状开头的表行有多少（按节分组）② 逐条判「该不该有编号」③ 该有的补编号（⚠ 本仓「编号不复用」）或降级为散文块（⛔ 别让它继续半吊子）。出处：本轮 macro_data 行的三次实测订正；2026-09-25",
+  "desc": "⚠⚠ 「隐形行」类：表行首格是【散文】而非 id ⇒ parse() 静默不当项 ⇒ 它永远不在未收口里、也不在任何计数里 —— 本轮由 macro_data 那一行暴露（我原以为在改一个「状态」，实测才发现那行根本没有",
+  "trigger": ""
+ },
+ {
+  "id": "K2",
+  "section": "二十四、09-20 追加（只增不改）—— 卖方金工知识档的可执行条目 K1–K7",
+  "status": "⏳ 待办",
+  "desc": "用它的滞后期规则当外部对照，逐条核对我们的慢因子 available_since",
+  "trigger": ""
+ },
+ {
+  "id": "#158",
+  "section": "十七、09-18 凌晨追加（只增不改）",
+  "status": "开（用户可见）",
+  "desc": "🔴 盘前简报正文被「LLM 空返回」吞掉 —— briefing.py:434-445 只兜异常（except: body = None），兜不住「LLM 返回空串/极短串」 ⇒ 不走 fallback ⇒ body +",
+  "trigger": ""
+ },
+ {
+  "id": "#148",
+  "section": "十五、09-18 凌晨新增编号（只增不改）",
+  "status": "开（优先级高于 D1/D2/D3）",
+  "desc": "sector_ret/sector_rel_ret 的行业分类无 PIT ⇒ look-ahead —— factor_backtester._load_industry():543 读 stocks.industry_",
+  "trigger": ""
+ },
+ {
+  "id": "#152",
+  "section": "十五、09-18 凌晨新增编号（只增不改）",
+  "status": "开",
+  "desc": "死因子记录三处不一致 —— factor_registry.DEAD_EVIDENCE(28条) / factor_graveyard.DEAD_BUY_SOURCES(6 源名) / factor_resurrecti",
+  "trigger": ""
+ },
+ {
+  "id": "87",
+  "section": "审计 · 交易/执行",
+  "status": "开",
+  "desc": "_redeploy_cash 是不可达死代码(_session 从未赋值)",
+  "trigger": ""
+ },
+ {
+  "id": "110",
+  "section": "审计 · 因子研究 / 学习（中低）",
+  "status": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S5.json#110】",
+  "desc": "keep 的 bootstrap 用 i.i.d.(同模块别处用 block)",
+  "trigger": ""
+ },
+ {
+  "id": "114",
+  "section": "审计 · 因子研究 / 学习（中低）",
+  "status": "开",
+  "desc": "_screening 对组合不跑新颖性闸门；批内不去重",
+  "trigger": ""
+ },
+ {
+  "id": "77",
+  "section": "审计 · 守护/调度",
+  "status": "开",
+  "desc": "盘后窗口无上界，重启路径两条不看 _post_market_running",
+  "trigger": ""
+ },
+ {
+  "id": "101",
+  "section": "审计 · 数据层",
+  "status": "开",
+  "desc": "add_trading_days 可永久自旋(日历只到 2026-12-31)",
+  "trigger": ""
+ },
+ {
+  "id": "106",
+  "section": "审计 · 数据层",
+  "status": "开",
+  "desc": "数据路中低 6 项(datalen=500 静默截断 / cache 淘汰算错 / itick min(t) / 残bar 缓存 / 北交所地址错 / akshare 列契约)",
+  "trigger": ""
+ },
+ {
+  "id": "70",
+  "section": "审计 · 高",
+  "status": "开",
+  "desc": "学习层多个指标「构造性真」(realized_vol 恒 high / 涨跌比 n=3 / 准确率样本全未执行)",
+  "trigger": ""
+ },
+ {
+  "id": "55",
+  "section": "执行 / 稳定性",
+  "status": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#55】",
+  "desc": "新闻无实体映射(词典缺口)",
+  "trigger": ""
+ },
+ {
+  "id": "58",
+  "section": "执行 / 稳定性",
+  "status": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#58】",
+  "desc": "330 笔 BUY 异常全硬编码 confidence 0.45",
+  "trigger": ""
+ },
+ {
+  "id": "117",
+  "section": "根脚本 · 其余",
+  "status": "开",
+  "desc": "weekend_pipeline 无 timeout + 交易日 fallback 过弱 + 按端口杀进程",
+  "trigger": ""
+ },
+ {
+  "id": "120",
+  "section": "根脚本 · 其余",
+  "status": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#120】",
+  "desc": "backfill_task.bat 每日跑无交易日守卫 + 名实不符",
+  "trigger": ""
+ },
+ {
+  "id": "60",
+  "section": "环境",
+  "status": "开",
+  "desc": "gh CLI 未认证(无 PAT)",
+  "trigger": ""
+ },
+ {
+  "id": "16",
+  "section": "真待办 · P1（可观测性 / 静默累积）",
+  "status": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S5.json#16】",
+  "desc": "观察表普遍落后(plate_boom −5d / daban −2d / sentiment −1d / overseas_macro 1 行)",
+  "trigger": ""
+ },
+ {
+  "id": "19",
+  "section": "真待办 · P1（可观测性 / 静默累积）",
+  "status": "开",
+  "desc": "structural_validation_state.json 停在 09-07(红利低波防御 consec_fail=2)",
+  "trigger": ""
+ },
+ {
+  "id": "27",
+  "section": "真待办 · P2（研究/接线）",
+  "status": "开",
+  "desc": "_fix_366_split_field 教训未沉淀(长跑脚本应写代码签名)",
+  "trigger": ""
+ },
+ {
+  "id": "T7",
+  "section": "🔴 交易/执行路径 专项（第 1 路；5 = 与第 4 路独立互证）",
+  "status": "未修",
+  "desc": "risk_manager.py:369 宽度恐慌恒触发并锁存：用 %Y%m%d 比 stock_daily.date（实为 ISO 2026-09-16，查得 0 行）→ ratio=0 → days_below=3 →",
+  "trigger": ""
+ },
+ {
+  "id": "A16",
+  "section": "🚧 活动挂起项",
+  "status": "🚧 部分完成 2026-09-23 13:3x —— ①已修「无 handler 分支」（scheduler.py else: _mark(..., \"unwired\", \"no handler\")，原为 \"ok\"）。⚠ 但这不是本项的主症状：主症状是「handler 跑了但 0 产出」⇒ 那一半仍未动（选项①②③仍需你定口径）。 ⚠⚠ 必须照实说：我修的不是一个正在发生的故障。 实测（枚举 SCHEDULE vs web_server.on_schedule_event 的 AST 分支，09-23）= 13/13 全对上 ⇒ 那条路径当前不可达。它的价值在将来：往 SCHEDULE 加事件忘了加分支 ⇒ 该事件会静默显示 ok（这正是 mairui_ztgc A14 的同形状，那次靠人眼发现）。 ➕ 配套已加：tests/test_schedule_dispatch_coverage.py（5 个测试）—— AST 提取（不用 grep：注释里出现 event_name == \"x\" 会假绿）× 双向（SCHEDULE⊄dispatcher=危险方向 / dispatcher⊄SCHEDULE=死分支）× 真·已知坏版本自证（内存里挖掉一个分支，断言差集恰为该事件 ⇒ 证明这道闸在该红时会红）。证据：pytest tests/ = 1017 passed / 1 skipped / 1 xfailed（115s）。 ⚠ 侧发现（未处置）：itick_daily 09-23 实测 {\"status\":\"ok\",\"error\":\"\"} 而实际 0 条 + 两次 401 —— 这是主症状的活样本，正是选项②要解决的 · ✅✅ 2026-09-23 21:0x 主症状【已修】（队员 fix-a16，我独立复跑全量确认） —— 产出 docs/_digest/A16-fix.md（+ .diff / .pytest-v.txt）。 口径：默认拒绝 + handler 显式产出声明。每个 on_schedule_event 分支末尾 return {\"produced\": <行数>·OUTCOME_NO_COUNT, ...}；scheduler.judge_outcome() 判成 ok(>0 / 显式 no-count+非空 note) · empty(声明 0) · unverified(没声明/类型非法/no-count 无 note)。13/13 分支全声明（AST 核对，非 grep）。 ⚠ 他为什么不用另两个口径（我认可）：①单靠 handler 自觉 ⇒ 漏声明即静默退回旧形状 ②产出断言需「事件→(表,日期列)」登记簿，而日期语义逐事件不同（mairui 写 T-1、qfq 无缺口本来就不写）⇒ 写错一列就是假红/假绿 ③只写 error 保留 status:\"ok\" ⇒ A14 那种 == \"ok\" 判据继续假绿 ⇒ 把可见噪声换成不可见污染（准则 17）。 谁被影响：A14 的 events_status.mairui_ztgc == \"ok\" 正常日不变、rc≠0/超时新增变红（改前 rc 只被 print、从不判断）；/api/health 只读 failed_today/stuck_today ⇒ 新值透明；get_status() 新增 empty_today/unverified_today。 证据（活样本同源）：同一 09-23 案例（increment() 吞掉两次 401 → 0 条 → 正常 return）旧通路 'ok' / 新通路 'unverified'。 ✅ 我方复核：pytest tests/ = 1067 passed, 1 skipped, 1 xfailed（基线 1026 + 41，逐字对得上）；git status 确认改动落在 src/agent/scheduler.py + src/web_server.py 两处 ✔。 ➕ 他顺带修的一个既存 bug：HEAD:scheduler.py:612 的 logger.error(..., event=ev, ...) —— structlog 保留首位键就是 event ⇒ 「handler 抛异常」这条路自己的日志会二次 TypeError（改前就是坏的）。 ➕ 一次正确的「改自己不改守卫」：他原先的 target 字符串写了 observation_auction/observation_factor_pnl 字面表名，被 freshness_sentinel.find_producers 规则①当成接线证据 ⇒ 打红 tests/test_no_producer_guard.py ⇒ 他改的是自己的标签，没动那个守卫，并对 41 张表复核「新变成命中的 FN 表 = 0」✔ ⚠ 他自报的未覆盖边界（我认可、全部保留）：①empty/unverified 只可观测、未接 /api/health 扣分（那次改动在 health 块，超出我给的授权文件范围）②子进程事件 rc==0 但一行没写仍会是 ok（要堵需选项②读 MAX(trade_date)）③post_market 计数只覆盖最上游 ④⚠ 没重启任何进程 ⇒ 本次交付没有任何「线上行为被改变」的实测（准则 14）。 🔴🔴 ⚠⚠ 他自曝的一次【生产状态近失】—— 本条我认为比 A16 本身更该记：写端到端测试时，monkeypatch 回滚 _STATE_FILE 与仍在 _save_state() 里跑的派发线程之间存在竞态 ⇒ os.replace 的目标会变成生产的 <EXCLUDED_DATA_ROOT>\\database\\scheduler_state.json（那是「今日已跑事件」的持久化状态，写坏 ⇒ 当天事件判定全乱）。 ⚠⚠ 他原话：「那次没写坏纯属跨盘 replace 失败，不是机制挡住的。」⇒ 是运气，不是防线。 ✅ 他做的处置：在 fixture 里加两道防护 —— ①join 线程 ②生产文件的 mtime/size 指纹哨兵，且哨兵本身也喂了靶 ✔ ⚠ 同族记忆：[[work-style-self-proof-must-not-touch-prod]]（喂靶/自证不得改生产文件）。⚠ 本条是它的新介质：那次是「喂靶改了生产文件」，这次是「测试的 fixture 回滚路径与后台线程竞态，间接指向生产文件」——不是显式写，是竞态 ⇒ 显式禁令挡不住，只能靠\"先停掉写者（join）\"。 ⇒ 判据（写给未来）：测试里凡 monkeypatch 掉一个「会被后台线程写」的路径 ⇒ 必须同时 join 该线程；否则回滚会与写入交错。⚠ 且必须有指纹哨兵（mtime/size）证明生产文件没被动过 —— \"没写坏\"不能靠\"看起来没事\"。 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S3.json#A16】",
+  "desc": "🔴 events_status 对「跑了但 0 产出」报 status:\"ok\"（实测 09-23：{\"itick_daily\": {\"status\":\"ok\",\"ts\":\"09:20:18\",\"error\":\"\"}}，",
+  "trigger": "用户裁决"
+ },
+ {
+  "id": "A59",
+  "section": "🚧 活动挂起项",
+  "status": "⏳ 待办（做成判据，不是记性） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S2.json#A59】",
+  "desc": "🔴🔴 「说『缺 X』之前没枚举已有的 X」—— 2026-09-23 一天内第 5 次同形状（⚠ 用户 09-23 原话：「病发三次，就治病」） —— 当晚第 5 次实例：我在设计文档 §4.4 写「本项目缺可执行性/容",
+  "trigger": "可逆无需点头"
+ },
+ {
+  "id": "A73",
+  "section": "🚧 活动挂起项",
+  "status": "⏳ 待办（2026-09-24 自查登记） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S1.json#A73】",
+  "desc": "🔁🔁 DEAD_EVIDENCE 普查的【严肃自查】+ 消费者审计（用户 2026-09-24 「请你检查有没有批评教训等行为（严肃）」） (1) ⚠⚠ 普查的【对象层次】就错了：我拿因子名去 B 栏做字符串匹配，而 B",
+  "trigger": "用户点名"
+ }
+]

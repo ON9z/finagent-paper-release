@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinAgent Dashboard</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:"Segoe UI",system-ui,sans-serif; background:#0f1419; color:#e7e9ea; padding:20px 24px; font-size:20px; }
+h1 { font-size:26px; margin-bottom:4px; }
+.subtitle { color:#71767b; font-size:17px; margin-bottom:20px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:14px; margin-bottom:20px; }
+.card { background:#16181c; border:1px solid #2f3336; border-radius:12px; padding:18px; }
+.card h2 { font-size:21px; margin-bottom:10px; color:#1d9bf0; display:flex; justify-content:space-between; }
+.card h2 span { font-size:13px; color:#71767b; font-weight:normal; }
+.badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:13px; font-weight:600; }
+.badge-ok { background:#0b3; color:#fff; }
+.badge-warn { background:#f90; color:#000; }
+.badge-safe { background:#e33; color:#fff; }
+.badge-off { background:#555; color:#999; }
+table { width:100%; border-collapse:collapse; font-size:20px; }
+th { text-align:left; color:#71767b; font-weight:normal; padding:4px 6px; border-bottom:1px solid #2f3336; }
+td { padding:5px 6px; border-bottom:1px solid #1a1d21; }
+.up { color:#0b3; }
+.down { color:#e33; }
+.sector-up { color:#0b3; } .sector-down { color:#e33; }
+.stock-row { cursor:pointer; }
+.stock-row:hover { background:#1a1d21; }
+.amount { text-align:right; font-variant-numeric:tabular-nums; }
+.bar-wrap { height:4px; background:#2f3336; border-radius:2px; margin-top:4px; }
+.bar-fill { height:100%; border-radius:2px; transition:width .3s; }
+.bar-up { background:#0b3; }
+.bar-down { background:#e33; }
+.hero { display:flex; gap:12px; margin-bottom:20px; }
+.hero-card { flex:1; background:#16181c; border-radius:12px; padding:16px; text-align:center; border:1px solid #2f3336; }
+.hero-card .val { font-size:30px; font-weight:700; }
+.hero-card .lbl { font-size:16px; color:#71767b; margin-top:2px; }
+.signal-row { display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid #1a1d21; font-size:20px; }
+.refresh { color:#71767b; font-size:13px; text-align:center; margin-top:12px; }
+.loading { opacity:.5; }
+</style>
+</head>
+<body>
+<h1>FinAgent Dashboard</h1>
+<p class="subtitle" id="timestamp">Loading...</p>
+<div style="margin-bottom:14px"><input type="text" id="search" autofocus placeholder="搜索股票代码或名称，如 茅台 / 600519..." style="width:100%;padding:8px 12px;background:#16181c;border:1px solid #2f3336;border-radius:8px;color:#e7e9ea;font-size:17px" onkeyup="searchStocks(this.value)" onfocus="this.setSelectionRange(this.value.length,this.value.length)"><div id="search-results" style="margin-top:6px"></div></div>
+
+<div class="hero" id="hero">
+  <div class="hero-card"><div class="val" id="h1-total">--</div><div class="lbl">猎豹净值</div></div>
+  <div class="hero-card"><div class="val" id="h1-pnl">--</div><div class="lbl">猎豹收益</div></div>
+  <div class="hero-card"><div class="val" id="h1-turnover">--</div><div class="lbl">猎豹周转率</div></div>
+  <div class="hero-card"><div class="val" id="h2-total">--</div><div class="lbl">鳄鱼净值</div></div>
+  <div class="hero-card"><div class="val" id="h2-pnl">--</div><div class="lbl">鳄鱼收益</div></div>
+  <div class="hero-card"><div class="val" id="h2-dd">--</div><div class="lbl">鳄鱼回撤</div></div>
+</div>
+
+<div class="grid">
+  <div class="card" style="grid-column:span 2;">
+    <h2>📊 大盘行情 <span id="mkt-src">--</span></h2>
+    <div id="market-stocks"></div>
+  </div>
+  <div class="card">
+    <h2>🏭 行业热力图 <span id="sector-src">--</span></h2>
+    <div id="sectors"></div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>💼 持仓明细 <span id="pf-name">main_paper</span></h2>
+    <div id="portfolio"></div>
+  </div>
+  <div class="card">
+    <h2>📋 今日成交 <span id="trade-count">--</span></h2>
+    <div id="trades"></div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>📅 本月收益日历 <span id="pnl-month">--</span></h2>
+    <div id="pnl-calendar" style="font-size:16px"></div>
+  </div>
+  <div class="card">
+    <h2>🎯 绩效目标</h2>
+    <div id="goals" style="font-size:18px">--</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>📰 今日简报</h2>
+    <div id="briefing" style="font-size:18px;max-height:220px;overflow-y:auto;"></div>
+  </div>
+  <div class="card">
+    <h2>🧠 Agent记忆</h2>
+    <div id="memories" style="font-size:15px;max-height:220px;overflow-y:auto;">--</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card" style="grid-column:span 2;">
+    <h2>📑 持仓研报评级 <span id="research-src">--</span></h2>
+    <div id="research" style="font-size:20px;max-height:300px;overflow-y:auto;">--</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card" style="grid-column:span 2;">
+    <h2>🧬 观察因子死区带 <span id="dz-src">--</span></h2>
+    <div id="deadzone" style="font-size:18px">--</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>📡 系统状态</h2>
+    <div id="status"></div>
+  </div>
+  <div class="card">
+    <h2>🤖 ML模型</h2>
+    <div id="ml-status" style="font-size:18px">--</div>
+  </div>
+</div>
+
+<p class="refresh" id="refresh-msg">Auto-refresh: 10s</p>
+
+<script>
+const CHG = (v) => `<span class="${v>0?'up':v<0?'down':''}">${v>0?'+':''}${v.toFixed(2)}%</span>`;
+const LINK = (code) => {
+  const c = code[0];
+  if (c === '5' || c === '6') return `https://quote.eastmoney.com/sh${code}.html`;  // SH
+  return `https://quote.eastmoney.com/sz${code}.html`;  // SZ (0,1,2,3)
+};
+const BADGE = (s) => ({
+  ok:'<span class="badge badge-ok">OK</span>',
+  safe_mode:'<span class="badge badge-safe">SAFE</span>',
+  not_started:'<span class="badge badge-off">OFF</span>',
+  running:'<span class="badge badge-ok">ON</span>',
+}[s] || s);
+
+const TIMEOUT = 5000; // 5s per endpoint max
+async function fetchJSON(url, timeoutMs=TIMEOUT) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), timeoutMs);
+  try { const r = await fetch(url, {signal: ctrl.signal}); clearTimeout(t); return await r.json(); }
+  catch(e) { clearTimeout(t); return null; }
+}
+
+async function loadMarket() {
+  const d = await fetchJSON("/api/market");
+  if (!d) { document.getElementById("market-stocks").innerHTML = '<p style="color:#f90">⏳ 加载中...</p>'; return; }
+  document.getElementById("mkt-src").textContent = d.source || "--";
+  let h = '<table><tr><th></th><th>名称</th><th class="amount">价格</th><th class="amount">涨跌</th></tr>';
+  (d.stocks||[]).slice(0,15).forEach(s => h +=
+    `<tr class="stock-row" onclick="window.open('${LINK(s.code)}','_blank')"><td style="color:#71767b;font-size:15px">${s.code}</td><td>${s.name}</td>
+    <td class="amount">${(s.price||0).toFixed(2)}</td><td class="amount">${CHG(s.change_pct||0)}</td></tr>`);
+  document.getElementById("market-stocks").innerHTML = h + '</table>';
+}
+
+async function loadPortfolios() {
+  const [p1,p2] = await Promise.all([
+    fetchJSON("/api/portfolio?portfolio=main_paper", 8000),
+    fetchJSON("/api/portfolio?portfolio=portfolio_2", 8000)
+  ]);
+  // Hero cards
+  if (p1 && !p1.error) {
+    document.getElementById("h1-total").textContent = ((p1.total_value||0)/10000).toFixed(1)+'万';
+    document.getElementById("h1-pnl").innerHTML = CHG(p1.return_pct||0);
+    document.getElementById("h1-turnover").innerHTML = (p1.turnover_pct||0)+'%';
+  }
+  if (p2 && !p2.error) {
+    document.getElementById("h2-total").textContent = ((p2.total_value||0)/10000).toFixed(1)+'万';
+    document.getElementById("h2-pnl").innerHTML = CHG(p2.return_pct||0);
+    document.getElementById("h2-dd").innerHTML = '<span style="color:#e33">'+(p2.max_drawdown_pct||'?')+'</span>';
+  }
+  // Portfolio tables side by side
+  let h = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">';
+  [p1,p2].forEach((pf,i) => {
+    const name = i===0?'猎豹(5万)':'鳄鱼(50万)';
+    h += '<div><b style="font-size:18px;color:#1d9bf0">'+name+'</b>';
+    if (!pf || pf.error) { h += '<p style="color:#71767b">'+((pf||{}).error||'加载中')+'</p></div>'; return; }
+    h += '<table style="margin-top:4px"><tr><th>代码</th><th>名称</th><th class="amount">份额</th><th class="amount">成本</th><th class="amount">现价</th><th class="amount">盈亏</th></tr>';
+    (pf.positions||[]).forEach(p => h +=
+      `<tr class="stock-row"><td style="color:#71767b;font-size:18px">${p.symbol}</td><td style="font-size:18px">${p.name}</td>
+      <td class="amount" style="font-size:18px">${(p.qty||0).toLocaleString()}</td>
+      <td class="amount" style="font-size:18px">${(p.cost||0).toFixed(2)}</td>
+      <td class="amount" style="font-size:18px">${(p.price||0).toFixed(2)}</td>
+      <td class="amount" style="font-size:18px">${CHG(p.pnl_pct||0)}</td></tr>`);
+    h += '</table></div>';
+  });
+  h += '</div>';
+  document.getElementById("portfolio").innerHTML = h;
+}
+
+let searchTimer = null;
+function searchStocks(q) {
+  clearTimeout(searchTimer);
+  if (q.length < 2) { document.getElementById("search-results").innerHTML = ''; return; }
+  searchTimer = setTimeout(async () => {
+    const d = await fetchJSON("/api/search?q=" + encodeURIComponent(q) + "&limit=8", 5000);
+    if (!d || !d.length) { document.getElementById("search-results").innerHTML = '<p style="color:#71767b;font-size:15px">无结果</p>'; return; }
+    let h = '<table style="font-size:15px"><tr><th>代码</th><th>名称</th><th class="amount">价格</th><th class="amount">涨跌</th></tr>';
+    d.forEach(s => h += `<tr class="stock-row" onclick="window.open('${LINK(s.code)}','_blank')"><td style="color:#71767b">${s.code}</td><td>${s.name}</td><td class="amount">${s.price!=null?s.price.toFixed(2):'--'}</td><td class="amount">${s.change_pct!=null?CHG(s.change_pct):'--'}</td></tr>`);
+    document.getElementById("search-results").innerHTML = h+'</table>';
+  }, 300);
+}
+
+async function loadSectors() {
+  const d = await fetchJSON("/api/dashboard", 10000);
+  const sec = (d&&d.sectors)||{};
+  document.getElementById("sector-src").textContent = sec.source||"--";
+  let h = '';
+  (sec.sectors||[]).forEach(s => { const w = Math.abs(s.change_pct||0)*5;
+    h += `<div style="margin-bottom:6px"><span style="font-size:15px">${s.name}</span>
+    <span class="${(s.change_pct||0)>0?'sector-up':'sector-down'}" style="float:right;font-size:15px">${(s.change_pct||0)>0?'+':''}${s.change_pct}%</span>
+    <div class="bar-wrap"><div class="bar-fill ${(s.change_pct||0)>0?'bar-up':'bar-down'}" style="width:${Math.min(w,100)}%"></div></div></div>`; });
+  document.getElementById("sectors").innerHTML = h||'<p style="color:#71767b">离线</p>';
+  // Also update status + briefing from dashboard fallback
+  if (d) {
+    document.getElementById("timestamp").textContent = "Updated: " + (d.timestamp||"");
+    const daemon = d.daemon||{}, sm = d.safe_mode||{};
+    document.getElementById("status").innerHTML =
+      `<div style="font-size:16px">交易日: ${(d.trading_day||{}).is_trading_day?'✅ 是':'❌ 否'}</div>
+      <div style="font-size:16px;margin-top:4px">Daemon: ${BADGE(daemon.status)}</div>
+      <div style="font-size:16px;margin-top:4px">Safe Mode: ${sm.active?'🔴 激活':'🟢 正常'}</div>
+      <div style="font-size:16px;margin-top:4px">DB: ${(d.db_stats||{}).size_mb||0} MB</div>`;
+    const brief = d.briefing||{};
+    let b='';
+    function addBriefing(icon, label, text, max) {
+      if (!text) return;
+      const id = 'brief-'+label;
+      const full = text.replace(/</g,'&lt;').replace(/\n/g,'<br>');
+      if (full.length <= max) { b+=`<div style="margin-bottom:8px"><b>${icon} ${label}:</b><br>${full}</div>`; return; }
+      b+=`<div style="margin-bottom:8px"><b>${icon} ${label}:</b><br><span id="${id}">${full.substring(0,max)}...</span> <a href="#" onclick="document.getElementById('${id}').innerHTML='${full.replace(/'/g,"\\'")}';this.remove();return false" style="color:#1d9bf0;font-size:14px">展开全部</a></div>`;
+    }
+    addBriefing('🌅','盘前',brief.morning,1200);
+    addBriefing('☀️','午间',brief.midday,800);
+    addBriefing('🌙','收盘',brief.evening,1500);
+    document.getElementById("briefing").innerHTML = b||'<p style="color:#71767b">暂无简报</p>';
+  }
+}
+
+async function loadTrades() {
+  const d = await fetchJSON("/api/trades?limit=15");
+  const hb = (d||[]).filter(t=>t.portfolio==='main_paper'&&t.direction=='BUY').length;
+  const hs = (d||[]).filter(t=>t.portfolio==='main_paper'&&t.direction=='SELL').length;
+  const vb = (d||[]).filter(t=>t.portfolio==='portfolio_2'&&t.direction=='BUY').length;
+  const vs = (d||[]).filter(t=>t.portfolio==='portfolio_2'&&t.direction=='SELL').length;
+  document.getElementById("trade-count").innerHTML = `${(d||[]).length} 笔 | 🟠买${hb}卖${hs} | 🔵买${vb}卖${vs}`;
+  let h = '<table><tr><th>时间</th><th>账户</th><th>方向</th><th>代码</th><th class="amount">价格</th><th class="amount">量</th></tr>';
+  (d||[]).forEach(t => {
+    const pfShort = (t.portfolio||'').replace('main_paper','🟠猎').replace('portfolio_2','🔵鳄');
+    h += `<tr><td style="color:#71767b;font-size:17px">${t.time||''}</td>
+    <td style="font-size:17px">${pfShort}</td>
+    <td style="color:${t.direction=='BUY'?'#0b3':'#e33'}">${t.direction}</td>
+    <td>${t.name||t.symbol}</td><td class="amount">${t.price}</td><td class="amount">${t.quantity}</td></tr>`;
+  });
+  document.getElementById("trades").innerHTML = h + '</table>';
+}
+
+async function loadPnl() {
+  const now = new Date(); const y = now.getFullYear(); const m = now.getMonth()+1;
+  const [d1, d2] = await Promise.all([
+    fetchJSON("/api/pnl?portfolio=main_paper&year="+y+"&month="+m, 8000),
+    fetchJSON("/api/pnl?portfolio=portfolio_2&year="+y+"&month="+m, 8000)
+  ]);
+  const days1 = (d1&&d1.days)||[]; const days2 = (d2&&d2.days)||[];
+  if (!days1.length && !days2.length) { document.getElementById("pnl-calendar").innerHTML = '<p style="color:#71767b">暂无数据</p>'; return; }
+  const allDays = [...new Set([...days1.map(d=>d.day), ...days2.map(d=>d.day)])].sort((a,b)=>a-b);
+  const map1 = {}; days1.forEach(d => map1[d.day] = d);
+  const map2 = {}; days2.forEach(d => map2[d.day] = d);
+  // Compute monthly totals
+  const m1Ret = days1.reduce((s,d)=>s+(d.ret||0), 0), m2Ret = days2.reduce((s,d)=>s+(d.ret||0), 0);
+  document.getElementById("pnl-month").innerHTML = `${y}年${m}月 | <span style="color:#f90">猎豹 ${m1Ret>=0?'+':''}${m1Ret.toFixed(2)}%</span> | <span style="color:#1d9bf0">鳄鱼 ${m2Ret>=0?'+':''}${m2Ret.toFixed(2)}%</span>`;
+
+  // Two-column layout: hunter (orange) + validator (blue)
+  function buildPanel(days, label, color, capital) {
+    if (!days.length) return '';
+    const map = {}; days.forEach(d => map[d.day] = d);
+    const total = days.reduce((s,d)=>s+(d.ret||0), 0);
+    const maxAbs = Math.max(...days.map(d=>Math.abs(d.ret||0)), 0.01);
+    let h = `<div style="border:1px solid ${color}33;border-radius:8px;padding:8px;background:${color}0a">
+      <div style="font-size:18px;font-weight:600;color:${color};margin-bottom:6px">${label} (${capital/10000}万) <span style="font-weight:normal;font-size:15px">月${total>=0?'+':''}${total.toFixed(2)}%</span></div>
+      <table style="font-size:15px;width:100%"><tr><th>日</th><th class="amount">净值</th><th class="amount">收益</th><th>走势</th></tr>`;
+    allDays.forEach(day => {
+      const d = map[day]||{};
+      const ret = d.ret||0; const v = d.value||0;
+      const w = Math.abs(ret) / maxAbs * 100;
+      const barColor = ret>=0 ? '#0b3' : '#e33';
+      h += `<tr><td>${day}</td>
+        <td class="amount">${v?((v/10000).toFixed(1)+'万'):'--'}</td>
+        <td class="amount">${d.ret!=null?CHG(ret):'--'}</td>
+        <td><div style="height:3px;background:#2f3336;border-radius:2px;width:60px"><div style="height:100%;width:${Math.min(w,100)}%;background:${barColor};border-radius:2px"></div></div></td></tr>`;
+    });
+    h += '</table></div>';
+    return h;
+  }
+  document.getElementById("pnl-calendar").innerHTML =
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' +
+    buildPanel(days1, '猎豹', '#f90', (d1||{}).initial||50000) +
+    buildPanel(days2, '鳄鱼', '#1d9bf0', (d2||{}).initial||500000) +
+    '</div>';
+}
+
+function updateTradesMsg() {
+  const el = document.getElementById("trade-count");
+  if (el.textContent === '--' || el.textContent === '0 trades') {
+    el.textContent = '待15:05盘后执行';
+  }
+}
+
+async function loadGoals() {
+  const d = await fetchJSON("/api/goals", 5000); if (!d) return;
+  let h = '';
+  for (const [k, v] of Object.entries(d)) {
+    if (v.error) continue;
+    h += `<div style="margin-bottom:8px"><b>${v.name||k}</b>: ${(v.total_return_pct||0)>=0?'+':''}${(v.total_return_pct||0).toFixed(2)}% 累计 | 本月 ${(v.monthly_return_pct||0)>=0?'+':''}${(v.monthly_return_pct||0).toFixed(2)}% | 目标 ${v.target_monthly_pct}%/月</div>`;
+  }
+  document.getElementById("goals").innerHTML = h || '<p style="color:#71767b">--</p>';
+}
+
+async function loadMemories() {
+  const d = await fetchJSON("/api/memories?limit=8", 5000); if (!d||!d.length) return;
+  let h = '';
+  d.forEach((m,i) => {
+    const full = (m.content||'').replace(/</g,'&lt;').replace(/\n/g,'<br>');
+    const id = 'mem-'+i;
+    const maxLen = 2000;
+    if (full.length <= maxLen) {
+      h += `<div style="margin-bottom:4px;padding:5px 8px;background:#1a1d21;border-radius:4px"><span style="color:#1d9bf0;font-size:14px">[${m.category||'?'}]</span> <span style="color:#71767b;font-size:13px">${(m.date||'').slice(0,10)}</span> <span style="font-size:15px">${full}</span></div>`;
+    } else {
+      h += `<div style="margin-bottom:4px;padding:5px 8px;background:#1a1d21;border-radius:4px"><span style="color:#1d9bf0;font-size:14px">[${m.category||'?'}]</span> <span style="color:#71767b;font-size:13px">${(m.date||'').slice(0,10)}</span> <span style="font-size:15px"><span id="${id}">${full.substring(0,maxLen)}...</span> <a href="#" onclick="document.getElementById('${id}').innerHTML=\`${full.replace(/`/g,'\\`').replace(/'/g,"\\'")}\`;this.remove();return false" style="color:#1d9bf0;font-size:14px">展开</a></span></div>`;
+    }
+  });
+  document.getElementById("memories").innerHTML = h || '<p style="color:#71767b">--</p>';
+}
+
+async function loadResearch() {
+  const d = await fetchJSON("/api/miaoxiang/research", 8000);
+  const el = document.getElementById("research");
+  if (!d) { el.innerHTML = '<p style="color:#71767b">⏳ 加载中...</p>'; return; }
+  document.getElementById("research-src").textContent = d.source || "--";
+  const reps = d.reports || [];
+  if (!reps.length) {
+    el.innerHTML = '<p style="color:#71767b">' + (d.note || '暂无研报数据') + '</p>';
+    return;
+  }
+  const rateColor = (r) => {
+    if (!r) return '#e7e9ea';
+    if (/买入|增持|强烈推荐|推荐|优于大市|跑赢行业/.test(r)) return '#0b3';
+    if (/卖出|减持|回避/.test(r)) return '#e33';
+    return '#e7e9ea';
+  };
+  let h = '<table style="width:100%"><tr><th>代码</th><th>机构/研报</th><th>评级</th><th class="amount">目标价</th><th>日期</th></tr>';
+  reps.forEach(r => {
+    const title = r.title || r.source || '--';
+    const tip = r.summary ? ` title="${(r.summary||'').replace(/"/g,'&quot;')}"` : '';
+    h += `<tr><td style="color:#71767b;font-size:18px">${r.code}</td>
+      <td style="font-size:20px"${tip}>${title}</td>
+      <td style="color:${rateColor(r.rating)}">${r.rating||'--'}</td>
+      <td class="amount" style="font-size:20px">${r.target_price||'--'}</td>
+      <td style="color:#71767b;font-size:18px">${r.date||''}</td></tr>`;
+  });
+  el.innerHTML = h + '</table>';
+  if (d.note) el.innerHTML += `<div style="color:#71767b;font-size:18px;margin-top:6px">${d.note}</div>`;
+}
+
+async function loadML() {
+  const d = await fetchJSON("/api/ml", 5000);
+  let h = '';
+  if (d && d.trained) {
+    if (d.daily) h += `<div>📊 日线: ${d.daily.type} 准确率 ${((d.daily.accuracy||0)*100).toFixed(1)}% (${d.daily.stocks||'?'}只训练样本)</div>`;
+    if (d.minute) h += `<div>⏱ 分钟: ${d.minute.type} 准确率 ${((d.minute.accuracy||0)*100).toFixed(1)}% (${d.minute.stocks||'?'}只, ${d.minute.size_kb||0}KB)</div>`;
+  }
+  document.getElementById("ml-status").innerHTML = h || '<p style="color:#71767b">未训练</p>';
+}
+
+const DZBADGE = (s) => ({
+  OBSERVING:'<span class="badge badge-off">OBSERVING</span>',
+  ON_TRACK:'<span class="badge badge-ok">ON_TRACK</span>',
+  DRIFTING:'<span class="badge badge-warn">DRIFTING</span>',
+  BROKEN:'<span class="badge badge-safe">BROKEN</span>',
+}[s] || ('<span class="badge badge-off">'+(s||'?')+'</span>'));
+
+async function loadDeadzone() {
+  const d = await fetchJSON("/api/deadzone", 5000);
+  const el = document.getElementById("deadzone");
+  if (!d || d.error) { el.innerHTML = '<p style="color:#71767b">'+(d&&d.error||'加载失败')+'</p>'; return; }
+  document.getElementById("dz-src").textContent = "updated " + (d.updated_at||'').slice(11,19);
+  const fs = d.factors || [];
+  if (!fs.length) {
+    el.innerHTML = '<p style="color:#71767b">死区带状态尚未初始化（盘后 deadzone 未跑）</p>';
+    return;
+  }
+  const fmt = (v, nd=3) => (v==null || (typeof v==='number' && !isFinite(v))) ? '--' : Number(v).toFixed(nd);
+  let h = '<table><tr><th>因子</th><th>状态</th><th class="amount">OOS sharpe</th><th class="amount">SE</th><th class="amount">n_bets</th><th class="amount">锚点</th><th class="amount">连续出/入</th><th>上次判定</th></tr>';
+  fs.forEach(f => {
+    h += `<tr><td style="font-size:17px">${f.factor}</td>
+      <td>${DZBADGE(f.state)}</td>
+      <td class="amount" style="font-size:17px">${fmt(f.oos_sr)}</td>
+      <td class="amount" style="font-size:17px">${fmt(f.oos_se)}</td>
+      <td class="amount" style="font-size:17px">${f.n_bets??'--'}</td>
+      <td class="amount" style="font-size:17px">${fmt(f.anchor)}</td>
+      <td class="amount" style="font-size:17px">${f.consec_out}/${f.consec_in}</td>
+      <td style="font-size:16px;color:#71767b">${(f.death_reason||(f.last_date||'--')).slice(0,40)}</td></tr>`;
+  });
+  h += '</table>';
+  const deaths = d.deaths || [];
+  if (deaths.length) {
+    h += '<div style="margin-top:10px;color:#e33;font-size:16px"><b>☠️ 死亡证（'+deaths.length+'）</b></div>';
+    deaths.forEach(dth => h += `<div style="font-size:15px;color:#e33">☠️ ${dth.factor} @ ${dth.died_at}（oos_sr ${fmt(dth.oos_sr)}, n_bets ${dth.n_bets}）→ 阻断接线</div>`);
+  }
+  el.innerHTML = h;
+}
+
+loadMarket(); loadPortfolios(); loadSectors(); loadTrades(); loadPnl(); loadGoals(); loadMemories(); loadML(); loadResearch(); loadDeadzone();
+setInterval(() => { loadMarket(); loadPortfolios(); loadSectors(); loadTrades(); loadPnl(); loadGoals(); loadMemories(); loadML(); loadResearch(); loadDeadzone(); updateTradesMsg(); }, 12000);
+</script>
+</body>
+</html>

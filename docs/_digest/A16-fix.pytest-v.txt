@@ -1,0 +1,51 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.1.1, pluggy-1.6.0 -- C:/Users/<USER>\AppData\Local\Programs\Python\Python311\python.exe
+cachedir: .pytest_cache
+rootdir: C:/Users/<USER>\finagent
+configfile: pyproject.toml
+plugins: anyio-4.14.2
+collecting ... collected 41 items
+
+tests/test_a16_zero_output_not_ok.py::test_judge_outcome_arms[None-unverified] PASSED [  2%]
+tests/test_a16_zero_output_not_ok.py::test_judge_outcome_arms[-unverified] PASSED [  4%]
+tests/test_a16_zero_output_not_ok.py::test_judge_outcome_arms[outcome2-unverified] PASSED [  7%]
+tests/test_a16_zero_output_not_ok.py::test_judge_outcome_arms[0-unverified] PASSED [  9%]
+tests/test_a16_zero_output_not_ok.py::test_judge_outcome_arms[outcome4-unverified] PASSED [ 12%]
+tests/test_a16_zero_output_not_ok.py::test_judge_outcome_arms[outcome5-unverified] PASSED [ 14%]
+tests/test_a16_zero_output_not_ok.py::test_judge_outcome_arms[outcome6-unverified] PASSED [ 17%]
+tests/test_a16_zero_output_not_ok.py::test_judge_outcome_arms[outcome7-ok] PASSED [ 19%]
+tests/test_a16_zero_output_not_ok.py::test_judge_outcome_arms[outcome8-unverified] PASSED [ 21%]
+tests/test_a16_zero_output_not_ok.py::test_judge_outcome_arms[outcome9-unverified] PASSED [ 24%]
+tests/test_a16_zero_output_not_ok.py::test_judge_outcome_arms[outcome10-unverified] PASSED [ 26%]
+tests/test_a16_zero_output_not_ok.py::test_judge_outcome_arms[outcome11-unverified] PASSED [ 29%]
+tests/test_a16_zero_output_not_ok.py::test_judge_outcome_arms[outcome12-unverified] PASSED [ 31%]
+tests/test_a16_zero_output_not_ok.py::test_judge_outcome_arms[outcome13-empty] PASSED [ 34%]
+tests/test_a16_zero_output_not_ok.py::test_judge_outcome_arms[outcome14-ok] PASSED [ 36%]
+tests/test_a16_zero_output_not_ok.py::test_judge_outcome_arms[outcome15-ok] PASSED [ 39%]
+tests/test_a16_zero_output_not_ok.py::test_only_zero_and_positive_int_produce_ok PASSED [ 41%]
+tests/test_a16_zero_output_not_ok.py::test_zero_output_error_text_names_the_target PASSED [ 43%]
+tests/test_a16_zero_output_not_ok.py::test_unverified_error_text_tells_how_to_fix PASSED [ 46%]
+tests/test_a16_zero_output_not_ok.py::test_KNOWN_BAD_sample_would_have_been_ok_under_the_old_code PASSED [ 48%]
+tests/test_a16_zero_output_not_ok.py::test_THIS_GATE_goes_red_on_known_bad_samples[itick_daily(\u65e7\u5f62\u72b6, \u65e0\u58f0\u660e)-<lambda>] PASSED [ 51%]
+tests/test_a16_zero_output_not_ok.py::test_THIS_GATE_goes_red_on_known_bad_samples[itick_daily(\u65b0\u5f62\u72b6, produced=0)-<lambda>] PASSED [ 53%]
+tests/test_a16_zero_output_not_ok.py::test_THIS_GATE_goes_red_on_known_bad_samples[\u4efb\u610f\u4e8b\u4ef6(\u541e\u5f02\u5e38\u540e return None)-<lambda>] PASSED [ 56%]
+tests/test_a16_zero_output_not_ok.py::test_status_lands_on_disk_and_carries_the_note PASSED [ 58%]
+tests/test_a16_zero_output_not_ok.py::test_get_status_exposes_empty_and_unverified PASSED [ 60%]
+tests/test_a16_zero_output_not_ok.py::test_handler_that_raises_is_still_failed PASSED [ 63%]
+tests/test_a16_zero_output_not_ok.py::test_prod_fingerprint_detects_a_touched_file PASSED [ 65%]
+tests/test_a16_zero_output_not_ok.py::test_prod_sentinel_points_at_the_real_state_file PASSED [ 68%]
+tests/test_a16_zero_output_not_ok.py::test_tick_dispatched_thread_reports_empty_not_ok PASSED [ 70%]
+tests/test_a16_zero_output_not_ok.py::test_tick_dispatched_thread_reports_ok_with_note PASSED [ 73%]
+tests/test_a16_zero_output_not_ok.py::test_tick_dispatched_thread_reports_unverified_when_undeclared PASSED [ 75%]
+tests/test_a16_zero_output_not_ok.py::test_tick_dispatched_thread_still_reports_failed_on_raise PASSED [ 78%]
+tests/test_a16_zero_output_not_ok.py::test_only_one_handler_to_status_path PASSED [ 80%]
+tests/test_a16_zero_output_not_ok.py::test_no_bare_ok_mark_right_after_a_handler_call PASSED [ 82%]
+tests/test_a16_zero_output_not_ok.py::test_declaration_extractor_catches_known_bad_branches PASSED [ 85%]
+tests/test_a16_zero_output_not_ok.py::test_declaration_extractor_sees_a_fully_declared_chain PASSED [ 87%]
+tests/test_a16_zero_output_not_ok.py::test_every_dispatch_branch_declares_its_output PASSED [ 90%]
+tests/test_a16_zero_output_not_ok.py::test_THIS_GATE_goes_red_on_the_REAL_source PASSED [ 92%]
+tests/test_a16_zero_output_not_ok.py::test_dispatch_branch_set_matches_schedule PASSED [ 95%]
+tests/test_a16_zero_output_not_ok.py::test_web_server_imports_the_no_count_sentinel PASSED [ 97%]
+tests/test_a16_zero_output_not_ok.py::test_scheduler_threading_import_is_not_shadowed PASSED [100%]
+
+============================= 41 passed in 1.43s ==============================

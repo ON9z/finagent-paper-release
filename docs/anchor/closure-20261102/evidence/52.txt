@@ -1,0 +1,9 @@
+COMMAND:
+grep -rniE 'expire|expiry|ttl|过期|作废' src/simulation/paper_broker.py
+
+OUTPUT:
+grep -rniE 'expire|expiry|ttl|过期|作废' src/simulation/paper_broker.py
+rc=0
+51:        t1_settlement: bool = True,
+60:        self.t1_settlement = t1_settlement
+430:        if order.direction == "SELL" and self.t1_settlement:

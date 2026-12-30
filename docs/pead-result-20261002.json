@@ -1,0 +1,238 @@
+{
+  "_script": "scripts/pead_event_study.py",
+  "_prereg": "docs/pead-prereg-20261002.md",
+  "_registry_id": "24a2bab2751c",
+  "_smoke": null,
+  "_method": {
+    "dirty": {
+      "tol_pp": 0.1,
+      "limit_rule": "主板10/创业板20(20-08-24前10)/科创20/北交所30/ST5 +0.5pp"
+    },
+    "event_drop": {
+      "no_pub_date": 32512,
+      "no_4point_surprise": 13323,
+      "no_industry": 5677,
+      "no_denom_pit": 2139,
+      "v2_blocked_t1": 8053,
+      "v2_no_price": 2156,
+      "v2_one_word": 1210,
+      "v2_st": 6122,
+      "no_cap_pct": 1876,
+      "dedup_dropped": 76842
+    },
+    "standardize": {
+      "sue_raw": {
+        "winsor": [
+          0.01,
+          0.99
+        ],
+        "fallback_small_groups_events": 1491,
+        "z_std": 4.360934957634569
+      },
+      "sue_raw_eps": {
+        "winsor": [
+          0.01,
+          0.99
+        ],
+        "fallback_small_groups_events": 1491,
+        "z_std": 8.478582538188208
+      },
+      "q5_counts": {
+        "1": 17367,
+        "2": 17388,
+        "3": 17392,
+        "4": 17388,
+        "5": 17415
+      }
+    },
+    "naive_t": "事件级、事件间视为独立（§5 诊断项：量扎堆把 t 抬高几倍）；⛔ 不是日序列 lag=0（那个另报在 naive_t_daily_lag0）"
+  },
+  "dirty_dropped_n": {
+    "rule1_corruption_nan": 552,
+    "rule2_beyond_limit_flagged_not_nan": 8328,
+    "rule3_abs_gt_50pct_flagged_not_nan": 0,
+    "rule3_note": "⚠ 结构性不可触发：板块上限最大 30%，|r|>50% 必落在规则2 内 ⇒ 实测恒 0（⛔ 不是「通过了」）",
+    "one_word_limit_rows": 38895,
+    "rows_scanned": 11206815,
+    "_scope": "§8.ter"
+  },
+  "event_count": 163826,
+  "events_after_dedup": 86984,
+  "dedup_rule": "同股 60 交易日内只保留首个事件（§4）",
+  "benchmark_decision": {
+    "cap_percentile_median": 0.5123445331353258,
+    "M_zz1000_rankband_median": 0.7340904440351954,
+    "branch": "all_market_ew",
+    "rank_band": [
+      801,
+      1800
+    ],
+    "rule": "§3/§3.bis：M_ev < M_zz1000 ⇒ 主基准=全市场当日等权；否则 csi1000"
+  },
+  "cap_percentile_median": 0.5123445331353258,
+  "benchmark_used": "all_market_ew",
+  "ar_by_horizon": {
+    "+1": {
+      "V1": {
+        "n": 85698,
+        "q5_mean": 0.004373651767336492,
+        "q1_mean": -0.0037801441213655335,
+        "q5_minus_q1_mean": 0.008153795888702025
+      },
+      "V2": {
+        "n": 82593,
+        "q5_mean": 0.005089436593359329,
+        "q1_mean": -0.0032398532687478786,
+        "q5_minus_q1_mean": 0.008329289862107207
+      },
+      "V3": {
+        "n": 82593,
+        "cost_applied": 0.006,
+        "q5_mean": 0.0020894365933593288,
+        "q1_mean": -0.006239853268747878,
+        "q5_minus_q1_mean": 0.002329289862107207
+      },
+      "_dropped_right_censored": 1286,
+      "_v2_blocked": 3105,
+      "_cost_roundtrip_per_leg": 0.003
+    },
+    "+5": {
+      "V1": {
+        "n": 85712,
+        "q5_mean": 0.005704109404441325,
+        "q1_mean": -0.004098777196007491,
+        "q5_minus_q1_mean": 0.009802886600448816
+      },
+      "V2": {
+        "n": 82602,
+        "q5_mean": 0.006465408246878109,
+        "q1_mean": -0.0027002854094775107,
+        "q5_minus_q1_mean": 0.00916569365635562
+      },
+      "V3": {
+        "n": 82602,
+        "cost_applied": 0.006,
+        "q5_mean": 0.003465408246878109,
+        "q1_mean": -0.00570028540947751,
+        "q5_minus_q1_mean": 0.00316569365635562
+      },
+      "_dropped_right_censored": 1272,
+      "_v2_blocked": 3110,
+      "_cost_roundtrip_per_leg": 0.003
+    },
+    "+20": {
+      "V1": {
+        "n": 85700,
+        "q5_mean": 0.0044969395854516,
+        "q1_mean": -0.007183070926435579,
+        "q5_minus_q1_mean": 0.01168001051188718
+      },
+      "V2": {
+        "n": 82582,
+        "q5_mean": 0.0054288052577199306,
+        "q1_mean": -0.005142553498385824,
+        "q5_minus_q1_mean": 0.010571358756105754
+      },
+      "V3": {
+        "n": 82582,
+        "cost_applied": 0.006,
+        "q5_mean": 0.0024288052577199305,
+        "q1_mean": -0.008142553498385824,
+        "q5_minus_q1_mean": 0.004571358756105754
+      },
+      "_dropped_right_censored": 1284,
+      "_v2_blocked": 3118,
+      "_cost_roundtrip_per_leg": 0.003
+    },
+    "+60": {
+      "V1": {
+        "n": 80516,
+        "q5_mean": 0.0043999430716665806,
+        "q1_mean": -0.018270633215827822,
+        "q5_minus_q1_mean": 0.0226705762874944
+      },
+      "V2": {
+        "n": 77610,
+        "q5_mean": 0.004055593663294606,
+        "q1_mean": -0.0171325451740958,
+        "q5_minus_q1_mean": 0.021188138837390406
+      },
+      "V3": {
+        "n": 77610,
+        "cost_applied": 0.006,
+        "q5_mean": 0.0010555936632946055,
+        "q1_mean": -0.0201325451740958,
+        "q5_minus_q1_mean": 0.015188138837390406
+      },
+      "_dropped_right_censored": 6468,
+      "_v2_blocked": 2906,
+      "_cost_roundtrip_per_leg": 0.003
+    }
+  },
+  "economic_floor": {
+    "annual_net_spread_est": 0.05697963851350285,
+    "floor": 0.006,
+    "pass": true,
+    "note": "§14.4 冻结 0.6%/年；按每 20 交易日一期年化（243 交易日/年）"
+  },
+  "placebo_ar_m20_m1": {
+    "spread_q5_q1": 0.04118691860771764,
+    "by_quintile": {
+      "1": -0.02204156712619029,
+      "2": -0.014336584445801277,
+      "3": -0.005155142492613454,
+      "4": 0.007362991060935322,
+      "5": 0.019145351481527358
+    },
+    "monotone_increasing": true
+  },
+  "calendar_portfolio": {
+    "V2": {
+      "null_holding_days_ratio": 0.17759103641456586,
+      "t_NW_active": 1.7635792730520736,
+      "t_NW_allcal": 1.7189325198290268,
+      "t_naive_daily_lag0": 1.804883698307616,
+      "n_active_days": 1468,
+      "n_days": 1785,
+      "mean_daily_spread": 0.0008843643720308488
+    },
+    "V1": {
+      "null_holding_days_ratio": 0.19104155423637348,
+      "t_NW_active": 2.1124584999197817,
+      "t_NW_allcal": 2.0436989179208385,
+      "t_naive_daily_lag0": 2.446127909611194,
+      "n_active_days": 1499,
+      "n_days": 1853,
+      "mean_daily_spread": 0.0011759609574238392
+    }
+  },
+  "null_holding_days_ratio": 0.17759103641456586,
+  "calendar_t_NW_active": 1.7635792730520736,
+  "calendar_t_NW_allcal": 1.7189325198290268,
+  "naive_t_daily_lag0": 1.804883698307616,
+  "daily_n_active": 1468,
+  "daily_n_total": 1785,
+  "cluster_t_yrmoind": -0.27413820926950405,
+  "naive_t": 7.512052609295599,
+  "bootstrap_ci_pubmonth": [
+    0.0024858698603204333,
+    0.008528182756279876
+  ],
+  "spread_car20_q5_minus_q1": 0.010571358756105754,
+  "pit_audit_pass": true,
+  "restatement_suspect_n": 20,
+  "restatement_suspect_ratio": 0.00022992734295962475,
+  "placebo_failed": true,
+  "verdict_checks": {
+    "pit_audit_pass": true,
+    "placebo_ok": false,
+    "null_days_ok": true,
+    "nw_active_ge_2.5": false,
+    "cluster_ge_3": false,
+    "ci_excludes_0": true,
+    "v3_same_sign": true,
+    "economic_floor": true
+  },
+  "verdict": "不足",
+  "_verdict_rule": "§11：NW_active≥2.5 ∧ cluster≥3 ∧ CI 不跨 0 ∧ V3 同号；§13.5 placebo 不≈0 ⇒ 不足（停下信号）；§14.4 经济下限另报"
+}

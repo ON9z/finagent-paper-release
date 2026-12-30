@@ -1,0 +1,26 @@
+diff --git a/src/agent/orchestrator.py b/src/agent/orchestrator.py
+index 52ed8de..da67dc0 100644
+--- a/src/agent/orchestrator.py
++++ b/src/agent/orchestrator.py
+@@ -1365,6 +1365,8 @@ class AgentOrchestrator:
+                     confidence=float(rec.get("confidence", 0.5) or 0.5),
+                     confidence_source=str(rec.get("confidence_source", "rule")),
+                     snapshot_id=snap_id,
++                    decision_key=f"decide:{target_date.isoformat()}:{symbol}:{side}",
++                    trade_date=target_date.isoformat(),
+                 )
+             conn.close()
+         except Exception:
+diff --git a/src/agent/trading_daemon.py b/src/agent/trading_daemon.py
+index 764b723..b30cfb2 100644
+--- a/src/agent/trading_daemon.py
++++ b/src/agent/trading_daemon.py
+@@ -2958,6 +2958,8 @@ class TradingDaemon:
+                     confidence_source="rule", snapshot_id=snap_id,
+                     applied_lessons=applied,
+                     base_confidence=base_conf,
++                    decision_key=f"mirror:{today}:{symbol}:{side}",
++                    trade_date=str(today),
+                 )
+                 qty = int(sig.get("quantity") or sig.get("qty") or 100)
+                 # market_conn is what turns REDUCE_ONLY on: without it the

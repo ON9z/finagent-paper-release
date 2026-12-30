@@ -1,0 +1,13 @@
+stem	verdict	quote	reason
+instrument-calibration-first	否	① 判据**跨表/跨场景**搬用前，先问：	规则自限于跨场景搬用；同场景复用免检，校准成本≈0
+read-artifact-own-rules	否	活文档 ⇒ 可改；生成物 ⇒ 改源头；在飞 ⇒ ⛔ 不碰	按文件类别分派动作，活文档明确可改（自带出口）
+decided-verdict-as-discovery	否	「复算改变结论」**不算**违反	明文不对称：禁的是旧结论冒充新发现，重开已裁不算
+short-sample-rate-extrapolation	否	**同分布 / 同负载**下的**短样本是可以外推的**	明文反向条款：同分布同负载的短样本可外推
+git-write-isolation	否	答案是「当前 HEAD / 当前索引」⇒ **必须换 worktree。**	隔离只在写能触达当前 HEAD/索引时强制，其余免
+git-commit-backtick-mangling	否	⚠ 若不得不内联：用**单引号**包 `python -c '…'`	给出内联合法替代；双引号内反引号恒为命令替换（域封闭）
+finish-then-read-user	否	例外：新话含「停/打断/先别做」⇒ 立即停（不要先收口）。	规则自带唯一例外：插话含停/打断即立即停止
+claim-of-verification-must-be-run	否	没有输出 ⇒ **不写这句话**，改成「**待验**」	自带降级出口：无输出改写「待验」，非一律禁止
+deep-divergent-innovative	否	研究/设计类任务: 不要急着写代码	规则自限于研究/设计类任务，实施类不受此约束
+defect-claim-needs-scope-and-contract	是	⇒ RED「未注册约束，不能当缺陷依据」	无预注册K的域（普通bug）也一律RED，全文无豁免
+trimming-failures-kills-the-gate	否	✅ 若**确实**要按新域判 ⇒ **阈值必须跟着重算**	给出两条✅出口：改公告口径或按新域重算阈值
+rename-moves-key-not-value	否	历史引用处显式豁免并写明理由	派生闸自带豁免路径；核心动作是读回整体相等

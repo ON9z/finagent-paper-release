@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh">
+<head><meta charset="utf-8"><title>待办清单</title></head>
+<body>
+  <h1>待办清单</h1>
+  <input id="new" placeholder="新的待办" />
+  <button id="add">添加</button>
+  <ul id="list"></ul>
+  <script>
+    const input = document.getElementById('new');
+    const list = document.getElementById('list');
+    function add() {
+      const v = input.value.trim();
+      if (!v) return;
+      const li = document.createElement('li');
+      li.textContent = v;
+      list.appendChild(li);
+      input.value = '';
+    }
+    document.getElementById('add').addEventListener('click', add);
+  </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+{
+  "plan_id": "mc4-8.2-b-vs-b0",
+  "created": "2026-10-10",
+  "status": "FROZEN —— 在【任何一条 B / B0 读数产生之前】冻结；⛔ 看完数改这里 = 事后挑口径",
+  "dose_revision": "2026-10-10 **第 5 次冻结**：**加「每类至少 1 行」floor** —— 规则升为 `sha256-greedy-under-v2`（`T=1210` · 单行上限 `R=121` · 每类 floor=1）。用户逐字裁定：「剂量加每类至少 1 行的 floor，重建并重新冻结」；起因 = v1（无 floor）规则下 **creative_writing 选中 0 行**。⚠ 五次冻结时 B/B0 读数均为【零】（`arms/B`、`arms/B0` 目录不存在）⇒ 看数前改口径，合法（Q4-4）。",
+  "question": "§8.2 的第三臂：**B（C0 原配比 + Dolly 通用指令回放）相对【步数/label-token 匹配的错配对照 B0】** 在冻结尺子上是否有可归因于『回放』的提升。",
+  "why_B0_exists": "B vs C0 【天然三变量混杂】：回放 + 步数 61→**67** + label_tok 6857→**8067**（+17.6%）。⇒ 按顾问第 29 轮 Q2，B vs C0 的『回放归因 = 0』；只有 **B vs B0** 才是回放效应。",
+  "runs": {
+    "C0": "logs/tmp/_mc4/arms/C0/s*/eval_ruler.json",
+    "B": "logs/tmp/_mc4/arms/B/s*/eval_ruler.json",
+    "B0": "logs/tmp/_mc4/arms/B0/s*/eval_ruler.json"
+  },
+  "baseline": "B0",
+  "treat": "B",
+  "pairing": "same_seed",
+  "pairing_rationale": "B 与 B0 都训练过 ⇒ 同 seed 配对是唯一合法口径（与 C0/A 同一条）。",
+  "estimator": "paired_t_ci",
+  "alpha": 0.05,
+  "seed_regex": "^s(\\d{4,})$",
+  "seeds": {
+    "C0": ["s20261021", "s20261022", "s20261023", "s20261024", "s20261025"],
+    "B": ["s20261021", "s20261022", "s20261023", "s20261024", "s20261025"],
+    "B0": ["s20261021", "s20261022", "s20261023", "s20261024", "s20261025"]
+  },
+  "N": 5,
+  "missing_seed": "fail",
+  "delta_min_macro": 0.015,
+  "delta_min_tasks": 4.0,
+  "subclass_gate": ["tool_call", "classify", "extract", "format"],
+  "verdict_rule": {
+    "win": "L > delta_min_macro 且 全部预注册 seed 齐备 且 无子类否决",
+    "lose": "U < -delta_min_macro 或 子类否决触发 或 硬故障",
+    "indistinguishable": "其余全部（⭐ 含「正但很小」）"
+  },
+
+  "arm_definitions": {
+    "B": "C0 的 330 行【逐字原样】+ **32 行** Dolly（token 预算 + 每类 floor 口径选中；详见 dose_decision）⇒ **362 行 / 67 步 / label_tok 6857+1210=8067**",
+    "B0": "同一批 **32 行**的 **prompt**，response 换成 **同类别、长度相邻**的另一行（环状移位 1）⇒ ⭐ response 多重集逐字不变 ⇒ label_tok **完全相等 1210**；格式同为 raw prose",
+    "differ_only_in": "prompt-response 是否【正确配对】—— 其余（行数/步数/label_tok/格式）全部相同",
+    "draw_20261010": "32 行类别分布：open_qa 11 · closed_qa 9 · brainstorming 6 · classification 3 · general_qa 2 · **creative_writing 1**（⭐ floor 生效）；最大单类 34.4% ≤ 70% ✅；B0 错配自留 **1 行**（`dolly-03004`；⚠ 结构性：floor 让 creative_writing 只剩 k=1 行，环状移位 1 即自配 —— 见 dose_decision.floor_result）"
+  },
+
+  "dose_decision": {
+    "mode": "label_tok_budget",
+    "chosen": "T = 1210 label-token（**第 5 次冻结**·用户 2026-10-10 逐字裁定「加每类至少 1 行的 floor」+ 第 30 轮外部裁决形状）",
+    "rule": "sha256-greedy-under-v2",
+    "rule_verbatim": "① T=1210；② 单行上限 R=T//10=121（`label_tok > R` 的行不入池子）；③ **floor 轮**（v2 新增）：按**字典序**遍历类别（⛔ 与数据无关），每类取其全局序里最早的一行，只当 `sum+lt <= T` 时收入；⛔ 若装不下则记入 `unmet` ⇒ 冻败；④ 合格行按 `sha256(f\"{seed}:{row_id}\")` 全局排序（⛔ 不用 RNG 状态）；⑤ 顺序贪心，只当 `sum+lt <= T` 时收入，`sum == T` 即停；⑥ `unmet` 非空 或 `sum < T-R` ⇒ 冻败 rc=2，⛔ 不补行/不手调/不静默降级。⭐ 优先级：**防单行支配 > token 精确**（第 30 轮 Q3）；floor 的优先级 = **类别在不在 > token 精确**（用户 2026-10-10）。",
+    "denominator": "分母 = **B 臂总量**：`r/(6857+r)=0.15 ⇒ r=1210`。⛔ 不是 `0.15×6857=1029`（那是「回放 : C0 = 15 : 100」，doc 三处均写「切片占 B 的 ~15%」）。",
+    "doc_says": "§8.2 `:435` 逐字「掺通用/回放切片（~15% tokens）」· `:455`「B = 原配比 + ~15% 通用指令回放」· `:149`「B（通用/回放切片 ~15%）」",
+    "measured_this_freeze": "池 12,228 行（超 seq 丢 89）⇒ 过 R=121 后**合格 10,076 行**（逐类：brainstorming 1442 · classification 2070 · closed_qa 1623 · creative_writing 291 · general_qa 1434 · open_qa 3216 —— ⭐ 本行经【原始 dolly 独立重算】逐类复核一致）。floor 轮逐类命中 1/1/1/1/1/1（unmet=[]）；贪心补至 **32 行 · Σlabel_tok = 1210 整**（命中即停）· 最大单行 **117** ≤ 121 ✅ · 占 B 臂总量 **15.0%**。",
+    "floor_result": "⭐ **floor 生效**。v1（无 floor）下 **creative_writing 选中 0 行**，两因叠加：⒜ 结构性的 —— 它 693 行里只有 **291 行** label_tok ≤ 121，其余被单行上限挡在池外；⒝ sha256 序的前 34 个位置恰好没轮到它（期望 ≈1.0 行）。加 floor 后 creative_writing **1 行**，六类齐全。⚠ 代价（已知、已量）：k=1 的类别在环状移位 1 下**必然自留 1 行**（`dolly-03004`）⇒ B0 与 B 有 1/32 行逐字相同（v1 是 0/34）。⛔ 不改错配规则来消掉它 —— n=1 无错排，改了就破坏「response 多重集逐字相等」的不变量。",
+    "category_guard": "最大单类 34.4% ≤ 70% ✅（保留为诊断量；⚠ 第 30 轮裁定不作硬约束 —— 原因：类别 token 硬配额对长行类别装不下）。",
+    "why_not_row_count": "⭐ **行数口径已被实测否证**（脚本 `logs/tmp/_mc4/_dose_curve.py`）：池重尾（均值 75.2 · 中位 45 · p90 172 · max 891）⇒ 三次实抽 58/17/26 行 = 71.3/46.1/78.8 tok/行（同一目标反推行数差 1.7×）；且 **D ⇒ Σlabel_tok 是阶梯+非单调曲线**（单步最大跳 +454：D=21→996、D=22→1450，一步跳过整条 ±10% 带；200 个 D 里 39 次 Σ 反降）⇒ **1210±10% 带内一个解都没有**，最接近差 17.7%。",
+    "why": "① 用户点名要 token 预算口径；② doc 三处的剂量**本来就是 token 口径**（`~15% tokens`），行数只是我此前的代理；③ 第 30 轮裁 `T=1210` / `R=121` / 全局 sha256 序 / 贪心 / 冻败不降级。",
+    "resolved_by_user": "✅ **已由用户裁定并落地（2026-10-10）**：用户选「加每类至少 1 行的 floor」⇒ 本页即第 5 次冻结。⛔ 此后若再要改形状（T / R / floor 数），必须在任何读数前裁 —— 读数仍为零 ⇒ 仍合法。",
+    "prior_freezes": "① 58 行：dolly_rows=58 / label_tok 4135 / 388 行 / 72 步 ② 17 行：17 / 783 / 347 / 65 ③ 26 行：26 / 2049 / 356 / 66 ④ **1210tok v1（无 floor）**：34 行 / 1210 / 364 行 / 68 步（⚠ creative_writing=0） —— ⭐ 四条状态 **superseded_before_readout**（行数→token 映射不稳定；C1 形状实测不可行；v1 被 floor 取代）。台账快照：`logs/tmp/_mc4/_dose_change_record/{B,B0}_corpus_manifest_dose{58,17,26,1210tok}.json`；⭐ v1 语料本体快照 `_dose_change_record/corpus_1210_v1_nofloor/`（⛔ 规则已升 v2，v1 不再可重建）。",
+    "external_ruling": "docs/audit-20261010/deepseek-mc4-round30-dose-shape-20261010.md（第 30 轮，五问逐条裁）"
+  },
+
+  "nll_guard": {
+    "role": "guard / veto —— ⛔ NLL 【不得】单独拿来宣布 B 成功（主判据仍是 MC-4 契约分）",
+    "holdout": "logs/tmp/_mc4/nll_holdout/holdout.jsonl",
+    "holdout_sha256": "1ee5d51cb8579c5fc3aab815a065cd04a876ef5a8fed061a731725dd11cf7d9f",
+    "source_sha256": "2df9083338b4abd6bceb5635764dab5d833b393b55759dffb0959b6fcbf794ec",
+    "holdout_sha256_note": "⛔ 这两个值【逐字抄自】logs/tmp/_mc4/nll_holdout/holdout_manifest.json（当场读的）；打分器 mc4_nll_holdout_eval.py 会逐字节断言它们。",
+    "categories": ["summarization", "information_extraction"],
+    "n": 800,
+    "comparison": "Δ_s = NLL_B_s − NLL_B0_s（正 ⇒ B 更差）",
+    "delta_nll": 0.05,
+    "pass": "Δ 的 95% CI 上界 < +0.05",
+    "veto": "上界 ≥ +0.05；或任一类 CI 上界 ≥ +0.10",
+    "freeze_rule": "⛔ holdout + 本计划必须在【任何 B 读数】之前冻结 + 旁挂哈希，否则停。"
+  },
+
+  "secondary_comparisons": {
+    "B_vs_C0": "⛔ 探索性 —— 三变量混杂（回放/步数/token）；**不参与确认性判决**（顾问第 29 轮 Q4-2）",
+    "B0_vs_C0": "诊断：错配回放是否也涨分（涨 ⇒ 增益不来自『正确配对』）"
+  },
+  "exploratory_caveat": {
+    "revised": "2026-10-10 —— 本条经逐项实测重写（初版「差异全是脚注标记」只看了 5 条样例即下断言，实测推翻）。",
+    "q5_6": "⚠ Dolly 字节【仍无同哈希的第二条独立通路】⇒ 按顾问 Q5-6 字面，B 臂 **只能标【探索性】**，⛔ 不得作确认性结论。",
+    "second_path_probe": {
+      "hf_mirror": {"bytes": 13085339, "rows": 15011, "sha256": "2df9083338b4abd6bceb5635764dab5d833b393b55759dffb0959b6fcbf794ec"},
+      "upstream_repo": {"commit": "2305eb7f2f4b3beb2379f34c6addf335b46c4b43", "bytes": 13216570, "rows": 15014, "sha256": "e442d96b320010510c67a6cc0a86ea988a2a6f71c7570d1afbdf4fa631896e58"},
+      "byte_identical": false,
+      "verdict": "第二个 host（GitHub 上游仓）确实服务一份 Dolly-15k 修订，但【不是同一份字节】⇒ Q5-6 字面未满足。"
+    },
+    "measured_divergence": {
+      "instruction_set": "归一后 共同 14779 · 只在我这份 0 · 只在上游 3 ⇒ 指令集相同，上游多 3 行",
+      "response": "168 对不同，其中 165 对可由「去 [n] Wikipedia 脚注标记」解释",
+      "context": "2602 对不同：2471 对 = 括号标记 + 内部空白；⭐ 131 对 = HF 版 context 被清空、上游版有内容",
+      "category": "⭐ 131 行 category 标签也不同（与上面 131 行 context 清空是同一批）",
+      "timeline": "上游仓该文件最后修订 2023-04-13、删除 2023-05-03（迁往 HF）；HF 数据集 lastModified 2023-06-30 ⇒ HF 是迁移后更新的修订版"
+    },
+    "effect_on_B_corpus": "⭐ 实测（2026-10-10 第 5 次冻结当场复算）：**32 行回放里 2 行**落在【被重标 + context 清空】的 131 行上（`dolly-07371` · `dolly-02482`），正对照已证此检查会红（非哑闸）⇒ 本版 B 语料**受该分歧影响的行 = 2/32**。（58 行版是 2 行；26 行版是 0 行；1210tok v1 34 行版是 2 行。）⚠ 影响面：那 2 行的 prompt 用 HF 版（context 清空）拼，上游版会多一段 context。",
+    "leak_check": "✅ 实测（第 5 次冻结当场复算）：回放集(32) ∩ NLL-holdout(800) = 0 —— 两集用同一套 HF 标签划分，无训练/评测泄漏。",
+    "docs": "docs/audit-20261010/dolly-provenance-reconciliation-20261010.md"
+  },
+  "doc_amendment": "⭐ 第 30 轮 Q4-1 要求：把行数口径从 doc 里作废。已落到 `docs/mc4-method-update-20261010.md` §8.1/§8.2 的剂量脚注 + **§8.4**（v2 规则全文 + floor + 结果表 + 复现命令；该 doc 为 UNTRACKED，本线自有产物）。",
+  "not_measured_here": "dev(local_test) 视图是描述性的 —— 不在判决输入里。",
+  "entry": "scripts/mc4_decision_gate.py --policy docs/mc4-analysis-plan-BB0-20261010.json（⛔ 不手工传 --run/--pair-by）"
+}

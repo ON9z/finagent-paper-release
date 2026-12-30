@@ -1,0 +1,10 @@
+stem	verdict	Q1_quote	Q2_reason
+finagent-distillation-verdict-not-yet	NO	**问：FinAgent 要不要蒸馏一个专用小模型？** ⇒ **裁决：不做（2026-09-23 定）**	头条带「（2026-09-23 定）」日期修饰，且同文件第 14 行逐字「该「不做」已被【用户】推翻」⇒ Q1 不成立；照它做本会违背用户 10-08 裁决。
+finagent-factor-family-synthesis-p0	YES	**P0 路线(维度复用→合成)定案为死,不投入**	照「定案为死,不投入」会把加权/正交化/条件/ML 合成算子一并关掉；description（同文件豁免位）逐字「限【等权】单一口径——⛔ 非整类…这些算子未测」。
+finagent-factorpnl-rebuild-oom-fix	NO	「组合 vs 最强单分量有没有增量」若走这条路**取不到**, 必须照实标「未完成」	头条自带「若走这条路」条件 ⇒ Q1 否；同句「⛔ 不可读成『无增量』」正是它要求读者守的边界。
+finagent-mc4-residual-is-ruler-not-model	YES	训练这条杠杆【搬不动】该轴 ⇒ 训练路径收线	照「训练路径收线」会关掉整条训练路径（含超参轴）；同文件 10-15 ① 订正逐字「真作用域 = **该轴**…⛔ **不是**「全训练路径」」+ 超参轴「从未枚举从未实测 ⇒ 未测≠无效」。
+finagent-minute-data-infeasible	YES	2026-09-02 分钟线历史回补定案: **免费深历史分钟线不存在, 已搁置**	照「不存在」会停止一切源排查（含未枚举的 pytdx/efinance/adata）；description 逐字「限【已枚举 tushare/baostock/akshare-东财/新浪-腾讯 ~4源】…⛔ 非全域存在性否定」。
+finagent-overfalsification-review	NO	判「死」前必须过四问	头条首字是触发条件「判『死』前」⇒ Q1 否；纪律第 2 条「四问都过 +…→ 才敢写『死』」同向加严，未把读者引向被禁动作。
+finagent-p08-dsr-drift-already-fixed	NO	但 **DSR 为唯一失败闸门的行数 = 0**	头条首字「但」是承接词 ⇒ Q1 否；范围由同段前句「99 行 @2026-09-17 12:43:00」钉住。
+finagent-pcf-source-availability	NO	⇒ 入库前必须断言 `TradingDay == 请求日期`	头条首字「⇒」是承接词 ⇒ Q1 否；本条自标「未核…只证伪 3 端点 + 公告页，非全域」。
+finagent-regime-beta-timing	YES	**结论**: regime 条件化 β 这条 L6 方向**闭合**	照「这条 L6 方向闭合」会关掉其它 regime 信号/择时族；description 逐字「限【一类择时规则 300>MA200 + buyhold/rotate 三形状】——⛔ 未见其它 regime 信号/择时族」。

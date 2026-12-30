@@ -1,0 +1,523 @@
+[
+ {
+  "id": "72",
+  "sec": "审计 · 守护/调度",
+  "cell_claim": "🚧 工具已建、接线未做（2026-09-24 23:0x 订正）… watchdog.bat 对 watchdog_ctl 的引用实测 = 0，四处 timeout.exe(:52,82,84,87) 原样还在 ⇒ 真实剩余 = 把 watchdog_ctl 接进 watchdog.bat",
+  "probe": "grep -n watchdog_ctl watchdog.bat (rc=1) · grep -n timeout watchdog.bat · ls -la scripts/watchdog_ctl.py scripts/_watchdog_bat_v2.bat.txt · pytest tests/test_watchdog_budget.py --collect-only",
+  "probe_out": "watchdog_ctl 命中 0 处（rc=1）；timeout.exe 命中 :52,:82,:84,:87，与账本写的行号逐字一致；watchdog_ctl.py = 9469 B；test_watchdog_budget.py 收集 16 项（账本写「16 passed」✔）；另有预备件 scripts/_watchdog_bat_v2.bat.txt(7625 B) 与 _verify_watchdog_72.py",
+  "class": [],
+  "verdict": "ok",
+  "k_rules": [
+   "K1",
+   "K2"
+  ],
+  "action": "keep",
+  "why": "账本三处细节（引用=0 / 四处 timeout / 16 tests）逐条实测吻合 ⇒ 无脱节。⛔ 不许 close：设计已定且预备件已备但未部署（K1）；且改的是看护行为、A78 已记「cmd.exe 按字节偏移读 .bat ⇒ 边跑边改会跳进垃圾」⇒ 落地须先停守护 = 待用户点名（K2）",
+  "evidence": "watchdog.bat 符号 :down/:killrestart/:wait · scripts/watchdog_ctl.py(9469 B) · tests/test_watchdog_budget.py(16) · scripts/_watchdog_bat_v2.bat.txt · HEAD 9db6ebb",
+  "class_note": "无 D6–D13 命中（唯一 D1 候选也已被 09-24 23:0x 的自我订正覆盖）"
+ },
+ {
+  "id": "77",
+  "sec": "审计 · 守护/调度",
+  "cell_claim": "开（盘后窗口无上界，重启路径两条不看 `_post_market_running`；证据：实测重启时刻 09-15 15:46 / 09-16 15:04 / 09-04 15:01 全落在无干净窗口内）",
+  "probe": "grep -rn _post_market_running --include=*.py . · cat -n watchdog.bat",
+  "probe_out": "该符号**只在 src/web_server.py** 出现（:1394 定义 / :1405 / :2250 / :2719 / :2817 / :3048）；watchdog.bat 的两条重启路径 :down(:48) 与 :killrestart(:65) 全文无任何 post_market 判定 ⇒「两条不看」成立",
+  "class": [
+   "D8",
+   "D9"
+  ],
+  "verdict": "ok",
+  "k_rules": [],
+  "action": "keep",
+  "why": "复核原判：账本说两条重启路径不看 _post_market_running —— 实测 watchdog.bat 两条路径确实无该判定，符号只存在于 Python 侧 ⇒ 未脱节、仍开。⚠ 另一半「盘后窗口是否仍无上界」本片未单独 probe（只在 web_server /api 分支旁读到「timeout 提到 60min」的注释）",
+  "evidence": "watchdog.bat 符号 :down/:killrestart · src/web_server.py 符号 _post_market_running · 总账 :2043(D3)/:2313",
+  "class_note": "D8：条目要求 watchdog.bat 的 :down/:killrestart 去读 `_post_market_running`，而它是**进程内 Python 全局量**（实测只存在于 web_server）⇒ 跨进程 .bat 读不到，要求按原样**不可实现**，只能换通路（状态文件/HTTP 端点）。D9②:「盘后窗口无上界」答不出什么输入下为假。"
+ },
+ {
+  "id": "79",
+  "sec": "审计 · 守护/调度",
+  "cell_claim": "开（A3′：`days_old > 2` 压在周循环上 → 每周一 00:00~15:25 恒定 -20，长假天天 -20）",
+  "probe": "read src/web_server.py 符号 days_old（/api/health 分支）· SQL(mode=ro): SELECT MAX(date) FROM stock_daily WHERE close>0",
+  "probe_out": "web_server.py 该处逐字 `days_old = (_d.today() - _d.fromisoformat(str(latest))).days` + `if days_old > 2: score -= 20; issues.append(f\"数据{days_old}天未更新\")`；库实测 stock_daily MAX(date)=2026-09-24（今天 09-25 盘中，post_market 未跑 ⇒ days_old=1，不扣）",
+  "class": [
+   "D9"
+  ],
+  "verdict": "ok",
+  "k_rules": [],
+  "action": "keep",
+  "why": "阈值(>2) + 被判对象(stock_daily) + 更新节奏(盘后写) 三者实测一致 ⇒ 结构上「周一早上 MAX=上周五 ⇒ days_old=3 ⇒ 必扣 -20」成立，未脱节、仍开。⚠ 我**未复现**周一当天的 health 输出「每周一必报」是结构推导，不是当日实测",
+  "evidence": "src/web_server.py 符号 days_old（/api/health）· SQL MAX(stock_daily.date)=2026-09-24 · 总账 :2315/:2044(A3′)",
+  "class_note": "D9②：`days_old>2` 拿 lag 当判据、对**周期性稀疏**（周更/长假）失明 —— 与本项目 09-20 自己在 freshness_sentinel 里写下的判词同一形状：「谁把 lag 当判据，谁就造出假阳性」。条目仍在用那个被判为无效的判据形状。"
+ },
+ {
+  "id": "82",
+  "sec": "审计 · 守护/调度",
+  "cell_claim": "开（E2：代际校验只在采集块后一个点 → stale tick 仍可带旧价下单）",
+  "probe": "grep -n _generation src/agent/trading_daemon.py · awk 'NR>=1010 && NR<=2115' src/agent/trading_daemon.py | grep gen_at_entry|_generation",
+  "probe_out": "_generation 共 9 处（:284 定义 / :338 :339 :346 / :384 :385 / :413 / :439 / :564）；`gen_at_entry` 定义在 _tick 首部(:439)，**唯一校验在 :564**；:1010–2115 全区间再 grep 无任何命中（输出空）。而 :989 还有第二次批量 get_stock_quotes（30s 超时），位置**在 :564 之后**",
+  "class": [],
+  "verdict": "ok",
+  "k_rules": [],
+  "action": "keep",
+  "why": "「只有一个校验点」实测成立 ⇒ 未脱节、仍开。⚠ 半句更新：:989 那次抓取现已有 30s 超时 ⇒ stale 窗口比 09-17 记录时更窄（但非零，且校验点仍在它**之前**）",
+  "evidence": "src/agent/trading_daemon.py 符号 _tick / gen_at_entry / _generation · 总账 :2049(E2)/:2318",
+  "class_note": "无 D6–D13 命中；条目所述的「一个校验点」与现码一致"
+ },
+ {
+  "id": "110",
+  "sec": "审计 · 因子研究 / 学习（中低）",
+  "cell_claim": "开（keep 的 bootstrap 用 i.i.d.(同模块别处用 block)）",
+  "probe": "read src/agent/constraint_judge.py 符号 _keep_bootstrap_ci / _BLOCK_BOOTSTRAP_LEN / _effective_block · git log --oneline -S _BLOCK_BOOTSTRAP_LEN -- src/agent/constraint_judge.py · pytest tests/test_keep_bootstrap_block.py --collect-only",
+  "probe_out": "`_keep_bootstrap_ci` docstring 逐字「#110(09-20 修): 原实现对 `w` 做 **i.i.d.** 有放回重采样(`rng.integers(0,n,n)`)…」；`_BLOCK_BOOTSTRAP_LEN = 80`；判决输出带 `\"ci_method\": \"block_bootstrap\"`；测试收集 **8 项**；git 落点 bd17d2f 与 4ecc16f 两条提交",
+  "class": [
+   "D1",
+   "D6",
+   "D11",
+   "D13"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K5"
+  ],
+  "action": "update_cell",
+  "why": "格仍写「开」，而修复 09-20 已入 HEAD（代码 + 测试 + 两次提交 + 总账 :3102 自记「已修 5（#108/#110/#115…）」）⇒ 虚高。⛔ 不 close：同模块 `_block_bootstrap_delta` 的块长仍=h（代码自标「未修, 本函数范围外」）、按序列估 τ 的自适应未做 ⇒ K5 命中 ⇒ 只改格",
+  "evidence": "src/agent/constraint_judge.py 符号 _keep_bootstrap_ci/_BLOCK_BOOTSTRAP_LEN/_effective_block · commits bd17d2f, 4ecc16f · tests/test_keep_bootstrap_block.py(8) · 总账 :2366 vs :3102",
+  "class_note": "D6：i.i.d. 这条做法已被 block bootstrap 取代而条目没更新。D11：条目断言「keep 的 bootstrap 用 i.i.d.」是**行为断言**，而现码行为是 block（ci_method=block_bootstrap）。D13：条目要修的那段 i.i.d. 实现**已不存在** ⇒ 待办指向空处。"
+ },
+ {
+  "id": "112",
+  "sec": "审计 · 因子研究 / 学习（中低）",
+  "cell_claim": "开（PIT 泄漏两处(行业分类用当前快照；ST 用今天的名字判历史)）",
+  "probe": "read src/agent/factor_library.py 符号 _sector_rel_ret · grep -n is_st src/agent/factor_library.py",
+  "probe_out": "`_sector_rel_ret` docstring 逐字「行业分类用 `stocks.industry_sw_l1`(**当前快照**)，无行业股=NaN 不进横截面」⇒ 第①半**代码自己承认**仍在；`is_st` 因子已登记（FACTORS :1162）。⚠ 第②半「ST 用今天的名字判历史」**未逐行核**",
+  "class": [],
+  "verdict": "ok",
+  "k_rules": [
+   "K3"
+  ],
+  "action": "keep",
+  "why": "第①半实测仍在 ⇒ 无脱节、仍开。⚠ 第②半本片未核 ⇒ 按作业单标未核，⛔ 不许据此判闭",
+  "evidence": "src/agent/factor_library.py 符号 _sector_rel_ret（docstring 逐字）· 总账 :2098/:2368",
+  "class_note": "无 D6–D13 命中（行业快照那条做法仍是现码）"
+ },
+ {
+  "id": "113",
+  "sec": "审计 · 因子研究 / 学习（中低）",
+  "cell_claim": "开（三段切分实际是两段 + 两处注释仍写「60/40」）",
+  "probe": "grep -rn '60/40' 全仓（.py/.md）· read src/agent/factor_backtester.py 符号 SPLIT_TRAIN/SPLIT_TUNE/out[\"split_train\"] · git log --oneline -S '60/40' -- src/agent/backtest_overfit.py · grep -n '#113' 总账",
+  "probe_out": "总账 §十一 逐字「**#113** | `out` 增 `split_train`/`split_test` 机器可读字段；修两处「60/40」陈旧注释 | ✅ 完」，且 :1847 把它列入「✅ 完全修复（有回归测试）」；代码：SPLIT_TRAIN=0.50 / SPLIT_TUNE=0.70 + out 带 split_train/split_test，`constraint_judge.py` 逐字「09-17 修 #113」。⚠ 但 `backtest_overfit.py` 的 docstring(:9) 与自测用例(:155) **仍逐字写「单次 60/40」**，且 `git log -S 60/40` 对这两行**只有基线 commit** ⇒ 从未被改",
+  "class": [
+   "D1",
+   "D3",
+   "D6",
+   "D7"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K5"
+  ],
+  "action": "update_cell",
+  "why": "格是 09-17 前的口径，而总账自己两处说「已修/完全修复」，机器可读字段也确实在 ⇒ 格虚高。但「修两处 60/40」在我能 grep 到的范围内仍有 2 处（backtest_overfit.py）、git 证明这两行从未动过 ⇒ 半个修复 ⇒ 只改格不闭。⚠ 这两处是否就是被承诺修的那两处**未核**（「Gate 3」在本仓有多套编号空间）",
+  "evidence": "总账 :2601 与 :1847 · src/agent/factor_backtester.py 符号 SPLIT_TRAIN/SPLIT_TUNE（+ :1377 注释「[50%,70%) … 无任何消费者」）· src/agent/backtest_overfit.py 符号 pbo_single docstring · git log -S '60/40'",
+  "class_note": "D6：0.6 口径这条路线已被 SPLIT_TUNE=0.70 取代。D7【条目间矛盾】与 id=22（真待办 · P2「tune 段 PBO 选参 skip」）：总账 :2401 逐字裁定「#113「三段切分实为两段」—— 与 #22 重复，非独立缺陷…并入 #22」，而两条仍并列在册、且各自指不同的东西 ⇒ 同一对象被 ≥2 条断言成不相容状态。**两条 id 都要报**：113 与 22。"
+ },
+ {
+  "id": "114",
+  "sec": "审计 · 因子研究 / 学习（中低）",
+  "cell_claim": "开（`_screening` 对组合不跑新颖性闸门；批内不去重）",
+  "probe": "read src/agent/factor_researcher.py 符号 _screening（组合分支）+ run() 循环体（是否把本批已拒项并回 past）",
+  "probe_out": "`_screening` 组合分支逐字：`if h.get(\"components\"):` 只做「组合分量与已试项相同」比对，随后 **`return True, \"\"`** —— 对比之下单因子分支才走 NOVELTY_CORR 相关级闸门 ⇒ 组合**不跑新颖性闸门** ✔；`run()` 逐条循环里 `_record_failed(c, h, …)` 只落库，**不把本批项追加进 `past`** ⇒ 批内不去重 ✔",
+  "class": [
+   "D8",
+   "D9"
+  ],
+  "verdict": "ok",
+  "k_rules": [],
+  "action": "keep",
+  "why": "两半都实测成立（读码，非推断）⇒ 未脱节、仍开",
+  "evidence": "src/agent/factor_researcher.py 符号 _screening / run · 总账 :2100/:2370",
+  "class_note": "D8：条目要求「对组合也跑新颖性闸门」，而 `_screening` 的 docstring **自己声明**相关级检查的范围是「新**单因子**与任一默认因子或历史单因子 |r| >= …」⇒ 与它自己声明的规矩冲突（准则 19：先读它自己声明的规矩）。D9①:组合分支直接 `return True, \"\"` ⇒「新颖性」承诺对组合**被空满足**。"
+ },
+ {
+  "id": "115",
+  "sec": "审计 · 因子研究 / 学习（中低）",
+  "cell_claim": "开（阈值漂移同族(`_UTIL_TOL`/`COOLDOWN`/…)需回归样例）",
+  "probe": "read tests/test_threshold_drift_guard.py 头注 :3/:12/:16-18 · grep -rn COOLDOWN --include=*.py src/ · pytest tests/test_threshold_drift_guard.py --collect-only",
+  "probe_out": "测试头 :3 逐字点名本项；:16-18 逐字「⚠ **域外项（不在本队员文件域，未动）**：`trading_daemon.RESTART_COOLDOWN`（交易路径，禁改）、… `*_COOLDOWN` 熔断常量。它们的共同形态都是「同名词在不同模块各自定义」，**登记在 #115 名下**」；收集 **7 项**；COOLDOWN 常量实测分布在 trading_daemon(:351)、money_flow(:55)、baostock_client(:52) 三处",
+  "class": [
+   "D1",
+   "D6",
+   "D9",
+   "D11",
+   "D12",
+   "D13"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K5"
+  ],
+  "action": "update_cell",
+  "why": "审计面（_UTIL_TOL + 两条同族）已带回归锁，但**测试文件自己声明 COOLDOWN 一族未动、且仍挂 #115 名下** ⇒ 实测是半个修复 ⇒ D1（格仍写「开」）。⛔ 不 close：K5 命中 ⇒ 只改格（开 → 🚧 半个修复：_UTIL_TOL 族已带锁，余 COOLDOWN 族待办）",
+  "evidence": "tests/test_threshold_drift_guard.py 头注 :3/:12/:16-18（7 项）· src/agent/constraint_judge.py 符号 _UTIL_TOL（#115 注）· 总账 :3102 vs :2371",
+  "class_note": "D6：字面量副本这条做法已被派生引用取代。D11：`_UTIL_TOL` 现为 `pt.TOL[\"sharpe\"]` 派生引用（行为已变）。D9③：守卫 `test_guard_has_no_orphan_tolerance_literals` 是**两个字面值的白名单**（正则 `^(_[A-Z_]+)\\s*=\\s*(0\\.0*2|0\\.0015)\\s*$`）⇒ 值域外的同族字面量（如 0.03）恒不触发，对**新出现的漂移**失明。D12：「(_UTIL_TOL/COOLDOWN/…)」集合开放 ⇒ 覆盖到哪算完无定义。D13：要修的 `_UTIL_TOL = 0.02` 字面量已不存在。"
+ },
+ {
+  "id": "116",
+  "sec": "审计 · 因子研究 / 学习（中低）",
+  "cell_claim": "开（学习层中低(`_validate_content` 静默丢记忆 / T+N 永久 WARN / 归因无 beta 分解 / 双计 dimension / `trade_learner` 单位与榜单错标 …)）",
+  "probe": "grep -n _validate_content src/agent/memory.py · sed -n '328,340p' src/agent/memory.py · grep -rn 'T+N backfill' src/agent/memory.py · grep -rn 双计/DIMENSIONS src/",
+  "probe_out": "`_validate_content`(:369) 有 **3 个消费者**(:331/:431/:537)；:331 命中时逐字 `logger.debug(\"Rejected bogus data: %s\", content[:80])` + `return -1` ⇒ 丢弃**有 debug 级日志**（日志级别是否可见**未核**）。T+N 回填在 memory.py（:966 定义 / :1043 warning / :1046 info）确实存在。其余子项（归因 beta 分解 / 双计 dimension / trade_learner 单位与榜单错标）**未逐个 probe**",
+  "class": [
+   "D9",
+   "D12"
+  ],
+  "verdict": "unverifiable",
+  "k_rules": [
+   "K3"
+  ],
+  "action": "keep",
+  "why": "该行是 5 个以上子项的聚合，本片只 probe 了 1–2 个 ⇒ **判不了整行** ⇒ 按作业单写 unverifiable，⛔ 不写 ok。已 probe 的那半不构成「静默」（它有 debug 日志），但日志级别未核、且另外 3–4 个子项完全没量",
+  "evidence": "src/agent/memory.py 符号 _validate_content / backfill_tn_pending · 本片未覆盖其余子项 · 总账 :2372",
+  "class_note": "D9③：`_validate_content` 的主体是一张**字面量黑名单**（bogus_patterns + stale_patterns 两条固定字符串表 + 一条正则）⇒ 只挡见过的形状（准则18「照你看见过的那一次失败造的守卫，只在那个方向上有效」），新形状的伪数据恒通过。D12：条目以「…」结尾、装了 ≥5 个互不相关的子缺陷 ⇒ 无「做完判据」，注定永不可闭。"
+ },
+ {
+  "id": "1",
+  "sec": "真待办 · P0（污染结论 — 判据：会让「系统存下来的结论/证据」失真）",
+  "cell_claim": "🚧 仍开且仍在复发 … 证据①（复发）09-22 有 12 个 factor、09-23 只剩 8；证据②（09-24 整场无行）当日 factor 数 = 0；证据③（治本补丁从未落地）src/utils/job_lock.py 不存在",
+  "probe": "SQL(mode=ro) SELECT date,COUNT(*) FROM observation_factor_pnl GROUP BY date ORDER BY date DESC LIMIT 8 · find /c/Users/<USER>/finagent -name 'job_lock*'",
+  "probe_out": "09-23=**8** · 09-22=**12** · 09-21=12 · 09-18=12 · 09-17=12 · 09-16=12 · 09-15=12 · 09-14=12 ⇒ ①吻合；结果集里**根本没有 09-24** ⇒ 当日零行，②吻合；`find -name job_lock*` **无输出**（换 `find` 通路复核，非只 `ls`） ⇒ ③吻合",
+  "class": [
+   "D9"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K2"
+  ],
+  "action": "keep",
+  "why": "三条证据逐条只读实测吻合 ⇒ 无脱节、仍开且仍在复发。⛔ 不闭：补丁 3（跨进程锁）是**新机制 + 动数据管线**，账本自己写「归用户裁」⇒ K2",
+  "evidence": "实库 mode=ro observation_factor_pnl 逐日 COUNT · find job_lock*（0 命中）· 基线 commit 9db6ebb",
+  "class_note": "D9①：我实测了本行留下的那个未核问题 —— `observation_factor_pnl` 在 `scripts/freshness_sentinel.py` 的 RULES 里**是 CADENCE_DAILY，容差 1td**（不是 EVENT_GATED）。⇒ 一次「当日零行」（本行的症状签名）**落在容差内 ⇒ 哨兵恒报 ✅**，实测今天仍报「✅ observation_factor_pnl max=2026-09-23 lag=1td [DAILY]」；要等到 09-28（周一）lag=3td 才会翻 FAIL。⇒ 判据对**本缺陷的形状**（单日停更）**可被空满足**，但那是**设计容差**、不是失明 ⇒ 记 D9① 而非「哨兵有缺陷」，并把账本「未核」的那一问**结掉**。"
+ },
+ {
+  "id": "10",
+  "sec": "真待办 · P1（可观测性 / 静默累积）",
+  "cell_claim": "开（`daily-check` 未接 cron；仍是纯手动 skill，无 .bat/.ps1，无计划任务。7c 检测因此每天不会被跑）",
+  "probe": "MSYS_NO_PATHCONV=1 schtasks /query /fo CSV /nh | iconv -f GBK · grep -rln 'daily.check' --include=*.bat --include=*.py --include=*.xml . · grep -rn check_summary_consistency 全仓",
+  "probe_out": "计划任务全表 **272 条**；FinAgent_* 共 **20 条**（含 FinAgent_PreMarket/PostMarket/NightLearn 三条状态=「已禁用」），**无任何 daily-check 任务**；daily-check 字样**只命中 .md**（.claude/skills、docs），零 .bat/.ps1；`check_summary_consistency.py` 无程序化调用者（只在 skills/docs 被提及）",
+  "class": [],
+  "verdict": "ok",
+  "k_rules": [],
+  "action": "keep",
+  "why": "「无 .bat/.ps1、无计划任务、7c 因此每天不会被跑」三条实测成立 ⇒ 未脱节、仍开",
+  "evidence": "schtasks 全表（FinAgent_* 20 条，无 daily-check）· grep daily.check：.md-only · scripts/check_summary_consistency.py 零调用者 · 总账 :1909/:2196",
+  "class_note": "无 D6–D13 命中。⚠ 我试证过一条 D6 假设并**被自己推翻**：若 `check_pending.py` 已接管 7c 检测，「未接 cron」就被绕过；实测 `grep freshness|check_summary_consistency|factor_registry` 在 check_pending 里**只命中一条注释**，没有 7c ⇒ 假设不成立。"
+ },
+ {
+  "id": "12",
+  "sec": "真待办 · P1（可观测性 / 静默累积）",
+  "cell_claim": "开（PandaData 模块未购买）；panda_data 登录 OK 但 **0 模块**。P0 期货（`get_future_daily`/`get_future_basis`）可替代 tqsdk + 喂期现基差信号",
+  "probe": "read scripts/data_source_registry.py 符号 panda_data 条目 · ls docs/pandadata-gap-shortlist.md · grep -rn 'pandadata|panda_data' src/ scripts/",
+  "probe_out": "注册表条目逐字 `\"scripts\": []  # 未接线; 契约 doc-only 已 clone 到 ~/.pandadata_skill(quantskills/skill-pandadata-api)`；shortlist 文档在盘（2666 B，mtime 09-16）；`src/` 下**零** pandadata 代码。⚠ 账户侧「登录 OK / 0 模块」需登第三方控制台，本片**无法核**",
+  "class": [],
+  "verdict": "ok",
+  "k_rules": [
+   "K3",
+   "K6"
+  ],
+  "action": "keep",
+  "why": "本仓侧证据（scripts 清单为空 + 零代码 + doc-only 契约）与「未购买/未接线」完全一致 ⇒ 无脱节。⚠ 账户侧「0 模块」未核（作业单 §5 要求查官方套餐页，本片工具池降级见 md「外部查证记录」）。⛔ 不闭：它是 #2（#352 第 0 层输入）的前置（K6），且上游 tqsdk 2026-09-29 到期只剩 4 天 —— 若 P0 期货模块确可替代，本项价值上升",
+  "evidence": "scripts/data_source_registry.py 符号 panda_data（scripts: []）· docs/pandadata-gap-shortlist.md · 总账 :1911/:1896(P0-2)/:2198",
+  "class_note": "无 D6–D13 命中。⚠ D10 已查未漂移（官方商店页 + 官方仓库，见证据）。"
+ },
+ {
+  "id": "14",
+  "sec": "真待办 · P1（可观测性 / 静默累积）",
+  "cell_claim": "开（699 万根期货分钟线无人消费(未立项)）",
+  "probe": "SQL(mode=ro) minute_bars.db: SELECT COUNT(*) FROM futures_minute · grep -rn futures_minute 全仓 · read scripts/pull_all_futures_minute.py 头注",
+  "probe_out": "futures_minute rows = **56,632,579**（88 品种）⇒ 是「699 万」的 **8.1 倍**；`scripts/pull_all_futures_minute.py:4` 逐字「…`src/data/market/futures_minute.py` 只覆盖硬编码 **10 品种(已 699 万根 1min)**」⇒ 699 万是 10 品种时代的旧数。消费者全 grep：除两个生产者脚本 + 数据源注册表 + 长跑哨兵（新鲜度 cal，tol=12）+ 重复序列扫描脚本外，**无任何因子/研究消费方**",
+  "class": [
+   "D3",
+   "D6",
+   "D7",
+   "D12"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K1",
+   "K8"
+  ],
+  "action": "update_cell",
+  "why": "「无人消费」这条**真意仍成立**，但判据数字「699 万根」已被实测推翻 8 倍 ⇒ D3（判据腐烂）。⛔ 不闭：期货日内时序因子仍未立项（K1），且该表 09-19 起已有新鲜度哨兵在盯，动它要一并考虑",
+  "evidence": "实库 mode=ro minute_bars.db: futures_minute rows=56632579 · scripts/pull_all_futures_minute.py:4 · scripts/longrun_sentinel.py 符号 futures_minute(cal,tol=12) · 总账 :1913/:2200",
+  "class_note": "D6：条目说的那个位置（10 品种 / 699 万根）已被 88 品种抢拉**绕过并完成**（`closed:13`）。D7【条目间矛盾】与 `closed:13`：同一条 `futures_minute` 被断言成两个不相容的量 —— 本行「699 万根」vs closed:13「56,632,579 行 / 88 品种」（本轮实测取后者）。**两条 id 都要报**：14 与 closed:13。D12：「未立项」不是可闭环动作，无「做完判据」。"
+ },
+ {
+  "id": "16",
+  "sec": "真待办 · P1（可观测性 / 静默累积）",
+  "cell_claim": "开（观察表普遍落后(plate_boom −5d / daban −2d / sentiment −1d / overseas_macro 1 行)）",
+  "probe": "SQL(mode=ro): 逐表 SELECT COUNT(*), MIN(date), MAX(date) · PRAGMA/表名枚举（确认 daban 的真实表名）",
+  "probe_out": "plate_boom MAX=**2026-09-22**（今天 09-25 ⇒ 落后 3 天，且 09-23/09-24 无行）；observation_**daban_opportunity** MAX=**09-24**（不落后）；observation_sentiment MAX=**09-24**, n=28（不落后）；observation_overseas_macro MAX=**09-24**, n=**4**（原写「仅 1 行」）。⇒ 4 条里 **3 条已追平**",
+  "class": [
+   "D3",
+   "D6",
+   "D8",
+   "D9"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K8"
+  ],
+  "action": "update_cell",
+  "why": "「观察表**普遍**落后」的「普遍」已被实测推翻：4 条里 3 条到 09-24；plate_boom 是唯一仍落后者，且幅度是 3 天不是 5 天；overseas_macro 从 1 行变 4 行 ⇒ 四个判据数全过期 ⇒ D3。⛔ 不闭：plate_boom 仍落后 ⇒ 有活口，且这是可观测项",
+  "evidence": "实库 mode=ro：observation_plate_boom / observation_daban_opportunity / observation_sentiment / observation_overseas_macro 的 MAX(date)+COUNT(*) · 总账 :1915/:2202",
+  "class_note": "D6：条目把 lag 当缺陷；09-20 的 cadence 分型工作已把「lag 是判据」这条做法取代。D8：与模块**自己声明的设计**冲突 —— `freshness_sentinel.py` 的 EVENT_GATED 段逐字「事件驱动、**天然稀疏** ⇒ lag 无判据意义, 只报不判 FAIL」并**点名** `observation_plate_boom`（实测哨兵今天报「ℹ️ plate_boom max=2026-09-22 lag=2td [EVENT_GATED]」，不判 FAIL）。D9②：「观察表普遍落后」用 lag 做全称判据 ⇒ 只要有任意一张 EVENT_GATED 表就恒成立。"
+ },
+ {
+  "id": "17",
+  "sec": "真待办 · P1（可观测性 / 静默累积）",
+  "cell_claim": "开（`pre_gate_signals` 量骤降(09-16 仅 67 行)）",
+  "probe": "SQL(mode=ro) SELECT date(created_at),COUNT(*) FROM pre_gate_signals GROUP BY 1 ORDER BY 1 DESC · read 总账符号所在段 :1705/:1728 与 :619（判据「当日 ≥ 40」）",
+  "probe_out": "09-24=**329** · 09-23=**411** · 09-22=37 · 09-21=5 · 09-18=40 · 09-17=155 · 09-16=**67** · 09-15=318；总账自己的验收判据（:1705 与 :1728 两处同口径）逐字「当日 **≥ 40**」⇒ 最近两个交易日 411/329 **远超阈值**；低位那两天账本 :619 已归因「**均与冻结同现**」",
+  "class": [
+   "D3",
+   "D5",
+   "D6",
+   "D9"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K8"
+  ],
+  "action": "update_cell",
+  "why": "「量骤降」**当前不成立**（最近两个交易日 329/411，是该表正常量级），而描述里的判据数「09-16 仅 67 行」是 9 天前的快照 ⇒ D3/D5。⛔ 不闭：它是「冻结同现」的哨兵指标，应留（K8）",
+  "evidence": "实库 mode=ro pre_gate_signals 逐日 COUNT · 总账 :1705/:1728（判据 ≥40）· :619（低位与冻结同现）· :1916/:2203",
+  "class_note": "D6：条目用的判据「骤降」已被总账自己定的「当日 ≥40」取代（:1705/:1728），条目没更新。D9②：「骤降」无阈值定义 ⇒ 答不出什么输入下为假（有任意一天低就是「骤降」）。"
+ },
+ {
+  "id": "18",
+  "sec": "真待办 · P1（可观测性 / 静默累积）",
+  "cell_claim": "开（`.pipeline_done_*` 标记停在 09-09(残留机制)）",
+  "probe": "find /d/FinAgentData -name '.pipeline_done*' -printf '%TY-%Tm-%Td %p\\n' | sort | tail · ls -1 | wc -l",
+  "probe_out": "共 **43** 个标记；`sort | tail` 末两个 = `.pipeline_done_2026-09-09_post` 与 `.pipeline_done_2026-09-09_pre` ⇒ **确实停在 09-09**（今天 09-25，已 16 天）",
+  "class": [
+   "D6",
+   "D9",
+   "D12"
+  ],
+  "verdict": "ok",
+  "k_rules": [],
+  "action": "keep",
+  "why": "账本的日期与实测逐字吻合 ⇒ 未脱节、仍开",
+  "evidence": "find /d/FinAgentData -name '.pipeline_done*'（43 个，max=2026-09-09）· 总账 :1917/:2204",
+  "class_note": "D6：写标记的入口是 CLI `run-daily`（`src/cli/app.py` 的重复运行守卫 `:90`），而实测三个计划任务 FinAgent_PreMarket/_PostMarket/_NightLearn **全部「已禁用」**、真正在跑的是进程内 `TradingScheduler` ⇒ 「停在 09-09」是**入口路线被取代**的症状，不是「残留机制」坏了。D9②：「停在 09-09」在「没人再跑这条 CLI」与「机制坏了」两种输入下**都成立** ⇒ 无法区分二者（代理量当锚点）。D12：「(残留机制)」没指明终点 —— 清掉它还是恢复写？两个相反方向，判不了。"
+ },
+ {
+  "id": "19",
+  "sec": "真待办 · P1（可观测性 / 静默累积）",
+  "cell_claim": "开（`structural_validation_state.json` 停在 09-07(红利低波防御 consec_fail=2)）",
+  "probe": "cat /d/FinAgentData/database/structural_validation_state.json · find -name 'structural_validation*' -printf '%TY-%Tm-%Td %s'",
+  "probe_out": "文件内容逐字 `{\"国债负相关\": {\"consec_fail\": 0, \"last_date\": \"2026-09-07\"}, \"红利低波防御\": {\"consec_fail\": **2**, \"last_date\": \"**2026-09-07**\"}, \"恐慌反弹\": {\"consec_fail\": 0, \"last_date\": \"2026-09-07\"}}`；mtime 2026-09-07，198 B ⇒ 文件名/日期/consec_fail 三处全吻合",
+  "class": [],
+  "verdict": "ok",
+  "k_rules": [],
+  "action": "keep",
+  "why": "三个判据（文件、日期、consec_fail=2）全对 ⇒ 未脱节、仍开",
+  "evidence": "cat <EXCLUDED_DATA_ROOT>/database/structural_validation_state.json（198 B, mtime 2026-09-07）· 总账 :1918/:2205",
+  "class_note": "无 D6–D13 命中。⚠ 补一条方向（本片未核）：生产者**可达** —— `src/agent/execution_pipeline.py` 调 `structural_validator.check_and_alert`（符号级，非行号），所以「停在 09-07」**不是**因为没有生产者；要查的是那条执行路径是否真的被走到。"
+ },
+ {
+  "id": "2",
+  "sec": "真待办 · P1〔研究/开发 — 原 P0 下移〕",
+  "cell_claim": "开（#352 死磕因子挖掘(第 0 层输入扩充)）；第 0 层输入扩充 = 1 号根因。`factor_generator.py` 相对 HEAD 仅 1 行编码修复，无新输入逻辑。依赖 PandaData 模块购买权限（见 P1-3）",
+  "probe": "git diff --stat 4686b76 -- src/agent/factor_generator.py（+ 逐段读 diff）· read 总账 :1896(P0-2) / A53④ / A54 E",
+  "probe_out": "factor_generator.py 相对基线 **+41 行**，逐段看**全部是**：沙箱白名单审计模式（09-24 用户授权第一阶段）、子进程 `encoding=\"utf-8\"`、`route_model` 加 `task=` 参数 ⇒ **无任何新增输入层逻辑**。总账 :1896 逐字「依赖 PandaData 模块购买权限（见 P1-3）」；A54 E 记「#352 的 29 条字段取哪几条」属待裁",
+  "class": [
+   "D12"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K2",
+   "K6"
+  ],
+  "action": "keep",
+  "why": "「无新输入逻辑」实测成立（读了全 diff，不是看 stat）⇒ 未脱节、仍开。⛔ 不闭：依赖 #12（K6，未闭），且「29 条字段取哪几条」待用户裁（K2）",
+  "evidence": "git diff 4686b76 -- src/agent/factor_generator.py（+41，全为白名单审计/编码/task 参数）· 总账 :1896/:2186 · A53④/A54 E",
+  "class_note": "D12：「第 0 层输入扩充」没有量化终点（扩到哪些字段、几条），且 A54 E 记「#352 的 29 条字段取哪几条」待裁 ⇒ 无「做完判据」，谁也没法关它。"
+ },
+ {
+  "id": "4",
+  "sec": "真待办 · P1〔研究/开发 — 原 P0 下移〕",
+  "cell_claim": "设计·待排期（`factor_registry` seed 自动同步）；`seed()` 唯一调用方是 CLI（`factor_registry.py:348`），零程序化调用。**有意为之，但需排期决定**",
+  "probe": "grep -rn 'seed()' --include=*.py src/ scripts/ · read src/agent/factor_registry.py 符号 seed",
+  "probe_out": "`seed()` 全仓只有 **2 处命中**：定义 `src/agent/factor_registry.py:250` 与 CLI 打印 `:440`（`print(seed(), flush=True)`）⇒ **零程序化调用**，与账本逐字一致",
+  "class": [],
+  "verdict": "ok",
+  "k_rules": [
+   "K1"
+  ],
+  "action": "keep",
+  "why": "「唯一调用方是 CLI、零程序化调用」实测成立 ⇒ 未脱节，仍是设计项（K1：有意未自动化，等排期）",
+  "evidence": "grep seed()：src/agent/factor_registry.py:250(定义)/:440(CLI) · 总账 :1898/:2187",
+  "class_note": "无 D6–D13 命中。⚠ D12 我**排除**了：判据可构造（`seed()` 出现程序化调用者即闭），所以它是 K1/K2 的排期问题，不是「无判据」。"
+ },
+ {
+  "id": "5",
+  "sec": "真待办 · P1〔研究/开发 — 原 P0 下移〕",
+  "cell_claim": "开（#354 PBO 翻号否决）",
+  "probe": "grep -n A53 总账（读全文状态列）· grep -rn _gate5_signflip src/ · read src/agent/constraint_judge.py 符号 _gate5_signflip · read src/agent/backtest_overfit.py 符号 pbo_single docstring",
+  "probe_out": "总账 A53 逐字「✅✅ **A53 定案（2026-09-24 凌晨，用户授权我定）—— 答案不是「关闭」，是【拆名】**」，其状态栏逐字「🚧 **主体已定案（拆名）；残留 ①后半·②③**」；代码侧 `constraint_judge.py` 有 `_gate5_signflip`（干预轴维翻转的独立闸），`backtest_overfit.py` 的 PBO 定义逐字含「该路径 IS/OOS **符号翻转**」",
+  "class": [
+   "D1",
+   "D6",
+   "D11",
+   "D12",
+   "D13"
+  ],
+  "verdict": "stale",
+  "k_rules": [
+   "K2"
+  ],
+  "action": "update_cell",
+  "why": "本体 09-24 已定案（拆名：时序维并入 PBO / 干预轴维走 `_gate5_signflip`、禁裸词「翻号」），格仍写「开」⇒ 虚高。⛔ 不闭：A53 自记残留 ①后半（是否把 `Prob[OOS<0]` 落成显式量）②#352 的 29 条字段取舍 ③记忆合并 —— 全属待裁（K2）",
+  "evidence": "总账 A53（:244 状态列逐字「主体已定案（拆名）；残留 ①后半·②③」）· src/agent/constraint_judge.py 符号 _gate5_signflip · src/agent/backtest_overfit.py 符号 pbo_single docstring · 总账 :1899/:2189",
+  "class_note": "D6：裸词「翻号」这条路线已被 A53「拆名」取代。D11：条目名叫「PBO 翻号否决」，而现码行为是 `_gate4_pbo` **软闸/恒 pass** + 另立的 `_gate5_signflip` ⇒ 行为与条目名不符。D12：原条目名的对象被 A53 证为「**不是任何来源定义过的统计量**」⇒ 生来无判据。D13：「翻号」作为独立判决量在拆名后**已不存在**（时序维入 PBO、干预轴维走 _gate5_signflip、禁裸词）⇒ 条目指向空处。"
+ },
+ {
+  "id": "6",
+  "sec": "真待办 · P1〔研究/开发 — 原 P0 下移〕",
+  "cell_claim": "开（#344 研究轨信号日志出口）；`t3_band.select_t3_candidates` 全只读无 INSERT；「该卖被拦」无观察层出口。⚠️ 完成后会**新建 INSERT 写路径**，须重跑 `audit_write_paths.py` 验证",
+  "probe": "grep -c INSERT src/agent/t3_band.py · grep -rn 'def select_t3_candidates' src/",
+  "probe_out": "`src/agent/t3_band.py` 的 INSERT 命中数 = **0**（账本「全只读无 INSERT」逐字成立）；`select_t3_candidates` 定义在 `src/agent/t3_band.py:36`",
+  "class": [],
+  "verdict": "ok",
+  "k_rules": [
+   "K1"
+  ],
+  "action": "keep",
+  "why": "「全只读 ⇒ 无观察层出口」实测成立 ⇒ 未脱节、仍开。K1：完成后会新建 INSERT 写路径，账本已自记须重跑 `audit_write_paths.py`",
+  "evidence": "grep -c INSERT src/agent/t3_band.py = 0 · 总账 :1900/:2190",
+  "class_note": "无 D6–D13 命中（⛔未做清单五项实测全未做，条目未过期）"
+ },
+ {
+  "id": "24",
+  "sec": "真待办 · P2（研究/接线）",
+  "cell_claim": "开（成本口径 B/C 未重跑(#362)，成本层当前不可用）；最终 verdict 暂以 split/NW-t 为准",
+  "probe": "grep -rn '#362' 全仓（含 scripts/）· read src/agent/factor_backtester.py 符号 _verdict 的 gates 列表",
+  "probe_out": "`#362` 全仓**只在本行自身出现 1 次**（scripts/ 下 0 引用、总账其他处 0 引用）⇒ 没有任何可核的处方/产物/符号；而 `factor_backtester._verdict` 的 gates 列表里实测有 `(\"test动态成本后净超额显著为正(net_t>=2)\", …)` ⇒ **成本层被一道判决门消费**，与「成本层当前不可用」张力明显",
+  "class": [
+   "D3",
+   "D9",
+   "D12"
+  ],
+  "verdict": "unverifiable",
+  "k_rules": [
+   "K3"
+  ],
+  "action": "keep",
+  "why": "「#362 的 B/C 成本口径是哪两套」本片**无法从任何通路确定**（编号零引用、无同名产物、无符号）⇒ 判不了 ⇒ 按作业单写 `unverifiable`，⛔ 不写 `ok`。⚠ 已记一处**反向张力**（成本层确有 verdict 门在消费 net_t）：若「不可用」成立则该门是空转，需下一片带处方来核",
+  "evidence": "grep '#362' 全仓（1 命中=本行）· src/agent/factor_backtester.py 符号 _verdict（gates 列表含 net_t 门）· 总账 :1928/:2215",
+  "class_note": "D9②（恒真）：「#362 成本口径 B/C 未重跑」—— 我答不出它在什么输入下为假，因为连「B/C 成本口径」指什么都无法从任何通路确定（编号零引用）。D12：同上 ⇒ 无「做完判据」⇒ 永不可闭。"
+ },
+ {
+  "id": "25",
+  "sec": "真待办 · P2（研究/接线）",
+  "cell_claim": "开（等权偏小盘 + selection=0.10 固定）；#198 部分扫，市值权/逆波动率权未做全",
+  "probe": "read src/agent/factor_backtester.py 符号 backtest_series(selection 默认) / backtest_composite / 模块 docstring · grep -n 'market_cap|逆波动|等权' src/agent/factor_backtester.py",
+  "probe_out": "`selection: float = 0.10` 仍是 `backtest_series` 定义处的默认值；`weights` 在本模块**只**出现在 `backtest_composite` 的**组合分量权重**（∈{-1,0,1}），**无市值权/逆波动率权**的任何实现；「等权」只作为基准口径出现（:26 逐字「基准=当日全市场等权均值 fwd_ret(等权市场组合)」）",
+  "class": [
+   "D12"
+  ],
+  "verdict": "ok",
+  "k_rules": [],
+  "action": "keep",
+  "why": "「selection=0.10 固定」+「市值权/逆波动率权未做」两半实测成立 ⇒ 未脱节、仍开。⚠ 「#198 部分扫」这半本片未核",
+  "evidence": "src/agent/factor_backtester.py 符号 backtest_series / backtest_composite / 模块 docstring:26 · 总账 :1929/:2216",
+  "class_note": "D12：「未做全」是**程度词** —— 覆盖到哪些加权方式、做到什么程度算「全」，条目没给定义 ⇒ 无「做完判据」。⚠ 本条是我判得最软的一条 D12（若把判据定为「加权方式可配置」则可验），已如实标出。"
+ },
+ {
+  "id": "27",
+  "sec": "真待办 · P2（研究/接线）",
+  "cell_claim": "开（`_fix_366_split_field` 教训未沉淀(长跑脚本应写代码签名)）",
+  "probe": "grep -rn '代码签名|_code_sig|code_signature' 全仓（.py/.md）· read scripts/_fix_366_split_field.py 头注",
+  "probe_out": "「代码签名」全仓**只在本行自身命中**（无规则、无记忆条目、无文档节）；而 `scripts/_fix_366_split_field.py:4-6` 逐字记着事故机制「旧进程 Python 已把模块载入内存, 不会热重载 … 13:43 < 69534 启动 22:42」",
+  "class": [],
+  "verdict": "ok",
+  "k_rules": [],
+  "action": "keep",
+  "why": "「未沉淀」实测成立（教训只活在当事脚本的头注里 = 一次性载体）⇒ 未脱节、仍开",
+  "evidence": "grep 代码签名：仅总账本行 · scripts/_fix_366_split_field.py:4-6 · 总账 :2218",
+  "class_note": "无 D6–D13 命中。⚠ D12 我**排除**了：判据可构造（全仓 grep 到该规则即闭）。"
+ },
+ {
+  "id": "2",
+  "sec": "🧭 2026-09-23 夜场产出入口（⚠ 本节是快照，不是索引 —— 见 A39）",
+  "cell_claim": "⛔ 物理接线不接（`sigma_eta` 代入 → 影响下单 = 交易路径）· ⚠ 逻辑门禁【待前向影子实现后可接】，当前【无处可接】（作用点 = 前向影子入口）",
+  "probe": "grep -rn 'd5_execution_gate|D5ExecutionGate' src/ scripts/（排除模块自身）· ls src/simulation/d5_execution_gate.py",
+  "probe_out": "独立通路 grep = **0 命中**（模块之外无任何 import / 调用 / 引用）⇒ 确未接线；模块在盘 `src/simulation/d5_execution_gate.py`",
+  "class": [
+   "D12"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K1",
+   "K2"
+  ],
+  "action": "keep",
+  "why": "「物理接线不接、当前无处可接」实测成立 ⇒ 未脱节。⛔ 不闭：K1（设计已定未部署）+ K2（接线到交易路径须用户点名）",
+  "evidence": "grep d5_execution_gate：模块外 0 命中 · src/simulation/d5_execution_gate.py · 总账 :82",
+  "class_note": "D12：本条的两个分句都是**否定式**（「物理接线不接」「当前无处可接」）——否定式断言没有「做完」这个状态 ⇒ 谁也没法把它关掉（⚠ 它是有意的设计结论，但**形式上**永不可闭）。"
+ },
+ {
+  "id": "4",
+  "sec": "🧭 2026-09-23 夜场产出入口（⚠ 本节是快照，不是索引 —— 见 A39）",
+  "cell_claim": "规模保护传感器（⚠ 实测参与率比 10% 低 400 倍 ⇒ 不触发；价值在\"触发本身\"= 资金量级变了）· 硬编码常量 · ⛔ 不得暴露给 LLM 段",
+  "probe": "read src/simulation/d5_execution_gate.py 符号 P_MAX_DEFAULT / check_capacity / 模块 docstring:35",
+  "probe_out": "`P_MAX_DEFAULT = 0.10`（硬编码常量 ✔）；模块 docstring :35 逐字「`P_max = 10%` 是**任意切点**，且**本项目参与率比它低约 400 倍**（1 万元/票 vs 中位股 7,831 万成交额）」；判据 `planned_qty > x.p_max * x.v_tradable`，超限消息逐字带「⚠ P_max=… 是【任意切点】」",
+  "class": [
+   "D12"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K3"
+  ],
+  "action": "keep",
+  "why": "三半里两半（硬编码常量 / 400 倍不触发）逐字吻合 ⇒ 未脱节。⚠ 第三半「⛔ 不得暴露给 LLM 段」**未核**（未查 prompt/上下文构造侧）⇒ 标未核",
+  "evidence": "src/simulation/d5_execution_gate.py 符号 P_MAX_DEFAULT(:46) / check_capacity / docstring:35 · 总账 :84",
+  "class_note": "D12：本格是**设计说明**（传感器 + 硬编码常量 + 禁暴露），条目本身**没有任何动作项** ⇒ 无「做完判据」（⚠ 真正的决策项在 A61 的待裁 ①，不在本行）。"
+ },
+ {
+  "id": "5",
+  "sec": "🧭 2026-09-23 夜场产出入口（⚠ 本节是快照，不是索引 —— 见 A39）",
+  "cell_claim": "⚠⚠ 只否证，不证实 —— 「筛掉明显不行的」✔ / ⛔ 不能回答\"是否有效\" … 它去掉的是【模型】的污染，没去掉【人】的。与 `review_basis` 同根：人的知识没有 cutoff",
+  "probe": "read src/agent/forward_shadow_gate.py 符号 ShadowInput.calendar_floor_months / calendar_floor_obs / min_obs_required / judge · 模块 docstring",
+  "probe_out": "`calendar_floor_months: int = 24`（:66，自带注释逐字「⚠ 兜底下界（⚠ **不是统计判据**）」）；`calendar_floor_obs(months, freq)` 按频率折算；`judge(x, threshold_obs)` 返回三值判决；`min_obs_required(icir_ann, freq, …)` 自带「⚠ 诚实标为**近似**，只供排序」",
+  "class": [
+   "D12"
+  ],
+  "verdict": "ok",
+  "k_rules": [
+   "K1",
+   "K7"
+  ],
+  "action": "keep",
+  "why": "「24 个月 = 兜底下界、不是统计判据」逐字写在代码里，与账本「只否证不证实」同向 ⇒ 未脱节。⛔ 不闭：K1（未部署）+ K7（「只否证」这个判断本身没有反向样本证明它真能筛掉该筛的）",
+  "evidence": "src/agent/forward_shadow_gate.py 符号 ShadowInput.calendar_floor_months(:66) / calendar_floor_obs / min_obs_required / judge · 总账 :85",
+  "class_note": "D12：本格是**刻画**（「只否证，不证实」），没有动作项 ⇒ 无「做完判据」，永不可闭。"
+ },
+ {
+  "id": "6",
+  "sec": "🧭 2026-09-23 夜场产出入口（⚠ 本节是快照，不是索引 —— 见 A39）",
+  "cell_claim": "🚧 部分完成 2026-09-24 01:1x —— 最小可判核心已落：`forward_shadow_gate.py` + `tests/test_forward_shadow_gate.py`（12 测试）· 消费者审计确认未接生产（独立通路 grep 为空）· ⛔ 未做：数据接入 · 悲观填充 · 涨停日不计观测 · 剔除 >15%/>30% · D5 的挂载点",
+  "probe": "ls -la src/agent/forward_shadow_gate.py tests/test_forward_shadow_gate.py · pytest tests/test_forward_shadow_gate.py --collect-only · grep -rn forward_shadow 全仓（排除模块自身）· read 符号 ShadowInput.c_upper",
+  "probe_out": "模块 10496 B（mtime 2026-09-24 01:00）、测试 8460 B；**测试收集 13 项**（账本先写 12，其紧接一段已记「+1 = 新锚」⇒ 13 与它自洽）；消费者 grep **0 命中** ⇒ 未接生产 ✔；`c_upper: str` 注释逐字「**无默认值**」✔",
+  "class": [],
+  "verdict": "ok",
+  "k_rules": [
+   "K1"
+  ],
+  "action": "keep",
+  "why": "四半（文件在 / 测试数自洽 / 零消费者 / c_upper 无默认值）全吻合 ⇒ 未脱节、仍开（K1：数据侧与 D5 挂载点均未做）。⚠ 同段还写着「前 6 条假设全部 rejected@res:A1」「没有 forward_shadow 表」，这两个数本片未复核",
+  "evidence": "tests/test_forward_shadow_gate.py（--collect-only 13）· grep forward_shadow 模块外 0 命中 · src/agent/forward_shadow_gate.py 符号 ShadowInput.c_upper · 总账 :86",
+  "class_note": "无 D6–D13 命中（⛔未做五项实测全未做）"
+ }
+]

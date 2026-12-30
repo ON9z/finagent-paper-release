@@ -1,0 +1,152 @@
+{
+  "artifact": "PEAD 残项收口 · 机器可读台账（账本 id 45）",
+  "date": "2026-10-04",
+  "scope": "errata | independent_audit（顾问口径：修完 = 勘误 + 只读复核，⛔ 非源头整改）",
+  "baseline": "docs/pead-residual-20261004/freeze-baseline.json",
+  "items": [
+    {
+      "id": "D-1",
+      "kind": "errata",
+      "status": "done",
+      "affects_decision": false,
+      "rerun_main": false,
+      "overwrote_original": false,
+      "changed_decision": false,
+      "new_params": [],
+      "note": "§1.4 引用的『§10 的 P10 诊断』悬空（预注册全文仅 :56 含 P10；§10 契约 :192-204 无 P10）；预注册原文未改；见本报告 §8.2"
+    },
+    {
+      "id": "D-2",
+      "kind": "independent_audit",
+      "status": "done",
+      "affects_decision": false,
+      "rerun_main": false,
+      "overwrote_original": false,
+      "changed_decision": false,
+      "new_params": [],
+      "note": "pit_audit_pass 恒真 ⇒ 做独立只读审计 + 勘误（顾问步 3）；⛔ 不改原脚本",
+      "done_date": "2026-10-04",
+      "evidence": "scripts/pead_d2_pit_audit.py（超集 179,330 · false=0 · 正控 5/5 · 反控 5/5 · 机制正控 143,805）+ docs/pead-result-20261002.md §10"
+    },
+    {
+      "id": "D-3",
+      "kind": "out_of_scope",
+      "status": "ruled_no_change",
+      "affects_decision": false,
+      "rerun_main": false,
+      "overwrote_original": false,
+      "changed_decision": false,
+      "new_params": [],
+      "note": "已裁：不改（须 -r2）；轮 110 量过『改完判决不变』"
+    },
+    {
+      "id": "D-4",
+      "kind": "out_of_scope",
+      "status": "ruled_no_impact",
+      "affects_decision": false,
+      "rerun_main": false,
+      "overwrote_original": false,
+      "changed_decision": false,
+      "new_params": [],
+      "note": "已裁：不影响本次判决"
+    },
+    {
+      "id": "D-5",
+      "kind": "independent_audit",
+      "status": "done",
+      "affects_decision": false,
+      "rerun_main": false,
+      "overwrote_original": false,
+      "changed_decision": false,
+      "new_params": [],
+      "note": "163,826 与 162,918 ⛔ 不是同一个量：162,918 = eps_diluted 单列 · 仅 pub+4点；163,826 = 两列取或 · 再叠 panel/PIT 后。差 908 = 列口径差 3,090 − panel/PIT 2,181 − 实现差 1（dec 里 1 条伪 report_date 688357/2018-12-30）。三项各自实测，残差 0。⚠ 原待办形状本身有误（两个不同阶段/列口径的数相减）",
+      "done_date": "2026-10-04",
+      "evidence": "scripts/pead_check_d5_attribution.py + docs/pead-result-20261002.md §14（显式4点×eps单列 = 162,918/5,405 六判据全中 · 老口径 A&B = 164,734/5,436 · 落盘 drop 链 10 键全等且 len(ev)=163,826 · 三项分解 908=3,090-2,181-1 · 两套实现的列口径差同为 3,090）"
+    },
+    {
+      "id": "D-6",
+      "kind": "errata",
+      "status": "done",
+      "affects_decision": false,
+      "rerun_main": false,
+      "overwrote_original": false,
+      "changed_decision": false,
+      "new_params": [],
+      "note": "主口径截面前视 ≈ 效应 5%：只披露、不消除（顾问步 2）",
+      "done_date": "2026-10-04",
+      "evidence": "docs/pead-result-20261002.md §9（一手复跑 scripts/pead_robust_pit_xsec.py：A +4.1187% → B +3.9319% = −4.54%）"
+    },
+    {
+      "id": "D-7",
+      "kind": "errata",
+      "status": "done",
+      "affects_decision": false,
+      "rerun_main": false,
+      "overwrote_original": false,
+      "changed_decision": false,
+      "new_params": [],
+      "note": "已在报告 §7 勘误（轮 110）"
+    },
+    {
+      "id": "Q3a",
+      "kind": "independent_audit",
+      "status": "done",
+      "affects_decision": false,
+      "rerun_main": false,
+      "overwrote_original": false,
+      "changed_decision": false,
+      "new_params": [],
+      "note": "事件窗 [−1,+1] 的 CAR 端点只读复算（顾问步 4）",
+      "done_date": "2026-10-04",
+      "evidence": "scripts/pead_check_car_endpoint.py + docs/pead-result-20261002.md §11（聚合差 0.000e+00 · 地标 600519 差 2.78e-07 · [-1,+1] 可算 0/86,984 · 撞车 True）"
+    },
+    {
+      "id": "Q3b",
+      "kind": "independent_audit",
+      "status": "done",
+      "affects_decision": false,
+      "rerun_main": false,
+      "overwrote_original": false,
+      "changed_decision": false,
+      "new_params": [],
+      "note": "日历时间组合持仓日归属（顾问步 7）；⛔ 本仓无落盘持仓/权重表 —— 日历组合由 pead_event_study.py:509 的 day 长表现算；归属唯一性+相对日映射+重算对账均已实测",
+      "done_date": "2026-10-04",
+      "evidence": "scripts/pead_check_holding_day_attribution.py + docs/pead-result-20261002.md §13（(ei,date) 重复 0 · rel_day 互异且递增 · ok 行日行数=ndays · V1/V2 重算差 0.000e+00 · CSV 18,190 行 · 坏样本植入 5 条重复报 5）"
+    },
+    {
+      "id": "Q3c",
+      "kind": "independent_audit",
+      "status": "done",
+      "affects_decision": false,
+      "rerun_main": false,
+      "overwrote_original": false,
+      "changed_decision": false,
+      "new_params": [],
+      "note": "去重窗口 60 日只读复核（顾问步 5）；规则实测 = 与【上一个保留】相隔 ≥60 交易日（:291-294 last_i 只在 keep 时更新）；⛔ 不改原脚本",
+      "done_date": "2026-10-04",
+      "evidence": "scripts/pead_check_dedup_60d.py + docs/pead-result-20261002.md §12（独立重实现逐行一致 · 不变式 ①②③ 全 0 · 坏样本会红 · n=163,826=落盘 · kept=86,984=落盘；⚠ 5a 恒真不作证据 · 5b 229/167 · 5c 1,007）"
+    },
+    {
+      "id": "Q3d",
+      "kind": "independent_audit",
+      "status": "not_computable",
+      "affects_decision": false,
+      "rerun_main": false,
+      "overwrote_original": false,
+      "changed_decision": false,
+      "new_params": [],
+      "note": "盘前/盘中/盘后分类：**判据未满足 ⇒ 维持 not_computable**。⭐ 覆盖实测（读冻结事件集 CSV，⛔ 未重跑）：分母 N = 86,984（= events_after_dedup），分子 = 15,540（pub_date ≥ 2025-07-01）⇒ **17.87%**。⭐ 可得窗（实测）：东财公告列表 API 的 display_time 对【首发定期报告】给毫秒级发布时刻、跨沪深主板/创业板/科创板，但**仅 2025-07-01 起**（2024 及以前 0 有值；2025-01..05 全无；2025-06 部分）。⚠ **上一版依据句「测过的 4 条免费通路全部只到【日】/ 成因是世界性缺料」已被证伪** —— 那是把【查询口径】读成了【源的属性】：东财这条路对首发定期报告带时分，而巨潮带时分的公告只出现在创业板 300/301 且只对更正/更新/补充类（首发定期报告实测恒 00:00:00）。⚠ 那 4 条旧通路【可能共享共因】（交易所披露日=日粒度）⇒ 不算独立复核。见报告 §15.5–15.9 + §16 + docs/pead-residual-20261004/q3d_coverage_and_anchor_20261004.json",
+      "evidence": "scripts/pead_check_closure.py + docs/pead-result-20261002.md §15.5/§15.8/§16 + docs/pead-residual-20261004/q3d_probe_20261004.json（旧 4 通路）+ q3d_coverage_and_anchor_20261004.json（覆盖 15,540/86,984 = 17.87%）+ q3d_status_20261004.json（探针 logs/tmp/_r245_probe1..12）"
+    }
+  ],
+  "closure_gate": {
+    "rule": "顾问硬门：D-5 残差非 0 / Q3d not_computable / 任一 hash 变而无新运行编号 ⇒ 不许闭行",
+    "closure_verdict": "blocked",
+    "blocked_by": [
+      "Q3d = not_computable（实测：可得免费通路里带毫秒级发布时刻的是东财 display_time，只从 2025-07-01 起 ⇒ 覆盖 15,540/86,984 = 17.87% < 100%；⛔ 旧写法「成因是世界性缺料」已被证伪，见报告 §16）"
+    ],
+    "checked_on": "2026-10-04",
+    "checked_by": "scripts/pead_check_closure.py（只读 · --selftest 已双向喂靶）",
+    "note": "⚠ 顾问计划【内部两处相反】：line 118/222 说 ②=完成或明确缺料 ⇒ ②满足；line 105 说 not_computable ⇒ ②未满足。本审计不选边，两条都进产物字段；终局判决不依赖该分歧 —— line 131 硬门把 Q3d not_computable 单列为独立阻塞。⚠ 死锁：若硬门不动且免费面上确无时分，本条【结构上永远关不掉】。⛔ 改硬门=改判据，需用户/评审独立于「想闭行」的理由 ⇒ 关格归用户（本节只出说明）。"
+  }
+}

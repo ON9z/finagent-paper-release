@@ -1,0 +1,13 @@
+stem	verdict	q1_quote	q2_note
+work-style-authority-source-bypassed	YES	有 ⇒ ⭐ **先找它、先跑它**，⛔ 不许自己现编一个算法。	只按头条者遇「权威尺有盲区」也会拒绝自编第二把；而 :120 明写此时可另编一把（须并报两把数与差集）⇒ 该合法通路被头条挡掉
+work-style-id-space-collision	YES	⛔ **绝不"归一化"编号**	只按头条者不做任何归一化匹配；而 :235 自己写「归一化必须【两边都做】」= 同一域内的正确做法 ⇒ 头条与后文正面打架
+work-style-citation-needs-symbol-not-line	YES	引用代码必须写「符号名（文件:行）」，⛔ 不许裸行号	只按头条者把「文件:行」当必需格式、每条引用都带行号；而 :104 说行号「只作附注」、:132 对账本/文档指针明写「⛔ 绝不写行号」、:221 明写不主张把既有 :NNN 全改 ⇒ 三处都被盖过
+work-style-second-channel-must-change-the-confounder	NO	「换通路复核」只有**换掉共因**才算数	头条作用域 =「复核/印证」；:182 的「只能印证传到了哪几个地方」是分布统计不是复核 ⇒ 不在域内，不会做出后文不许的动作
+work-style-existence-is-not-design	NO	要主张「**X 是设计 / X 是合理的 / 它们各司其职**」⇒ **必须能引用三者之一**	头条限定在「替它断言设计」；:49 的「读工件自己声明的规矩 ✅ 仍然对」是「它自己说它是什么」，两条域不同 ⇒ 不撞
+work-style-diagnosis-needs-a-done-criterion	NO	一条只给诊断、不给【做完判据】的条目，在结构上【永远关不掉】	只按头条者会给每个诊断补一条可跑判据；后文（判据要跑过/子项要有对应物/期望值别取自迁移事件）都是同向加严，没有相反豁免
+work-style-lesson-must-be-global	NO	一条教训若只写在某个文件的 docstring/注释里，它就等于没写	头条条件 =「只写在局部」，后文三档表给的 ③ 就是它的落点；没有「允许留在局部」的豁免 ⇒ 不会做出被禁动作
+work-style-parallel-agent-file-ownership	NO	多 agent 并行时，「按文件域划片」是假隔离	头条以「并行时」限定；③ 给了「不要动 X（原因）；若确有必要动，先报我」的合法通道，④/⑤ 是同向加严 ⇒ 无冲突
+work-style-zero-four-kinds	NO	先分清楚是哪一类 0——四类含义完全不同	头条只要求报 0 时标四类之一；后文「泛化」再要集合/口径/阈值，是同向加严，没有哪类 0 被允许不分类
+work-style-half-fix-claim-needs-a-possibility-test	NO	判「同一件事 A 处改了、B 处没改 = 半个修复」之前，先测「B 处改得了吗」	「之前先测」是程序性前置；后文 :32 明写「另有一个真问题不要被这次推翻带走」并给出出口（口径决定、归人裁）
+work-style-selfheal-needs-target	NO	自愈机制的前提是「被守护对象存在」	头条是前提陈述；How to apply 明写外部保活与内部守护「两者都要查」，已给两条合法路径 ⇒ 不会挡掉合法做法
+work-style-flip-needs-verdict-impact	NO	某量（符号 / 显著性 / verdict）的翻转，只有在它能**改变最终判决**时才有意义	头条同段紧接「是**可观测性记录**，不是**决策输入**」⇒ 读者仍会把不改变判决的翻转记进 note/observability，不会丢弃

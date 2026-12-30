@@ -1,0 +1,48 @@
+{
+  "run": "R-20261004-EXOGENOUS-FULLWINDOW",
+  "round": 249,
+  "scope": {
+    "window_onset": "2025-07-01",
+    "events_in_window": 15540,
+    "events_joined": 15454,
+    "events_unmatched": 86,
+    "share_of_window_pct": 99.447,
+    "share_of_full_eventset_pct": 17.766
+  },
+  "PRIMARY_MEASURED_quantity": {
+    "name": "gap_days = 东财 notice_date − 东财 display_time 的日期",
+    "note": "事件集的 pub_date 与东财 notice_date 同值（本复核据此连接）⇒ 本量 = 公告在【pub_date 前一自然日】已挂网",
+    "distribution": {
+      "-2": 6,
+      "0": 57,
+      "1": 15353
+    },
+    "gap_eq_1_n": 15353,
+    "gap_eq_1_pct": 99.346,
+    "reading": "99.35% 的事件满足 display_date = pub_date − 1 自然日 ⇒ 信息在 pub_date 前一晚已公开"
+  },
+  "TAUTOLOGY_FINDING": {
+    "claim": "外生复核里的 hit/late 表在 gap==1 子集上是【恒真量】：它的取值完全由『pub_date 是否交易日』决定，⛔ 不构成锚正确性的独立证据。",
+    "proof_cell_table": {
+      "(pub_date_is_trading_day, delta)": {
+        "(False, 0)": 3383,
+        "(True, 1)": 11970
+      }
+    },
+    "why": "gap==1 ⇒ display_date = pub_date−1；first_td_after(pub_date−1) = pub_date（相邻自然日之间无交易日）；而 entry = last_td_le(pub_date)+1td = pub_date+1td ⇒ delta ≡ +1（交易日）/ ≡ 0（非交易日）。",
+    "still_useful_as": "实现保真检查 —— 喂靶实测：把 entry 规则换成 +0 时 命中 0→11970、换成 +2 时 其它 0→11970 ⇒ 它能抓住【entry 规则漂移】，⛔ 抓不住【锚是否落在正确时点】。",
+    "consequence": "memo §2.3 的『79.6% 晚 1 交易日』若引用 hit/late 表作证据 ⇒ 无效；应改引 gap 分布（本件 PRIMARY）。结论方向不变，支撑从【恒真+小样本】换成【实测+全窗】。"
+  },
+  "fetch_shape_finding": {
+    "claim": "_r245_land_q3d.py 用 page_size=100&page_index=1 取每票公告 ⇒ 只看到最近 100 条。",
+    "measured": "同一 45 票在事件面上的键：缓存(全翻页) 132 · page1-only 89 ⇒ page1 漏 43 (32.6%)。",
+    "caveat": "⚠ 该 89 与原件 matched_n=103 不等 ⇒ 「原 n=103 被低估多少」未核（两次抓取时点不同）。本条只证【page_index=1 这个形状会漏约 1/3】这一形状性质。"
+  },
+  "caveats": [
+    "⚠ 只在覆盖窗 2025-07-01 起可测（15,540/86,984 = 17.87%）；窗外仍未核。",
+    "⚠ 依赖【display_time 的日期 ≈ 真实公开日】这一前提；display_time 实测落在交易日 15:00-19:00（与 SSE 盘后窗 15:30-19:00 相符），但它是【东财门户时刻】，⛔ 与官方披露时刻是否同一仍未核。",
+    "⚠ 86 条事件在窗内无匹配公告（0.55%），其中 0 票是「整票无定期报告」⇒ 疑为连接键/标题口径差异，未核。",
+    "⚠ 42 条事件的 display 晚于 pub_date（东财重复挂网/回填痕迹），已在恒真证明之外单列。"
+  ],
+  "generated_by": "logs/tmp/_r249_{sweep,sweep_apr,final,tautology,artifact}.py"
+}

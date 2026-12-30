@@ -1,0 +1,41 @@
+[
+ {
+  "b": 0,
+  "c": 17,
+  "n_d": 17,
+  "p": 1.0,
+  "verdict": "NO_DETECT",
+  "scope": "all",
+  "n_paired": 39,
+  "p_t": 1.0,
+  "p_s": 0.5641,
+  "estimable": false,
+  "report": "UNDECIDABLE"
+ },
+ {
+  "b": 0,
+  "c": 17,
+  "n_d": 17,
+  "p": 1.0,
+  "verdict": "NO_DETECT",
+  "scope": "clean(in_AN=0)",
+  "n_paired": 39,
+  "p_t": 1.0,
+  "p_s": 0.5641,
+  "estimable": false,
+  "report": "UNDECIDABLE"
+ },
+ {
+  "b": 0,
+  "c": 0,
+  "n_d": 0,
+  "p": 1.0,
+  "verdict": "UNDECIDABLE",
+  "scope": "leaked(in_AN=1)",
+  "n_paired": 0,
+  "p_t": null,
+  "p_s": null,
+  "estimable": false,
+  "report": "UNDECIDABLE"
+ }
+]

@@ -1,0 +1,523 @@
+[
+ {
+  "id": "5",
+  "sec": "🧭 2026-09-23 夜场产出入口",
+  "class": "C",
+  "close_evidence": "该行是「六行决定表」的第 5 格（用户 2026-09-24 00:4x 裁决），内容是**方法论局限的登记**（24 个月样本外只否证不证实），不是待办 ⇒ 没有『做完』；**首标记现值已是 `📝`**（我读的是账本现值，非转述），且登记标记留底有该行的改判依据。旁证：src/agent/forward_shadow_gate.py:ShadowInput.calendar_floor_months = 24，注释逐字「兜底下界（不是统计判据）」",
+  "fix_to": null,
+  "why": "D12 批已把它从待办改判为 `📝 记录`（登记标记留底的 closed:5 行，用户点头）。本片复核：格内文字与代码逐字同向，且它描述的是「一类结论的强度上限」这个护栏，应长期保留。⚠ 它是**本片唯一不需要任何新动作**的一条。",
+  "checked": null
+ },
+ {
+  "id": "6",
+  "sec": "🧭 2026-09-23 夜场产出入口",
+  "class": "D+F",
+  "decision": "M6",
+  "ask": "因子沙箱白名单要不要从「审计模式」升到「执行模式（真拒绝）」，以及把「2–4 周 / <50 样本不决策」挂成带核对日的提醒（它现在只是文档里一句话 ⇒ 可能永远不到期）",
+  "options": [
+   "A 不启用，只把闸门挂成「核对日 + 一条可跑命令」（到点跑 scripts/wl_audit_metrics.py，样本 <50 就继续等）",
+   "B 现在就升到执行模式（真拒绝）",
+   "C 放弃白名单，只保留审计器"
+  ],
+  "recommend": "A",
+  "cost": "A 无；B 是行为变更（会拒掉新写的因子写法，需先定三张名单初值）⇒ 需你点名",
+  "blocks": "无（数据接入/悲观填充/D5 挂载点不依赖本决定）",
+  "fix_to": "格内「⛔ 未做」清单漏了白名单这一项：补「沙箱白名单：第一阶段（审计模式）已接线（src/agent/sandbox_whitelist_audit.py → src/agent/factor_generator.py:_wl_probe），第二阶段（真拒绝）未做；2–4 周闸门**无核对日**（准则 12 缺口）」",
+  "why": "本片复核：_wl_probe 存在且被调用（接线在），但 docstring 逐字写「⛔ 结果不参与任何判定」「第一阶段」⇒ 只审计不拦。用户 09-24 门禁已批准第一阶段，第二阶段要过样本闸门；而那个闸门没有到期日 ⇒ 结构性永不触发。账本主体（部分完成 / 消费者 grep 为空 / c_upper 无默认值）与本片复核一致。",
+  "checked": null
+ },
+ {
+  "id": "U2",
+  "sec": "📌 2026-09-22 深夜",
+  "class": "D",
+  "decision": "M5",
+  "ask": "RiskManager 死路径 + config/risk/default.yaml 死配置：接线成单一事实源（改交易路径），还是只改注释/删死配置",
+  "options": [
+   "A 接线：把 trading_daemon 里那份逐值相同的硬编码副本换成调用 RiskManager",
+   "B 不接线：删/标注 yaml 死配置，并在 RiskManager 与调用点写清它的定位（仅测试 / 只读参考）",
+   "C 都不动，只登记"
+  ],
+  "recommend": "B",
+  "cost": "A 改交易路径（风控放行判据）⇒ 需你点名；B 无",
+  "blocks": "无（与 U3 同一决定）",
+  "fix_to": null,
+  "why": "本片复核：src/agent/risk_manager.py:check_trade 的「调用方」只有它自己 docstring 里的用法示例与 trading_daemon 的一条注释 ⇒ 真实调用方 = 0；而 daemon 里有一份值与 yaml 逐值相同的硬编码副本 ⇒ 改 yaml 看不出差别。⚠ 接线的代价不是「更安全」，而是引入**第二个事实源**（daemon 已有一份）—— 这正是本项目反复踩的那类缺陷。",
+  "checked": null
+ },
+ {
+  "id": "U3",
+  "sec": "📌 2026-09-22 深夜",
+  "class": "D",
+  "decision": "M5",
+  "ask": "factor_graveyard 第 30 行那句过度概括的注释（第 27 行有口径、第 30 行没有）：改注释，还是保留原文加口径",
+  "options": [
+   "A 改注释（不动逻辑）",
+   "B 保留原文 + 在其后追加口径行",
+   "C 不动"
+  ],
+  "recommend": "A",
+  "cost": "无（只改注释，不改行为、不碰生产库、不改交易路径）",
+  "blocks": "无（与 U2 同一决定，两类同批处理）",
+  "fix_to": null,
+  "why": "本片复核逐字：src/agent/factor_graveyard.py 的第 27 行注释带总纲裁定出处与因子数，「RECORD_ONLY = False 立即生效 —— 短线 alpha 已死」这句是无出处的过度概括，而 FACTOR_GRAVEYARD_RECORD_ONLY = False 本身是对的 ⇒ 缺陷在措辞不在逻辑。它与 U2 共形：**文档/注释与代码不一致但不影响行为**。",
+  "checked": null
+ },
+ {
+  "id": "U4",
+  "sec": "📌 2026-09-22 深夜",
+  "class": "D",
+  "decision": "M7",
+  "ask": "批量资金流接口 get_flow_by_codes 已实现但未接 daemon —— 接不接（那个「要不要接」的决策从未落盘）",
+  "options": [
+   "A 先盘中跑 scripts/verify_money_flow_scaling.py，按它的输出决定接（一致 ⇒ 接；不一致 ⇒ 先 ÷100）",
+   "B 直接接进 daemon",
+   "C 不接，登记为「已实现未使用」"
+  ],
+  "recommend": "A",
+  "cost": "改信号输入路径（接近交易路径）⇒ 需你点名；且需**盘中**运行（脚本会写一个 _out.txt）",
+  "blocks": "无",
+  "fix_to": null,
+  "why": "本片只读复量：money_flow_daily = 11,356,139 行 / 最新 2026-09-24 ⇒ 日频采集活，格内订正后的口径准确。真缺口 = 批量 ulist.np/get 已实现、全仓唯一引用者是它自己的判据脚本（08-27 建、零调用方）⇒ 「要不要接」这个决策确实从未落盘。⚠ 本片**不猜**缩放是否一致（那正是脚本要回答的）。",
+  "checked": null
+ },
+ {
+  "id": "U6",
+  "sec": "📌 2026-09-22 深夜",
+  "class": "D+F",
+  "decision": "M10",
+  "ask": "「20 道闸门里 10+ 从未触发」：要不要逐个普查分类（每个 gate 二选一：有触发证据 / 有不可达论证），还是统一登记",
+  "options": [
+   "A 逐个普查（判据 = 未分类数 = 0）",
+   "B 统一登记为「未触发/不可达防线」，给机器可读 status",
+   "C 只对有争议的少数做普查，其余登记"
+  ],
+  "recommend": "A",
+  "cost": "无（只读 + 填格）",
+  "blocks": "无（与 U17 / 4 / 32 同一决定）",
+  "fix_to": "三个数字全改：「20 道」→ 分母必须写死枚举命令（按抽第 2 个字符串参数的正则去重）；「10+ 从未触发」→ 实测 25 个 gate 名 / gate_rejections 表只有 9 个有行 ⇒ **16 个待分类**；并去掉「只是定性，不必动」这个**没有任何可验证做完判据**的措辞",
+  "why": "本片只读 SQL 复现：gate_rejections 3579 行、gate 列**9 个**有行（factor_graveyard 3084 · t1_no_position 378 · chase_tail_filter 81 · ST 21 · board_lot 9 · 其余 4 个各 1–3）⇒ 与「13 道零触发」同量级但**分母不同**（22 vs 25）⇒ 换口径即换答案，判据必须先钉死枚举命令。",
+  "checked": null
+ },
+ {
+  "id": "U7",
+  "sec": "📌 2026-09-22 深夜",
+  "class": "D",
+  "decision": "M8",
+  "ask": "买入侧学习通道结构性为空（n_buy=0 ⇒ momentum 权重永不更新）：去修「记录买入」，还是接受并写明触发条件",
+  "options": [
+   "A 修：让买入决策也写进记忆/学习",
+   "B 接受：写明「买入侧学习在 FAST_TRACK_READ_ONLY=True 期间结构性为空」，并挂触发条件（闸门一开必须先补）",
+   "C 先只加一条可跑判据（n_buy>0 才算通道活），修不修以后再定"
+  ],
+  "recommend": "B（并把 C 的判据一起写进格）",
+  "cost": "A 改学习/记忆写入路径（不写生产库、不改下单路径）",
+  "blocks": "被 M7（选股/下单通路是否打开）耦合：闸门不开 ⇒ 结构上不会有买入样本",
+  "fix_to": null,
+  "why": "审计侧已独立复算 n_buy=0 / n_sell=15（口径 src/agent/memory.py 的买入侧统计），本片不重复跑；格内文字与实测一致。⚠ 同一对象在两份文档间不相容（一份『未核』、一份『已断结构性为空』）⇒ 双真相源未消解，但那属登记问题、不改变本决定。",
+  "checked": null
+ },
+ {
+  "id": "U8",
+  "sec": "📌 2026-09-22 深夜",
+  "class": "F",
+  "fix_to": "把「2/37 空响应失败」标为**一次性 stdout 读数、不可再造**（llm_call_log 无 prompt/原始回复 ⇒ 该数无法重算），并把待办从「换提示词」改成一条**可落盘**判据：空响应 = 返回串长度 < N 或与前 N 次重复率 > X，且**该判据要写进 llm_call_log 落盘**",
+  "why": "本片复核：src/agent/announcement_parser.py 的 parse_pending 只**计数**、无空响应判据、无落盘 ⇒ 「2/37」是一次性读数被当成可引用事实。K1（已定未实现）+ K8（自声明继续跟踪）⇒ 不闭、只改格。**不需要用户**：判据与落盘都在代码侧。",
+  "decision": null,
+  "ask": null,
+  "options": null,
+  "recommend": null,
+  "cost": "无",
+  "blocks": "无",
+  "close_evidence": null,
+  "checked": null
+ },
+ {
+  "id": "U9",
+  "sec": "📌 2026-09-22 深夜",
+  "class": "F",
+  "fix_to": "把「要么写进注释，要么做两阶段」**收敛成一个做法**：做两阶段（先标记待重跑、写完再清），判据 = 「中断后 summary IS NULL 的行数 = 0」；⛔ 不再保留二选一的措辞（无二元出口的选项谁也没法关）",
+  "why": "本片复核逐字：src/agent/announcement_parser.py:parse_pending 的 reparse 分支先 UPDATE…SET NULL 再 commit、然后 SELECT … WHERE summary IS NULL ⇒ 中断即那批标注停在 NULL（可重跑 ⇒ 可自愈，故不是急件）。**不需要用户**：选哪个做法是实现细节，格只需收敛成一条。",
+  "decision": null,
+  "ask": null,
+  "options": null,
+  "recommend": null,
+  "cost": "无",
+  "blocks": "无",
+  "close_evidence": null,
+  "checked": null
+ },
+ {
+  "id": "U14",
+  "sec": "📌 2026-09-22 深夜",
+  "class": "D+F",
+  "decision": "M9",
+  "ask": "_SYSTEM 提示词的「情感仍是 62.9% 中性」：继续调提示词，还是接受「多数公告对股价中性」",
+  "options": [
+   "A 接受，并把「多数公告中性」写成结论 + 复量口径与日期",
+   "B 继续调提示词（要跑 LLM，花钱）",
+   "C 换判据（不看中性占比，看它能不能区分出那 23 条利空）"
+  ],
+  "recommend": "A（并与 #160 的「降级为只读参考」口径合并决策）",
+  "cost": "B 花钱（跑 LLM）",
+  "blocks": "无（与 #160 / U16 同一决定）",
+  "fix_to": "62.9% → **65.2%**（本片只读复量：sentiment_ai = 中性 75 / 利空 23 / 利好 17，n=115）；并带上复量口径与日期（2026-09-25，只读 SQL 分组）",
+  "why": "本片只读 SQL 复算：中性 75/115 = 65.2% ⇒ 数字被推翻，但**实质结论（多数中性）不变** ⇒ 改格不改判。⚠ D7：同一对象在『✅』与『未定案/待裁』之间不相容 ⇒ 双真相源需一并消解（改格时写清哪一份是准）。",
+  "checked": null
+ },
+ {
+  "id": "U16",
+  "sec": "📌 2026-09-22 深夜",
+  "class": "D",
+  "decision": "M9",
+  "ask": "N12（etf_premium 三层静默，表停在 09-18）的修法：重试原源、换源、还是接受停更",
+  "options": [
+   "A 接受停更，登记触发条件（东财解除对该 IP 的拒连 / 上游库换回实时端点）",
+   "B 换源（需先证明有等价字段的替代源；N12 已穷举 4 处 ⇒ 现无）",
+   "C 打原源重试（该 IP 已被东财拒，可能延长封禁）"
+  ],
+  "recommend": "A",
+  "cost": "C 打东财接口（该 IP 已被拒 ⇒ 可能延长封禁）⇒ 需你点名；B 新增数据源",
+  "blocks": "无（与 U14 / #160 同一决定）",
+  "fix_to": null,
+  "why": "本片只读复量：etf_premium_daily = 24,016 行 / MAX(date) = 2026-09-18 ⇒ 仍停更，格准确。它的下游用途 = 跨境热炒 ETF 溢价拦截（T-1 用），停更期间该拦截失效 ⇒ 这是**为什么它还该开着**的理由。⚠ 上游库把该接口移到了延迟主机（push2delay），采集即使恢复，「实时 IOPV」语义也需重核。",
+  "checked": null
+ },
+ {
+  "id": "U17",
+  "sec": "📌 2026-09-22 深夜",
+  "class": "D+F",
+  "decision": "M10",
+  "ask": "limit_board_ladder 的消费者（a/b/c 三选项，原文在 decisions-pending 里）：接一个分析消费者，还是按机器可读登记标为原料层",
+  "options": [
+   "A 接一个真分析消费者（读该表产出因子/信号）",
+   "B 登记为原料层（形状照 scripts/data_source_registry.py 的 DATA_SOURCES，带 status 枚举，且该 status 必须被至少一个脚本读取输出）",
+   "C 维持现状只改格"
+  ],
+  "recommend": "B（口径最省、符合本仓既有写法）",
+  "cost": "无",
+  "blocks": "无（与 U6 / 4 / 32 同一决定）",
+  "fix_to": "① 删掉「⚠ 三选项内容**在原文里没写** ⇒ 待我补」这句 —— 原文（docs/decisions-pending-20260922.md 的 a/b/c）写了，该句被原文否证；② 把「无消费者」拆成两半：**分析消费 = 0**（成立）· 运维/哨兵/验收类消费者 ≥3 处（含 post_deploy_verify 的**自带 fixture**，⛔ 不得当生产消费方）；③ 消解双真相源（一处判 ✅、一处判「未定案」）",
+  "why": "本片复核 D12-D2 的实测：命中 7 处里分析消费 = 0 ⇒ 「无消费者」字面已证伪、「有分析消费者」仍不成立。同时 D9-①：选项 (b)「明确标为原料层」**不做任何事也能满足** ⇒ 判据必须钉成「登记存在且其 status 有真实消费者」。",
+  "checked": null
+ },
+ {
+  "id": "3",
+  "sec": "📄 2026-09-22 晚：孤儿待办回收",
+  "class": "D+F",
+  "decision": "M7",
+  "ask": "选股路径 / 资讯路径这两条输入通路要不要打开（`.env` 缺 key 的前提已被否证：工具已注册、资讯搜索有免 key 通路）",
+  "options": [
+   "A 不打开，先把「打开的前置条件」写成可真跑的判据（AI 选股：先补 L0 评估集）",
+   "B 只打开资讯侧（免 key 通路 + 工具已注册）",
+   "C 两条都现在打开"
+  ],
+  "recommend": "A",
+  "cost": "C 改选股/信号路径 ⇒ 需你点名",
+  "blocks": "U7（买入侧学习）",
+  "fix_to": "格的前提被否证：「资讯路径**未接线**」→ 工具已注册且已进 LLM 工具表；「`.env` 无 key ⇒ 选股路径不可用」→ 已有显式**默认拒绝闸门**（src/agent/orchestrator.py 的 AI_SELECT_ENABLED），且资讯搜索有**免 key** 通路；控制机制已被 09-23 的闸门取代。⇒ 改成「未做 = 打开闸门的前置条件未满足」",
+  "why": "本片复核：AI_SELECT_ENABLED = False 在 src/agent/orchestrator.py，其上方注释逐字写「即便打开，LLM 参与选股也只是**形状**，不是信号」，且 llm_client 侧写明「重新启用前必须先补上 **L0 评估集**」⇒ 前置条件是**评估集**，不是 key。⚠ 纠偏：HITHINK_FINANCE_API_KEY 与 IWENCAI_API_KEY **不是同一把 key**，⛔ 不可读成「key 只是改了名」。",
+  "checked": null
+ },
+ {
+  "id": "4",
+  "sec": "📄 2026-09-22 晚：孤儿待办回收",
+  "class": "D+F",
+  "decision": "M10",
+  "ask": "macro_data 已落库但 regime.py 从不消费：接进 regime，还是登记为「原料层未使用」",
+  "options": [
+   "A 接进 regime（流动性/货币维度）",
+   "B 登记为原料层（同 U17 的 status 写法）",
+   "C 维持现状"
+  ],
+  "recommend": "B",
+  "cost": "无",
+  "blocks": "无（与 #29 是同一对象，与 U6 / U17 / 32 同一决定）",
+  "fix_to": "数字 1767 → **1774**（本片只读复量）；并**合并三处重复登记**（本行 / #29 / §四的同一对象行）—— 这是重复登记不是矛盾，建议合并非新增",
+  "why": "本片只读 SQL：macro_data = 1774 行（格写 1767，+7 = 0.4% ⇒ 不改结论）。本片复核 grep 结论：src/analysis/regime.py 对 macro 零命中 ⇒ 「从不消费」逐字成立。⚠ 同一对象在本总账里被登记了**三次**（#4 / §四 / #29）—— 这是「重复登记」，D7 要求的是「不相容」，故不按 D7 记。",
+  "checked": null
+ },
+ {
+  "id": "29",
+  "sec": "未接线项（记忆库挖出）",
+  "class": "F",
+  "fix_to": "与 #4 合并（同一对象重复登记，断言相容）；数字 1767 → **1774**；接线与否的决定并入 M10",
+  "why": "本片只读 SQL：macro_data = 1774 行；grep src/analysis/regime.py 对 macro 零命中 ⇒ 结论逐字成立，只有数字腐烂（D3 边角）。⚠ 本行**不是**另一条待办：它与 #4 是同一对象的两行 ⇒ 建议合并，否则一旦 #4 关了本行会自己浮上来。",
+  "decision": null,
+  "ask": null,
+  "options": null,
+  "recommend": null,
+  "cost": "无",
+  "blocks": "无（决定内容由 M10 / #4 承载）",
+  "close_evidence": null,
+  "checked": null
+ },
+ {
+  "id": "32",
+  "sec": "未接线项（记忆库挖出）",
+  "class": "D",
+  "decision": "M10",
+  "ask": "忘记曲线 decay_importance 未接线：接进学习路径，还是登记为「已实现未使用」",
+  "options": [
+   "A 接线（进学习/权重更新路径）",
+   "B 登记为原料层（同 U17 的 status 写法）",
+   "C 删除定义"
+  ],
+  "recommend": "B",
+  "cost": "无",
+  "blocks": "无（与 U6 / U17 / 4 同一决定）",
+  "fix_to": null,
+  "why": "本片复核：src/agent/memory.py 里 decay_importance 是**唯一定义处、全仓无消费者** ⇒ 逐字命中「未接线」。⚠ 诚实边界：本判据走**文本通路**（grep），getattr 动态派发看不见 —— 本项目未用该模式，但这是该判据的边界。",
+  "checked": null
+ },
+ {
+  "id": "#199",
+  "sec": "21.2 用户批准立项",
+  "class": "D",
+  "decision": "M2",
+  "ask": "watchdog 并存（只准入无回收）：把「心跳新鲜度启发式」换成 PID 归属，并与哪一批改动合做",
+  "options": [
+   "A 与 #72 的 watchdog_ctl 预算门**一次改完**（同一次 .bat 编辑+重载+验证）",
+   "B 只改 PID 归属（最小改动）",
+   "C 不动，只把格改成「已知缺陷 + 触发条件 + 被什么挡着」"
+  ],
+  "recommend": "A",
+  "cost": "改的是「夜里没人监督」那条路径 ⇒ 需你点名；改完**必须喂靶**「模拟一个卡死的在位者」",
+  "blocks": "D1（同一对象另一行）、#72",
+  "fix_to": null,
+  "why": "本片复核：watchdog.bat 的单实例守卫逐字只看**锁文件年龄**（心跳 < 180s 即退出），确实没有 PID 归属 ⇒ 「只准入无回收」成立。⚠ 格内自己已写明「不在尾部顺手改」（错法比现状更糟），且**本轮新引入的耦合**（:killrestart 调外部 py-spy，若阻塞则心跳停 ⇒ 重新激活同一条通路）⇒ 与正解合做，不再单独改一次 .bat。",
+  "checked": null
+ },
+ {
+  "id": "44",
+  "sec": "数据 / 回补",
+  "class": "F",
+  "fix_to": "前提已被推翻：「未回补 ETF」→ 实测 ETF 日线**已覆盖 2016-01-04→2026-09-24**（489 码 / pre-2026 = 475,757 行）⇒ 把「回补后用真 ETF 重跑」改成「**回补已完成**（2016 起）；残项 = 用真 ETF 重跑网格/情绪反转」；⚠ **同一条错注释在 src/agent/grid_backtester.py 也要同改**（它逐字说用指数代理 ETF beta ⇒ 已被实际回补超越）",
+  "why": "本片复核：原判据只走了**代码注释一条通路**（拿注释当数据侧事实），没去库里数 ⇒ 单通路结论被当缺口写进总账。**不需要用户**：前提与注释都在代码/数据侧。⚠ 后半句「用真 ETF 重跑」本片**未找到重跑产物** ⇒ 半个完成，故不闭（K1/K9）。",
+  "decision": null,
+  "ask": null,
+  "options": null,
+  "recommend": null,
+  "cost": "无",
+  "blocks": "无",
+  "close_evidence": null,
+  "checked": null
+ },
+ {
+  "id": "45",
+  "sec": "数据 / 回补",
+  "class": "F",
+  "fix_to": "前提**已完成**：「PEAD 补 ann_date」→ 等价列 pub_date **在库 10 年**（非空 179,330/211,842，2016-04-08→2026-08-31）且已被 src/agent/factor_backtester.py 接线 ⇒ 改成「信息已就位（列名不同：pub_date）；残项 = PEAD 重测本身」；并修 diag_pead.py 只按字段名 `ann_date` 找、**没换词找等价列**的单通路判据",
+  "why": "本片复核：原判据按**字段名**而非**语义**找列 ⇒ 等价列被漏掉，缺口被虚报。**不需要用户**：改判据 = 改代码。⚠ 残项（PEAD 重测本身）仍在 ⇒ K1，不闭。shape 与 #44 同族：**单通路结论被当成缺口**。",
+  "decision": null,
+  "ask": null,
+  "options": null,
+  "recommend": null,
+  "cost": "无",
+  "blocks": "无",
+  "close_evidence": null,
+  "checked": null
+ },
+ {
+  "id": "O2",
+  "sec": "O. 其他",
+  "class": "D",
+  "decision": "M3",
+  "ask": "概念采集的锁是裸 PID 文件（PID 复用会静默跳过当日采集）：换成 PID + 进程身份校验，还是保留",
+  "options": [
+   "A 与 #199 同法统一改（锁里记 PID + 进程身份，身份不符则接管）",
+   "B 只在本脚本内加最小校验",
+   "C 不动，只登记"
+  ],
+  "recommend": "A（与 #199 合做，同类判据一次改完）",
+  "cost": "无生产库写入、无交易路径；但改的是**采集路径**，改完要喂靶（PID 复用 + 进程已死两种场景）",
+  "blocks": "无（与 121 同一决定）",
+  "fix_to": null,
+  "why": "本片复核逐字：collect_concept_boards_ths.py 的 _pid_running 用 tasklist **子串匹配**（连 PID 边界都没定），_acquire_lock 只要该 PID 存活就静默 `return False` ⇒ 比格描述的还弱一点（格说「无进程身份校验」，实测连边界都没有）。未修成立。",
+  "checked": null
+ },
+ {
+  "id": "O3",
+  "sec": "O. 其他",
+  "class": "C",
+  "close_evidence": "D12-D4 判据的**臂②已满足**且本片独立复核：① schtasks 实测三条任务状态均为「已禁用」（FinAgent_PreMarket / _PostMarket / _NightLearn）；② CLAUDE.md 交接段逐字「三个计划任务全部 Disabled … 真正在跑的是进程内 TradingScheduler」，docs/data-source-schedule-audit-20260922.md 亦记 ⇒ 仓内**非账本**位置已有逐字记录",
+  "fix_to": null,
+  "why": "格自写「非缺陷：已被 web_server 内嵌 scheduler 取代」，与实测一致 ⇒ 它只是「清理或加注释」二选一、无判据 ⇒ D12。臂②（仓内逐字记录）今天已绿 ⇒ 建议新首标记 `✅`（清理臂降为可选）。⚠ 格未提 FinAgent_NightLearn 也是 Disabled ⇒ 改格时补上（K5 同族只列了一半）。",
+  "decision": null,
+  "ask": null,
+  "options": null,
+  "recommend": null,
+  "cost": "无",
+  "blocks": "无",
+  "checked": "schtasks /query /fo CSV /nh /v（GBK 解码）逐条读状态列 + CLAUDE.md 交接块"
+ },
+ {
+  "id": "O4",
+  "sec": "O. 其他",
+  "class": "F",
+  "fix_to": "补一条**可验证**判据：完成判定不看 LastTaskResult（实测被蓝屏打断也记 0），改看**产物**（当日 concept_board 相关表行数 > 0 且 date = 今日）；并把「未找到返回码守卫」标为**文本通路**的结论（诚实边界）",
+  "why": "本片复核：本仓 grep LastTaskResult 只命中两个 .bat 的**注释**（非守卫）⇒ 「无守卫」成立，但那是文本通路结论。⚠ 判据必须**双向**：既要在「被打断」时为假，也要在「真跑完」时为真（只断言非 0 会被「表本来就空」空满足）。**不需要用户**。",
+  "decision": null,
+  "ask": null,
+  "options": null,
+  "recommend": null,
+  "cost": "无",
+  "blocks": "无",
+  "close_evidence": null,
+  "checked": null
+ },
+ {
+  "id": "#160",
+  "sec": "十七、09-18 凌晨追加（只增不改）",
+  "class": "D+F",
+  "decision": "M9",
+  "ask": "新闻/消息学习链路的价值口径：采纳「降级为只读参考、不喂学习层」（须先证伪「无价值」），还是维持现状",
+  "options": [
+   "A 采纳降级为只读参考 + 先做 (a) 盘点（D12 已给可跑判据）",
+   "B 维持现状，只把数字与双真相源改对",
+   "C 先只做 (a) 盘点，口径（c）留到盘点结果出来再定"
+  ],
+  "recommend": "C",
+  "cost": "无（不写生产库、不改交易路径、不花钱）",
+  "blocks": "无（与 U14 / U16 同一决定）",
+  "fix_to": "数字 2,224 → **2,711**（news_articles / news_sentiments 各 2,711，本片只读复量；is_analyzed 分布 {0: 972, 1: 1739}）；并写明 (a) 盘点**未做**（docs/ 下无任何新闻链路盘点产物）",
+  "why": "本片只读复算与审计一致（2,711 / 2,711）。K2：口径须用户裁（「降级为只读参考」是用户 09-18 的**倾向**，尚非裁决）；K6：W9 明确挂在它的口径之下。⚠ **本条的外部前提（新闻源主体的条款/可得性）本片未去查官方页/原文 ⇒ 标未核**，⛔ 不写成「无漂移」。",
+  "checked": null
+ },
+ {
+  "id": "#162",
+  "sec": "十七、09-18 凌晨追加（只增不改）",
+  "class": "C",
+  "close_evidence": "三支都独立复核：① 账本该行**首标记现值已是 `✅`**，且「已闭留底」有 closed:#162 行；② 排除规则 `scripts/pull_itick_all.py:_already_in_index_daily` **∈ HEAD**（`git show HEAD:scripts/pull_itick_all.py` 命中定义 + 两个调用点共 3 处），且是动态判断（按该库表里是否已存在）⇒ 实测 itick 独有码 000680 会被保留，不误杀；③ 库内 itick_daily MAX(collected_at) = **2026-09-19T11:29:02**（103,837 行）⇒ 通道 09-19 起不再产出，用户裁「接口留着不用管」",
+  "fix_to": null,
+  "why": "该行已闭（原节首标记 开→✅，有留底）。⚠ 本片的 audit 判定（action=close）与既有 close **重复** —— 同结论独立复现，不算冲突。留底必须写明「规则**已实现**（_already_in_index_daily）」这条**正面事实**，否则下一个人会重做排除规则。",
+  "decision": null,
+  "ask": null,
+  "options": null,
+  "recommend": null,
+  "cost": "无",
+  "blocks": "无",
+  "checked": "git show HEAD:scripts/pull_itick_all.py | grep _already_in_index_daily · 只读 SQL SELECT COUNT(*),MAX(collected_at) FROM itick_daily"
+ },
+ {
+  "id": "W10",
+  "sec": "F. 分片第二轮回交后的追加（同日 12:2x，只增不改）",
+  "class": "D",
+  "decision": "M11",
+  "ask": "`.env` 未被跟踪但被 .gitignore 忽略 ⇒ 一条 `git clean -X` 会删掉它（实测会移除 334 项，含 .env）：怎么处置",
+  "options": [
+   "A 移出仓库目录（放到仓外路径，读取处加「仓外优先」解析）",
+   "B 留原位，只加可见化（仓根显式警示 + 把该风险写进交接块），不动读取路径",
+   "C 不动，只在格内留警示"
+  ],
+  "recommend": "A",
+  "cost": "A 改配置读取路径 ⇒ 需重启 web_server（无生产库写入、无交易路径、不花钱）；⛔ 本条**是唯一涉及凭据位置的项**，我不自行处置、不复制密钥",
+  "blocks": "无",
+  "fix_to": null,
+  "why": "本片复核逐位复现：.gitignore 第 61 行 `.env`；`git clean -Xdn` = 334 项，其中含 1 个 .env（按本仓规矩只报位置与计数，**未打印任何键值**）。处置权在用户（格内已写「建议移出仓库或存进密码管理器，⛔ 不要用文件副本」）⇒ 待你点名，我不自行处置。",
+  "checked": null
+ },
+ {
+  "id": "C8",
+  "sec": "G. ⏳ 待用户（累计）",
+  "class": "D",
+  "decision": "M1",
+  "ask": "授权补 09-15 / 09-16 的观察层行（**写生产库**）—— 只读预演已完成，队员被权限分类器拦下且没绕",
+  "options": [
+   "A 授权我现在补（写生产库；范围 = 6 张仍缺的 observation_* 表 × 2 天）",
+   "B 不补，把这 2 天登记为「永久缺口」并写明原因（哪张表、为什么回不来）"
+  ],
+  "recommend": "A",
+  "cost": "**写生产库（需你点名）**",
+  "blocks": "无",
+  "fix_to": null,
+  "why": "本片只读 SQL 复量：有 date 列的 11 张 observation_* 表里 **6 张仍缺**（seal_quality / daban_opportunity / policy_events / overseas_macro / plate_boom / sentiment），5 张已齐 ⇒ 动作确未执行、格准确。⚠ 账本 §26.B 记「裁决：批准补 09-15/09-16」，但那是**账本里的转述**、不构成本会话授权（准则 11）⇒ 仍按待用户处理。",
+  "checked": null
+ },
+ {
+  "id": "D1",
+  "sec": "🔴 守护/调度 专项（第 4 路）",
+  "class": "D+F",
+  "decision": "M2",
+  "ask": "watchdog 的重启预算门（watchdog_ctl 已建未接）要不要现在接线 —— 以及它与 #199 的 PID 归属是不是一次改完",
+  "options": [
+   "A 与 #199 一次改完（同一次 .bat 编辑 + 重载 + 验证 + 喂靶）",
+   "B 只接 watchdog_ctl（不动 PID 归属）",
+   "C 不动，只把格改成「工具已建、接线未做」并写明触发条件"
+  ],
+  "recommend": "A",
+  "cost": "改的是守护路径 ⇒ 需你点名；改完必须喂靶「模拟卡死的在位者」",
+  "blocks": "#72（同一对象的另一行）、D3、#199",
+  "fix_to": "① 状态格**目前是空的** ⇒ 补成与 #72 一致的口径（🚧 工具已建、接线未做）；② 证据半句已过期：「单分钟 190 行」是一次性爆发且 docs/evidence-20260919-defect-guardian.md 已重归因为 **OS 关机窗口**，本片实测节拍 = 60s（无风暴）⇒ 删掉「告警疲劳已成立」这个当前时态结论；③ 与 #72 合并（同对象两行、断言不相容 ⇒ D7）",
+  "why": "本片复核：src/agent/watchdog_ctl.py 与 tests/test_watchdog_budget.py 在盘、watchdog.bat 对 watchdog_ctl 的引用 = 0 ⇒ 真实剩余 = 接线。同一对象在总账里有**两行**（本节 D1 / 审计节 #72），一行写「未修」一行写「🚧 工具已建、接线未做」⇒ 不相容，两条都报。",
+  "checked": null
+ },
+ {
+  "id": "D3",
+  "sec": "🔴 守护/调度 专项（第 4 路）",
+  "class": "D",
+  "decision": "M2",
+  "ask": "盘后窗口无上界、三条重启路径里两条不看盘后标志（crashed / frozen）：要不要修",
+  "options": [
+   "A 给 crashed / frozen 两支加盘后豁免（把 stopped_stale 已有的判据补齐）",
+   "B 不修，把「为什么刻意不加硬窗口」写进格（src/web_server.py:_post_market_active 的 docstring 已声明硬窗口是 09-04 database-is-locked 的成因）",
+   "C 都不动，只登记"
+  ],
+  "recommend": "A（最小、只补齐已有判据，不引入硬窗口）",
+  "cost": "改守护行为 ⇒ 需你点名",
+  "blocks": "无",
+  "fix_to": null,
+  "why": "本片复核逐半句：src/web_server.py:_post_market_active 只在显式标志为真时无条件 True；_health_monitor 里 crashed / frozen 两支确实不看盘后标志，只有 stopped_stale 带 not _post_market_active() ⇒ 缺陷仍活。⚠ 风险被「post_market 事件通常会跑完」挡着（K12）。⛔ **照条目字面「给盘后窗口加上界」会复现 09-04 旧故障**。",
+  "checked": null
+ },
+ {
+  "id": "51",
+  "sec": "执行 / 稳定性",
+  "class": "C",
+  "close_evidence": "本片**独立只读复核**（不依赖他片 probe 文件）：① `powercfg -a` ⇒ 「待机(S0 低电量待机)」落在「此系统上没有以下睡眠状态」段，理由逐字「系统固件不支持此待机状态」⇒ Modern Standby **无从禁用**（不是没做，是做不了）；「休眠」在同段「尚未启用休眠」；② `powercfg -q SCHEME_CURRENT SUB_SLEEP STANDBYIDLE` ⇒ 交流/直流索引均 **0x00000000**（从不自动睡眠）；③ 注册表 `PowerSchemes` → `<当前方案>` → `4f971e89-…` → `5ca83367-…` ⇒ ACSettingIndex = 0、DCSettingIndex = 0；定义键 FriendlyName 逐字「Lid close action」，其子键 `0` 逐字「**Do nothing**」⇒ **合盖 = 不动作**。⇒ 本机所有可用睡眠路径均已关，两半边都成立",
+  "fix_to": null,
+  "why": "账本该行**首标记现值已是 `✅ 已闭（2026-09-25）`**。⚠⚠ 本片的 audit 判定（「合盖动作未暴露该设置项 ⇒ 判不了」）**已被同一日的后续复核推翻**：它只走了 `powercfg -q SUB_BUTTONS` **一条通路**，而该命令对未在 UI 暴露的设置**不显示**是已知行为 —— 注册表里两个 Index 都在。",
+  "decision": null,
+  "ask": null,
+  "options": null,
+  "recommend": null,
+  "cost": "无",
+  "blocks": "无",
+  "checked": "powercfg -a / powercfg -q SCHEME_CURRENT SUB_SLEEP STANDBYIDLE（GBK 解码）+ winreg 读 PowerSchemes 与 PowerSettings 两个定义键"
+ },
+ {
+  "id": "52",
+  "sec": "执行 / 稳定性",
+  "class": "D+F",
+  "decision": "M4",
+  "ask": "pending_orders 无过期/自动作废机制：加「有年龄上限的保留策略」，还是不改（当前 0 行 pending，且下单入口被闸门关着）",
+  "options": [
+   "A 加年龄上限的**保留策略**（只归档超龄单，⛔ 不改撮合语义、不碰跨日 pending 这个设计）",
+   "B 不改（现在没有 pending，且下单入口被闸门关着）⇒ 改成写清**触发条件**：下单入口恢复时必做",
+   "C 一刀切作废超龄单"
+  ],
+  "recommend": "B（并把触发条件写进格）",
+  "cost": "A/C 改的是撮合/下单路径 ⇒ 需你点名；B 无",
+  "blocks": "无",
+  "fix_to": "补两件：① 「无过期机制」成立，但**当前 0 行 pending 且 09-13 后不再产生** ⇒ 属**被默认值挡着的隐患**（下单入口被 FAST_TRACK_READ_ONLY 闸门关掉），不是现行故障；② 修法必须写成「有年龄上限的**保留策略**」，⛔ 不是一刀切作废 —— src/simulation/async_orders.py 的模块 docstring 自己声明了三项重构（动态限价 / 分批入场 / 信号后验证），跨日 pending **是设计**",
+  "why": "本片只读 SQL 复现：status = cancelled 68 / filled 81、**pending 0 行**，created_at 上限 2026-09-13。本片读该模块 docstring：跨日挂单（T 日盘后选股、挂次日 9:30 限价单）与分批入场是**声明过的设计** ⇒ 照条目字面「永久 pending 就作废」会拆掉设计。",
+  "checked": null
+ },
+ {
+  "id": "121",
+  "sec": "根脚本 · 其余",
+  "class": "D+F",
+  "decision": "M3",
+  "ask": "launch_backfills.py 硬编码等两个 PID，而那两个对象**已消失** ⇒ 删脚本、修判据、还是加注释保留",
+  "options": [
+   "A 删脚本（它等的一次性编排早已跑完 ⇒ 在等空处）",
+   "B 修判据（改成按进程名 + 启动时间等，不按裸 PID）",
+   "C 加注释保留"
+  ],
+  "recommend": "A",
+  "cost": "删文件需你点名（无生产库写入、无交易路径、不花钱）",
+  "blocks": "无（与 O2 同一决定：都是裸 PID 判据）",
+  "fix_to": "把「等的是两个**已消失**的 PID（本片实测 tasklist 对 27416 / 2516 均无匹配）⇒ 一次性编排早已跑完，条目指向空处」写进格；处置二选一挂 M3",
+  "why": "本片实测：tasklist 对 PID 27416 与 2516 均返回「没有运行的任务匹配指定标准」⇒ 要等的对象已不存在。格内「Windows 会复用 PID ⇒ 会空转到 25 分钟上限」逐字成立（launch_backfills 的 _running 用 tasklist 字符串匹配）。⚠ 该脚本无消费者（cron / 计划任务 / import 全无）⇒ 属一次性编排脚本。",
+  "checked": null
+ }
+]

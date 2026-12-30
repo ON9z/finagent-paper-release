@@ -1,0 +1,1242 @@
+[
+ {
+  "id": "A18",
+  "shard": "S1",
+  "rec_idx": 6,
+  "k_rules": [
+   "K2",
+   "K4"
+  ],
+  "reason_type": "NEEDS_USER",
+  "quote": "D12 已给可验判据（用户的加/不加决定）· D13 对象仍在。⚠ 一处观察（未升级为 D 类）：账本 :1129-1136 记旧一次性任务「纯一次性、且已过期（任务名在说谎）」—— 我实测它仍在计划表里（Last=09-18 rc=0x",
+  "declares_no_action": false
+ },
+ {
+  "id": "A10",
+  "shard": "S1",
+  "rec_idx": 10,
+  "k_rules": [
+   "K2"
+  ],
+  "reason_type": "NEEDS_USER",
+  "quote": "D12 已给可验判据（用户选方案 + diff + 测试）· D13 对象仍在 ⇒ 无新增命中。",
+  "declares_no_action": false
+ },
+ {
+  "id": "A65",
+  "shard": "S1",
+  "rec_idx": 13,
+  "k_rules": [
+   "K2",
+   "K12"
+  ],
+  "reason_type": "NEEDS_USER",
+  "quote": "D12 已给三选一的可验判据 · D13 对象仍在 ⇒ 无新增命中。",
+  "declares_no_action": false
+ },
+ {
+  "id": "A61",
+  "shard": "S2",
+  "rec_idx": 1,
+  "k_rules": [
+   "K2",
+   "K12"
+  ],
+  "reason_type": "NEEDS_USER",
+  "quote": "四条待裁项全部仍然开 ⇒ K2，且 0.02 靠 skip_slippage 默认值挡着 ⇒ K12（防未来那条）。⚠ 格内「报告 docs/_digest/verify-d5-exec.md」是死路径（该目录已移出 repo，见 A84",
+  "declares_no_action": false
+ },
+ {
+  "id": "A39",
+  "shard": "S2",
+  "rec_idx": 5,
+  "k_rules": [
+   "K2"
+  ],
+  "reason_type": "NEEDS_USER",
+  "quote": "它是「待裁」项：两个修法都还没做，且都需用户挑 ⇒ K2 ⇒ 保持未收口。⚠ 未核的部分：我只复核了它列举的这 5 份文档与入口行，「后加内容永不进视野」这个全称判断我只在它给的样本上确认、未做普查。 【D6-D13】D9【不命中、但记一条",
+  "declares_no_action": false
+ },
+ {
+  "id": "A44",
+  "shard": "S2",
+  "rec_idx": 6,
+  "k_rules": [
+   "K1"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "它有明确的待办动作（把判据做成机制）而机制还没做 ⇒ K1 ⇒ 不能关。⚠ 该行引的出处 docs/_digest/e2aba827.md 是死路径（目录已移出 repo），原件在 C:/Users/<USER>\\.claude\\projec",
+  "declares_no_action": false
+ },
+ {
+  "id": "A57",
+  "shard": "S2",
+  "rec_idx": 7,
+  "k_rules": [
+   "K2",
+   "K4"
+  ],
+  "reason_type": "NEEDS_USER",
+  "quote": "该行是「待裁」：是否把 v5 判决改成三值、单位改成观测数，仍等用户；且它自带一个未来时点（466 交易日 ≈ 2028-08）⇒ K4（关掉等于销毁提醒）。⚠ 我只确认了「三值」这个词在多份文档里出现，⛔ 没有确认 v5 那份判决是否已改",
+  "declares_no_action": false
+ },
+ {
+  "id": "A7",
+  "shard": "S2",
+  "rec_idx": 10,
+  "k_rules": [
+   "K1",
+   "K6"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "⛔ 不 close：工具与测试就绪而不被调用正是 K1（设计已定未部署）；且 A78(b) 记的连锁风险仍活着（我实测 watchdog.bat __hidden__ 仍在跑）⇒ K6。 【D6-D13】D6-D13 无命中。D9【不命中】",
+  "declares_no_action": false
+ },
+ {
+  "id": "A69",
+  "shard": "S2",
+  "rec_idx": 14,
+  "k_rules": [
+   "K8"
+  ],
+  "reason_type": "BY_DESIGN_HOLD",
+  "quote": "【D6-D13】D12 命中：与 A78 同族 —— **自查登记类，没有任何做完判据** ⇒ 结构上注定常驻未收口。D9【不命中】：它记录的是判据缺陷（发现）。D10-D13 不命中。",
+  "declares_no_action": true
+ },
+ {
+  "id": "A76",
+  "shard": "S2",
+  "rec_idx": 15,
+  "k_rules": [
+   "K2",
+   "K3"
+  ],
+  "reason_type": "NEEDS_USER",
+  "quote": "⛔ 不 close：⑤ 两个修法都需用户点名（K2），且它自称的「今天没有活洞」依赖于「有人会跑 --strict」这一未核前提（K3）。⚠ 方法论附注：我对该行的否定通路（.git/hooks/pre-commit 不存在）**是错的**",
+  "declares_no_action": false
+ },
+ {
+  "id": "A53",
+  "shard": "S3",
+  "rec_idx": 1,
+  "k_rules": [
+   "K2",
+   "K8"
+  ],
+  "reason_type": "NEEDS_USER",
+  "quote": "残留 ①②③ 无产物 + 自声明继续跟踪 ⇒ 不许 close。⚠ 本条的外部部分（⑤ 反例/反-反）我**未能复拉**，标未核。",
+  "declares_no_action": false
+ },
+ {
+  "id": "A51",
+  "shard": "S3",
+  "rec_idx": 2,
+  "k_rules": [
+   "K3",
+   "K5"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "⚠ 残留③（失败原因走 debug 级）实测仍在。K3/K5 ⇒ 不许 close。⚠ 本节 D8 我**判不命中**：该 debug 分支是熔断器输入（高频、预期内），条目③自己也已限定「只对首次/去重」⇒ 与写者自声明的设计不冲突。",
+  "declares_no_action": false
+ },
+ {
+  "id": "A36",
+  "shard": "S3",
+  "rec_idx": 7,
+  "k_rules": [
+   "K2"
+  ],
+  "reason_type": "NEEDS_USER",
+  "quote": "是否挂 #11 仍未点名 ⇒ 不许 close。 ⚠ §8 第二遍：D6–D13 逐条过 ⇒ **全不命中**（所引文档与记忆都在＝D13 排除；#8 那行逐字仍「未找到(≠不存在)」＝D6 排除；判据「挂/不挂 #11」是可验证动作＝D1",
+  "declares_no_action": false
+ },
+ {
+  "id": "A21",
+  "shard": "S3",
+  "rec_idx": 9,
+  "k_rules": [
+   "K3"
+  ],
+  "reason_type": "OTHER",
+  "quote": "⚠ **六条判据本身我判不了** ⇒ verdict 保持 unverifiable，⛔ 不写 ok。",
+  "declares_no_action": false
+ },
+ {
+  "id": "A80",
+  "shard": "S3",
+  "rec_idx": 12,
+  "k_rules": [
+   "K4",
+   "K14"
+  ],
+  "reason_type": "BY_DESIGN_HOLD",
+  "quote": "到期日在未来 ⇒ 关掉=销毁提醒 ⇒ K4/K14 硬保留。 ⚠ §8 第二遍：D6–D13 逐条过 ⇒ **全不命中**（常量/告警式/核对脚本三项全在＝D6 排除；自带「不成立意味着什么」(退回5%或重标定)＝双向判据，非单向/恒真＝D",
+  "declares_no_action": true
+ },
+ {
+  "id": "A79",
+  "shard": "S3",
+  "rec_idx": 13,
+  "k_rules": [
+   "K2",
+   "K8"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "并集动作无产物 ⇒ 不许 close。⚠ D12 我**判不命中**：本条给出了可复跑程序（ls docs 人工看三类）且交付物（并集清单）明确 ⇒ 有完成判据。 ⚠ §8 第二遍：D6–D13 逐条过 ⇒ **全不命中**（判据=ls d",
+  "declares_no_action": false
+ },
+ {
+  "id": "A72",
+  "shard": "S3",
+  "rec_idx": 14,
+  "k_rules": [
+   "K3"
+  ],
+  "reason_type": "BY_DESIGN_HOLD",
+  "quote": "D12（**全命中**）：本条是**自查登记册** —— 通篇记录 3 处违反 + 1 处测量修正，其中 (a)(b)(c)(d) 均已「✅ 已修正落盘」，但**没有任何一句回答「做到什么程度算做完」** ⇒ 结构性不可闭，注定永久躺在未收",
+  "declares_no_action": true
+ },
+ {
+  "id": "A71",
+  "shard": "S3",
+  "rec_idx": 16,
+  "k_rules": [
+   "K8"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "⑤ 自标「未完成、⛔ 不得读成无增量」⇒ 自声明继续跟踪（K8）⇒ 不许 close。 ⚠ §8 第二遍：D6–D13 逐条过 ⇒ **全不命中**（复核脚本在＝D13 排除；实测 accrual_bs ∉ FACTORS 与格一致＝D6/",
+  "declares_no_action": false
+ },
+ {
+  "id": "A13",
+  "shard": "S3",
+  "rec_idx": 18,
+  "k_rules": [
+   "K2",
+   "K11"
+  ],
+  "reason_type": "NEEDS_USER",
+  "quote": "剩余问题纯属用户裁决 ⇒ 不许 close；属零对象类（K11）。 ⚠ §8 第二遍：D6–D13 逐条过 ⇒ **D6 不命中**：原路线(单独立项改 DSR_N_TRIALS)的作废**已写在同一格里**＋测试锁死 ⇒ 属「条目已更新」",
+  "declares_no_action": false
+ },
+ {
+  "id": "A3",
+  "shard": "S3",
+  "rec_idx": 19,
+  "k_rules": [
+   "K2"
+  ],
+  "reason_type": "NEEDS_USER",
+  "quote": "触发条件是用户点头 ⇒ K2 硬保留（本片 K2 首例）。⚠ D13 不命中：要建的对象是**尚未存在**（K11 族），不是曾经存在后消失。 ⚠ §8 第二遍：D6–D13 逐条过 ⇒ **D13 不命中**：要建的 PIT 表**从未存",
+  "declares_no_action": false
+ },
+ {
+  "id": "87",
+  "shard": "S4",
+  "rec_idx": 1,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "⛔ 不 close（缺陷仍在，且『修了也没用』这件事本身该写进格）。 【§8 二遍·撤回 D9】判据复核：D9 要求「条目的**判据本身**有逻辑病」。本条的判据（`_session` 未赋值 ⇒ 不可达）**给出了正确答案**（隔离实跑坐",
+  "declares_no_action": false
+ },
+ {
+  "id": "91",
+  "shard": "S4",
+  "rec_idx": 3,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "【缺陷本身实测仍在】：T+0 ETF 当日买入 available_qty=0 ⇒ execute_sell 硬拒 ⇒ 同日回转被挡。格=开，方向正确 ⇒ 不close。⚠ 引用时用订正口径 ［§8 二遍：本 class 数组已逐类复核判据",
+  "declares_no_action": false
+ },
+ {
+  "id": "95",
+  "shard": "S4",
+  "rec_idx": 4,
+  "k_rules": [
+   "K5"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "逐条实测=6/7 仍成立（d 已修），与 09-19『仍成立 6/7』逐条一致 ⇒ 格=开正确。⛔ 不许 close（K5：同类只修一处）。⚠ 建议就地在格里补记『#95-d 已修』，免得下一轮重核 【§8 二遍·撤回 D6】判据复核：「g",
+  "declares_no_action": false
+ },
+ {
+  "id": "125",
+  "shard": "S4",
+  "rec_idx": 5,
+  "k_rules": [
+   "K1",
+   "K9"
+  ],
+  "reason_type": "NEEDS_USER",
+  "quote": "⛔ 需用户点名；K9：判据未改对） ［§8 二遍：本 class 数组已逐类复核判据；撤回项见 why 内注记］",
+  "declares_no_action": false
+ },
+ {
+  "id": "127",
+  "shard": "S4",
+  "rec_idx": 7,
+  "k_rules": [
+   "K1"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "类未治：src/+scripts/ 内仍有 ≥14 处『json.load 失败 ⇒ 静默取默认值』。⛔ 但【不报 delta】：格的 22 条是另一台仪器（口径=『8 行内 except 返回默认值』，我的是『紧邻 return』，且我多",
+  "declares_no_action": false
+ },
+ {
+  "id": "128",
+  "shard": "S4",
+  "rec_idx": 8,
+  "k_rules": [
+   "K1"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "缺陷仍在、闸已上、⛔ 修改超出授权面 ⇒ 格=待办正确 ［§8 二遍：本 class 数组已逐类复核判据；撤回项见 why 内注记］",
+  "declares_no_action": false
+ },
+ {
+  "id": "99",
+  "shard": "S4",
+  "rec_idx": 11,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "⚠ 但缺陷本身**不减**：per-instance 节流 + 20+ 处 `SinaClient(...)` 实例churn 仍在 ⇒ 结论仍是 keep，只是位置该改成符号级（`sina_client.py::_throttle` 的实",
+  "declares_no_action": false
+ },
+ {
+  "id": "101",
+  "shard": "S4",
+  "rec_idx": 13,
+  "k_rules": [
+   "K4"
+  ],
+  "reason_type": "BY_DESIGN_HOLD",
+  "quote": "K4 ⇒ ⛔ 绝不 close（关掉=销毁这条到期提醒） 【§8 二遍·撤回 D10】判据复核：D10 要求「条目的**前提在世界里过期**」。实测：「日历只到 2026-12-31」是**本地缓存文件**的事实（json.load 实测",
+  "declares_no_action": true
+ },
+ {
+  "id": "102",
+  "shard": "S4",
+  "rec_idx": 14,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "缺陷原样在（abs(v)>1 的分界仍然错 100×），且消费者链路实测非死代码（factor_library 两个因子 + factor_backtester 取数）。格=开，与事实一致 ⇒ ⛔ 不 close【D9③ 单向 + D12",
+  "declares_no_action": false
+ },
+ {
+  "id": "106",
+  "shard": "S4",
+  "rec_idx": 17,
+  "k_rules": [
+   "K5"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "①已修（生产路径）/②仍在/⑤仍在 ⇒ 格=开方向正确。⚠ 引用时用订正口径（①已修到调用路径）。⛔ 不许 close（K5：同类只修了部分） ［§8 二遍：本 class 数组已逐类复核判据；撤回项见 why 内注记］",
+  "declares_no_action": false
+ },
+ {
+  "id": "64",
+  "shard": "S4",
+  "rec_idx": 18,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "缺陷【原样实测仍在】：重跑即凭空造 ¥19,832.67 现金，机制就是 :38 的假值兜底 + :57 的无条件加款（准则13/15 的精确形态：清理脚本可重入而加款不可逆）。格=开，与事实一致 ⇒ ⛔ 不 close。⛔ 本轮只读，未运",
+  "declares_no_action": false
+ },
+ {
+  "id": "70",
+  "shard": "S4",
+  "rec_idx": 21,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "格=开，与事实一致 ⇒ ⛔ 不 close【D9② 恒真 — 已用真实数据证明】问「什么输入下 volatility_regime 不是 high？」⇒ 混合序列每天都有巨额截面跳变，实测 vol=17.34 vs 真实 0.01~0.11",
+  "declares_no_action": false
+ },
+ {
+  "id": "71",
+  "shard": "S4",
+  "rec_idx": 22,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "缺陷实测仍在且数字与 09-19 逐位吻合（trade_decision 从 77 涨到 85，但两个非猎豹账户标签**仍是 0**）⇒ 整个学习栈对 500k 鳄鱼账户盲 + 跨账户记忆污染，判定成立。格=开正确 ⇒ ⛔ 不 close。",
+  "declares_no_action": false
+ },
+ {
+  "id": "72",
+  "shard": "S5",
+  "rec_idx": 0,
+  "k_rules": [
+   "K1",
+   "K2"
+  ],
+  "reason_type": "NEEDS_USER",
+  "quote": "落地须先停守护 = 待用户点名（K2）",
+  "declares_no_action": false
+ },
+ {
+  "id": "77",
+  "shard": "S5",
+  "rec_idx": 1,
+  "k_rules": [],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "⇒ 未脱节、仍开。⚠ 另一半「盘后窗口是否仍无上界」本片未单独 probe（只在 web_server /api 分支旁读到「timeout 提到 60min」的注释）",
+  "declares_no_action": false
+ },
+ {
+  "id": "79",
+  "shard": "S5",
+  "rec_idx": 2,
+  "k_rules": [],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "必扣 -20」成立，未脱节、仍开。⚠ 我**未复现**周一当天的 health 输出「每周一必报」是结构推导，不是当日实测",
+  "declares_no_action": false
+ },
+ {
+  "id": "82",
+  "shard": "S5",
+  "rec_idx": 3,
+  "k_rules": [],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "「只有一个校验点」实测成立 ⇒ 未脱节、仍开。⚠ 半句更新：:989 那次抓取现已有 30s 超时 ⇒ stale 窗口比 09-17 记录时更窄（但非零，且校验点仍在它**之前**）",
+  "declares_no_action": false
+ },
+ {
+  "id": "112",
+  "shard": "S5",
+  "rec_idx": 5,
+  "k_rules": [
+   "K3"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "第①半实测仍在 ⇒ 无脱节、仍开。⚠ 第②半本片未核 ⇒ 按作业单标未核，⛔ 不许据此判闭",
+  "declares_no_action": false
+ },
+ {
+  "id": "114",
+  "shard": "S5",
+  "rec_idx": 7,
+  "k_rules": [],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "两半都实测成立（读码，非推断）⇒ 未脱节、仍开",
+  "declares_no_action": false
+ },
+ {
+  "id": "116",
+  "shard": "S5",
+  "rec_idx": 9,
+  "k_rules": [
+   "K3"
+  ],
+  "reason_type": "OTHER",
+  "quote": "**判不了整行** ⇒ 按作业单写 unverifiable，⛔ 不写 ok。已 probe 的那半不构成「静默」（它有 debug 日志），但日志级别未核、且另外 3–4 个子项完全没量",
+  "declares_no_action": false
+ },
+ {
+  "id": "1",
+  "shard": "S5",
+  "rec_idx": 10,
+  "k_rules": [
+   "K2"
+  ],
+  "reason_type": "NEEDS_USER",
+  "quote": "⛔ 不闭：补丁 3（跨进程锁）是**新机制 + 动数据管线**，账本自己写「归用户裁」⇒ K2",
+  "declares_no_action": false
+ },
+ {
+  "id": "10",
+  "shard": "S5",
+  "rec_idx": 11,
+  "k_rules": [],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "三条实测成立 ⇒ 未脱节、仍开",
+  "declares_no_action": false
+ },
+ {
+  "id": "12",
+  "shard": "S5",
+  "rec_idx": 12,
+  "k_rules": [
+   "K3",
+   "K6"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "与「未购买/未接线」完全一致 ⇒ 无脱节。⚠ 账户侧「0 模块」未核（作业单 §5 要求查官方套餐页，本片工具池降级见 md「外部查证记录」）。⛔ 不闭：它是 #2（#352 第 0 层输入）的前置（K6），且上游 tqsdk 2026-0",
+  "declares_no_action": false
+ },
+ {
+  "id": "18",
+  "shard": "S5",
+  "rec_idx": 16,
+  "k_rules": [],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "账本的日期与实测逐字吻合 ⇒ 未脱节、仍开",
+  "declares_no_action": false
+ },
+ {
+  "id": "19",
+  "shard": "S5",
+  "rec_idx": 17,
+  "k_rules": [],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "三个判据（文件、日期、consec_fail=2）全对 ⇒ 未脱节、仍开",
+  "declares_no_action": false
+ },
+ {
+  "id": "2",
+  "shard": "S5(rec18)",
+  "rec_idx": 18,
+  "k_rules": [
+   "K2",
+   "K6"
+  ],
+  "reason_type": "NEEDS_USER",
+  "quote": "⛔ 不闭：依赖 #12（K6，未闭），且「29 条字段取哪几条」待用户裁（K2）",
+  "declares_no_action": false
+ },
+ {
+  "id": "4",
+  "shard": "S5(rec19)",
+  "rec_idx": 19,
+  "k_rules": [
+   "K1"
+  ],
+  "reason_type": "BY_DESIGN_HOLD",
+  "quote": "未脱节，仍是设计项（K1：有意未自动化，等排期）",
+  "declares_no_action": false
+ },
+ {
+  "id": "6",
+  "shard": "S5(rec21)",
+  "rec_idx": 21,
+  "k_rules": [
+   "K1"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "K1：完成后会新建 INSERT 写路径，账本已自记须重跑 `audit_write_paths.py`",
+  "declares_no_action": false
+ },
+ {
+  "id": "24",
+  "shard": "S5",
+  "rec_idx": 22,
+  "k_rules": [
+   "K3"
+  ],
+  "reason_type": "OTHER",
+  "quote": "无法从任何通路确定**（编号零引用、无同名产物、无符号）⇒ 判不了 ⇒ 按作业单写 `unverifiable`，⛔ 不写 `ok`。⚠ 已记一处**反向张力**（成本层确有 verdict 门在消费 net_t）：若「不可用」成立则该门是",
+  "declares_no_action": false
+ },
+ {
+  "id": "25",
+  "shard": "S5",
+  "rec_idx": 23,
+  "k_rules": [],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "「selection=0.10 固定」+「市值权/逆波动率权未做」两半实测成立 ⇒ 未脱节、仍开。⚠ 「#198 部分扫」这半本片未核",
+  "declares_no_action": false
+ },
+ {
+  "id": "27",
+  "shard": "S5",
+  "rec_idx": 24,
+  "k_rules": [],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "「未沉淀」实测成立（教训只活在当事脚本的头注里 = 一次性载体）⇒ 未脱节、仍开",
+  "declares_no_action": false
+ },
+ {
+  "id": "2",
+  "shard": "S5(rec25)",
+  "rec_idx": 25,
+  "k_rules": [
+   "K1",
+   "K2"
+  ],
+  "reason_type": "NEEDS_USER",
+  "quote": "⛔ 不闭：K1（设计已定未部署）+ K2（接线到交易路径须用户点名）",
+  "declares_no_action": false
+ },
+ {
+  "id": "4",
+  "shard": "S5(rec26)",
+  "rec_idx": 26,
+  "k_rules": [
+   "K3"
+  ],
+  "reason_type": "OTHER",
+  "quote": "⛔ 不得暴露给 LLM 段」**未核**（未查 prompt/上下文构造侧）⇒ 标未核",
+  "declares_no_action": false
+ },
+ {
+  "id": "5",
+  "shard": "S5",
+  "rec_idx": 27,
+  "k_rules": [
+   "K1",
+   "K7"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "⛔ 不闭：K1（未部署）+ K7（「只否证」这个判断本身没有反向样本证明它真能筛掉该筛的）",
+  "declares_no_action": false
+ },
+ {
+  "id": "6",
+  "shard": "S5(rec28)",
+  "rec_idx": 28,
+  "k_rules": [
+   "K1"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "未脱节、仍开（K1：数据侧与 D5 挂载点均未做）。⚠ 同段还写着「前 6 条假设全部 rejected@res:A1」「没有 forward_shadow 表」，这两个数本片未复核",
+  "declares_no_action": false
+ },
+ {
+  "id": "U2",
+  "shard": "S6",
+  "rec_idx": 0,
+  "k_rules": [
+   "K2"
+  ],
+  "reason_type": "NEEDS_USER",
+  "quote": "K2（待用户裁）⇒ 不许闭。",
+  "declares_no_action": false
+ },
+ {
+  "id": "U3",
+  "shard": "S6",
+  "rec_idx": 1,
+  "k_rules": [
+   "K2"
+  ],
+  "reason_type": "NEEDS_USER",
+  "quote": "待用户裁，非脱节。",
+  "declares_no_action": false
+ },
+ {
+  "id": "U4",
+  "shard": "S6",
+  "rec_idx": 2,
+  "k_rules": [
+   "K8",
+   "K1"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "格自写「保留，不关闭」⇒ K8。",
+  "declares_no_action": false
+ },
+ {
+  "id": "U7",
+  "shard": "S6",
+  "rec_idx": 4,
+  "k_rules": [
+   "K2"
+  ],
+  "reason_type": "NEEDS_USER",
+  "quote": "K2 ⇒ 不许闭。",
+  "declares_no_action": false
+ },
+ {
+  "id": "U8",
+  "shard": "S6",
+  "rec_idx": 5,
+  "k_rules": [
+   "K1",
+   "K8"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "K1（已定未实现）⇒ 不许闭。",
+  "declares_no_action": false
+ },
+ {
+  "id": "U9",
+  "shard": "S6",
+  "rec_idx": 6,
+  "k_rules": [
+   "K1"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "两个可选处方都没落地 ⇒ 仍开。",
+  "declares_no_action": false
+ },
+ {
+  "id": "U16",
+  "shard": "S6",
+  "rec_idx": 9,
+  "k_rules": [
+   "K2",
+   "K4"
+  ],
+  "reason_type": "NEEDS_USER",
+  "quote": "K2/K4 ⇒ 不许闭。",
+  "declares_no_action": false
+ },
+ {
+  "id": "4",
+  "shard": "S6",
+  "rec_idx": 12,
+  "k_rules": [
+   "K1"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "D9 不中（判据可证伪：regime.py 出现 macro 消费即闭）· D12 不中（有可验证判据）· **D7 不中**（与 #29 是同对象，但两条断言**相容**，D7 要求「不相容」）。仅 D3 边角：1767 → 1774（",
+  "declares_no_action": false
+ },
+ {
+  "id": "29",
+  "shard": "S6",
+  "rec_idx": 13,
+  "k_rules": [
+   "K1"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "结论实测成立，只数 1767→1774（D3 边角）。",
+  "declares_no_action": false
+ },
+ {
+  "id": "32",
+  "shard": "S6",
+  "rec_idx": 14,
+  "k_rules": [
+   "K1"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "定义在、调用方零 —— 逐字命中。",
+  "declares_no_action": false
+ },
+ {
+  "id": "#199",
+  "shard": "S6",
+  "rec_idx": 16,
+  "k_rules": [
+   "K1",
+   "K2"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "D11 不中（守卫行为与条目一致）· D9/D12 不中（有喂靶判据）。⚠ schtasks 同名两行易误读成「两个任务」—— 是**两个触发器**。",
+  "declares_no_action": false
+ },
+ {
+  "id": "#170",
+  "shard": "S6",
+  "rec_idx": 17,
+  "k_rules": [
+   "K8"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "差集**逐条复现**且与总账 09-19 22:5x 补记的 12 条**完全一致**· updated 仍 2026-09-12（格原文就是这么写的）⇒ 条目本身无脱节。**D11 弱命中**：工件 `_note` 自称「32 原子因子",
+  "declares_no_action": false
+ },
+ {
+  "id": "60",
+  "shard": "S6",
+  "rec_idx": 21,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "逐字命中，未认证状态未变。",
+  "declares_no_action": false
+ },
+ {
+  "id": "O2",
+  "shard": "S6",
+  "rec_idx": 22,
+  "k_rules": [
+   "K1"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "⚠ 实测比格描述的还弱一点 —— 连 PID 边界都没定（子串匹配）⇒ 未修成立。",
+  "declares_no_action": false
+ },
+ {
+  "id": "O3",
+  "shard": "S6",
+  "rec_idx": 23,
+  "k_rules": [
+   "K1"
+  ],
+  "reason_type": "BY_DESIGN_HOLD",
+  "quote": "**D12 命中（中）**：条目把自身定为「**非缺陷**」+ 处方是「建议清理**或**加注释」（二选一、无判据）⇒ **没有任何可验证的做完判据**，谁也没法关它。⚠ 同类里 NightLearn 也是 Disabled 而格未提 ⇒",
+  "declares_no_action": true
+ },
+ {
+  "id": "O4",
+  "shard": "S6",
+  "rec_idx": 24,
+  "k_rules": [
+   "K1"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "D12 不中（处方明确=加校验或改用它法）。⚠ 边界：「未找到守卫」是**文本通路**的结论；本仓无其他返回码消费方式，但这是诚实边界。",
+  "declares_no_action": false
+ },
+ {
+  "id": "N5",
+  "shard": "S6",
+  "rec_idx": 25,
+  "k_rules": [
+   "K8"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "停更与零消费者两条都复现、路线未变、文件都在。**D5 命中**：「停更 **8 天**（09-11）」是自带窗口的有时效表述，今天已是 **14 天** ⇒ 该数已过期。**D11 命中**：模块自己 docstring 的自称因子数（3",
+  "declares_no_action": false
+ },
+ {
+  "id": "#139",
+  "shard": "S7",
+  "rec_idx": 0,
+  "k_rules": [
+   "K5"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "标注＝未做（无机器可读清单）。格整体仍属实（确有一半没做完）⇒ 不判 stale；但「并列写法掩盖了进度差」。建议改格为「防重演 ✅（clean_trades.py:1+:5-6）/ 标注 ⛔ 未做（期望 src/ 下机器可读的不可归因日清",
+  "declares_no_action": false
+ },
+ {
+  "id": "#147",
+  "shard": "S7",
+  "rec_idx": 2,
+  "k_rules": [
+   "K5"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "Scheduler 半原样 ⇒ K5 半个修复。⛔ 不能整条 close（另半仍真）。格应改成：「Daemon ✅ 已修（`_spawn_daemon` 唯一创建点 + 退避 + 告警，∈HEAD）/ Scheduler ⛔ 仍零自愈 ——",
+  "declares_no_action": false
+ },
+ {
+  "id": "#148",
+  "shard": "S7",
+  "rec_idx": 3,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "属真缺陷、仍开。⚠ 未核（未超本片范围）：申万一级变更频率低 ⇒ 幅度仍未定量——格自己也这么写 ⇒ 与格一致。已逐条过 K1–K14，无一命中  【D6–D13】D7=与 #152 对**同一对象**不相容：`sector_ret`/`s",
+  "declares_no_action": false
+ },
+ {
+  "id": "#150",
+  "shard": "S7",
+  "rec_idx": 4,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "格与代码逐点一致，缺陷仍真。⚠ 具体危害点已定位（格未写）：factor_pnl handler 里 `while _post_market_running: time.sleep(30)`（:2719）—— 该标志若卡 True，这**不",
+  "declares_no_action": false
+ },
+ {
+  "id": "#151",
+  "shard": "S7",
+  "rec_idx": 5,
+  "k_rules": [
+   "K9",
+   "K3"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "缺口**扩大 12 倍**且判据腐烂（K9）。⚠ 但**不能据此判缺陷**：该模块 docstring 自陈范围是「32 因子」（`run` 也写「全铺 32 因子」）⇒ 「缺登记是不是缺陷」取决于**它到底该覆盖 44 还是 32**",
+  "declares_no_action": false
+ },
+ {
+  "id": "#152",
+  "shard": "S7",
+  "rec_idx": 6,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "真缺陷、仍开。已逐条过 K1–K14，无一命中  【D6–D13】D7=同 #148（**两条都报 id**）；D12=「三处一致」无定义目标——条目自陈「语义层级不同」，而「一致」在语义层级不同时不可判定 ⇒ 谁也没法关。",
+  "declares_no_action": false
+ },
+ {
+  "id": "#154",
+  "shard": "S7",
+  "rec_idx": 7,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "判据（weights 硬限 {-1,0,1} ⇒ 等权）**逐字复现**，未变。⚠ 未复核（非本片范围）：册内另写「grep risk_parity/inv_vol/ic_weight 全库零实现」— 我**没有**重跑该 grep ⇒ 该",
+  "declares_no_action": false
+ },
+ {
+  "id": "#158",
+  "shard": "S7",
+  "rec_idx": 8,
+  "k_rules": [
+   "K5"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "缺陷**仍在且仍在同一行**：LLM 返回 `\"\"` ⇒ body=`\"\"` ⇒ 不是 None ⇒ 跳过 fallback ⇒ 简报只剩固定风险段（正是用户 09-18 报的「飞书盘前简报消失」）。而同型缺陷在午间路径**已修**（#16",
+  "declares_no_action": false
+ },
+ {
+  "id": "#159",
+  "shard": "S7",
+  "rec_idx": 9,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "判据逐字复现（硬编码常量 + 无条件拼接）。行号漂 119→155 / 454→494，按本仓规矩**行号漂移不算脱节**。已逐条过 K1–K14，无一命中  【D6–D13】D12=两条路线（「改为首日/变更时发一次」vs「移出简报、单独",
+  "declares_no_action": false
+ },
+ {
+  "id": "#160",
+  "shard": "S7",
+  "rec_idx": 10,
+  "k_rules": [
+   "K2",
+   "K6"
+  ],
+  "reason_type": "NEEDS_USER",
+  "quote": "K2 命中：口径须用户裁（「降级为只读参考」是用户 09-18 的倾向，尚非裁决）；K6 命中：`W9` 明确挂在它的口径之下（`is_analyzed` 先别修）  【D6–D13】D11=断言两张表「各 2,224 行」，现测各 **2",
+  "declares_no_action": false
+ },
+ {
+  "id": "#169",
+  "shard": "S7",
+  "rec_idx": 12,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "「写失败静默」这一层未修（08-27 修的是另外三个成因，与格内所述一致）。行号由 2155-2191 漂到 2394+，按本仓规矩不算脱节。已逐条过 K1–K14，无一命中  【D6–D13】D6–D13 逐条过，**无一命中**：路线（",
+  "declares_no_action": false
+ },
+ {
+  "id": "#80",
+  "shard": "S7",
+  "rec_idx": 13,
+  "k_rules": [
+   "K13",
+   "K5"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "⛔ 但不许 close：**K13 命中** —— 守卫是**单向的/无人消费**的（`loop_stuck`/`missing_today` 只出现在 `/api/scheduler` 的 JSON 里，health 与 watchdog",
+  "declares_no_action": false
+ },
+ {
+  "id": "K1",
+  "shard": "S7",
+  "rec_idx": 14,
+  "k_rules": [
+   "K3",
+   "K8"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "属 K3（未核，是否还有别的入口）不，实为「执行未开始」。⛔ 不 close。⚠ 「读序已定死」这一半建议在格内补记，否则下一个人会重做「拿 URL」这一步  【D6–D13】D6=条目成立的**前提**（「K1 此前卡在拿不到 URL」",
+  "declares_no_action": false
+ },
+ {
+  "id": "K2",
+  "shard": "S7",
+  "rec_idx": 15,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "判据（出对照表）未达成、无产物 ⇒ 格准确、真待办。已逐条过 K1–K14，无一命中  【D6–D13】D6–D13 逐条过，无一命中（判据「出对照表」明确且可验；对照源仍是固定文章，无外部漂移）。 || ⚠ **D10 = unverif",
+  "declares_no_action": false
+ },
+ {
+  "id": "K3",
+  "shard": "S7",
+  "rec_idx": 16,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "候选未检验、无产物 ⇒ 格准确。⚠ 格内自带的前置条件（「必须过我们现有 PBO/置换闸」）属**方法要求**，不是到期日 ⇒ 不构成 K4。已逐条过 K1–K14，无一命中  【D6–D13】D6–D13 逐条过，无一命中。⚠ D12 也",
+  "declares_no_action": false
+ },
+ {
+  "id": "K4",
+  "shard": "S7",
+  "rec_idx": 17,
+  "k_rules": [
+   "K11"
+  ],
+  "reason_type": "BY_DESIGN_HOLD",
+  "quote": "【D6–D13】D12=**显式无动作**（「现在只标注缺口，不盲加；走 ETF 落地时才加一层成本」）⇒ 不存在任何「做完判据」⇒ 结构上注定永不可闭。⚠ 非 D13：ETF 落地是**尚未出现**（K11），不是曾经存在后消失。",
+  "declares_no_action": true
+ },
+ {
+  "id": "K6",
+  "shard": "S7",
+  "rec_idx": 18,
+  "k_rules": [
+   "K11"
+  ],
+  "reason_type": "BY_DESIGN_HOLD",
+  "quote": "无判据、无动作、无 owner ⇒ 永不可闭。",
+  "declares_no_action": true
+ },
+ {
+  "id": "K7",
+  "shard": "S7",
+  "rec_idx": 19,
+  "k_rules": [
+   "K11"
+  ],
+  "reason_type": "BY_DESIGN_HOLD",
+  "quote": "自陈即无动作）。K11 命中（触发条件出现即激活）。⚠ 与 K4/K6 同属 `W30②` 的结构性虚高：`⏳ 登记` 被计入未收口。⛔ 不删  【D6–D13】D12=「只登记，不立项」⇒ 同 K6，永不可闭。",
+  "declares_no_action": true
+ },
+ {
+  "id": "W7",
+  "shard": "S7",
+  "rec_idx": 20,
+  "k_rules": [
+   "K5"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "⛔ 不 close：K5 命中 —— 后半「判错条目也要能被推翻」的机制仍缺，而且**同一批 19 条注释里还剩 `validate_buy_intent` 等**未复核（文件自陈）。⚠ 本节只增不改 ⇒ 落库时只进『已闭留底』节，⛔ 不动",
+  "declares_no_action": false
+ },
+ {
+  "id": "W9",
+  "shard": "S7",
+  "rec_idx": 21,
+  "k_rules": [
+   "K6"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "判据（游离 ORM 对象 + 硬编码 False + 972 行日期边界）**三项全复现**，无漂移 ⇒ 真缺陷、仍开。K6 命中：格内已明确「先别修，等 #160 的口径定了再动」，而 #160 仍开（我已单独审）⇒ 依赖成立。已逐条过",
+  "declares_no_action": false
+ },
+ {
+  "id": "W10",
+  "shard": "S7",
+  "rec_idx": 22,
+  "k_rules": [
+   "K2"
+  ],
+  "reason_type": "NEEDS_USER",
+  "quote": "待用户点名，⛔ 我不自行处置（更不复制密钥）。已逐条过 K1–K14，K2 命中外无其他  【D6–D13】D6–D13 逐条过，无一命中（处置权在用户，不是「无人能闭」；实测 334 项/.env 逐位复现）。",
+  "declares_no_action": false
+ },
+ {
+  "id": "W2",
+  "shard": "S7",
+  "rec_idx": 23,
+  "k_rules": [
+   "K5",
+   "K12"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "数目（7 张）与机制（潜伏、无巡检）**复现**，无漂移 ⇒ 真隐患、仍开。K5 命中：W1 已修**一处**（`backfill_money_standalone.py` 的 `news_articles` 写入），而**类**未登记 →",
+  "declares_no_action": false
+ },
+ {
+  "id": "W3",
+  "shard": "S7",
+  "rec_idx": 24,
+  "k_rules": [
+   "K3"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "文档声明与实测不符**仍成立**（文件头原样 + 无同名计划任务）⇒ 格准确、真待办。行号未引用（符号名核对）。K3 命中：格内自陈「是否有**非计划任务**的入口我未核 ⇒ 标未核」⇒ 我也未核（未去查 .bat 链外的其它入口），⛔ 不",
+  "declares_no_action": false
+ },
+ {
+  "id": "N8",
+  "shard": "S7",
+  "rec_idx": 25,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "真缺陷、仍开、未派。已逐条过 K1–K14，无一命中  【D6–D13】⚠⚠ **D11 是最重的一条（本片新增实测）**：条目前提**已不复现** —— 现测 `python scripts/longrun_sentinel.py --",
+  "declares_no_action": false
+ },
+ {
+  "id": "C8",
+  "shard": "S7",
+  "rec_idx": 26,
+  "k_rules": [
+   "K2"
+  ],
+  "reason_type": "NEEDS_USER",
+  "quote": "K2 命中：写生产库需用户点名（格内已记「队员被权限分类器拦下，理由：队友消息不是用户授权，没绕」）⇒ ⛔ 我不自行补、也不绕。⚠ 附实测：账本 §26.B 已记「裁决：批准补 09-15/09-16」，但那是**账本里的转述**，不构成我",
+  "declares_no_action": false
+ },
+ {
+  "id": "C6",
+  "shard": "S7",
+  "rec_idx": 27,
+  "k_rules": [
+   "K4"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "「从未备份」仍成立（备份目录无 minute_bars 副本）⇒ 格准确。⚠ **D5 时效判据恰好命中并被格自己覆盖**：格写「下次机会 09-25 周五」—— 今天就是 09-25 且是周五，而 15:30 的窗口**尚未到**⇒ 本条",
+  "declares_no_action": false
+ },
+ {
+  "id": "W25",
+  "shard": "S7",
+  "rec_idx": 28,
+  "k_rules": [
+   "K3"
+  ],
+  "reason_type": "OTHER",
+  "quote": "格准确、真待核。K3 命中：格内自己标的两条未核（JSON 缓存是否与 akshare 当期日历逐日一致；#2 与 #1 分歧天数）我**也未核** ⇒ 不写成「一致」或「不一致」。⚠ 格内那句「⛔⛔ 但那是错的」（把 #2 换成 #1）",
+  "declares_no_action": false
+ },
+ {
+  "id": "H1",
+  "shard": "S7",
+  "rec_idx": 29,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "「刷新快照的那次提交永远过不了」的死锁仍在。真缺陷、仍开。⭐ **应合并：#34 与 H1 是同一缺陷**（同一文件同一函数，两个编号空间各记一份，见本片 .md）。已逐条过 K1–K14，无一命中  【D6–D13】D6–D13 逐条过",
+  "declares_no_action": false
+ },
+ {
+  "id": "H2",
+  "shard": "S7",
+  "rec_idx": 30,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "开盘瞬间必扣 15。⛔ 2026-09-20 新增的 frozen 分支（修 #78）**不是**本条的修（它挡的是「last_scan 陈旧」那半，本条挡的是「last_scan 为 None」那半）⇒ ⚠ 别把 #78 的修读成 #3",
+  "declares_no_action": false
+ },
+ {
+  "id": "37",
+  "shard": "S7",
+  "rec_idx": 31,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "注释与代码不符，仍开。⚠ 未复核（非本片范围）：格内提到的对照物（`trading_daemon.py` 的「持>10日且盈亏<3%」与 `intelligent_sell.py` 的「持>5d且盈利<2%」）我没有重跑 ⇒ 该半句标未核",
+  "declares_no_action": false
+ },
+ {
+  "id": "38",
+  "shard": "S7",
+  "rec_idx": 32,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "真缺陷、仍开。已逐条过 K1–K14，无一命中  【D6–D13】D6–D13 逐条过，无一命中。⚠ D8 **不**命中：脚本头 :13 只声明 PID 锁的**用途**（「配 cron 周期重拉 + PID 锁防并发双跑」），**未**",
+  "declares_no_action": false
+ },
+ {
+  "id": "40",
+  "shard": "S7",
+  "rec_idx": 33,
+  "k_rules": [
+   "K12"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "机制仍真（schtasks 的 rc 语义与「任务是否跑完」不等价）⇒ 格准确。K12 命中：**至今没出事全靠「下游没有任何消费者读 LastTaskResult」这一个事实挡着** —— 我实测全仓只有 3 处注释、零读取点 ⇒ 一旦有",
+  "declares_no_action": false
+ },
+ {
+  "id": "34",
+  "shard": "S7",
+  "rec_idx": 34,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "与 H1 判定相同：死锁仍在。⭐ **应合并：#34 与 H1 是同一缺陷**（同一文件同一函数 `_load_prev`），两个编号空间各记一份 ⇒ 正是 `W32` 的结构性根因②「同一批缺陷在两个编号空间各记一份、只回写一侧」。⛔ 落",
+  "declares_no_action": false
+ },
+ {
+  "id": "35",
+  "shard": "S7",
+  "rec_idx": 35,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "与 H2 判定相同：缺口原样、无时长维度、2026-09-20 新增的 frozen 分支（修 #78）挡的是另一半。⭐ **应合并：#35 与 H2 是同一缺陷**（两个编号空间各记一份）。已逐条过 K1–K14，无一命中  【D6–D1",
+  "declares_no_action": false
+ },
+ {
+  "id": "E2",
+  "shard": "S8",
+  "rec_idx": 2,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "缺陷活, 格写未修准确。 [§8 追加] D6(部分): 条目路线(补代际校验点)已被 #75 的协作停止信号(_stop_evt+join+拒绝重启)部分取代; 但该信号只在循环顶(:413)被观察 ⇒ 残余仍在。",
+  "declares_no_action": false
+ },
+ {
+  "id": "T4",
+  "shard": "S8",
+  "rec_idx": 3,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "缺陷活, 格写未修准确。 [§8 追加] ⭐ D7(实测坐实): T4/#87「不可达死代码」 vs 账本 #142「08-13 000063 radar_redeploy 经 _auto_prune_positions 触发两次(各170",
+  "declares_no_action": false
+ },
+ {
+  "id": "T7",
+  "shard": "S8",
+  "rec_idx": 4,
+  "k_rules": [
+   "K12"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "是一颗「无人触碰即不响」的雷 —— 被「调用者只有测试脚本」这个默认值挡着(准则 20), 一旦接进盘前流程即阻断全部交易。 [§8 追加] D9①(空满足): 判据 ratio=up/max(total,1) 在「零行」时得 0 ⇒ 把「",
+  "declares_no_action": false
+ },
+ {
+  "id": "T9",
+  "shard": "S8",
+  "rec_idx": 5,
+  "k_rules": [
+   "K3"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "缺陷活, 格写未修准确。行号 634→639 属常态漂移。 [§8 追加] ⭐ D7: 同一对象(T+0 ETF 豁免)被两处断言成不相容状态 —— 本条/trading 证据「豁免是死的」 vs docs/audit-2026-09-13",
+  "declares_no_action": false
+ },
+ {
+  "id": "117",
+  "shard": "S8",
+  "rec_idx": 13,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "三半句逐条实测成立且脚本仍在用(有活的计划任务消费者) ⇒ 格写开准确。 [§8 追加] D6 复核为【否】: 条目点名的三个做法(无 timeout/弱交易日 fallback/按端口杀)在现码逐条对应, 且它编排的 retrain_mo",
+  "declares_no_action": false
+ },
+ {
+  "id": "122",
+  "shard": "S8",
+  "rec_idx": 18,
+  "k_rules": [
+   "-"
+  ],
+  "reason_type": "FACT_STILL_OPEN",
+  "quote": "会让正在写的采集/daemon 撞锁(反向也是: 它自己会被写者挡回)。格写开准确; 文件 09-24 仍在改 ⇒ 非死文件。 [§8 追加] D6 复核为【否】: 该文件 09-24 被重写过(+84/−4, 改的是判据对象=标记名),",
+  "declares_no_action": false
+ }
+]

@@ -1,0 +1,140 @@
+{
+  "shard": "W",
+  "generated": "2026-09-26",
+  "_method": "只读普查。全部证据为本次亲自执行的命令输出/亲自读到的源码或账本逐字，未采信任何分片自述。判据三值：completed=有一手证据证明要求已满足；uncertain=判据本身不适用(无对象)或只覆盖了部分要求(已写明缺哪条)；still_open=找不到任何「已完成」的一手证据。",
+  "items": [
+    {
+      "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W36",
+      "id": "W36",
+      "verdict": "still_open",
+      "evidence": "本次全仓 grep（我执行）`is_loop_stuck|missing_events`：生产侧命中【只有】src/agent/scheduler.py:801（定义 is_loop_stuck）· :811（定义 missing_events）· :974/:976（get_status 的 JSON 字段 'loop_stuck'/'missing_today'）；其余命中全在 tests/ 与 docs/ 与 logs/。⛔ 无任何 health / watchdog 消费方。",
+      "note": "判据是合取两项：(a) 被 health 或 watchdog 消费 —— 本次实测【不成立】；(b) 拿已知坏样本喂一遍证明它会红 —— 这一半【成立】：tests/test_scheduler_liveness_and_state.py:209-248 逐条喂坏样本（_last_loop_ts 回拨 ⇒ is_loop_stuck() is True；_last_run={} ⇒ missing_events 报出 pre_market/post_market）。⇒ 缺的是 (a)。⚠ 与 LEFTRIAGE-OUT-3.json（判 STILL_OPEN，理由同）一致。"
+    },
+    {
+      "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W38",
+      "id": "W38",
+      "verdict": "completed",
+      "evidence": "用户 2026-09-25 裁决「三件均不合并」已逐条落地，且我本次用 grep -n 亲自在账本里核到三处锚点/交叉引用：① `docs/backlog-master-20260917.md:2775` 逐字 `<!-- W38(a): 外溢待归属，禁止并入任何行 -->`；② 同文件 `:87` 逐字 `<!-- #6-cont -->`，且 #6 格内（`:86` 末）有锚点式指针逐字「↓（续见下方「#6 续文」块 · 锚点 #6-cont）」；③ `:2774` 与 `:2807` 两条各带逐字「【同题重复，见 §7h(2)，按设计保留；本轮不合并。】」。闸侧：tests/test_ledger_cell_counts.py 两条新判据在（:154 test_no_truncated_rows · :163 test_no_spilled_rows）且两个反向检查在（:172 test_trunc_allowlist_is_not_stale · :179 test_spill_allowlist_is_not_stale）。",
+      "note": "这是「状态格首标记没跟上」的典型：格内【已经】完整记录了用户裁决与执行细节，但格首仍写「⏳ 待裁（三件）」，故 parse() 把它算作未收口。⛔ 建议只改首标记，⛔ 不动正文（正文含承重的连锁说明）。"
+    },
+    {
+      "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W39",
+      "id": "W39",
+      "verdict": "still_open",
+      "evidence": "本次换通路复核（准则 07：不用管道、用 find + 逐文件计数）搜「40852」：全仓命中文件 20 个，逐个看其上下文（含 logs/tmp_before.json · docs/audit-staleness-20260925/*.json · docs/backlog-master-20260917.md）——【全部】是 2026-09-23 20:2x 的启动登记（`powershell Start-Process ... PID 40852`、日志 [START] 20:27:25）与各分片对该登记的转述。⛔ 找不到任何 40852 的 py-spy 复测产物（无 dump 文件、无 dump 文本）。",
+      "note": "无法回溯：源进程 40852 早已不存在，且本仓历史 py-spy 只在 A51/A67 两处有真实 dump（针对别的 PID）。⇒ 该项若仍要核，须先证明「复测对象还在」，否则属无对象。"
+    },
+    {
+      "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W40",
+      "id": "W40",
+      "verdict": "uncertain",
+      "evidence": "账本 `docs/backlog-master-20260917.md:239`（A51 行）逐字：「🔁🔁🔁🔁 2026-09-23 22:5x 第四次推翻（⚠ 同一条上第 4 次，我主动【停止追】）… ⇒ 真相 = 两条不同的消息：本脚本的 print（走 stdout）+ baostock_client 的 logger.debug。日志只出现后者 ⇒ 说明异常在 get_valuation_history 内部就被吞、没传到 :143 ⇒ ⚠ **failed 计数的来源仍未确认**」· 逐字「我的决定：停止追这一条（不是'查到了'，是'不追了'）」。",
+      "note": "覆盖了部分（把「原因被丢弃」证伪、把「走 logger.debug」证伪、定位到异常在内部被吞），但缺两条：① 「「异常」行为何没进日志」这一问本身仍未闭合（账本逐字「failed 计数的来源仍未确认」）；② A51 行自己的残余 ③（把失败原因从 debug 级升 warning，运维可见）未做，仅标「低优先」。⚠ 本条已被人为放弃，⛔ 若判 completed 等于把一个主动停追写成已交付。"
+    },
+    {
+      "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W41",
+      "id": "W41",
+      "verdict": "still_open",
+      "evidence": "本次读 `docs/audit-staleness-20260925/DECISIONS.md:57` 逐字：`| DEC-3 LLM 选股 Step 3.5 口径 | A38·A52·A54 | P7 |` ⇒ 该问题【已进】待用户裁决清单，且无任何裁决记录。",
+      "note": "需用户点名（分片已标）。⇒ 判据本身是「等一条用户裁决」，不是「缺一个动作」。"
+    },
+    {
+      "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W42",
+      "id": "W42",
+      "verdict": "still_open",
+      "evidence": "本次读 `docs/audit-staleness-20260925/DECISIONS.md:61` 逐字：`| DEC-7 #352 的 29 条字段取哪几条 | A53②·A54 | P6 |` ⇒ 已进待裁清单，无裁决记录。",
+      "note": "同 W41，需用户点名。⚠ 与 #354 的拆名定案的关系：D12-OUT-D3.json:100 逐字「#352 的 29 条字段取舍 … 它们的归属地是账本 A53（状态列逐字『主体已定案（拆名）；残留 ①后半·②③』）⇒ 拆名时须把它们留在 A53，⛔ 不要随本行一起消失」⇒ 与 #354 不是同一件事，无「命中即合并」。"
+    },
+    {
+      "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W43",
+      "id": "W43",
+      "verdict": "uncertain",
+      "evidence": "① 被判据指向的对象自己的 docstring（我亲自读）：`src/agent/constraint_judge.py:177` 逐字「- 容量: 需逐股流动性(Amihud), judge 层无逐股数据 → 不计算, 见 gate11。」；`:187` 返回 `\"capacity_note\": \"容量需逐股流动性, judge 层不计算(见 gate11)\"`；`:726` 逐字「…过六关(OOS 效用/换手/成本/容量/回撤)待 T1 落地后由组合回测承载」。② 已有裁决记录：commit `0ba584e`（docs(决策页): 容量闸门 —— 补完 §七）§7.5 逐字「⭐ `W43` 的解：它的判据指向一个【按设计不存在】的对象 … 按闸门第 2 步（先读工件自己声明的规矩）：**设计如此，⛔ 不是缺陷** ⇒ **`W43` 的判据【不适用】（无对象 + 理由）** —— 容量按设计归 gate 11，不在 judge 层」。",
+      "note": "判据不适用：无对象 + 理由（容量按设计归 gate 11，judge 层逐股数据不存在 ⇒ 无容量路径可跑）。⭐ 已有一条零活影响的附带陷阱须随裁决一起保留（0ba584e §7.5 逐字：「`capacity_min` 在 `CONSTRAINT_REGISTRY`（19 条）里，但 judge 无其分支 ⇒ 将来若有人 `judge(\"capacity_min\")`，会走通用日频超额路径返回与容量无关的数（实测当前零调用者）」。"
+    },
+    {
+      "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W44",
+      "id": "W44",
+      "verdict": "uncertain",
+      "evidence": "本次读 `docs/audit-staleness-20260925/AUDIT-S1.json#A85` 逐字：「【D12】条目是「本人已记」的自查登记：四条均为【复发】却**没有一条带修复动作或验收判据**（哪条修好、拿什么判它修好，都没写）⇒ 无判据 ⇒ 注定长期躺在未收口里」。账本 `:258`（A85 行）逐字把 (b) 定为「准则 08 新增节『复述时丢作用域』—— 2 处」，(a) 标了「✅ 已在报告中改标」，(b)(c)(d) 未标 ✅。",
+      "note": "判据不适用：无对象 + 理由。W44 拆的是 A85 的 (b)，而 (b) 是【对话复述纪律】类，动作对象不存在于任何文件 ⇒ 无「做完」态。⭐ 本仓已有先例支持按记录类处置：账本 `:270`（A67）逐字「✅ 已核可关（2026-09-25 02:2x，vf-B）：无残留；唯一子项当日已 ✅ 定案。**属记录性条目**」。⛔ 若照 A67 先例，W44/W47 应判「记录·不再跟踪」而非留在未收口里。"
+    },
+    {
+      "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W45",
+      "id": "W45",
+      "verdict": "uncertain",
+      "evidence": "两层一手证据，方向相反：① 16:25 那一刻的缺席【已解释】—— 账本 `:270`（A67 行）逐字「✅ 2026-09-24 16:25:02 py-spy 定案（PID 18584 = `python -m src.web_server`，dump 90 行 / 12 线程）：12 条线程逐条列出（…`_health_monitor`…`scheduler._run`…）**关键词 `daemon`/`tick`/`trading_daemon` 全 dump 零命中** ⇒ ⭐ 不是冻结：`trading_daemon` 是**盘中**组件，**盘后不跑**」。② 但该解释已被证伪一半 —— 账本 `:265`（A72 行）逐字「20:23 的 py-spy（11 线程）里出现了 `Thread-3570 (_run)` → `_run (src/agent/trading_daemon.py:435)`（⚠ 20:23 **也是盘后**）⇒ ⭐ **我的解释不完整** ⇒ 正确说法 = 「**16:25 那一刻没有 daemon 线程（原因【未核】）；20:23 有**」。",
+      "note": "覆盖了部分（16:25 的线程清单已实测、盘后不跑的解释已给出），缺：16:25 缺席与 20:23 出现的【调和】—— A72 自己已把结论收窄为「原因未核」。本次我在 docs/*.md 与账本里换通路复核，⛔ 未找到对该调和的任何后续解答。⚠ 与 D1（守护/调度）同源这一问也未见合并动作。"
+    },
+    {
+      "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W47",
+      "id": "W47",
+      "verdict": "uncertain",
+      "evidence": "同 W44：`docs/audit-staleness-20260925/AUDIT-S1.json#A85` 逐字「四条均为【复发】却没有一条带修复动作或验收判据 ⇒ 无判据 ⇒ 注定长期躺在未收口里」。账本 `:258` 把 (d) 定为「准则 16『代理量当锚点』—— 1 处（⚠ 我已自曝其盲区）：拿「归一化后 `类别@表@文件` 集合不变」当「写入面未变」的证据 ⇒ ⚠ **它看不见『同一文件同一表的新增调用』**（我的 `ADD COLUMN retry_count` 正是这一档）」。",
+      "note": "判据不适用：无对象 + 理由（同 W44）。⚠ 但 (d) 的自曝盲区本身【有】具体技术后果，且与 W52 的 `retry_count` 同源 —— 建议若将来处理 W52 时一并核对这条盲区，⛔ 不要让它随「记录类」一起消失。"
+    },
+    {
+      "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W48",
+      "id": "W48",
+      "verdict": "uncertain",
+      "evidence": "① 写者：commit `cdd1bc1` 逐字 `fix(W29+W48): 锁异常不再中止整轮(catch-by-code) + _json 列改用 json.dumps(整类 5 处)`；本次实读 `src/data/pipeline.py` 五处现已全部 `json.dumps(..., ensure_ascii=False)` —— `:982 tags_json` · `:1041 keywords_json` · `:1042 entities_json` · `:1064 affected_sectors_json` · `:1065 affected_stocks_json`。② 守卫：`tests/test_json_columns_written_as_json.py` 在（4390 字节，docstring 逐字「按 **AST** 看**语法结构**…⛔ 不匹配字符串形状…`test_guard_is_not_vacuous` 拿**已知坏样本**（合成源码）喂一遍 ⇒ 必须报出来」）。",
+      "note": "缺【存量迁移】：本次我 2026-09-26 只读实查生产库 `<EXCLUDED_DATA_ROOT>/database/market_data.db` —— `news_sentiments` 现 2,808 行，`entities_json` 非法 **1,823**、`keywords_json` 非法 **2,711**、两列 NULL 均 0（与账本 09-25 的数字逐字一致 ⇒ 存量未动）。⇒ 写者侧已修，坏数据仍在，须用户点名写产库。"
+    },
+    {
+      "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W49",
+      "id": "W49",
+      "verdict": "still_open",
+      "evidence": "本次读码（`collect_concept_boards_ths.py` 全文件 grep `fail` + 读文件尾）：`fail` 只出现 5 处 —— `:258 total_rows = fail = 0` · `:306`（进度行打印）· `:309 fail += 1` · `:320`/`:322`（完成行打印），⛔ 不进任何退出路径；文件末尾逐字 `if __name__ == \"__main__\": main()`，而 main() 在这两行 print 之后即返回 ⇒ `fail > 0` 仍退 **0**。全文件唯一的 `sys.exit` 在 `:215`（`sys.exit(0)`，早退分支）。",
+      "note": "缺陷仍在（未修）。⚠ 账本自己标「读码 ≠ 实证」，本次我同样【未】构造 fail>0 实跑 ⇒ 这一条与账本自述同等级别（读码），但两侧通路（读码 + 读文件尾）一致。"
+    },
+    {
+      "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W50",
+      "id": "W50",
+      "verdict": "still_open",
+      "evidence": "本次实查：`grep -n \"attrs\" src/data/market/stocks.py` = **0 命中** ⇒ `fetch_stock_daily` 这条写路仍完全不经 attrs，口径标记仍被丢弃。标记的读写点（唯一）：写 = `src/data/sources/source_chain.py:64`（`_tag_source` 定义）/ `:71`（`result.attrs[\"source\"] = name`）；写+读 = `src/data/sources/sina_client.py:1536`（`df.attrs.get(\"source\")`）/ `:1539`、`:1550`（`df.attrs[\"adjust\"] = ...`）。",
+      "note": "缺陷仍在（未修）。⚠ 账本自留的「是否还有【别的】写路也带 attrs」我做了部分复核但【未核完】：`StockDaily(` 构造点全仓 5 处（`src/cli/app.py:133` · `src/data/market/stocks.py:195` · `src/data/pipeline.py:415` · `src/data/pipeline.py:442` · 定义 `src/data/storage/models.py:120`），其中 pipeline.py 两处用 `StockDaily(**row)` 展开字典 —— 该 row 里是否带 attrs 我未逐条追。标：未核。"
+    },
+    {
+      "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W52",
+      "id": "W52",
+      "verdict": "still_open",
+      "evidence": "账本 `:4553`（W52 行）逐字给出带到期日的核对闸：「**预测**——下一个交易日 **2026-09-28（周一）** 盘中首个 tick 会构造 `AsyncOrderManager` ⇒ `_init_table` 跑 ⇒ **`retry_count` 列应出现**；**核对方式**——周一收盘后只读一条 `PRAGMA table_info(pending_orders)`」。今天为 **2026-09-26（周六）** ⇒ 核对日【未到】。",
+      "note": "⛔ 判 still_open 在这里的含义是「尚未可判」而不是「做得不对」：该项在 09-25 已把归属判成「没试」并用四条可复跑判据支撑，唯一残留洞（日历取数失败 ⇒ 走 weekday()<5 回退）被点名标未核。⇒ **核对日 09-28 收盘后只需一条只读 PRAGMA**，出现列 ⇒ 自行消解，不出现 ⇒ 「吞掉」是运行时真因且不可自愈。⚠ 建议本条不与其他 still_open 混在一张待办里，它是【定时核对】，不是【待开工】。"
+    },
+    {
+      "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W54",
+      "id": "W54",
+      "verdict": "still_open",
+      "evidence": "本次实读 `src/agent/factor_graveyard.py`：`:33` 逐字 `FACTOR_GRAVEYARD_RECORD_ONLY = False`；`:34` 逐字 `FACTOR_GRAVEYARD_ACTIVATE_DATE = \"2026-09-06\"  # inert: RECORD_ONLY=False 时 _record_only() 短路, 此值不再被读取` ⇒ 注释**仍只解释 False 那一向**；`:38-41` 逐字 `def _record_only(): if not FACTOR_GRAVEYARD_RECORD_ONLY: return False / return date.today().isoformat() < FACTOR_GRAVEYARD_ACTIVATE_DATE` ⇒ 取 True 同样 inert（09-06 已过期）这件事**仍未写下来**。",
+      "note": "最小改法（在 `:34` 注释补一句，或把常量与分支一并删）⛔ 未做。账本自留的「是否有别处仍在读」我已核完：src/scripts 内命中 = `factor_graveyard.py:10/:33/:39/:79/:93` 与 `src/agent/trading_daemon.py:23`（导入）· `:1231`（注释）⇒ **只有一个真读取点 `:39`**，无别处消费。"
+    },
+    {
+      "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W56",
+      "id": "W56",
+      "verdict": "still_open",
+      "evidence": "本次全仓搜「隐形行 / 首格不以 / id 形状」：命中的全是 **A86**（管的是「新增行的 id 形状/重号」pre-commit 断言，⛔ 不是「首格是散文的表行」普查）与 `tests/test_ledger_cell_counts.py`（管的是「行被切碎」）。⛔ 找不到该普查的任何产物（无 `docs/**.json/.md` 记录「按节分组的非 id 首格行数」）。",
+      "note": "三项判据（① 普查数量 ② 逐条判该不该有编号 ③ 补编号或降级为散文块）**全部未做**。⚠ 这一类是「对状态机隐形」的，⇒ 它自己也不会因为没人做而出现在任何计数里。"
+    },
+    {
+      "uid": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染#W57",
+      "id": "W57",
+      "verdict": "still_open",
+      "evidence": "前置产物【在】：`docs/audit-staleness-20260925/P3-CENSUS.json`（223 条，每条带 class/verdict_出处/evidence/alt/trigger）+ `P3-CENSUS.md` 分类表逐字三行「| 未核 | 93 | | · | 非信号族·证伪判据不适用 | 61 | | · | 已证伪 | 48 | |」。但同文件 `:427` 逐字「…需按 mairui 那份的三分法逐个实测，**本轮未做**」。",
+      "note": "三项动作（① 93 条未核族定位做完 ② 48 条已证伪族改判为「记录·不再跟踪」③ 61 条按三分法判）**均未做** —— 普查只产出了分类数据，⛔ 未变成对账本条目的改判。⚠ ② 有一个政策分歧点已在账本写明：用户点头的 P3 政策原文是「统一登记 + 写触发条件」，但对已证伪族**不该**写触发条件。"
+    },
+    {
+      "uid": "🔴 P0-G-1 结构性缺陷：五状态模式无法表达「反向 / 过滤器价值」#W58",
+      "id": "W58",
+      "verdict": "uncertain",
+      "evidence": "本次逐条实查，四处全在：① `src/agent/factor_registry.py:82` 逐字 `FILTER = \"filter\"`，`:83` 逐字 `STATES = (LIVE, OBSERVING, WIRED, DEAD, UNTESTED, FILTER)`（`:55` 注释逐字「六状态(09-19 由四态拆出 untested; 09-25 拆出 filter)」）；② `scripts/check_summary_consistency.py:116` 逐字 `atomic = st[LIVE] + st[OBSERVING] + st[DEAD] + st[UNTESTED] + st[FILTER]`、`:136` `filter_names = {f for f, s in reg.items() if s == FILTER}`（不变量已改为 dead ∪ filter == DEAD_EVIDENCE）；③ `scripts/_spike_dead_symmetry.py:196` 逐字 `if st in (fr.DEAD, fr.FILTER) and ...`（唯一报表消费者已放宽）；④ 守卫 `tests/test_factor_registry_filter_state.py` 5 条在（含 `:77 test_guard_catches_a_filter_state_factor`、`:85 test_no_factor_is_in_filter_state_today`）。提交 `3ea02dc`。",
+      "note": "用户点名的授权面逐字是「给 factor_registry 加第 6 态（negative/filter）+ 加不变量」⇒ **这一面已达成**。缺：把因子从 `dead` 挪进 `filter` = **写生产库**（`state` 存在 `market_data.db::factor_registry`），账本逐字「仍需用户逐条点名那个动作，本次未做」；而其动机（B 栏 27 条里 9 条 MIS_KILL）随之未消解。⇒ 机制完成、数据未动。"
+    },
+    {
+      "uid": "⭐ §5④ 成本/容量附条件 —— 机制已建，但两个前提当前均不可用（2026-09-25）#W59",
+      "id": "W59",
+      "verdict": "uncertain",
+      "evidence": "提交 `178176c`（`feat(§5④): 成本/容量附条件 —— 让每个代理级结论带【条件与其前提状态】`），commit body 逐字读出三处改动 + 前提失效的依据：「**容量阈值** `CAPACITY_MIN_AMOUNT=1e7` 已被 `docs/falsified-registry.md` **C13** 判「**假设本身错**」… 并**已直接导致 amihud 被误杀** ⇒ 该常量**已需重估**」·「**成本层**按同册 **C14**：「成本口径 B/C 仍未重跑(#362 未落地)，**成本层当前不可用**」」·「**换手**：回测是**日频滚动**口径 … ⇒ ⛔ **不是**「每 h 日一次满换手」⇒ **换手未受独立约束**」。",
+      "note": "机制侧完成（`composite_definer.conditions_of/conditions_line` + `proxy_family` + `run_v3_proxy_family.render_markdown` + `tests/test_composite_conditions.py` 14 条双向自证），缺：闸恒为 False 的两个前提（① 容量阈值重估 —— 测具 `scripts/_amihud_capacity_probe.py` 已建但其输入是 A/B/C 决策页、且受资源风险闸制约；② 成本层 C14/#362）。⇒ 账本自述「⛔ 未接线三闸的 ①②（会让「维度级」结论可达 = 行为变更，不在本次授权面内）」。"
+    }
+  ]
+}

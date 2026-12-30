@@ -1,0 +1,164 @@
+{
+ "generated": "2026-10-04T18:36:10",
+ "source_event_csv": "docs/pead-residual-20261004/check_car_endpoint.csv",
+ "trading_days_source": "<EXCLUDED_DATA_ROOT>/database/market_data.db::stock_daily_qfq.DISTINCT(date)",
+ "trading_days_n": 2611,
+ "q3d_coverage": {
+  "denominator_N_events_after_dedup": 86984,
+  "numerator_pub_date_ge_onset": 15540,
+  "onset": "2025-07-01",
+  "coverage_pct": 17.865,
+  "verdict": "not_computable",
+  "hard_gate_fires": true
+ },
+ "pub_date_weekday": {
+  "Fri": 19303,
+  "Sat": 17727,
+  "Tue": 17626,
+  "Thu": 14431,
+  "Wed": 14014,
+  "Mon": 3882,
+  "Sun": 1
+ },
+ "pub_date_is_trading_day": {
+  "trading_day": 69214,
+  "non_trading_day": 17770,
+  "pct_trading_day": 79.57
+ },
+ "anchor_lag": {
+  "assumption": "真实发布在 pub_date 的前一自然日盘后（下方 verification 抽样支撑）",
+  "lag_1_trading_day": 69214,
+  "lag_0": 17770,
+  "pct_lag_1": 79.57,
+  "verified_on_n": 105,
+  "display_eq_notice_minus_1_natural_day": 103,
+  "display_gap_mismatch_n": 2,
+  "mismatch_samples": [
+   {
+    "code": "301289",
+    "pub_date": "2026-04-24",
+    "display_time": "2026-05-13 17:11:06:584",
+    "natural_gap_days": -19
+   },
+   {
+    "code": "000628",
+    "pub_date": "2026-04-28",
+    "display_time": "2026-04-28 09:22:21:368",
+    "natural_gap_days": 0
+   }
+  ],
+  "verify_codes_probed": 45,
+  "caveat": "验证只在覆盖窗 2025-07 起可做；2025-07 前的事件此关系【未核】"
+ },
+ "hour_distribution_of_display_time": {
+  "20": 22,
+  "18": 22,
+  "19": 18,
+  "16": 18,
+  "17": 8,
+  "22": 7,
+  "15": 7,
+  "21": 2,
+  "09": 1
+ },
+ "run_id": "R-20261004-Q3D-COVERAGE",
+ "q3d_status": {
+  "final": "not_computable",
+  "hard_gate_fires": true,
+  "reason_code": "coverage_incomplete",
+  "denominator": 86984,
+  "numerator": 15540,
+  "coverage_pct": 17.865
+ },
+ "replacement_evidence_sentence": "Q3d 分类所需的事件发布时刻：在可得的免费通路里，东方财富公告列表 API 的 display_time 对首发定期报告提供毫秒级发布时刻、跨沪深主板/创业板/科创板；实测只在 pub_date >= 2025-07-01 的窗口有值（2024 及以前 0 条有值；2025-01..05 全无；2025-06 部分；2025-07 起近似全覆盖）。巨潮 announcementTime 的时分只出现在创业板 300/301 的更正/更新/补充类公告，首发定期报告实测恒 00:00:00。⇒ 覆盖窗内可得 15,540 条，占事件集 86,984 条的 17.87%；窗口外的 71,444 条无上游时刻可用。故维持 not_computable（分子 15,540 < 分母 86,984）。",
+ "mismatch_mechanism": {
+  "n": 2,
+  "conclusion": "两条都不是反例，是【同批次里单份文档的挂网时刻】≠ 批次发布时刻",
+  "cases": [
+   {
+    "code": "301289",
+    "pub_date": "2026-04-24",
+    "display_time": "2026-05-13 17:11:06:683",
+    "title": "国缆检测:2025年年度报告",
+    "explain": "同日 notice 的另外 37 条（摘要/审计报告/董事会决议…）display 全为 2026-04-23 21:13 ⇒ 该批次真实发布在前一晚盘后；本条是 19 天后的重挂/更正版本（art_code 含 20260513）"
+   },
+   {
+    "code": "000628",
+    "pub_date": "2026-04-28",
+    "display_time": "2026-04-28 09:22:21:368",
+    "title": "高新发展:2025年年度报告",
+    "explain": "同日 notice 的另外 20 条 display 全为 2026-04-27 20:23 ⇒ 批次真实发布在前一晚盘后；本条是次日 09:22 的正文重挂（同日另有 18:04:33 的另一版本）"
+   }
+  ],
+  "wording_that_it_falsifies": "首发定期报告一律盘后 —— 正确表述应为同一批公告中最先挂网的那一份在 pub_date 前一自然日盘后"
+ },
+ "evidence_summary": {
+  "q3d": "not_computable · 硬门触发 · 覆盖 15540/86984 = 17.865%",
+  "anchor": "外生复核 n=103：entry==真实首日 命中 19 / 晚 1 个交易日 84",
+  "probe_scripts": "logs/tmp/_r245_probe1..12 · logs/tmp/_r245_coverage_anchor.py · logs/tmp/_r245_land_q3d.py",
+  "advisor": "docs/audit-staleness-20260925/deepseek-pead-q3d-v2-20261004.md"
+ },
+ "anchor_lag_table": {
+  "implementation_fidelity": {
+   "metric": "entry_date = (<= pub_date 的最后一个交易日) + k 个交易日",
+   "k_distribution": {
+    "1": 86984
+   },
+   "reading": "k 恒 = 1 ⇒ 实现严格符合它自己声明的规则（⛔ 该量是【恒真】的：entry_date 由同一条 规则生成 ⇒ 它只能证明【实现没漂】，⛔ 不能证明锚对不对）"
+  },
+  "external_reference_check": {
+   "metric": "entry_date  ==  真实发布日之后第 1 个交易日（真实发布日取东财 display_time 的日期）",
+   "matched_n": 103,
+   "hit_entry_eq_true": 19,
+   "late_by_1_trading_day": 84,
+   "by_pub_date_kind": {
+    "trading_day|hit=False": 84,
+    "non_trading_day|hit=True": 19
+   },
+   "late_samples": [
+    {
+     "code": "002973",
+     "pub_date": "2026-08-19",
+     "display_date": "2026-08-18",
+     "gap": 1,
+     "entry_date": "2026-08-20",
+     "first_td_after_display": "2026-08-19",
+     "entry_equals_true_first_td": false
+    },
+    {
+     "code": "002973",
+     "pub_date": "2026-04-29",
+     "display_date": "2026-04-28",
+     "gap": 1,
+     "entry_date": "2026-04-30",
+     "first_td_after_display": "2026-04-29",
+     "entry_equals_true_first_td": false
+    },
+    {
+     "code": "001233",
+     "pub_date": "2026-08-27",
+     "display_date": "2026-08-26",
+     "gap": 1,
+     "entry_date": "2026-08-28",
+     "first_td_after_display": "2026-08-27",
+     "entry_equals_true_first_td": false
+    }
+   ],
+   "conclusion": "在已核样本上：pub_date 为交易日的事件，entry 锚比真实可交易首日【晚 1 个交易日】；pub_date 为非交易日的事件，entry 锚【正确】。"
+  },
+  "scope_split_under_verified_relation": {
+   "pub_date_is_trading_day": {
+    "n": 69214,
+    "pct": 79.57,
+    "verdict": "晚 1 个交易日"
+   },
+   "pub_date_is_non_trading_day": {
+    "n": 17770,
+    "pct": 20.43,
+    "verdict": "正确"
+   }
+  },
+  "assumption": "display_time 的日期 = notice_date − 1 自然日（= 真实信息在刊出日前一晚盘后公开）",
+  "caveat": "⚠ 上述【外生】验证只在覆盖窗 2025-07 起可做（已核 n=103）；2025-07 之前的事件此关系【未核】。⇒ 79.6%/20.4% 的拆分是【在该关系成立时】的推断，⛔ 不是已测定的全量事实。"
+ }
+}

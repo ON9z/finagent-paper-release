@@ -1,0 +1,44 @@
+# Versioned metric definitions for the ask service (phase 3, A1).
+#
+# Rule: every number the service returns comes from one of these definitions.
+# The LLM (when enabled) only routes a question to (metric, entities); it never
+# writes SQL. Adding a metric = adding a row here, with a whitelisted table and
+# column. `bump version` whenever a definition changes, so answers can cite the
+# semantic version they were computed under.
+version: 1
+metrics:
+  close:
+    label: 收盘价
+    unit: 元
+    table: stock_daily
+    column: close
+  change_pct:
+    label: 涨跌幅
+    unit: "%"
+    table: stock_daily
+    column: change_pct
+  amount:
+    label: 成交额
+    unit: 元
+    table: stock_daily
+    column: amount
+  pe_ttm:
+    label: 市盈率TTM
+    unit: 倍
+    table: stock_daily
+    column: pe_ttm
+  pb:
+    label: 市净率
+    unit: 倍
+    table: stock_daily
+    column: pb
+  total_mv:
+    label: 总市值
+    unit: 万元
+    table: stock_daily
+    column: total_mv
+  turnover:
+    label: 换手率
+    unit: "%"
+    table: stock_daily
+    column: turnover

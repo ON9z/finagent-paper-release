@@ -1,0 +1,17 @@
+{
+ "run_id": "R-20261004-Q3D-COVERAGE",
+ "artifact": "Q3d 状态（PEAD 残项收口 · 账本 id 45）",
+ "generated": "2026-10-04T18:39:52",
+ "final_status": "not_computable",
+ "hard_gate_fires": true,
+ "closure_verdict_unchanged": "blocked",
+ "denominator_N": 86984,
+ "numerator": 15540,
+ "coverage_pct": 17.865,
+ "change_condition": "分子 = 分母（覆盖 100%）才可把 Q3d 最终状态改为 computed",
+ "forbidden_quiet_states": [
+  "partially_computable 作终态",
+  "缺时刻写 unknown"
+ ],
+ "supersedes": "旧依据句「测过的 4 条免费通路全部只到【日】 / 成因是世界性缺料」—— 已被证伪"
+}

@@ -1,0 +1,258 @@
+{
+ "rows": [
+  {
+   "src": "G5",
+   "id": "66",
+   "sec": "### 审计 · 高",
+   "lead": "开",
+   "new_lead": "✅",
+   "reason": "三个 fail-open 洞已全部反向为 fail-loud：rc==3（快照不在 HEAD）与 rc!=0（扫描器崩）两分支都 exit 1；扩展名闸已扩为扫描器读集的超集(py/json/ya?ml/toml/ini/conf)。",
+   "evidence": ".githooks/pre-commit 符号 if [ $rc -eq 3 ]（:243 → exit 1）与 if [ $rc -ne 0 ]（:275 → exit 1）；扩展名闸 :198-200；3f1a328 ∈ HEAD（git merge-base --is-ancestor 实跑）",
+   "only_append": false,
+   "already_applied": false
+  },
+  {
+   "src": "G5",
+   "id": "68",
+   "sec": "### 审计 · 高",
+   "lead": "开",
+   "new_lead": "✅",
+   "reason": "项目自有检测器实跑 0 offender，且已知坏样本自证仍会红（非空转）。",
+   "evidence": "本机实跑 pytest tests/test_no_import_time_db_writes.py -q → 5 passed（含 test_detector_flags_known_bad_source 断言 hits==[DELETE,UPDATE,commit] 与 test_no_file_has_unguarded_import_time_db_writes 的 offenders==[]）；3f1a328 ∈ HEAD",
+   "only_append": false,
+   "already_applied": false
+  },
+  {
+   "src": "G5",
+   "id": "69",
+   "sec": "### 审计 · 高",
+   "lead": "开",
+   "new_lead": "✅",
+   "reason": "DROP TABLE/VIEW + ALTER TABLE 已进写面正则；to_sql 与 f-string 表名已走 AST 哨兵（插值洞替换成 FSTRING_HOLE），并有 14 条回归锁。",
+   "evidence": "scripts/audit_write_paths.py（写面正则注释 :70-75 · TO_SQL_METHOD :85 · FSTRING_HOLE :94）；本机实跑 pytest tests/test_write_path_guard.py -q → 14 passed",
+   "only_append": false,
+   "already_applied": false
+  },
+  {
+   "src": "G5",
+   "id": "85",
+   "sec": "### 审计 · 交易/执行",
+   "lead": "开",
+   "new_lead": "✅",
+   "reason": "因（take_snapshot 必抛 IntegrityError）已修 ⇒ 果亦消；且 daemon 侧连次序也改了（先写成交记忆、再拍快照），记忆被连带吞掉不可能再发生。",
+   "evidence": "§九 :2060 T2′ 行逐字『✅ 已修（幽灵，随 T2 关闭，2026-09-24 23:4x）』；src/simulation/portfolio.py take_snapshot 的 INSERT 列含 cumulative_pnl 与 num_trades_today（注释 #84 修(09-18)）；src/agent/trading_daemon.py:1895-1905（先写记忆, 再拍快照）；本机实跑 pytest tests/test_snapshot_insert_columns.py 通过。⚠ 残留：orchestrator.py:1857 portfolio2.take_snapshot 仍在 except Exception: pass 内（因已修而不可达，形状属 #169/#127 一类）",
+   "only_append": false,
+   "already_applied": false
+  },
+  {
+   "src": "G5",
+   "id": "96",
+   "sec": "### 审计 · 数据层",
+   "lead": "开",
+   "new_lead": "✅",
+   "reason": "症状（筛选器五个预设全空）已消：唯一生产消费者已改读 stock_daily_qfq，旧表在生产消费者数=0；且有『已知坏路径必须仍返回空』的回归锁。",
+   "evidence": "src/cli/analyze_commands.py latest_qfq_date / get_daily_qfq_by_date（:221-222）→ screen_stocks（:281）；本机实跑 pytest tests/test_screen_data_source.py -q → 21 passed；a2a3fe8 ∈ HEAD；f1ea685 ∈ HEAD。⚠ 残留：stock_daily 四列仍 100% NULL（本机 mode=ro 实跑 11,608,889 行四列非空全 0），该事实仍登记在 repositories.py:96-104 与 :147 的 docstring，数据侧见 #98/#145/sentinel 基线 ⇒ close 不等于『四列已填』。⚠ 同步要求：§九 :2078 D1′ 行仍逐字『未修』，与闭后状态冲突，建议同轮更新该格",
+   "only_append": false,
+   "already_applied": false
+  },
+  {
+   "src": "G6",
+   "id": "107",
+   "sec": "### 审计 · 因子研究 / 学习（中低）",
+   "lead": "开",
+   "new_lead": "✅",
+   "reason": "三处手写口径签名全部改调唯一事实源 cost_caliber_signature()（已含 BASE_COST_PRE / STAMP_DUTY_CUTOFF），写读两侧同表且对称（8 项 = 7 项映射 + SPLIT_TUNE 特判）",
+   "evidence": "src/agent/param_tuner.py:143-150 · scripts/reverify_nw_t.py:108-122,:136-165 · scripts/reverify_split_0.7.py:113-120 · commit f1ea685（实测全库无第二份手写清单）",
+   "only_append": false,
+   "already_applied": false
+  },
+  {
+   "src": "G6",
+   "id": "108",
+   "sec": "### 审计 · 因子研究 / 学习（中低）",
+   "lead": "开",
+   "new_lead": "✅",
+   "reason": "bh_adjust 全库唯一实现，已去 break 改 step-up 扫全表取最大 rank；3 个消费者全部 import 同一实现、无本地副本",
+   "evidence": "src/agent/backtest_overfit.py:108-140（逐字「⚠ #108（09-20 修）…不 break」）· src/agent/family_wise.py:125,130 · scripts/_manager_report_v2.py:31,182 · commit bd17d2f",
+   "only_append": false,
+   "already_applied": false
+  },
+  {
+   "src": "G6",
+   "id": "109",
+   "sec": "### 审计 · 因子研究 / 学习（中低）",
+   "lead": "开",
+   "new_lead": "✅",
+   "reason": "gate5 异常路径已翻 fail-closed（pass:False, skipped:True）；另两处 gate4 pass:True 是 #218 审计裁定的软闸设计（always pass + warning），非同一缺陷",
+   "evidence": "src/agent/constraint_judge.py:549-556（逐字「09-17 修 #109(信任级)」）· :497-516 _gate4_pbo docstring 引 #218 · 量纲半 tests/test_threshold_drift_guard.py:test_gate2_exposes_tolerance_and_units（tol_unit==cmp_unit==sharpe）",
+   "only_append": false,
+   "already_applied": false
+  },
+  {
+   "src": "G6",
+   "id": "111",
+   "sec": "### 审计 · 因子研究 / 学习（中低）",
+   "lead": "开",
+   "new_lead": "✅",
+   "reason": "重跑 judge 不再前移 attempted_at（钉死首次），末次另存 last_attempted_at 且全库无第二消费者（不参与判定）；promote 仍以 preregistered_at > attempted_at 拒绝",
+   "evidence": "src/agent/constraint_judge.py:298-308（逐字「09-17 修 #111(信任级)」）· :835-837 promote 硬查 · grep -rn last_attempted_at：1 处写入 0 处读取",
+   "only_append": false,
+   "already_applied": false
+  },
+  {
+   "src": "G6",
+   "id": "#1",
+   "sec": "## 十一、P0 判决级修复执行记录（2026-09-17）",
+   "lead": "⏳",
+   "new_lead": "✅",
+   "reason": "重活路径已用 60s 长 busy_timeout；同模块另两条「循环内 commit」的写路径经复核不是同类（连接只跨「整表 SELECT + 纯 Python 统计 + 小 INSERT」，无 7.5GB 级 I/O 持锁）⇒ 修法范围完整",
+   "evidence": "src/agent/factor_pnl_tracker.py:230 _BUSY_TIMEOUT_MS_HEAVY=60000 · :235 消费 · :298 c = _conn(heavy=True)（逐字「修 #1: 26min 反复拿写锁, 需要长 busy_timeout」）· 反证复核 :556-601 deadzone() / :676-719 env_deadzone（块内无大 I/O）",
+   "only_append": false,
+   "already_applied": false
+  },
+  {
+   "src": "G6",
+   "id": "#162",
+   "sec": "## 十七、09-18 凌晨追加（**只增不改**）",
+   "lead": "开",
+   "new_lead": "✅",
+   "reason": "_already_in_index_daily() 按「该库表里是否已存在」动态判断（非纯数字一刀切），且在两个建 pairs 的决策点都被消费；另一入口只是拉起同一脚本 ⇒ 无旁路。落在「只增不改」节 ⇒ 只提议在 W 节追加点名，不改既有行",
+   "evidence": "scripts/pull_itick_all.py:106-120（docstring 逐字「#162 … 不能按『纯数字』一刀切」）· 消费点 :341-342、:358 · 旁路复核 scripts/itick_restart_0805.py:65-68",
+   "only_append": true,
+   "already_applied": false
+  },
+  {
+   "src": "G7",
+   "id": "#80",
+   "sec": "## 十八、09-18 下午追加（**只增不改**）",
+   "lead": "开",
+   "new_lead": "✅",
+   "reason": "三件全在 HEAD（心跳 / akshare 日历超时 / missing_events）；账本 L2316 自判「✅✅ 已核可关（附两条残余）」，残余不因关闭抹掉",
+   "evidence": "3f1a328 ∈ HEAD（git merge-base --is-ancestor 实测）；本分片 grep -n \"backlog #80\" src/agent/scheduler.py = 8 命中（:227 探针段 · :572 心跳写在 tick 后 · :758 日历超时 · :969 暴露进 get_status）；账本 L2316 逐字；⚠ 建议在 L2788 行紧后追加订正行（SEC42 是只增不改节）",
+   "only_append": true,
+   "already_applied": false
+  },
+  {
+   "src": "G7",
+   "id": "B3",
+   "sec": "### 一、做了什么",
+   "lead": "✅",
+   "new_lead": "✅",
+   "reason": "硬约束（registry 无「未测」之位）已解开：第 5 态 untested 落地且 11 因子已登记 ⇒ 登记本身完成",
+   "evidence": "本分片 mode=ro 实测 factor_registry = 46 行（dead 28 · untested 11 · observing 5 · wired 2）；11 条 untested 的 since=2026-09-20、note 逐字「未测: 已入库但从未在当前口径下过闸(09-19 登记)」；scripts/check_summary_consistency.py 本轮实测 rc=0（44 原子 + 2 wired = 46）",
+   "only_append": false,
+   "already_applied": true
+  },
+  {
+   "src": "G7",
+   "id": "C7",
+   "sec": "### G. ⏳ 待用户（累计）",
+   "lead": "✅",
+   "new_lead": "✅",
+   "reason": "三个子目标逐条已达成：A14 端到端首验 · 单实例锁与守护创建点在 HEAD · mairui 缺口已自愈",
+   "evidence": "本分片 mode=ro 实测 limitup_pool_mairui 9 月 = 17 个交易日连续无缺口（09-01 至 09-23，MAX=2026-09-23，合 T-1 设计）；grep 两个符号名 _spawn_daemon 与 _acquire_instance_lock 于 src/web_server.py = :42 唯一创建点 / :1632 真锁 / :1792 与 :1820 调用；账本 :193 与 :312 记 A14 已激活并端到端首验",
+   "only_append": false,
+   "already_applied": true
+  },
+  {
+   "src": "G7",
+   "id": "N6",
+   "sec": "### C. ⏳ 新待办",
+   "lead": "✅",
+   "new_lead": "✅",
+   "reason": "根因早已被修（不是改 timeout，是把那条 19.5s 的全表扫描干掉）⇒ 整段哨兵真的出现在输出里（接线 ≠ 生效这一问有答案了）",
+   "evidence": "本轮重跑复核：python -X utf8 scripts/check_pending.py = rc=0 · 1493 ms（hook 预算 20000 ms）· 输出 363 行 · grep -c \"长跑抢拉\" = 1（命中「🏃 长跑抢拉/回补 存活哨兵」段及其下 9 个 job 逐行判决）；修复 = 1ef38bc ∈ HEAD",
+   "only_append": false,
+   "already_applied": true
+  },
+  {
+   "src": "G7",
+   "id": "W1",
+   "sec": "### C. 新待办（`W` 系列）",
+   "lead": "✅",
+   "new_lead": "✅",
+   "reason": "修复加双向自证都成立，且连锁后果核查已收口（is_analyzed 全仓零读取者）",
+   "evidence": "47f82bf ∈ HEAD；本轮重跑 python -X utf8 scripts/_verify_news_insert_p1.py = A_OLD rowcount=0 rows_after=0 · B_NEW rowcount=1 rows_after=1 · VERDICT=PASS (both directions hold)；连锁核查见账本 L4458-4461（VERIFY-NEWS-CHAIN）",
+   "only_append": false,
+   "already_applied": false
+  },
+  {
+   "src": "G7",
+   "id": "W4",
+   "sec": "### C. 新待办（`W` 系列）",
+   "lead": "✅",
+   "new_lead": "✅",
+   "reason": "脚本与活任务已对齐到 12h，实跑复核三方一致",
+   "evidence": "c11e152 ∈ HEAD；本轮重跑 grep -n ExecutionTimeLimit fix_backup_task.ps1 = :42 -ExecutionTimeLimit (New-TimeSpan -Hours 12)；Get-ScheduledTask FinAgent_Backup = PT12H · LastTaskResult 0",
+   "only_append": false,
+   "already_applied": false
+  },
+  {
+   "src": "G7",
+   "id": "W8",
+   "sec": "### E. 分片回交后追加（同日 12:0x，**只增不改**）—— 三条核验结论 + 一条**新缺陷**",
+   "lead": "✅",
+   "new_lead": "✅",
+   "reason": "两通道都按 W16 的 v2 设计落地（通道 2 加调用方侧截止 · 通道 1 提举为每 tick 一次，互补）",
+   "evidence": "6d2ccfd ∈ HEAD；本轮重验：_bounded_fetch 落在 src/agent/trading_daemon.py:2983（stop-loss-quotes）与提举处 :1388/:1399（rel_strength_map= 与 market_temp= 传入 should_sell）；pytest tests/test_tick_path_network_registry.py -q = 4 passed。⚠ 账本 L4455 仍写「改它需用户点名」，该行写于修复之前",
+   "only_append": false,
+   "already_applied": false
+  },
+  {
+   "src": "G7",
+   "id": "W11",
+   "sec": "### F. 分片第二轮回交后的追加（同日 12:2x，**只增不改**）—— 已动手的、更正的、与**一条新隐患**",
+   "lead": "✅",
+   "new_lead": "✅",
+   "reason": "PINNED 注释已订正且 tuple 未动（该测试是默认拒绝白名单，删了才会红）；其自记的 19 条同形注释未逐条核由 keep 的 W7 承载",
+   "evidence": "74140f0 ∈ HEAD；本轮重验 pytest tests/test_tick_path_network_registry.py -q = 4 passed；账本 L4468 逐字「只改注释、未动 tuple」",
+   "only_append": false,
+   "already_applied": true
+  },
+  {
+   "src": "G7",
+   "id": "W15",
+   "sec": "### G. 两条分片结论（同日 12:2x，**只增不改**）—— 一条把类判清白、一条把改单理由升级",
+   "lead": "✅",
+   "new_lead": "✅",
+   "reason": "W2 那一类已补做普查且有证据（P1=0 / P2=0）",
+   "evidence": "docs/handoff-20260925/DIGEST/CENSUS-ORM-DEFAULTS.md 本轮现读逐字「3.2 结果：54 处写入点，P1 = 0，P2 = 0」；账本 L4477。⚠ 其覆盖边界（不是「这一类已清」）由 keep 的 W2 承载",
+   "only_append": false,
+   "already_applied": false
+  },
+  {
+   "src": "G7",
+   "id": "W16",
+   "sec": "### G. 两条分片结论（同日 12:2x，**只增不改**）—— 一条把类判清白、一条把改单理由升级",
+   "lead": "✅",
+   "new_lead": "✅",
+   "reason": "它升级的那条决定性理由已被实现吸收 —— 落地方式正是它给的正解（互补，非二选一）",
+   "evidence": "6d2ccfd ∈ HEAD；本分片实读 src/agent/trading_daemon.py:1374 提举处注释逐字含「逐仓位排队、把全局额度（_QUOTE_THREADS_MAX=6）吃光」⇒ 与 v2 论述一致；改单 v2 落盘 DIGEST/PLAN-TICK-NET-FIX.md",
+   "only_append": false,
+   "already_applied": false
+  },
+  {
+   "src": "G7",
+   "id": "W21",
+   "sec": "### H. 分片第三轮（同日 12:2x，**只增不改**）—— 改单 v2 的订正 + 一条**仪器自污染**",
+   "lead": "✅",
+   "new_lead": "✅",
+   "reason": "W2 那一类补做完成且当前干净（枚举口径 28 表 + AST 重建 ⇒ 54 处写入点，P1=0/P2=0）",
+   "evidence": "账本 L4488 逐字；报告 docs/handoff-20260925/DIGEST/CENSUS-ORM-DEFAULTS.md 存在（ls 实测 26,307 B）。⚠ 同上，未闭面由 W2 承载",
+   "only_append": false,
+   "already_applied": false
+  },
+  {
+   "src": "G7",
+   "id": "W27",
+   "sec": "### H. 分片第三轮（同日 12:2x，**只增不改**）—— 改单 v2 的订正 + 一条**仪器自污染**",
+   "lead": "✅",
+   "new_lead": "✅",
+   "reason": "两条子项都已收口：W5 确认（docs/_digest 是有意移出仓库）与 W7b 拒绝执行并给出实测理由（两个不同的量都比得对）",
+   "evidence": "账本 L4497 逐字「本行不改任何既有正文，只就近记录正确读法」；本轮复量 grep -cE \"^def test_\" = 4 · len(PINNED) = 21 · grep -c \"docs/_digest/\" = 21（该行自记 20 —— 数随账本增长而漂移，正是该行自己立的规矩「写命令别写数字」）",
+   "only_append": false,
+   "already_applied": false
+  }
+ ],
+ "conflicts": []
+}

@@ -1,0 +1,1546 @@
+{
+  "asof": "2026-09-09",
+  "h": 20,
+  "factors": {
+    "size": {
+      "baseline": {
+        "sharpe": 0.2715,
+        "max_dd": 0.1941,
+        "t_nw": 3.504,
+        "net": 0.01224,
+        "keep": 1.0
+      },
+      "stats": {
+        "enumerated": 286,
+        "passed": 21,
+        "rejected_keep": 241,
+        "rejected_maxdd": 24
+      },
+      "top": [
+        {
+          "subset": [
+            "own_vol_target",
+            "own_ma",
+            "shrink_kelly"
+          ],
+          "dims": [
+            "own",
+            "own",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.8716,
+            "max_dd": 0.0677,
+            "t_nw": 7.326,
+            "net": 0.10127,
+            "keep": 0.326
+          }
+        },
+        {
+          "subset": [
+            "kelly",
+            "own_ma"
+          ],
+          "dims": [
+            "own",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.7925,
+            "max_dd": 0.0187,
+            "t_nw": 6.24,
+            "net": 0.043776,
+            "keep": 0.334
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "kelly",
+            "own_ma"
+          ],
+          "dims": [
+            "market",
+            "own",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.7748,
+            "max_dd": 0.0331,
+            "t_nw": 6.106,
+            "net": 0.079833,
+            "keep": 0.334
+          }
+        },
+        {
+          "subset": [
+            "kelly",
+            "own_ma",
+            "shrink_kelly"
+          ],
+          "dims": [
+            "own",
+            "own",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.773,
+            "max_dd": 0.0296,
+            "t_nw": 6.018,
+            "net": 0.081831,
+            "keep": 0.326
+          }
+        },
+        {
+          "subset": [
+            "own_vol_target",
+            "own_ma"
+          ],
+          "dims": [
+            "own",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.757,
+            "max_dd": 0.096,
+            "t_nw": 7.563,
+            "net": 0.045144,
+            "keep": 0.476
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "own_vol_target",
+            "own_ma"
+          ],
+          "dims": [
+            "market",
+            "own",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.7448,
+            "max_dd": 0.1877,
+            "t_nw": 7.518,
+            "net": 0.084008,
+            "keep": 0.476
+          }
+        },
+        {
+          "subset": [
+            "kelly",
+            "own_vol_target",
+            "own_ma"
+          ],
+          "dims": [
+            "own",
+            "own",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.7392,
+            "max_dd": 0.0311,
+            "t_nw": 5.832,
+            "net": 0.077525,
+            "keep": 0.334
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "own_ma",
+            "shrink_kelly"
+          ],
+          "dims": [
+            "market",
+            "own",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.6898,
+            "max_dd": 0.087,
+            "t_nw": 5.432,
+            "net": 0.136157,
+            "keep": 0.326
+          }
+        }
+      ],
+      "refined": [
+        {
+          "subset": [
+            "own_vol_target",
+            "own_ma",
+            "shrink_kelly"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.8716,
+            "max_dd": 0.0677,
+            "t_nw": 7.326,
+            "net": 0.10127,
+            "keep": 0.326
+          },
+          "after": {
+            "sharpe": 0.8716,
+            "max_dd": 0.0677,
+            "t_nw": 7.326,
+            "net": 0.10127,
+            "keep": 0.326
+          },
+          "params": {
+            "own_vol_target": 0.05,
+            "own_ma": 20.0,
+            "shrink_kelly": 0.0
+          }
+        },
+        {
+          "subset": [
+            "kelly",
+            "own_ma"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.7925,
+            "max_dd": 0.0187,
+            "t_nw": 6.24,
+            "net": 0.043776,
+            "keep": 0.334
+          },
+          "after": {
+            "sharpe": 0.7925,
+            "max_dd": 0.0187,
+            "t_nw": 6.24,
+            "net": 0.043776,
+            "keep": 0.334
+          },
+          "params": {
+            "kelly": 0.05,
+            "own_ma": 20.0
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "kelly",
+            "own_ma"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.7748,
+            "max_dd": 0.0331,
+            "t_nw": 6.106,
+            "net": 0.079833,
+            "keep": 0.334
+          },
+          "after": {
+            "sharpe": 0.7748,
+            "max_dd": 0.0331,
+            "t_nw": 6.106,
+            "net": 0.079833,
+            "keep": 0.334
+          },
+          "params": {
+            "vol_target": 0.4,
+            "kelly": 0.05,
+            "own_ma": 20.0
+          }
+        },
+        {
+          "subset": [
+            "kelly",
+            "own_ma",
+            "shrink_kelly"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.773,
+            "max_dd": 0.0296,
+            "t_nw": 6.018,
+            "net": 0.081831,
+            "keep": 0.326
+          },
+          "after": {
+            "sharpe": 0.773,
+            "max_dd": 0.0296,
+            "t_nw": 6.018,
+            "net": 0.081831,
+            "keep": 0.326
+          },
+          "params": {
+            "kelly": 0.05,
+            "own_ma": 20.0,
+            "shrink_kelly": 0.0
+          }
+        },
+        {
+          "subset": [
+            "own_vol_target",
+            "own_ma"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.757,
+            "max_dd": 0.096,
+            "t_nw": 7.563,
+            "net": 0.045144,
+            "keep": 0.476
+          },
+          "after": {
+            "sharpe": 0.757,
+            "max_dd": 0.096,
+            "t_nw": 7.563,
+            "net": 0.045144,
+            "keep": 0.476
+          },
+          "params": {
+            "own_vol_target": 0.05,
+            "own_ma": 20.0
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "own_vol_target",
+            "own_ma"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.7448,
+            "max_dd": 0.1877,
+            "t_nw": 7.518,
+            "net": 0.084008,
+            "keep": 0.476
+          },
+          "after": {
+            "sharpe": 0.7448,
+            "max_dd": 0.1877,
+            "t_nw": 7.518,
+            "net": 0.084008,
+            "keep": 0.476
+          },
+          "params": {
+            "vol_target": 0.4,
+            "own_vol_target": 0.05,
+            "own_ma": 20.0
+          }
+        },
+        {
+          "subset": [
+            "kelly",
+            "own_vol_target",
+            "own_ma"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.7392,
+            "max_dd": 0.0311,
+            "t_nw": 5.832,
+            "net": 0.077525,
+            "keep": 0.334
+          },
+          "after": {
+            "sharpe": 0.8986,
+            "max_dd": 0.2029,
+            "t_nw": 7.635,
+            "net": 0.107135,
+            "keep": 0.334
+          },
+          "params": {
+            "kelly": 2.0,
+            "own_vol_target": 0.05,
+            "own_ma": 20.0
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "own_ma",
+            "shrink_kelly"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.6898,
+            "max_dd": 0.087,
+            "t_nw": 5.432,
+            "net": 0.136157,
+            "keep": 0.326
+          },
+          "after": {
+            "sharpe": 0.6898,
+            "max_dd": 0.087,
+            "t_nw": 5.432,
+            "net": 0.136157,
+            "keep": 0.326
+          },
+          "params": {
+            "vol_target": 0.4,
+            "own_ma": 20.0,
+            "shrink_kelly": 0.0
+          }
+        }
+      ]
+    },
+    "analyst_upside": {
+      "baseline": {
+        "sharpe": 0.0349,
+        "max_dd": 0.3137,
+        "t_nw": 0.494,
+        "net": 0.001065,
+        "keep": 1.0
+      },
+      "stats": {
+        "enumerated": 286,
+        "passed": 42,
+        "rejected_keep": 209,
+        "rejected_maxdd": 35
+      },
+      "top": [
+        {
+          "subset": [
+            "own_vol_target",
+            "own_ma"
+          ],
+          "dims": [
+            "own",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.559,
+            "max_dd": 0.0841,
+            "t_nw": 6.491,
+            "net": 0.025419,
+            "keep": 0.485
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "own_ma"
+          ],
+          "dims": [
+            "market",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.5588,
+            "max_dd": 0.0967,
+            "t_nw": 6.555,
+            "net": 0.027602,
+            "keep": 0.485
+          }
+        },
+        {
+          "subset": [
+            "vol_band",
+            "own_ma"
+          ],
+          "dims": [
+            "market",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.5544,
+            "max_dd": 0.0916,
+            "t_nw": 6.084,
+            "net": 0.014316,
+            "keep": 0.429
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "own_vol_target",
+            "own_ma"
+          ],
+          "dims": [
+            "market",
+            "own",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.5535,
+            "max_dd": 0.1646,
+            "t_nw": 6.496,
+            "net": 0.046175,
+            "keep": 0.485
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "vol_band",
+            "own_ma"
+          ],
+          "dims": [
+            "market",
+            "market",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.5472,
+            "max_dd": 0.1772,
+            "t_nw": 6.02,
+            "net": 0.027493,
+            "keep": 0.429
+          }
+        },
+        {
+          "subset": [
+            "vol_band",
+            "own_vol_target",
+            "own_ma"
+          ],
+          "dims": [
+            "market",
+            "own",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.547,
+            "max_dd": 0.1774,
+            "t_nw": 6.054,
+            "net": 0.023617,
+            "keep": 0.429
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "kelly",
+            "own_vol_target"
+          ],
+          "dims": [
+            "market",
+            "own",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.3906,
+            "max_dd": 0.19,
+            "t_nw": 3.774,
+            "net": 0.046963,
+            "keep": 0.466
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "kelly",
+            "shrink_kelly"
+          ],
+          "dims": [
+            "market",
+            "own",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.3865,
+            "max_dd": 0.211,
+            "t_nw": 3.7,
+            "net": 0.048033,
+            "keep": 0.459
+          }
+        }
+      ],
+      "refined": [
+        {
+          "subset": [
+            "own_vol_target",
+            "own_ma"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.559,
+            "max_dd": 0.0841,
+            "t_nw": 6.491,
+            "net": 0.025419,
+            "keep": 0.485
+          },
+          "after": {
+            "sharpe": 0.5734,
+            "max_dd": 0.0967,
+            "t_nw": 6.58,
+            "net": 0.029771,
+            "keep": 0.485
+          },
+          "params": {
+            "own_vol_target": 0.085,
+            "own_ma": 20.0
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "own_ma"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.5588,
+            "max_dd": 0.0967,
+            "t_nw": 6.555,
+            "net": 0.027602,
+            "keep": 0.485
+          },
+          "after": {
+            "sharpe": 0.5588,
+            "max_dd": 0.0967,
+            "t_nw": 6.555,
+            "net": 0.027602,
+            "keep": 0.485
+          },
+          "params": {
+            "vol_target": 0.4,
+            "own_ma": 20.0
+          }
+        },
+        {
+          "subset": [
+            "vol_band",
+            "own_ma"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.5544,
+            "max_dd": 0.0916,
+            "t_nw": 6.084,
+            "net": 0.014316,
+            "keep": 0.429
+          },
+          "after": {
+            "sharpe": 0.5809,
+            "max_dd": 0.0916,
+            "t_nw": 6.591,
+            "net": 0.015597,
+            "keep": 0.472
+          },
+          "params": {
+            "vol_band": 0.35,
+            "own_ma": 20.0
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "own_vol_target",
+            "own_ma"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.5535,
+            "max_dd": 0.1646,
+            "t_nw": 6.496,
+            "net": 0.046175,
+            "keep": 0.485
+          },
+          "after": {
+            "sharpe": 0.567,
+            "max_dd": 0.1885,
+            "t_nw": 6.587,
+            "net": 0.054046,
+            "keep": 0.485
+          },
+          "params": {
+            "vol_target": 0.4,
+            "own_vol_target": 0.085,
+            "own_ma": 20.0
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "vol_band",
+            "own_ma"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.5472,
+            "max_dd": 0.1772,
+            "t_nw": 6.02,
+            "net": 0.027493,
+            "keep": 0.429
+          },
+          "after": {
+            "sharpe": 0.5701,
+            "max_dd": 0.1772,
+            "t_nw": 6.592,
+            "net": 0.02837,
+            "keep": 0.472
+          },
+          "params": {
+            "vol_target": 0.4,
+            "vol_band": 0.35,
+            "own_ma": 20.0
+          }
+        },
+        {
+          "subset": [
+            "vol_band",
+            "own_vol_target",
+            "own_ma"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.547,
+            "max_dd": 0.1774,
+            "t_nw": 6.054,
+            "net": 0.023617,
+            "keep": 0.429
+          },
+          "after": {
+            "sharpe": 0.5872,
+            "max_dd": 0.1772,
+            "t_nw": 6.6,
+            "net": 0.030581,
+            "keep": 0.472
+          },
+          "params": {
+            "vol_band": 0.35,
+            "own_vol_target": 0.085,
+            "own_ma": 20.0
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "kelly",
+            "own_vol_target"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.3906,
+            "max_dd": 0.19,
+            "t_nw": 3.774,
+            "net": 0.046963,
+            "keep": 0.466
+          },
+          "after": {
+            "sharpe": 0.3982,
+            "max_dd": 0.1475,
+            "t_nw": 3.835,
+            "net": 0.042789,
+            "keep": 0.466
+          },
+          "params": {
+            "vol_target": 0.295,
+            "kelly": 0.05,
+            "own_vol_target": 0.05
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "kelly",
+            "shrink_kelly"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.3865,
+            "max_dd": 0.211,
+            "t_nw": 3.7,
+            "net": 0.048033,
+            "keep": 0.459
+          },
+          "after": {
+            "sharpe": 0.3957,
+            "max_dd": 0.1877,
+            "t_nw": 3.777,
+            "net": 0.043656,
+            "keep": 0.459
+          },
+          "params": {
+            "vol_target": 0.295,
+            "kelly": 0.05,
+            "shrink_kelly": 0.4
+          }
+        }
+      ]
+    },
+    "insider_net": {
+      "baseline": {
+        "sharpe": -0.0295,
+        "max_dd": 0.2303,
+        "t_nw": -0.487,
+        "net": -0.000784,
+        "keep": 1.0
+      },
+      "stats": {
+        "enumerated": 286,
+        "passed": 106,
+        "rejected_keep": 153,
+        "rejected_maxdd": 27
+      },
+      "top": [
+        {
+          "subset": [
+            "ma_filter",
+            "vol_band",
+            "own_ma"
+          ],
+          "dims": [
+            "market",
+            "market",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.3981,
+            "max_dd": 0.0409,
+            "t_nw": 3.861,
+            "net": 0.009232,
+            "keep": 0.305
+          }
+        },
+        {
+          "subset": [
+            "ma_filter",
+            "vol_target",
+            "own_ma"
+          ],
+          "dims": [
+            "market",
+            "market",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.3812,
+            "max_dd": 0.081,
+            "t_nw": 3.8,
+            "net": 0.016594,
+            "keep": 0.319
+          }
+        },
+        {
+          "subset": [
+            "ma_filter",
+            "own_vol_target",
+            "own_ma"
+          ],
+          "dims": [
+            "market",
+            "own",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.3745,
+            "max_dd": 0.081,
+            "t_nw": 3.73,
+            "net": 0.017399,
+            "keep": 0.319
+          }
+        },
+        {
+          "subset": [
+            "ma_filter",
+            "own_ma"
+          ],
+          "dims": [
+            "market",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.3728,
+            "max_dd": 0.0409,
+            "t_nw": 3.723,
+            "net": 0.008698,
+            "keep": 0.319
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "own_ma",
+            "ema_filter"
+          ],
+          "dims": [
+            "market",
+            "own",
+            "market"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.3659,
+            "max_dd": 0.0902,
+            "t_nw": 3.63,
+            "net": 0.015943,
+            "keep": 0.309
+          }
+        },
+        {
+          "subset": [
+            "ma_filter",
+            "own_ma",
+            "ema_filter"
+          ],
+          "dims": [
+            "market",
+            "own",
+            "market"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.3619,
+            "max_dd": 0.0546,
+            "t_nw": 3.525,
+            "net": 0.00848,
+            "keep": 0.303
+          }
+        },
+        {
+          "subset": [
+            "own_vol_target",
+            "own_ma",
+            "ema_filter"
+          ],
+          "dims": [
+            "own",
+            "own",
+            "market"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.36,
+            "max_dd": 0.0902,
+            "t_nw": 3.564,
+            "net": 0.016776,
+            "keep": 0.309
+          }
+        },
+        {
+          "subset": [
+            "own_ma",
+            "ema_filter"
+          ],
+          "dims": [
+            "own",
+            "market"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.3584,
+            "max_dd": 0.0451,
+            "t_nw": 3.556,
+            "net": 0.008386,
+            "keep": 0.309
+          }
+        }
+      ],
+      "refined": [
+        {
+          "subset": [
+            "ma_filter",
+            "vol_band",
+            "own_ma"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.3981,
+            "max_dd": 0.0409,
+            "t_nw": 3.861,
+            "net": 0.009232,
+            "keep": 0.305
+          },
+          "after": {
+            "sharpe": 0.3981,
+            "max_dd": 0.0409,
+            "t_nw": 3.861,
+            "net": 0.009232,
+            "keep": 0.305
+          },
+          "params": {
+            "ma_filter": 250.7143,
+            "vol_band": 0.2696,
+            "own_ma": 20.0
+          }
+        },
+        {
+          "subset": [
+            "ma_filter",
+            "vol_target",
+            "own_ma"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.3812,
+            "max_dd": 0.081,
+            "t_nw": 3.8,
+            "net": 0.016594,
+            "keep": 0.319
+          },
+          "after": {
+            "sharpe": 0.3823,
+            "max_dd": 0.063,
+            "t_nw": 3.678,
+            "net": 0.016816,
+            "keep": 0.303
+          },
+          "params": {
+            "ma_filter": 286.0,
+            "vol_target": 0.4,
+            "own_ma": 20.0
+          }
+        },
+        {
+          "subset": [
+            "ma_filter",
+            "own_vol_target",
+            "own_ma"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.3745,
+            "max_dd": 0.081,
+            "t_nw": 3.73,
+            "net": 0.017399,
+            "keep": 0.319
+          },
+          "after": {
+            "sharpe": 0.3869,
+            "max_dd": 0.063,
+            "t_nw": 3.809,
+            "net": 0.015504,
+            "keep": 0.303
+          },
+          "params": {
+            "ma_filter": 286.0,
+            "own_vol_target": 0.05,
+            "own_ma": 20.0
+          }
+        },
+        {
+          "subset": [
+            "ma_filter",
+            "own_ma"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.3728,
+            "max_dd": 0.0409,
+            "t_nw": 3.723,
+            "net": 0.008698,
+            "keep": 0.319
+          },
+          "after": {
+            "sharpe": 0.374,
+            "max_dd": 0.0317,
+            "t_nw": 3.611,
+            "net": 0.008832,
+            "keep": 0.303
+          },
+          "params": {
+            "ma_filter": 286.0,
+            "own_ma": 20.0
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "own_ma",
+            "ema_filter"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.3659,
+            "max_dd": 0.0902,
+            "t_nw": 3.63,
+            "net": 0.015943,
+            "keep": 0.309
+          },
+          "after": {
+            "sharpe": 0.3659,
+            "max_dd": 0.0902,
+            "t_nw": 3.63,
+            "net": 0.015943,
+            "keep": 0.309
+          },
+          "params": {
+            "vol_target": 0.4,
+            "own_ma": 20.0,
+            "ema_filter": 250.0
+          }
+        },
+        {
+          "subset": [
+            "ma_filter",
+            "own_ma",
+            "ema_filter"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.3619,
+            "max_dd": 0.0546,
+            "t_nw": 3.525,
+            "net": 0.00848,
+            "keep": 0.303
+          },
+          "after": {
+            "sharpe": 0.3619,
+            "max_dd": 0.0546,
+            "t_nw": 3.525,
+            "net": 0.00848,
+            "keep": 0.303
+          },
+          "params": {
+            "ma_filter": 250.7143,
+            "own_ma": 20.0,
+            "ema_filter": 250.0
+          }
+        },
+        {
+          "subset": [
+            "own_vol_target",
+            "own_ma",
+            "ema_filter"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.36,
+            "max_dd": 0.0902,
+            "t_nw": 3.564,
+            "net": 0.016776,
+            "keep": 0.309
+          },
+          "after": {
+            "sharpe": 0.37,
+            "max_dd": 0.0902,
+            "t_nw": 3.783,
+            "net": 0.014665,
+            "keep": 0.309
+          },
+          "params": {
+            "own_vol_target": 0.05,
+            "own_ma": 20.0,
+            "ema_filter": 250.0
+          }
+        },
+        {
+          "subset": [
+            "own_ma",
+            "ema_filter"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.3584,
+            "max_dd": 0.0451,
+            "t_nw": 3.556,
+            "net": 0.008386,
+            "keep": 0.309
+          },
+          "after": {
+            "sharpe": 0.3584,
+            "max_dd": 0.0451,
+            "t_nw": 3.556,
+            "net": 0.008386,
+            "keep": 0.309
+          },
+          "params": {
+            "own_ma": 20.0,
+            "ema_filter": 250.0
+          }
+        }
+      ]
+    },
+    "smart_analyst": {
+      "baseline": {
+        "sharpe": 0.1601,
+        "max_dd": 0.2306,
+        "t_nw": 3.28,
+        "net": 0.008192,
+        "keep": 1.0
+      },
+      "stats": {
+        "enumerated": 286,
+        "passed": 72,
+        "rejected_keep": 192,
+        "rejected_maxdd": 22
+      },
+      "top": [
+        {
+          "subset": [
+            "own_ma",
+            "shrink_kelly"
+          ],
+          "dims": [
+            "own",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.4717,
+            "max_dd": 0.1794,
+            "t_nw": 7.774,
+            "net": 0.04507,
+            "keep": 0.375
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "own_ma",
+            "shrink_kelly"
+          ],
+          "dims": [
+            "market",
+            "own",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.4645,
+            "max_dd": 0.0677,
+            "t_nw": 6.939,
+            "net": 0.016091,
+            "keep": 0.375
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "kelly",
+            "own_ma"
+          ],
+          "dims": [
+            "market",
+            "own",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.4557,
+            "max_dd": 0.1082,
+            "t_nw": 6.635,
+            "net": 0.0153,
+            "keep": 0.377
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "own_ma"
+          ],
+          "dims": [
+            "market",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.4041,
+            "max_dd": 0.0429,
+            "t_nw": 6.75,
+            "net": 0.006641,
+            "keep": 0.509
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "own_vol_target",
+            "own_ma"
+          ],
+          "dims": [
+            "market",
+            "own",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.3974,
+            "max_dd": 0.0482,
+            "t_nw": 6.604,
+            "net": 0.007292,
+            "keep": 0.509
+          }
+        },
+        {
+          "subset": [
+            "own_vol_target",
+            "own_ma"
+          ],
+          "dims": [
+            "own",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.3937,
+            "max_dd": 0.188,
+            "t_nw": 7.229,
+            "net": 0.021574,
+            "keep": 0.509
+          }
+        },
+        {
+          "subset": [
+            "ma_filter",
+            "kelly",
+            "ema_filter"
+          ],
+          "dims": [
+            "market",
+            "own",
+            "market"
+          ],
+          "has_boundary": false,
+          "metrics": {
+            "sharpe": 0.3648,
+            "max_dd": 0.2104,
+            "t_nw": 5.318,
+            "net": 0.034012,
+            "keep": 0.392
+          }
+        },
+        {
+          "subset": [
+            "ma_filter",
+            "vol_target",
+            "kelly"
+          ],
+          "dims": [
+            "market",
+            "market",
+            "own"
+          ],
+          "has_boundary": true,
+          "metrics": {
+            "sharpe": 0.3509,
+            "max_dd": 0.1081,
+            "t_nw": 5.679,
+            "net": 0.012928,
+            "keep": 0.454
+          }
+        }
+      ],
+      "refined": [
+        {
+          "subset": [
+            "own_ma",
+            "shrink_kelly"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.4717,
+            "max_dd": 0.1794,
+            "t_nw": 7.774,
+            "net": 0.04507,
+            "keep": 0.375
+          },
+          "after": {
+            "sharpe": 0.472,
+            "max_dd": 0.1788,
+            "t_nw": 7.726,
+            "net": 0.044869,
+            "keep": 0.375
+          },
+          "params": {
+            "own_ma": 20.0,
+            "shrink_kelly": 1.0
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "own_ma",
+            "shrink_kelly"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.4645,
+            "max_dd": 0.0677,
+            "t_nw": 6.939,
+            "net": 0.016091,
+            "keep": 0.375
+          },
+          "after": {
+            "sharpe": 0.4645,
+            "max_dd": 0.0677,
+            "t_nw": 6.939,
+            "net": 0.016091,
+            "keep": 0.375
+          },
+          "params": {
+            "vol_target": 0.05,
+            "own_ma": 20.0,
+            "shrink_kelly": 0.0
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "kelly",
+            "own_ma"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.4557,
+            "max_dd": 0.1082,
+            "t_nw": 6.635,
+            "net": 0.0153,
+            "keep": 0.377
+          },
+          "after": {
+            "sharpe": 0.4691,
+            "max_dd": 0.1108,
+            "t_nw": 7.103,
+            "net": 0.01628,
+            "keep": 0.377
+          },
+          "params": {
+            "vol_target": 0.05,
+            "kelly": 2.0,
+            "own_ma": 20.0
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "own_ma"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.4041,
+            "max_dd": 0.0429,
+            "t_nw": 6.75,
+            "net": 0.006641,
+            "keep": 0.509
+          },
+          "after": {
+            "sharpe": 0.4063,
+            "max_dd": 0.2131,
+            "t_nw": 7.124,
+            "net": 0.03164,
+            "keep": 0.509
+          },
+          "params": {
+            "vol_target": 0.26,
+            "own_ma": 20.0
+          }
+        },
+        {
+          "subset": [
+            "vol_target",
+            "own_vol_target",
+            "own_ma"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.3974,
+            "max_dd": 0.0482,
+            "t_nw": 6.604,
+            "net": 0.007292,
+            "keep": 0.509
+          },
+          "after": {
+            "sharpe": 0.4076,
+            "max_dd": 0.085,
+            "t_nw": 6.733,
+            "net": 0.012909,
+            "keep": 0.509
+          },
+          "params": {
+            "vol_target": 0.05,
+            "own_vol_target": 0.12,
+            "own_ma": 20.0
+          }
+        },
+        {
+          "subset": [
+            "own_vol_target",
+            "own_ma"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.3937,
+            "max_dd": 0.188,
+            "t_nw": 7.229,
+            "net": 0.021574,
+            "keep": 0.509
+          },
+          "after": {
+            "sharpe": 0.3937,
+            "max_dd": 0.188,
+            "t_nw": 7.229,
+            "net": 0.021574,
+            "keep": 0.509
+          },
+          "params": {
+            "own_vol_target": 0.05,
+            "own_ma": 20.0
+          }
+        },
+        {
+          "subset": [
+            "ma_filter",
+            "kelly",
+            "ema_filter"
+          ],
+          "has_boundary": false,
+          "before": {
+            "sharpe": 0.3648,
+            "max_dd": 0.2104,
+            "t_nw": 5.318,
+            "net": 0.034012,
+            "keep": 0.392
+          },
+          "after": {
+            "sharpe": 0.418,
+            "max_dd": 0.1442,
+            "t_nw": 6.197,
+            "net": 0.04166,
+            "keep": 0.32
+          },
+          "params": {
+            "ma_filter": 20.0,
+            "kelly": 2.0,
+            "ema_filter": 250.0
+          }
+        },
+        {
+          "subset": [
+            "ma_filter",
+            "vol_target",
+            "kelly"
+          ],
+          "has_boundary": true,
+          "before": {
+            "sharpe": 0.3509,
+            "max_dd": 0.1081,
+            "t_nw": 5.679,
+            "net": 0.012928,
+            "keep": 0.454
+          },
+          "after": {
+            "sharpe": 0.386,
+            "max_dd": 0.0677,
+            "t_nw": 6.315,
+            "net": 0.014529,
+            "keep": 0.39
+          },
+          "params": {
+            "ma_filter": 20.0,
+            "vol_target": 0.05,
+            "kelly": 2.0
+          }
+        }
+      ]
+    }
+  }
+}

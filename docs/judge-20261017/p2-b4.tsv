@@ -1,0 +1,15 @@
+work-style-counting-guard-must-assert-its-floor	YES	⛔ **凡「扫出 N 处 / 命中 N 个」这类闸，⛔ 只断言「N > 0」是不够的 —— 必须断言【下界】。**	按头条会给「未收口/待办/缺口」这类向下漂的计数也加有限下界，而文件后文逐字写「⛔ 别在它身上放有限下界」（10-14 实伤：rc=2 而 98==98）——正是头条指导下会做的动作被禁止。
+work-style-global-switch-first	NO	第一步永远是一行 grep	后文只是补一句「开关这一层自己也会失明」并追加一问，没有任何禁止先跑这行 grep 的豁免；按头条做不违反后文任何句子。
+work-style-grep-hit-may-be-a-comment	YES	问「**X 是否被设置/是否存在**」时，`grep X` 的**命中行数不是判据**	按头条对账本行（jsonl/表行）、.md 标题锚点、.json/.csv 字段这类数据型工件也会去找「赋值 vs 散文」层，而顶栏订正逐字写「⛔ 不要再去找『赋值 vs 散文』」应直接采信命中。
+work-style-log-is-not-result	YES	**「结果」永远问库。**	按头条会用「再 COUNT 一次那张表」回答「上游还在不在产」，而文件后文写明：插了闸/过滤器时库答不了，⛔ 不是再多 COUNT 一次那张表（要看生成层运行期证据＋正对照）。
+work-style-parallel-means-table	NO	我接下来要说的话，有没有一句是『我推的』而不是『测出来的』？	头条是条件句（「有 ⇒ 派独立复核」），只在存在推断句时才触发派复核；按其做不违反后文任何豁免。
+work-style-point-in-time-vs-state	NO	在一个动作【刚做完】时量的，默认是后者	Q1 自带限定「在动作刚做完时」，且判据写成问句（「先问」）；按其做只是要求再量一次，不违反后文任何豁免。
+work-style-probe-must-use-the-objects-own-builder	NO	用它构造输入，⛔ 不手搓	按头条做的动作是「去 import 官方入口、不许手搓」＝收紧，不是后文禁止的动作；顶栏订正给的是「官方拿不到／有两份」时的出口（允许替代但须记录），并不禁止按头条做。
+work-style-quantized-baseline-detects-corruption	YES	⇒ 某格比它的邻格高【一个数量级】以上 ⇒ 该格不是同一个生成过程来的 ⇒ 存在第二条写入路径。	按头条会把落在合法原子值（涨跌停 ±10/±20/±5、10派1.00⇒1.00%、整手、0/100%）上的尖峰直接判成第二条写入路径，而顶栏订正逐字写「⛔ 不许直接判污染」——要先枚举该域合法离散值。
+work-style-reverify-must-not-trigger-the-ban	NO	对【有封禁/风控机制的源】做可达性复测时	Q1 自带限定「对有封禁/风控机制的源」；按其做只是单发＋先读封禁代码，不违反后文任何豁免。
+work-style-select-star-positional-coupling	YES	用 `INSERT OR IGNORE` 而非 `OR REPLACE` 保列	按头条会在「刷新/更正同一行」的通路上也用 OR IGNORE，而顶栏订正逐字写「刷新 / 更正通路必须用 OR REPLACE」——否则撞主键时静默跳过整行、新值没写进去也不报错。
+work-style-self-proof-must-not-touch-prod	NO	**自证手段本身必须无副作用。**	头条是一条性质要求，按其做不会产生后文禁止的动作；后文的例外「:memory: / tempfile 不算碰生产」是放行而非禁止。
+work-style-selfcheck-zero-findings-is-not-clean	NO	「本轮自查零发现」⛔ 不是「我没犯错」的证据	头条只否定「零发现＝干净」，按其做是去拿外部通道当期的命中数校准；后文禁止的是「把域外命中诊断成自查坏了就去修通道」，那一步来自后文判据句而非头条。
+work-style-tier-not-delete	YES	**「太长」的正确解法是分层，不是删除。**	按头条会把「必须被逐次消费」的内容（可打钩 □ 清单／每次须 active 的规则全文／闸判据文本）也做成分层，而顶栏订正写这类内容「⛔ 不适用『一个都不删』」「⛔ 不许做成静默分层」（分层＝删除）。
+work-style-timestamp-each-subtask	YES	凡往任何落盘文字里写时刻，先跑一次 `date`	按头条给「引用/转述别人的话」标日期时也会填今天的 date，而后文 2026-10-04 节逐字写「⛔ 不拿本轮 / 今天的日期代填」——要读那条消息自己的 timestamp。
+work-style-widening-a-filter-needs-blast-radius	NO	要改一条【过滤器 / 查询谓词 / 跳过判据 / 闸门】之前，先在【真实数据】上跑一遍新谓词与旧谓词	头条是「先量爆炸半径」，顶栏订正自己也写「L13-14『先量爆炸半径』照旧」；被推翻的是另一条（黑名单/白名单），按头条做不违反后文任何豁免。

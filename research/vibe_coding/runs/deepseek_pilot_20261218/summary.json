@@ -1,0 +1,76 @@
+{
+ "tag": "deepseek_pilot_20261218",
+ "model": "deepseek-v4-flash",
+ "n": 2,
+ "pass_n": 2,
+ "results": [
+  {
+   "task_id": "todo_basic",
+   "pass": true,
+   "checks": [
+    {
+     "name": "add_and_reload",
+     "pass": true,
+     "reasons": []
+    },
+    {
+     "name": "delete_item",
+     "pass": true,
+     "reasons": []
+    }
+   ],
+   "console_errors": [],
+   "page_errors": [],
+   "elapsed_s": 1.38,
+   "usage": {
+    "prompt_tokens": 205,
+    "completion_tokens": 2841,
+    "total_tokens": 3046,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 267
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 205
+   },
+   "pass_before_check_isolation_fix": false,
+   "rescored": "20261218 after per-check localStorage reset fix"
+  },
+  {
+   "task_id": "counter_basic",
+   "pass": true,
+   "checks": [
+    {
+     "name": "increment",
+     "pass": true,
+     "reasons": []
+    },
+    {
+     "name": "decrement_reset",
+     "pass": true,
+     "reasons": []
+    }
+   ],
+   "console_errors": [],
+   "page_errors": [],
+   "elapsed_s": 1.14,
+   "usage": {
+    "prompt_tokens": 180,
+    "completion_tokens": 1257,
+    "total_tokens": 1437,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 180
+   },
+   "pass_before_check_isolation_fix": true,
+   "rescored": "20261218 after per-check localStorage reset fix"
+  }
+ ]
+}

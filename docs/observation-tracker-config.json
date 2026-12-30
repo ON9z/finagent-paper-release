@@ -1,0 +1,213 @@
+{
+  "asof": "2026-09-08",
+  "freeze_signal_date": "2026-08-07",
+  "layer": "observation",
+  "status": "record-only, 未接线, 不触发任何订单",
+  "isolation_rule": "本配置是「观察层日频追踪」规格, 不是实盘接线。禁止写 execution_track / portfolio_2 / main_paper 任何账本, 禁止 place_order。只写 observation_factor_pnl 表, 与执行轨完全隔离。",
+  "source": "docs/observation-layer-config.json (dt_inst_net 冻结) + run_combo_search.py (5 因子 × 12 干预效应, 09-08)。09-08 horizon 探针(h=10/20/60)发现 ma_filter 趋势闸结构性、kelly 跨h不稳+放大回撤, 故 dt_inst_net 拆成两个 variant 并列观察(ma_filter 单独 vs ma_filter×kelly)。",
+  "horizon": 20,
+  "factors": [
+    {
+      "name": "dt_inst_net",
+      "variant": "ma_filter",
+      "direction": "high",
+      "kind": "event",
+      "overlay": [
+        {
+          "name": "ma_filter",
+          "param": 115.0
+        }
+      ],
+      "expected": {
+        "sharpe": 0.4253,
+        "sharpe_is": 0.5107,
+        "t_nw": 6.368,
+        "net": 0.044815,
+        "maxDD": 0.0641,
+        "keep": 0.547,
+        "deflation": {
+          "n_eff": 155,
+          "n_bets": 71,
+          "sr_bet": 0.6484,
+          "skew": 1.809,
+          "kurt": 7.967,
+          "dsr_t108": 1.0,
+          "sr_star_t108": 0.2286,
+          "method": "sharpe=forward=IS-1SE, SE=sqrt((1+0.5SR^2)/n_eff)(Lo2002); DSR=B&LP去膨胀概率P(trueSR>0)"
+        }
+      },
+      "note": "趋势闸单独。09-08 horizon 探针: 三个 h 一致 +~35% sharpe / -~80% maxDD, 最优窗口≈6×h(115/115/349)。机制=市场>MA才持仓, 是结构性风险规则非 alpha。09-08 DSR去膨胀: n_eff=155(仅11%独立样本), DSR@108≈1.0(多重检验不伤符号), 但 IS 0.5107 是薄样本点估计 → 前向期望 0.4253(=IS-1SE, Lo2002)。"
+    },
+    {
+      "name": "dt_inst_net",
+      "variant": "ma_filter_kelly",
+      "direction": "high",
+      "kind": "event",
+      "overlay": [
+        {
+          "name": "ma_filter",
+          "param": 115.0
+        },
+        {
+          "name": "kelly",
+          "param": 0.05
+        }
+      ],
+      "expected": {
+        "sharpe": 0.4263,
+        "sharpe_is": 0.5114,
+        "t_nw": 6.381,
+        "net": 0.021398,
+        "maxDD": 0.0994,
+        "keep": 0.433,
+        "deflation": {
+          "n_eff": 156,
+          "n_bets": 56,
+          "sr_bet": 0.4491,
+          "skew": 0.481,
+          "kurt": 4.832,
+          "dsr_t108": 0.7916,
+          "sr_star_t108": 0.3409,
+          "method": "sharpe=forward=IS-1SE, SE=sqrt((1+0.5SR^2)/n_eff)(Lo2002); DSR=B&LP去膨胀概率P(trueSR>0)"
+        }
+      },
+      "note": "原冻结组合(ma_filter×kelly)。09-11 重冻结: shift(h) look-ahead 修复后(自身态 kelly 干预旧只 shift(1)) kelly 增量从假 +0.06 塌到 +0.013, sharpe_is 0.5721→0.5114, DSR@108 0.9987→0.7916(符号仍正但多重检验下不再笃定), kelly 判死, 与 ma_filter 并列观察让 OOS 定夺。前向期望 0.4263(=IS-1SE, Lo2002)。"
+    },
+    {
+      "name": "size",
+      "direction": "low",
+      "kind": "value",
+      "overlay": [],
+      "expected": null,
+      "note": "baseline 裸因子观察。size=β非α(regime顺风), 无结构性叠加, 前向观察确认是否站得住。"
+    },
+    {
+      "name": "analyst_upside",
+      "direction": "high",
+      "kind": "analyst",
+      "overlay": [],
+      "expected": null,
+      "note": "baseline 裸因子观察。假阳(覆盖26.9%+零售不可执行), 前向观察确认真假。"
+    },
+    {
+      "name": "insider_net",
+      "direction": "low",
+      "kind": "event",
+      "overlay": [],
+      "expected": null,
+      "note": "baseline 裸因子观察。h20 已死(sharpe -0.03), 保留作对照基线。"
+    },
+    {
+      "name": "smart_analyst",
+      "direction": "high",
+      "kind": "event",
+      "overlay": [],
+      "expected": null,
+      "note": "baseline 裸因子观察。dt_inst_net 的窄表亲(覆盖2.98% vs 3.72%), 前向观察是否同构。"
+    },
+    {
+      "name": "smart_analyst",
+      "variant": "ma_filter",
+      "direction": "high",
+      "kind": "event",
+      "overlay": [
+        {
+          "name": "ma_filter",
+          "param": 115.0
+        }
+      ],
+      "expected": null,
+      "note": "09-08 P3 跨因子探针发现 ma_filter 是「智能资金族专属」而非通用市场闸: 只对 dt_inst_net(β2 NW-t +4.90)与 smart_analyst(+3.34)显著, size 反被伤害(-0.86)、analyst_upside(-0.49)/insider_net(+0.15)中性。此变体与 dt_inst_net:ma_filter 并列, 前向验证「家族级」效应是否 OOS 成立。IS 实测: sharpe 0.160→0.272。expected=null 纯前向观察, 待 OOS 稳定后再冻结。"
+    },
+    {
+      "name": "dt_inst_net",
+      "direction": "high",
+      "kind": "event",
+      "overlay": [],
+      "expected": null,
+      "note": "裸基准(无叠加, h=20 默认)。#4 补 reference: 让「ma_filter effect = filt − bare」在 h=20 可算。IS sharpe 0.3744/maxDD 0.4057/net 0.0280/t_nw 6.219。"
+    },
+    {
+      "name": "dt_inst_net",
+      "horizon": 10,
+      "direction": "high",
+      "kind": "event",
+      "overlay": [],
+      "expected": null,
+      "note": "裸基准 h=10 reference。IS sharpe 0.3778/maxDD 0.2791/net 0.0210/t_nw 7.657。"
+    },
+    {
+      "name": "dt_inst_net",
+      "horizon": 60,
+      "direction": "high",
+      "kind": "event",
+      "overlay": [],
+      "expected": null,
+      "note": "裸基准 h=60 reference。IS sharpe 0.4463/maxDD 0.2366/net 0.0395/t_nw 7.595。"
+    },
+    {
+      "name": "dt_inst_net",
+      "variant": "ma_filter",
+      "horizon": 10,
+      "direction": "high",
+      "kind": "event",
+      "overlay": [
+        {
+          "name": "ma_filter",
+          "param": 115.0
+        }
+      ],
+      "expected": {
+        "sharpe": 0.4347,
+        "sharpe_is": 0.506,
+        "t_nw": 7.538,
+        "net": 0.033087,
+        "maxDD": 0.0567,
+        "keep": 0.545,
+        "deflation": {
+          "n_eff": 222,
+          "n_bets": 141,
+          "sr_bet": 0.5285,
+          "skew": 2.1,
+          "kurt": 8.24,
+          "dsr_t108": 1.0,
+          "method": "sharpe=forward=IS-1SE, SE=sqrt((1+0.5SR^2)/n_eff)(Lo2002); DSR=B&LP去膨胀概率P(trueSR>0)"
+        }
+      },
+      "note": "#4 观察层 h=10 下沉, 验证 ma_filter「结构」是否跨 horizon 前向成立。09-08 horizon 探针: 三个 h 一致 +~35% sharpe / -~80% maxDD(裸 0.378→0.506, maxDD 0.279→0.057)。n_eff=222(三档最厚样本), 前向期望 0.4347。"
+    },
+    {
+      "name": "dt_inst_net",
+      "variant": "ma_filter",
+      "horizon": 60,
+      "direction": "high",
+      "kind": "event",
+      "overlay": [
+        {
+          "name": "ma_filter",
+          "param": 349.0
+        }
+      ],
+      "expected": {
+        "sharpe": 0.5176,
+        "sharpe_is": 0.5965,
+        "t_nw": 8.209,
+        "net": 0.056137,
+        "maxDD": 0.0376,
+        "keep": 0.555,
+        "deflation": {
+          "n_eff": 189,
+          "n_bets": 24,
+          "sr_bet": 0.843,
+          "skew": 1.2,
+          "kurt": 4.35,
+          "dsr_t108": 0.9968,
+          "method": "sharpe=forward=IS-1SE, SE=sqrt((1+0.5SR^2)/n_eff)(Lo2002); DSR=B&LP去膨胀概率P(trueSR>0)"
+        }
+      },
+      "note": "#4 观察层 h=60 下沉。窗口 349(≈6×60, 探针最优)。裸 0.446→0.597, maxDD 0.237→0.038。⚠️ n_bets=24(10年≈2.4次/年独立下注)是「结构」最薄一档, 前向期望 0.5176 可信度最低, 判漂移时多给容忍。"
+    }
+  ],
+  "table": "observation_factor_pnl",
+  "rebuild_semantics": "每日盘后 rebuild: refresh=True 全量重算每因子横截面超额序列(不是读冻结 npz 快照), 覆盖写入账本。同 (factor,h) 只算一次(memo, 09-08 修 5 次冗余重算), 12 条观察=7 次唯一重算(~7×107s≈12min)。重活走独立子进程, 不占 web_server 内存。"
+}

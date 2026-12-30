@@ -1,0 +1,119 @@
+{
+  "artifact": "Q3a 独立只读审计（账本 id 45 · CAR 端点口径）",
+  "date": "2026-10-04",
+  "item": "Q3a",
+  "kind": "independent_audit",
+  "source_hashes": {
+    "pead-result-20261002.json": "219810d39b92f923",
+    "pead-prereg-20261002.md": "5697f712c460ea4e",
+    "pead_event_study.py": "fcff5b89e6a50e9f",
+    "panel_cache_bytes": 1255164741
+  },
+  "n_rows": 86984,
+  "landed_events_after_dedup": 86984,
+  "endpoint_labels": {
+    "[1,20]": {
+      "lo": 1,
+      "hi": 20,
+      "s_off": 0,
+      "t_off": 19,
+      "n_actual": 20,
+      "need": 20,
+      "thr": 15
+    },
+    "[-20,-1]": {
+      "lo": -20,
+      "hi": -1,
+      "s_off": -20,
+      "t_off": -1,
+      "n_actual": 20,
+      "need": 20,
+      "thr": 15
+    },
+    "[-1,1]": {
+      "lo": -1,
+      "hi": 1,
+      "s_off": -1,
+      "t_off": 0,
+      "n_actual": 2,
+      "need": 3,
+      "thr": 3
+    },
+    "[-1,0]": {
+      "lo": -1,
+      "hi": 0,
+      "s_off": -1,
+      "t_off": 0,
+      "n_actual": 2,
+      "need": 2,
+      "thr": 2
+    },
+    "[0,1]": {
+      "lo": 0,
+      "hi": 1,
+      "s_off": 0,
+      "t_off": 0,
+      "n_actual": 1,
+      "need": 2,
+      "thr": 2
+    }
+  },
+  "label_collision": {
+    "pair": [
+      "[-1,+1]",
+      "[-1,0]"
+    ],
+    "same_day_set": true,
+    "note": "映射 :378-379 无相对日 0 ⇒ [-1,+1] 落 {e-1,e} 仅 2 天 vs need=3 ⇒ 恒 right_censored；而 [-1,0] 同日期集但 need=2 ⇒ 可算"
+  },
+  "recomputed": {
+    "[+1,+20]": {
+      "ok": 85700,
+      "not_ok": 1284,
+      "st_dist": {
+        "ok": 85700,
+        "no_entry": 1269,
+        "right_censored": 15
+      }
+    },
+    "[-1,+1]": {
+      "ok": 0,
+      "st_dist": {
+        "right_censored": 85715,
+        "no_entry": 1269
+      }
+    }
+  },
+  "landed_vs_recomputed": {
+    "metric": "spread_car20_q5_minus_q1 (V2)",
+    "landed": 0.010571358756105754,
+    "recomputed": 0.010571358756105754,
+    "diff": 0.0,
+    "tol": 1e-09,
+    "pass": true
+  },
+  "landmark_8ter": {
+    "code": "600519",
+    "pub_date": "2020-04-22",
+    "prereg_value": 0.118759,
+    "matched_rows": [
+      {
+        "entry_date": "2020-04-23",
+        "car_h20": 0.11875927802332797,
+        "st_h20": "ok",
+        "ndays_h20": 20
+      }
+    ],
+    "min_abs_diff": 2.780233279708888e-07
+  },
+  "inconsistent_events": {
+    "note": "⛔ 已落盘主结果 JSON 只有聚合、**无逐事件 CAR 行** ⇒ 逐事件层面「重算 vs 落盘」不可判；能对账的只有聚合层（见 landed_vs_recomputed）。",
+    "[-1,+1]_no_landed_counterpart": true,
+    "[-1,+1]_computable_events": 0
+  },
+  "overwrote_original_outputs": false,
+  "rerun_main": false,
+  "changed_decision": false,
+  "verdict": "pass",
+  "failures": []
+}

@@ -1,0 +1,100 @@
+{
+ "task": "为 11 条 stale 条目写状态格改法",
+ "generated": "2026-09-26",
+ "precheck_run": true,
+ "per_item": [
+  {
+   "uid": "真待办 · P1（可观测性 / 静默累积）#16",
+   "id": "16",
+   "verdict": "still_stale",
+   "evidence": "一手（本轮现跑，只读 mode=ro 连 <EXCLUDED_DATA_ROOT>\\database\\market_data.db）：① select max(date) + group by date ⇒ observation_plate_boom max=2026-09-22（近期 09-22 / 09-21 / 09-18 / 09-16）、observation_daban_opportunity max=2026-09-24、observation_sentiment max=2026-09-24、observation_overseas_macro max=2026-09-24 且 distinct date=4（2026-09-12 / 09-22 / 09-23 / 09-24，原格称「1 行」）；② 同一时刻 stock_daily max(date)=2026-09-24 ⇒ 流水线前沿 = 09-24，故 daban / sentiment / overseas 三张与前哨同沿、不落后；③ 读源码（对象自己声明的规矩）scripts/freshness_sentinel.py:286-289 与 :301-303：observation_plate_boom 被逐字归入 EVENT_GATED「事件驱动、天然稀疏 ⇒ lag 无意义, 只报不判 FAIL」，且原文写「lag=2td 是它的常态，不是缺陷。谁把 lag 当判据，谁就造出假阳性」；其 RULES 里 observation_sentiment(:146) / observation_daban_opportunity(:148) / observation_overseas_macro(:155) 则是 DAILY、容差 0；④ 同文件 :722 逐字记「observation_overseas_macro 整表只有 1 行」，本轮实测 4 行 ⇒ 该处所记缺陷已不复现。",
+   "suggested_cell": "保留原文与既有【2026-09-25 复核】指针不动，在格尾叠层追加：【⚠ 2026-09-26 订正（我一手复算，只读连生产库）：①「普遍落后」的「普遍」不成立 —— 4 张里 3 张已在流水线前沿：daban / sentiment / overseas_macro 的 max(date) 均为 2026-09-24，而同一时刻 stock_daily 的 max(date) 也是 2026-09-24⇒ 这三张与前哨同沿、不落后（原「−2d / −1d」两个数均过期）；② overseas_macro 已从 1 行变 4 行（2026-09-12 / 09-22 / 09-23 / 09-24）⇒ 末一个判据数过期，且 scripts/freshness_sentinel.py:722 记的「有 DAILY 生产者却从没成功产出第二次」现已不成立；③ plate_boom 是唯一仍落后的一格（max=2026-09-22，距前沿 2 个交易日），⚠ 但它不该按落后判：同文件 :286-289 与 :301-303 逐字把它归 EVENT_GATED「lag 无意义」，并写明「谁把 lag 当判据，谁就造出假阳性」⇒ 建议把本条从「观察表普遍落后 −Nd」改写为「观察表逐表定 cadence；plate_boom 属事件驱动（只报事实，不判 FAIL）」。】标记维持 开（可观测项，自声明继续跟踪）。",
+   "note": "⚠ 与二级来源的一处分歧：我没采用「plate_boom 仍落后 3 天」这个说法 —— 按交易日算是 2 天（09-23、09-24），按日历日是 3 天，口径不同结果不同；而更要紧的是这个量在 plate_boom 上本就没有判据意义（见 freshness_sentinel 的自声明）。若原格要保留 plate_boom 一行，请写「按日历日 3 天」并注明该指标对本表无判据意义，避免下一位读者再按 lag 判它。"
+  },
+  {
+   "uid": "真待办 · P1（可观测性 / 静默累积）#17",
+   "id": "17",
+   "verdict": "still_stale",
+   "evidence": "一手（本轮现跑，只读连生产库）：select date,count(*) from pre_gate_signals group by date ⇒2026-09-24=329、09-23=411、09-22=37、09-21=5、09-18=40、09-17=155、09-16=67、09-15=318、09-14=161、09-11=289、09-10=286、09-09=553；max(date)=2026-09-24。⇒ ① 原格判据数「09-16 仅 67 行」是 8 个交易日前的快照；②「量骤降」当前不成立（09-23 / 09-24 = 411 / 329，与该表常态 286~553 同量级）；③ 但低位**确实复现过**、只是位置搬了：09-18=40 / 09-21=5 / 09-22=37。另读本账本自己的验收判据（docs/backlog-master-20260917.md:622 逐字）：「pre_gate_signals 当日 ≥ 40 …（09-22 只 37、09-21 只 5，均与冻结同现）」⇒ 按该表自己的闸门，09-23 / 09-24 均已通过，低位期停在 09-22 为止。",
+   "suggested_cell": "保留原文与既有指针，格尾叠层追加：【⚠ 2026-09-26 订正（我一手复算）：「09-16 仅 67 行」已过期；当前 max(date)=2026-09-24。① 09-23 / 09-24 = 411 / 329 行，与该表常态（09-09=553、09-15=318、09-10=286、09-11=289）同量级 ⇒「量骤降」当前不成立；② ⚠ 低位**复现过**、只是位置搬了：09-18=40 / 09-21=5 / 09-22=37（本账本 :622 自己把 09-21=5 与 09-22=37 记为「与冻结同现」）；③ 按本账本自己的闸门「当日 ≥ 40」（:622），09-23 / 09-24 均已通过 ⇒ 本条目当前**不是**活的异常。⇒ 建议改写成「哨兵指标：pre_gate_signals 日量 ≥ 40（跌破即与 daemon 冻结同现的候选信号）；最近一次低位 = 2026-09-18~09-22，09-23 起恢复」。标记维持 开（它是冻结哨兵，⛔ 不因一次恢复而闭）。】",
+   "note": "⚠ 本条只是把快照数订正成现值，⛔ **不是**说该表没问题：低位三连（09-18 / 09-21 / 09-22）与冻结同现这个机制我没查（超出本轮授权），它仍待查；我改的只是「格里的数字与它自己的提法」。"
+  },
+  {
+   "uid": "数据 / 回补#42",
+   "id": "42",
+   "verdict": "still_stale",
+   "evidence": "一手（本轮现跑，只读连生产库）：① 原判据命中的是 stock_daily 的四个估值列 —— select count(*),count(col) from stock_daily ⇒ pe_ttm / pb / total_mv / circ_mv各为 11,608,890 行 / 0 非空 ⇒ 四列确 100% NULL（判据「指的表」没错，是**指错了对象**）；② 但估值回补**已经发生**、写进了别的表：valuation_baostock_hist = 11,270,883 行（2016-01-04 → 2026-09-23）、daily_basic_monthly = 477,306 行、valuation_baostock_daily = 1,087 行、valuation_daily = 1,369 行（2026-08-14 → 2026-09-24）；③ ⭐ 更强的一手：stock_daily_qfq = 11,463,120 行（2016-01-04 → 2026-09-24），其中 pe_ttm 非空 8,996,410、pb 非空 11,023,363、total_mv / circ_mv 各非空 11,094,517 ⇒ 这才是下游真正消费的那张表；④ 读源码对上了：src/agent/factor_backtester.py:461 注释逐字「估值: pe_ttm/pb/total_mv/circ_mv 现直接来自 stock_daily_qfq(tushare daily_basic 回补…)」；src/agent/factor_library.py:28 逐字「\"valuation\": \"2016-01-04\", # stock_daily_qfq.pe_ttm/pb(tushare daily_basic, 10 年)」。",
+   "suggested_cell": "保留原文与既有指针，格尾叠层追加：【⚠ 2026-09-26 订正（我一手复算，只读连生产库）：「valuation 回补」**已发生**，但**没有**回补进判据所指的那张表 ——① 判据命中的 stock_daily.pe_ttm / pb / total_mv / circ_mv 实测 11,608,890 行 / 0 非空（全 NULL，属 #96 的对象）；② 估值数据实际落在：stock_daily_qfq = 11,463,120 行（2016-01-04 → 2026-09-24）· pe_ttm 非空 8,996,410 · pb 非空 11,023,363 ·total_mv / circ_mv 各非空 11,094,517；另有 daily_basic_monthly = 477,306 行、valuation_baostock_hist = 11,270,883 行（2016 起 10 年）；③ 下游确按 stock_daily_qfq 消费（src/agent/factor_backtester.py:461 与 src/agent/factor_library.py:28 逐字指向它）。⇒ 本条**对象层面已无剩余工程**，残项只有一件：**把判据改到对的表上**（K9：判据命错对象 ⇒ 判据改对前不算闭，故标记维持 开）。】",
+   "note": "⚠ 我判 still_stale 的理由**不是**「还有回补要跑」，而是「格里的判据指向一个永远不会被回补的表」—— 处置 = 改格，与二级来源判「回补已发生」并不冲突，只是我把残项写得更窄（= 改判据，不是再回补一次）。"
+  },
+  {
+   "uid": "执行 / 稳定性#53",
+   "id": "53",
+   "verdict": "still_stale",
+   "evidence": "一手（本轮现跑，只读连生产库）：① 先核口径：select direction,count(*) from sim_trades ⇒ 只有 'BUY'(167) 与 'SELL'(175) 两种取值，无大小写 / 中文变体 ⇒ 数量口径可用；② 逐符号净额：select symbol, sum(BUY 记 +qty 否则 -qty) group by symbol ⇒ 75 个符号，**净额≠0 的 = 0 个**；③ 交叉锚：全表 sum(BUY qty)=203,300 与 sum(SELL qty)=203,300 **逐位相等** ⇒ 总净额为 0；④ 金额口径（供对照，⛔ 不是判据）：60 个符号的金额净≠0，量级 21 ~ 8,145 —— 这是**买卖价差**（即已实现盈亏），不是残差，把它当「净额≠0」是口径错；⑤ sim_positions 实测 **0 行** ⇒ 原格「但无持仓」这半现在**零对象**（空满足）。",
+   "suggested_cell": "保留原文与既有指针，格尾叠层追加：【⚠ 2026-09-26 订正（我一手复算，只读连生产库）：「26 只净额≠0」**复现不出** —— 数量口径下 sim_trades 75 个符号**净额全为 0**（全表 BUY 量 203,300 = SELL 量 203,300，逐位相等）；金额口径有 60 个符号不为 0，但那是**买卖价差（已实现盈亏）**，⛔ 不是「净额≠0」这个判据的合法读法。⚠⚠ 且「但无持仓」这半现在**零对象**：sim_positions 整表 0 行 ⇒ 本条判据当前**永不可红**（D12 空满足），对象一出现就会被激活 ⇒ ⛔ 不许 close，须保留一个**能红**的形态（建议改成「当 sim_positions 非空时，逐符号比对 sim_trades 数量净额与持仓数量是否一致」）。】",
+   "note": "⚠ 我**没**能复现原格的 26（数量口径 0、金额口径 60、portfolio_1 符号数 27 —— 三者都不是 26）⇒ 该数来源已不可考，只能记为「当时的数据状态下算得、现已漂移」。这一点我不冒充已查清。"
+  },
+  {
+   "uid": "执行 / 稳定性#55",
+   "id": "55",
+   "verdict": "still_stale",
+   "evidence": "一手（本轮现跑，只读连生产库 + 读源码）：① 映射**存在**：读 src/data/news/nlp_pipeline.py:143 extract_entities，其 stock_code 支路由 :57 的STOCK_CODE_PATTERN = re.compile(r'[（(](\\d{6})[）)]') 驱动（jieba 未装 ⇒ 无法 import 该函数，我**逐字复制该正则**后跑全表，不是自编新尺子）；② 覆盖率实测：对 news_articles 全部 2,808 篇（title + content）跑该正则 ⇒ 命中 64 篇 = **2.28%**，共 81 个 code；③ 换通路复核：直接统计 news_sentiments.entities_json ⇒ 带 type='stock_code' 实体的行**同样是 64 行 / 81 个 code**（两通路一致）；④ 同次实测另发现（原格未登记）：news_sentiments.entities_json 有 1,823 / 2,808 行是 **Python repr 而非 JSON**（单引号形式），news_articles.tags_json 则有 2,711 行是空串、97 行是 JSON 字符串、**0 行**是 JSON 数组 ⇒ 列名带 _json 而内容不是 JSON，任何按 json.loads 消费它的代码会直接抛错。",
+   "suggested_cell": "保留原文与既有指针，格尾叠层追加：【⚠ 2026-09-26 订正（我一手复算）：「**无**实体映射」不成立 —— 抽取器存在，是**极稀疏**：src/data/news/nlp_pipeline.py:143 extract_entities 的 stock_code 支路由 :57 的 STOCK_CODE_PATTERN（只认括号包裹的 6 位数字）驱动；实测 2,808 篇里命中 **64 篇 = 2.28%**、共 81 个 code（换通路用 news_sentiments.entities_json 复核，同为 64 / 81）。⇒ 改成「实体映射存在但覆盖率仅 2.28%，且只认括号码 ⇒ 词典 / 正则缺口」。⚠ 残项无阈值（D12：无阈值 ⇒ 永不可闭）；⚠ 同次实测**新发现**两条本账未登记的真缺陷：news_sentiments.entities_json 有 1,823 / 2,808 行为 Python repr（非 JSON）、news_articles.tags_json 2,711 行为空串且 0 行为 JSON 数组⇒ 列名带 _json 而内容不是 JSON，按 json.loads 消费会直接抛错。】标记维持 开。",
+   "note": "⚠ 我用的是「逐字复制源码里的正则」而不是 import 那个函数（jieba 未装）；因此该 2.28% 的可信度取决于我对源码的复制是否逐字 ——我把正则原文抄在 evidence 里供复核。若复核者装了 jieba，请直接 import 原函数再跑一遍。"
+  },
+  {
+   "uid": "审计 · 高#67",
+   "id": "67",
+   "verdict": "still_stale",
+   "evidence": "一手（本轮现跑，只读连生产库 + 读全部消费点源码）：① 格式混用**属实**：select count(*) 三种口径 ⇒ sim_trades 共 342 行、executed_at 含 'T' = 213 行、含空格 = 129 行（213+129=342，无第三种）；两格式长度均为 26、仅第 11 位不同（样例 '2026-08-11T10:35:55.310770' 与 '2026-07-28 11:57:35.464601'）；② ⚠ 129/342 = 37.7% —— 原格的「≈38%」正是**空格格式的占比**，不是「被漏掉的占比」；③ 逐消费点核「会不会掉行」（grep executed_at 全仓后逐个读）：生产侧 12 处全部格式无关 ——src/agent/attribution.py:157 用 substr(...,1,10)；src/agent/execution_rule_backtester.py:48 用 str.slice(0,10) 且 :78 显式 .replace('T',' ')；src/agent/memory_auditor.py:103 用 LIKE day+'%'；src/agent/orchestrator.py:2113 用 substr(...,12,5)（两格式第 11 位都只有一个分隔符⇒ 都取到 HH:MM，实测 '2026-08-11T10:35' 取到 '10:35'）；:2117 用 substr(...,1,10)；src/replay/reconcile.py:179 用 LIKE day+'%'；src/simulation/portfolio.py:841 用 date(executed_at)；:879 用 func.date(...)；src/simulation/corporate_action.py:218 用 substr(...,1,10)；src/web_server.py:919 用 LIKE today+'%'；:308 与 orchestrator :1912 / :2217 都是**下界**比较（'T' > ' ' ⇒ T 行只会被多收、不会漏）；④ 全仓唯一**格式敏感**的是 ./rollback_300438.py:33 与 :56 的 LIKE '2026-08-14T15:05%'（T 字面量，只匹配 T 行）——我实测该符号当前在 sim_trades 里 0 行，且 2026-08-14 当日 39 行**全部**是 T 格式 ⇒ 当前不丢行；⑤ 写者已统一：src/simulation/portfolio.py:615/:817 与 src/agent/trading_daemon.py:2747/:2860/:3095 全部用 .isoformat() ⇒ 新行一律 T 格式，空格行是历史遗留（按日期分布实测：07-28 ~ 08-25 为主，仅 08-11 / 08-13 / 08-25 三天两格式并存）。",
+   "suggested_cell": "保留原文与既有指针，格尾叠层追加：【⚠ 2026-09-26 订正（我一手复算）：「同一列两种时间戳格式」**属实**（342 行里 T=213 / 空格=129，差别只在第 11 位），但「≈38% 成交被查询漏掉」**复现不出** —— 129/342 = 37.7% 是**空格格式的占比**，⛔ 不是被漏掉的占比；逐个读全部生产消费点（12 处：attribution / execution_rule_backtester / memory_auditor / orchestrator ×3 / reconcile / portfolio ×2 / corporate_action / web_server ×2）实测**无一格式敏感** —— 它们用 substr(...,1,10)、substr(...,12,5)、date()、LIKE day+'%' 或**下界**比较，对两格式等价；全仓唯一格式敏感的是 ./rollback_300438.py:33/:56 的 LIKE '2026-08-14T15:05%'（T 字面量），但它目标的行在当前库里 0 行 ⇒ 当前不丢行；写侧已统一为 .isoformat()（portfolio.py:615/:817、trading_daemon.py:2747/:2860/:3095）⇒ 空格行是历史遗留。⇒ 改成「列内并存两种格式（213 / 129，T 为新写者、空格为历史遗留）；当前**0 行受影响**，属**潜在**风险；加固 = 收口 rollback_300438.py 的 T 字面量」。】标记维持 开（潜在风险未消除）。",
+   "note": "⚠ 原格「≈38%」这个数**不是凭空来的**（它等于空格行占比），而是被**安到了错误的名目上**（格式占比 → 「被漏掉」）——这类错的坏处是数字看起来被核对过。我保留「格式混用属实」这半，只订正因果。"
+  },
+  {
+   "uid": "审计 · 交易/执行#89",
+   "id": "89",
+   "verdict": "already_fixed",
+   "evidence": "一手（本轮现跑，两条通路，均只读）：① 全仓 grep check_market_breadth ⇒ 定义 src/agent/risk_manager.py:346；调用者**只有** scripts/_test_lastmile.py:35（测试脚本）；src/agent/hunter_strategy.py:148 调的是**另一个**方法 self._check_market_breadth_db()（定义在 :188）；src/agent/trading_daemon.py:294 那一行是**注释**⇒ 生产调用者 = 0；② 全仓 grep panic_mode ⇒ 置 True 的写点**唯一**：src/agent/risk_manager.py:386（在 check_market_breadth 体内）；其余为 src/utils/global_state.py:35（初始 False）、:76（setter 本体）、scripts/_test_lastmile.py:40（测试置 False）⇒ 无其他写者；③ 读阻塞路径 src/agent/trading_daemon.py:726-736：if global_state.panic_mode: ... self._status['status']='panic_mode_blocked'; return—— 是**裸 return**，确实整 tick 阻断；④ ⭐ 实测该触发器**恒误触发**：src/agent/risk_manager.py:369 用 (today-timedelta).strftime('%Y%m%d') 即 '20260924' 去比 stock_daily.date，而该列实测为 ISO（select distinct date ⇒ '2026-09-24'）⇒ 我按原式跑：'20260924' 得 up=0 / total=0 ⇒ ratio=0.0 < 0.20 三天全中 ⇒ days_below=3 ≥ 2 ⇒ panic=True；换成正确格式 '2026-09-24' 得 up=1,496 / total=7,069 = 0.2116 ⇒ **不低于** 0.20 ⇒ 不触发。",
+   "suggested_cell": "⛔ **本格已于 2026-09-26 由 P0 定案补全（叠层已在格内，原文一字未删）⇒ 不再需要改格。**核对我本轮独立复算与格内那段定案：两条通路我都重跑过，逐条吻合 —— 「阻断路径存在且确实全 tick」（trading_daemon.py:726-736 裸 return）与「唯一触发器在生产中零调用者」（调用者只有 scripts/_test_lastmile.py:35；hunter_strategy.py:148 是另一个方法；trading_daemon.py:294 是注释）两侧都成立，且 risk_manager.py:369 的 %Y%m%d 对 ISO 列恒查 0 行 ⇒ 恒误触发（我按原式实测 ratio=0.0；换正确格式为 0.2116 ⇒ 不触发）。✅ **建议只补一条落款**（不改内容、不改标记 开）：【✅ 2026-09-26 我独立复算确认本段定案：调用面与写入面两条 grep 通路 + 按原式实跑 %Y%m%d 查询（恒 0 行）+ 换正确 ISO 格式对照（0.2116 不触发），四项与上段逐条吻合，别无其他写者。】",
+   "note": "我把 verdict 判 already_fixed（= 该格已承载订正后的实质内容），⛔ **不是**说这条隐患已消除 ——「一旦接线就立即生效 + 会恒触发」这个双重危险仍在，标记仍是 开，这与格内定案一致。分类器把它归 stale 是因为它只看「原文首段与事实不符」，而这条恰好是**已经有叠层订正**的那一类（与 #16 / #42 等只有指针、无实质的条目**形态不同**）。"
+  },
+  {
+   "uid": "审计 · 数据层#103",
+   "id": "103",
+   "verdict": "still_stale",
+   "evidence": "一手（本轮现跑，只读连生产库 + 读源码）：① 库内实测 fundamental_indicators 共 211,842 行，其中 pub_date **非空 179,330 行**（84.7%），pub_date 区间 2016-04-08 → 2026-08-31⇒ 该表**有公告日**，原格「无公告日」这半被推翻（旁证：该表 schema 里**没有** created_at 列 —— 原格括号里的「created_at 是采集时间」只可能指 fund_holdings）；② 该列是**专门补的**：scripts/backfill_fundamental_pubdate.py:1 逐字「回补 fundamental_indicators.pub_date(真实披露日) via zzshare finance_indicator」，其 :58 逐字 ALTER TABLE fundamental_indicators ADD COLUMN pub_date TEXT ⇒ 列由回补脚本新增；③ fund_holdings 那半**成立**：实测 2,172,948 行，列只有 quarter 与 created_at（无公告日），min / max quarter = 2016Q1 → 2026Q2；且 src/agent/consensus_pool.py:8 逐字自陈「fund_holdings 无披露日字段(ak.fund_portfolio_hold_em 只给「季度」报告期, …)」⇒ 属声明过的设计约束；⚠ 命名歧义（我未核清）：库里**不存在**名为 fundamentals 的表；src/data/fundamentals.py 是纯 API 取数器（全文无 SQL、不碰 fundamental_indicators）⇒ 原格的「fundamentals」最可能指 fundamental_indicators，但那个词本身**没有可对应的表名**，故这一半我只能标为「按最可能读法被推翻」。",
+   "suggested_cell": "保留原文与既有指针，格尾叠层追加：【⚠ 2026-09-26 订正（我一手复算，只读连生产库）：本格两个对象**一半成立一半被推翻** ——① fund_holdings 半**成立**：2,172,948 行，列只有 quarter 与 created_at（无公告日），2016Q1 → 2026Q2；src/agent/consensus_pool.py:8 逐字自陈「fund_holdings 无披露日字段」⇒ 是声明过的设计约束，缓解手段 = consensus_pool 按法定披露截止日保守对齐；② fundamentals（最可能指 fundamental_indicators）半**被推翻**：该表共 211,842 行，pub_date 非空 **179,330 行（84.7%）**、区间 2016-04-08 → 2026-08-31；该列由 scripts/backfill_fundamental_pubdate.py 专门回补（其 :58 为 ALTER ADD COLUMN pub_date TEXT）；⚠ 且库里**没有**名为 fundamentals 的表（src/data/fundamentals.py 是纯 API 取数器、不碰库）⇒ 请把对象名写准。⇒ 建议改写成「fund_holdings 无公告日（设计约束，用披露截止日对齐）；fundamental_indicators.pub_date 已补（179,330 / 211,842）」。】标记维持 开（fund_holdings 半仍活）。",
+   "note": "⚠ 我**没有**能力判定「fundamentals 这个词当时指哪张表」—— 库里无同名表，故我把「被推翻」限定在「按最可能读法」上，并在格内直接要求把对象名写准，而不是替原作者认领他指的是哪张表。这是本条最不确定的一处。"
+  },
+  {
+   "uid": "根脚本 · 其余#120",
+   "id": "120",
+   "verdict": "still_stale",
+   "evidence": "一手（本轮现跑，两条独立通路）：① 读文件：backfill_task.bat 全文仅 3 行 —— @echo off / cd /d C:/Users/<USER>\\finagent /python.exe backfill_money_standalone.py >> backfill_log.txt 2>&1 ⇒ **无任何日期或交易日判断**（名实不符成立）；② 计划任务：python subprocess 跑 schtasks /query /fo CSV /v（GBK 解码，371 行任务），**按全表逐列搜索**（非 grep 一个被截断的流）⇒ backfill_money = 0 命中、backfill_task = 0 命中、launch_backfills = 0 命中、backfill_all = 0 命中；唯一相关的是 \\FinAgent_BackfillIdle，其 action 实测为 python.exe backfill_idle.py（**另一个脚本**）；③ 换通路复核（准则 07）：powershell Get-ScheduledTask 列出 20 个 FinAgent* 任务，同样无 backfill_money / backfill_task；④ 全仓找调用者：grep backfill_task 只命中 .claude/skills/data-pipeline.md:95 与 :122（文档）与它自己；grep backfill_money_standalone 只命中文档 :95、它自己的 bat 第 3 行、以及 tests/test_no_import_time_db_writes.py 的用例名⇒ **无任何调度或代码消费者**。",
+   "suggested_cell": "保留原文与既有指针，格尾叠层追加：【⚠ 2026-09-26 订正（我一手复算，两条独立通路）：「每日跑」这个前提**不成立** ——① backfill_task.bat 全文 3 行，确无交易日守卫（名实不符成立）；② schtasks /query /fo CSV /v 全量 371 行逐列搜索：backfill_money / backfill_task 均 **0 命中**（唯一相关的是 FinAgent_BackfillIdle，其 action 为 python.exe backfill_idle.py，是另一个脚本）；换通路用 powershell Get-ScheduledTask 复核 20 个 FinAgent* 任务，结论相同；③ 全仓无 .py / .bat 调用它 —— 唯一提及者是文档 .claude/skills/data-pipeline.md:95 与 :122 及它自己的文件头。⇒ 改成「backfill_task.bat：无交易日守卫、且**当前无任何消费者**（无计划任务、无代码调用）⇒「每日跑」是文档声称的、非实际发生的；残项 = 订正文档与该 bat 的文件头（现在两处都还在声称每日 08:30）」。】标记维持 开（⛔ 不是「已不存在」，而是「指向空处」）。",
+   "note": "⚠ 与 W3 是同一处文档腐烂的两个面（同一份文档、同一个 bat），处置建议合并一次改完；⚠ 我**未核**「是否存在非计划任务的入口」（例如人手运行的 .lnk 或任务计划以外的调度器），故格内只能写「无任何消费者 = 无计划任务且无代码调用」，⛔ 不写成「不存在任何入口」—— 这条限制我原样保留。"
+  },
+  {
+   "uid": "根脚本 · 其余#121",
+   "id": "121",
+   "verdict": "already_fixed",
+   "evidence": "一手（本轮现跑）：① 读源码 launch_backfills.py:19 逐字 WAIT_PIDS = [27416, 2516]（注释：stock_daily --limit 20 / fund_holdings --limit 10），:22-26 _running(pid) 用 tasklist /FI \"PID eq {pid}\" /NH 判 pid 是否在输出里；② ⚠ 第一遍我直接在 bash 里跑 tasklist，被 MSYS 路径转换吃掉参数（报「无效参数/选项 - 'D:/Git/FI'」）⇒ 换通路：用 python subprocess 按脚本自己的调用方式跑 tasklist /FI \"PID eq 27416\" /NH 与 2516 ⇒ 两者都返回「信息: 没有运行的任务匹配指定标准」⇒ _running() 对两个 PID 均返回 **False** ⇒ 等待循环 waited=0 立即退出，硬编码 PID 指向的是**两个已消失的进程**；③ 该脚本的产物确实已完成：fund_holdings 实测 2,172,948 行覆盖 2016Q1 → 2026Q2 ⇒ 一次性编排已跑完；④ 全仓无 .py / .bat 调用 launch_backfills.py（grep 仅命中 logs/ 与 docs/）⇒ 它是一次性脚本，条目指向空处。",
+   "suggested_cell": "⛔ **本格已于 2026-09-25 由 F 类订正补全（叠层已在格内，原文一字未删）⇒ 不再需要改格。**我本轮独立复算确认那段订正的事实：tasklist 对 27416 / 2516 均无匹配（换通路用 python subprocess 按脚本自己的调用方式跑，避开 bash 的 MSYS 参数转换）⇒ 两个 PID 都已消失、等待是空转；fund_holdings 实测 2,172,948 行覆盖 2016Q1 → 2026Q2 ⇒ 一次性编排确已跑完。✅ **建议只补一条落款**（不改内容、保留原文的「硬编码 PID 等待(Windows 会复用 PID)」不动）：【✅ 2026-09-26 我独立复算确认上段订正：python subprocess 跑 tasklist /FI \"PID eq 27416\" /NH 与 2516 均无匹配（⚠ 直接在 bash 里跑会被 MSYS 参数转换吃掉，须像脚本那样经 subprocess）；fund_holdings 的行数与区间证明编排已跑完⇒ 残项只剩「处置二选一」那一件（仍挂 M3）。】⚠ 注意：订正里那句「处置二选一挂 M3」是**未决项**，不是已完成项 ⇒ 标记维持 开。",
+   "note": "⚠ 本格形态与 #16 / #42 那类**不同**：它已经有承载实质内容的 F 类订正（不是只有指针）。我因此判 already_fixed，但那句话只针对「格是否已跟上事实」，⛔ 不含「处置已定」—— 处置仍挂 M3，标记仍 开。"
+  },
+  {
+   "uid": "C. 新待办（W 系列）#W3",
+   "id": "W3",
+   "verdict": "already_fixed",
+   "evidence": "一手（本轮现跑，只读 + 全表搜索）：① 文件头仍在（HEAD 与工作区一致，git status 干净）：backfill_money_standalone.py 第 2 行逐字「Run daily at 08:30 via Windows Task Scheduler or manually.」（含 or manually 后半句，原格引用时截掉了）；② 文档仍在：.claude/skills/data-pipeline.md:95 逐字「Northbound + News ｜ Daily 08:30 ｜ backfill_task.bat → backfill_money_standalone.py」，:122 同族；③ 零命中经**两条通路**复核（准则 07）：schtasks /query /fo CSV /v 全量 371 行逐列搜索 backfill_money / backfill_task = 0；powershell Get-ScheduledTask 的 20 个 FinAgent* 任务里 = 0；全仓 grep 只命中上述文档两处与 bat 自身 ⇒ 原格的「零命中」结论**我复现了**；④ 该条指定的判据测试 tests/test_backfill_money_schedule_claim.py **不存在**（ls 报 No such file）⇒ 订正尚未落地。⚠ 但**本格的状态格本身与事实相符**：它逐字写着「那两处『每日 08:30』**是错的**」「是否有非计划任务的入口我未核 ⇒ 标未核」「建议订正文档」—— 即它**没有**断言任何与实测相反的话；与实测不符的是**文档**，不是这一格。另核：powershell Get-ScheduledTask 实测 20 个 FinAgent* 任务中恰有 3 个 Disabled（_NightLearn / _PostMarket / _PreMarket），且 TradingScheduler 是进程内类（src/agent/orchestrator.py:344、src/web_server.py:3036 构造）⇒「补上真调度」这个选项与项目现状方向相反。",
+   "suggested_cell": "⛔ **本格的格本身已是准的 ⇒ 不需要改格。** 它已逐字写出「那两处『每日 08:30』是错的」+「未核」+「建议订正文档」，与我的实测逐条吻合。✅ **建议只补一条落款**（⛔ 不动原文一字）：【✅ 2026-09-26 我独立复算确认本格：① 零命中经两条通路复核（schtasks 全量 371 行逐列 = 0；powershell Get-ScheduledTask 的 20 个 FinAgent* = 0），并另补全仓 grep ⇒ 唯一提及者是 .claude/skills/data-pipeline.md:95/:122 与它自己的文件头；② 该条指定的判据测试 tests/test_backfill_money_schedule_claim.py 实测**不存在** ⇒ 订正尚未落地；③ 「是否有非计划任务的入口」**仍未核**（保持原标记）；④ 另核：「补上真调度」这个选项请先按现状复议 —— 20 个 FinAgent* 任务里恰 3 个 Disabled（_NightLearn / _PostMarket / _PreMarket），日常调度走进程内 TradingScheduler ⇒ 该选项与现状方向相反。】⚠ 分类提醒：本条的**残项是「订正文档」**（gap，需点名动手），⛔ 不是「格与事实不符」，所以它不是 stale 那一类。标记可维持 ⏳（等处置）。",
+   "note": "⚠ 我与分类器的判决**不同**，理由写在 evidence 里：本格从未断言与实测相反的话 —— 它自述的正是实测结论。把「文档还错着」记成「格 stale」会把 **gap（还有活要干）** 与 **stale（格骗人）** 混成一类，而这两类的处置方向相反（gap = 去做那件事；stale = 只改格）。这是我唯一要求队长注意的分类分歧。"
+  }
+ ],
+ "summary": {
+  "still_stale": 8,
+  "already_fixed": 3,
+  "uncertain": 0
+ }
+}

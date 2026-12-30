@@ -1,0 +1,49 @@
+{
+ "question": "业绩公告的开盘反应在 D 开盘 还是 D+1 开盘？",
+ "data": "stock_daily_qfq + index_daily(000300/000852)",
+ "main": {
+  "raw": {
+   "n": 11936,
+   "mean_absGapD_pct": 1.5173,
+   "mean_absGapD1_pct": 0.8182,
+   "paired_diff_pct": 0.6991,
+   "t": 34.19,
+   "win_rate_D_gt_D1": 0.6588
+  },
+  "adj300": {
+   "n": 11936,
+   "mean_absGapD_pct": 1.4886,
+   "mean_absGapD1_pct": 0.7816,
+   "paired_diff_pct": 0.707,
+   "t": 34.83,
+   "win_rate_D_gt_D1": 0.6642
+  },
+  "adj852": {
+   "n": 11936,
+   "mean_absGapD_pct": 1.4836,
+   "mean_absGapD1_pct": 0.7834,
+   "paired_diff_pct": 0.7002,
+   "t": 34.44,
+   "win_rate_D_gt_D1": 0.6637
+  }
+ },
+ "placebo_back5": {
+  "raw": {
+   "n": 11935,
+   "mean_absGapD_pct": 0.7223,
+   "mean_absGapD1_pct": 0.711,
+   "paired_diff_pct": 0.0113,
+   "t": 0.98,
+   "win_rate_D_gt_D1": 0.4965
+  },
+  "adj300": {
+   "n": 11935,
+   "mean_absGapD_pct": 0.6579,
+   "mean_absGapD1_pct": 0.6823,
+   "paired_diff_pct": -0.0244,
+   "t": -2.25,
+   "win_rate_D_gt_D1": 0.4913
+  }
+ },
+ "reading_rule": "mean|gD| ≫ mean|g1| ⇒ 信息在 D 开盘前已公开（claim L 前提成立）；反之 ⇒ 信息在 D 收盘后公开（前提不成立）"
+}

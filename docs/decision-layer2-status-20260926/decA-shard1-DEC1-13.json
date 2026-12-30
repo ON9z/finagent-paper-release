@@ -1,0 +1,106 @@
+[
+  {
+    "dec": "DEC-1",
+    "items": ["A41", "A42", "A45", "A53③"],
+    "state": "PARTIAL",
+    "evidence": "记忆文件逐字「⚠ 追加判据（2026-09-26，来源 `A41`）—— 频率/可达性措辞必须 N 次采样才可判翻转」；另一文件逐字「## ⚠ 2026-09-23 补：「传错参数静默忽略」的【第二次实例】」",
+    "path_line": "C:/Users/<USER>/.claude/projects/C--Users-<USER>/memory/work-style-external-research-source-classes.md:107 · 同目录 finagent-apocdata-source.md:62",
+    "why": "落了 A41（三处 github 已标「翻转」+ N 采样判据，mtime 09-26 02:58）与 A53③（已并入 apocdata 同一条）。缺 A42（首标记「⏳ 待裁」，19 条分治无产出）、A45（首标记「⏳ 待裁」；423 个记忆文件里「替代链」「已替代」两条通路各命中 0）。"
+  },
+  {
+    "dec": "DEC-2",
+    "items": ["A39", "A34", "A35", "A44", "A86", "A76"],
+    "state": "UNTOUCHED",
+    "evidence": "逐字「_mark = _re.compile(r\"未执行|未做|待建|未接线|待接线|建议的第一步|下一步\")」——仍是 7 词，无「待裁/待办/待用户/等你点头」",
+    "path_line": "C:/Users/<USER>/finagent/scripts/check_pending.py:658",
+    "why": "四件机制全缺：①词表未补；②无「入口表校验器」脚本；③gen_memory_index.py 132 行里 sys.exit/SystemExit/returncode/stderr 各 0 次；④.githooks/pre-commit 无账本新增行 id 门。F 类格订正≠本决定的动作。"
+  },
+  {
+    "dec": "DEC-3",
+    "items": ["A38", "A52", "A54"],
+    "state": "UNTOUCHED",
+    "evidence": "A54 状态列逐字「Step 3.5 口径（(a) LLM 名单作为信号进既有池 / (b) 旁路加权）」；A52 首标记逐字「🚧 已裁待执行（2026-09-23 用户裁决，格内逐字在）」",
+    "path_line": "C:/Users/<USER>/finagent/docs/backlog-master-20260917.md:196（A54 格）· :243（A52 格）",
+    "why": "Step 0–3.5 未执行（只到 Step 2 最小改正且判据未过）；口径本身仍无人裁：A38 首标记「⏳ ⚠ 口径订正」、A54「📝 待办」。代码侧 AI_SELECT_FALLBACK_SCORE = 0.5 仍是常量（orchestrator.py:81）。"
+  },
+  {
+    "dec": "DEC-4",
+    "items": ["A26", "A38", "A52"],
+    "state": "PARTIAL",
+    "evidence": "逐字「AI_SELECT_ENABLED = False」·「AI_SELECT_FALLBACK_SCORE = 0.5」·「\"STRONG_BULL\": 0.65,」",
+    "path_line": "C:/Users/<USER>/finagent/src/agent/orchestrator.py:64 与 :81 · C:/Users/<USER>/finagent/src/agent/strategist.py:134",
+    "why": "落了「开关留后」：开关仍 False，「开了也是静默 no-op」的算术成立（0.5 < 0.65）。缺「先补前置」：L0 评估集已建（evals/ 四件）；双账户审计只补了列（加 task/account），是否真填未核；A52 自陈 Step 2 判据未过。"
+  },
+  {
+    "dec": "DEC-5",
+    "items": ["A7", "A8", "A18"],
+    "state": "PARTIAL",
+    "evidence": "watchdog.bat 逐字「set CTL=C:/Users/<USER>\\finagent\\scripts\\watchdog_ctl.py」+ 逐字调用「\"%PYTHON%\" -X utf8 \"%CTL%\" pace %1」",
+    "path_line": "C:/Users/<USER>/finagent/watchdog.bat:18 与 :142（grep -c watchdog_ctl = 7；timeout.exe 在代码里 0 处，余 1 在 REM）",
+    "why": "代码那半已落（bb21053；mtime 09-26 18:20）。账本现行判定未收口：行 72 首标记逐字「⏳ **待做**」，并逐字「现已【撤回】」+「判据是「已部署」而不是「文件里有」…需用户点名」。A18 首标记「⏳ 待裁」。"
+  },
+  {
+    "dec": "DEC-6",
+    "items": ["A9", "A10"],
+    "state": "UNTOUCHED",
+    "evidence": "两页头逐字「状态 **待用户裁决**」；代码逐字「f\"rejected@gen:{stage}\",               # status(generator 来源)」",
+    "path_line": "C:/Users/<USER>/finagent/docs/decision-5a-reject-tagging.md:3 · docs/decision-row-of-survived.md:3 · scripts/migrate_357_bridge.py:103",
+    "why": "两页 mtime = 09-19 01:18 与 09-24 21:54，均在决定单之前，09-25 后未动。_row_of 所在文件 mtime 09-17，:103 那条 f-string 原样、无 survived 分支。A9/A10 首标记均为「⏳ 待裁」。"
+  },
+  {
+    "dec": "DEC-7",
+    "items": ["A53②", "A54"],
+    "state": "UNTOUCHED",
+    "evidence": "A53 状态列逐字「残留 ①后半（Prob[OOS<0] 显式量）②#352 字段 ③记忆合并」；A54 状态列逐字「#352 的 29 条字段取哪几条 | 用户裁决」",
+    "path_line": "C:/Users/<USER>/finagent/docs/backlog-master-20260917.md:244（A53 格）· :196（A54 格）",
+    "why": "两条自己的状态列在 2026-09-25 F 类订正后仍把「#352 的 29 条字段取哪几条」留作残留/待裁。源报告 learn-quant-factor.md 在 docs/_digest/ 已搬出（见 DEC-8），可得性过滤未做。"
+  },
+  {
+    "dec": "DEC-8",
+    "items": ["A84"],
+    "state": "PARTIAL",
+    "evidence": "账本顶部逐字「⚠ `docs/_digest/` **18 个文件已搬出 repo** → `~/.claude/projects/C--Users-<USER>/digest-20260923/`（⚠ 因含**会话原文照录**）」",
+    "path_line": "C:/Users/<USER>/finagent/docs/backlog-master-20260917.md:32",
+    "why": "落了「账本顶部声明」那半（:32 已在）。缺「改指针」那半：现跑 grep -c \"_digest\" = 30（决定单记 18，还在长）；ls -d docs/_digest = No such file；A84 首标记仍「⏳ 待办」。"
+  },
+  {
+    "dec": "DEC-9",
+    "items": ["A40"],
+    "state": "UNTOUCHED",
+    "evidence": "决策页全文无 09-25 重测类加注（mtime 2026-09-23 12:57）；A40 首标记逐字「⏳ 待裁 —— ⚠ 另三条腿」",
+    "path_line": "C:/Users/<USER>/finagent/docs/decision-llm-distillation-20260919.md（:12 仍逐字「老师在该维是常数函数」）",
+    "why": "加注本体未做（该文件 09-25 后未动，全文搜不到「加注/已修复/重测」）。只落了 F 类格订正——格内写明「加注时必须写明这是 09-25 重测…数已腐烂（K9）」，那是给加注定的口径，不是加注本身。"
+  },
+  {
+    "dec": "DEC-10",
+    "items": ["A37"],
+    "state": "UNTOUCHED",
+    "evidence": "建表逐字「recommendations_json TEXT, executed_json TEXT, created_at TEXT … UNIQUE(date, account)」——无决策↔订单引用列",
+    "path_line": "C:/Users/<USER>/finagent/src/agent/orchestrator.py:506-517（CREATE TABLE llm_call_log）与 :519-527（INSERT 7 列）",
+    "why": "A37 首标记「⏳ 待办」。既有通路 llm_call_log 的建表与 INSERT 都只有那 7 列，未见补引用；另一半「L0 常规量测流程」无验收判据。optimize_db.py:475 注释逐字仍「agent_decisions     0 行」。"
+  },
+  {
+    "dec": "DEC-11",
+    "items": ["A65"],
+    "state": "UNTOUCHED",
+    "evidence": "docstring 逐字「Execute full daily pipeline: data -> analyze -> agent -> sim -> brief.」；搜「退役/deprecated/confirm/--yes」0 命中",
+    "path_line": "C:/Users/<USER>/finagent/src/cli/app.py:68-70（@schedule_app.command(name=\"run-daily\") / def schedule_run_daily）",
+    "why": "三选一（a 退役说明 / b 显式确认旗 / c 登记为保留手工入口）一个都没落：装饰器与 docstring 原样。A65 首标记「⏳ 待办」。危险仍在：任何人手工跑一次即可复活整条流水线，与 web_server 进程内 scheduler 重复。"
+  },
+  {
+    "dec": "DEC-12",
+    "items": ["A61", "A53①"],
+    "state": "UNTOUCHED",
+    "evidence": "A61 格内 F 类订正逐字「残留=① P_max 措辞 + ② η 上界与『不可点识别』标注」；规格表行仍只写逐字「⚠ **任意切点**」",
+    "path_line": "C:/Users/<USER>/finagent/docs/d5-execution-gate-spec.md:29 · :47 · :197（mtime 2026-09-23 23:52，决定单后未动）",
+    "why": "①P_max 未改（§五 散文早于决定单，非本次动作；表格三行仍只写「任意切点」）。②Prob[OOS<0] 未落成显式量：两条通路（grep src/ + 全仓 rglob）在 src/ 命中均 0，69 处全在 docs/ 与 logs/。A53 逐字「拆名答不了 ⇒ 仍未定」。"
+  },
+  {
+    "dec": "DEC-13",
+    "items": ["A70"],
+    "state": "UNTOUCHED",
+    "evidence": "A70 格内 F 类订正逐字「残留=权重只测了 ±1（『调小能不能救』未测）+ Sloan 可交易形态本框架测不到（正文 ②(f) 自陈）」",
+    "path_line": "C:/Users/<USER>/finagent/docs/backlog-master-20260917.md:289（A70 格）· logs/accrual_bs_*.json 最新 mtime 2026-09-24 17:08",
+    "why": "权重细网格未跑：现存两份产出只有 direction=low / high，无 w∈{−1,−0.5,−0.25,0,+0.25,+0.5,+1} 网格；最新产出时刻全在决定单之前。A70 首标记「⏳ 待办」。"
+  }
+]

@@ -1,0 +1,246 @@
+{
+  "_script": "scripts/pead_check_d5_attribution.py",
+  "_kind": "read_only_audit_not_wired",
+  "_source_script": "scripts/pead_event_study.py",
+  "_source_script_sha16": "fcff5b89e6a50e9f",
+  "A_frozen_caliber": {
+    "target": {
+      "n": 162918,
+      "n_stock": 5405,
+      "by_q": {
+        "1": 42763,
+        "2": 42755,
+        "3": 38551,
+        "4": 38849
+      }
+    },
+    "two_implementations": {
+      "脚本 D 列|eps 单列": {
+        "n": 162917,
+        "n_stock": 5405,
+        "by_q": {
+          "1": 42763,
+          "2": 42755,
+          "3": 38551,
+          "4": 38848
+        },
+        "exact": false
+      },
+      "脚本 D 列|dnp 单列": {
+        "n": 163037,
+        "n_stock": 5448,
+        "by_q": {
+          "1": 43499,
+          "2": 43598,
+          "3": 38513,
+          "4": 37427
+        },
+        "exact": false
+      },
+      "脚本 D 列|两列取或": {
+        "n": 166007,
+        "n_stock": 5448,
+        "by_q": {
+          "1": 43652,
+          "2": 43808,
+          "3": 39064,
+          "4": 39483
+        },
+        "exact": false
+      },
+      "显式 4 点|eps 单列": {
+        "n": 162918,
+        "n_stock": 5405,
+        "by_q": {
+          "1": 42763,
+          "2": 42755,
+          "3": 38551,
+          "4": 38849
+        },
+        "exact": true
+      },
+      "显式 4 点|dnp 单列": {
+        "n": 163038,
+        "n_stock": 5448,
+        "by_q": {
+          "1": 43499,
+          "2": 43598,
+          "3": 38513,
+          "4": 37428
+        },
+        "exact": false
+      },
+      "显式 4 点|两列取或": {
+        "n": 166008,
+        "n_stock": 5448,
+        "by_q": {
+          "1": 43652,
+          "2": 43808,
+          "3": 39064,
+          "4": 39484
+        },
+        "exact": false
+      }
+    }
+  },
+  "A_cross_check": {
+    "explicit_4point_vs_script_D_eps_diff_rows": 1,
+    "dec_dup_key_groups": 1
+  },
+  "B_stages": [
+    {
+      "stage": "dec",
+      "remaining": 211842,
+      "dropped": 0
+    },
+    {
+      "stage": "after dropna(pub_date)",
+      "remaining": 179330,
+      "dropped": 32512
+    },
+    {
+      "stage": "after dropna(D1,D2,all)  [carrier]",
+      "remaining": 166007,
+      "dropped": 13323
+    },
+    {
+      "stage": "after dropna(total_assets)  [⛔无计数]",
+      "remaining": 165965,
+      "dropped": 42
+    },
+    {
+      "stage": "after total_assets>0        [⛔无计数]",
+      "remaining": 165965,
+      "dropped": 0
+    },
+    {
+      "stage": "after industry merge        [⚠计数但未剔]",
+      "remaining": 165965,
+      "dropped": 0
+    },
+    {
+      "stage": "after merge_asof(denom)",
+      "remaining": 165965,
+      "dropped": 0
+    },
+    {
+      "stage": "after dropna(denom)&>0",
+      "remaining": 163826,
+      "dropped": 2139
+    },
+    {
+      "stage": "after entry_date 越界 (§9 PIT)  [⛔无计数]",
+      "remaining": 163826,
+      "dropped": 0
+    },
+    {
+      "stage": "after dropna(bench_date)  [⛔无计数]",
+      "remaining": 163826,
+      "dropped": 0
+    },
+    {
+      "stage": "after v2 flags              [⚠计数但未剔]",
+      "remaining": 163826,
+      "dropped": 0
+    },
+    {
+      "stage": "after cap_pct               [⚠计数但未剔]",
+      "remaining": 163826,
+      "dropped": 0
+    },
+    {
+      "stage": "after dedup",
+      "remaining": 163826,
+      "dropped": 76842
+    }
+  ],
+  "B_landed_event_count": 163826,
+  "B_replicated_len_ev": 163826,
+  "B_drop_dict_landed": {
+    "no_pub_date": 32512,
+    "no_4point_surprise": 13323,
+    "no_industry": 5677,
+    "no_denom_pit": 2139,
+    "v2_blocked_t1": 8053,
+    "v2_no_price": 2156,
+    "v2_one_word": 1210,
+    "v2_st": 6122,
+    "no_cap_pct": 1876,
+    "dedup_dropped": 76842
+  },
+  "B_drop_dict_replicated": {
+    "no_pub_date": 32512,
+    "no_4point_surprise": 13323,
+    "no_industry": 5677,
+    "no_denom_pit": 2139,
+    "v2_blocked_t1": 8053,
+    "v2_no_price": 2156,
+    "v2_one_word": 1210,
+    "v2_st": 6122,
+    "no_cap_pct": 1876,
+    "dedup_dropped": 76842
+  },
+  "C_decomposition": {
+    "frozen_162918": 162918,
+    "carrier_or_166007": 166007,
+    "col_caliber_delta (+或−eps)": 3089,
+    "panel_pit_delta": 2181,
+    "landed_163826": 163826,
+    "panel_pit_breakdown": {
+      "total_assets_nan": 42,
+      "total_assets_le0": 0,
+      "entry_date_out_of_range": 0,
+      "bench_date_nan": 0,
+      "denom_nan": 2139
+    }
+  },
+  "C_attribution": {
+    "formula": "163,826 - 162,918 = 908 = 列口径差 - panel/PIT - 实现差",
+    "col_caliber_delta_scriptD": 3090,
+    "col_caliber_delta_explicit": 3090,
+    "panel_pit": 2181,
+    "panel_pit_breakdown": {
+      "total_assets_nan": 42,
+      "total_assets_le0": 0,
+      "entry_date_out_of_range": 0,
+      "bench_date_nan": 0,
+      "denom_nan": 2139
+    },
+    "implementation_delta": 1,
+    "landed_reproduced": 163826,
+    "residual": 0
+  },
+  "C_residual": 0,
+  "B_uncounted_stages": {
+    "total_assets_nan": 42,
+    "total_assets_le0": 0,
+    "entry_date_out_of_range": 0,
+    "bench_date_nan": 0
+  },
+  "D_dup_key": {
+    "_rows": [
+      {
+        "code": "688357",
+        "report_date": "2018-12-30",
+        "pub_date": NaN,
+        "yr": "2018",
+        "q": "4",
+        "eps_diluted": NaN,
+        "S_eps_diluted": NaN,
+        "D_eps_diluted": NaN
+      },
+      {
+        "code": "688357",
+        "report_date": "2018-12-31",
+        "pub_date": NaN,
+        "yr": "2018",
+        "q": "4",
+        "eps_diluted": "1.2764",
+        "S_eps_diluted": NaN,
+        "D_eps_diluted": NaN
+      }
+    ],
+    "note": "code 688357 有 report_date 2018-12-30 与 2018-12-31 两条同为 (yr=2018,q=4)；12-30 非季末（伪行）⇒ :158 稳定排序后它是 12-31 的【前一行】，:165 的 ok_prev=(q==1)|(_prevq_y==q-1) 因 _prevq_y==4 而 False ⇒ S(2018Q4)=NaN ⇒ D(2019Q4)=NaN ⇒ 脚本 D 列口径下少 1 条事件"
+  },
+  "checks_failed": []
+}

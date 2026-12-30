@@ -1,0 +1,17 @@
+ruler,cluster,n,leaked_items,p_t,p_s,b,c,n_d,p,verdict,estimable,report
+hard_ruler_v3,交通运输,3,0,1.0,0.3333,0,2,2,1.0,UNDECIDABLE,False,UNDECIDABLE
+hard_ruler_v3,医药生物,3,0,1.0,1.0,0,0,0,1.0,UNDECIDABLE,False,UNDECIDABLE
+hard_ruler_v3,商贸零售,3,0,1.0,1.0,0,0,0,1.0,UNDECIDABLE,False,UNDECIDABLE
+hard_ruler_v3,国防军工,2,0,1.0,1.0,0,0,0,1.0,UNDECIDABLE,False,UNDECIDABLE
+hard_ruler_v3,家用电器,2,0,1.0,1.0,0,0,0,1.0,UNDECIDABLE,False,UNDECIDABLE
+hard_ruler_v3,建筑材料,2,0,1.0,1.0,0,0,0,1.0,UNDECIDABLE,False,UNDECIDABLE
+hard_ruler_v3,房地产,1,0,1.0,1.0,0,0,0,1.0,UNDECIDABLE,False,UNDECIDABLE
+hard_ruler_v3,有色金属,3,0,1.0,0.0,0,3,3,1.0,UNDECIDABLE,False,UNDECIDABLE
+hard_ruler_v3,机械设备,3,0,1.0,0.0,0,3,3,1.0,UNDECIDABLE,False,UNDECIDABLE
+hard_ruler_v3,煤炭,2,0,1.0,1.0,0,0,0,1.0,UNDECIDABLE,False,UNDECIDABLE
+hard_ruler_v3,电力设备,3,0,1.0,0.0,0,3,3,1.0,UNDECIDABLE,False,UNDECIDABLE
+hard_ruler_v3,电子,2,0,1.0,1.0,0,0,0,1.0,UNDECIDABLE,False,UNDECIDABLE
+hard_ruler_v3,社会服务,2,0,1.0,0.5,0,1,1,1.0,UNDECIDABLE,False,UNDECIDABLE
+hard_ruler_v3,轻工制造,2,0,1.0,0.5,0,1,1,1.0,UNDECIDABLE,False,UNDECIDABLE
+hard_ruler_v3,非银金融,3,0,1.0,0.6667,0,1,1,1.0,UNDECIDABLE,False,UNDECIDABLE
+hard_ruler_v3,食品饮料,3,0,1.0,0.0,0,3,3,1.0,UNDECIDABLE,False,UNDECIDABLE

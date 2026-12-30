@@ -1,0 +1,84 @@
+{
+  "asof": "2026-09-24",
+  "n_rows": 11191176,
+  "window": [
+    "2025-09-05",
+    "2026-09-16"
+  ],
+  "window_days": 250,
+  "n_pick": 13,
+  "horizon": 5,
+  "weights": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    -1,
+    -1
+  ],
+  "components": [
+    "sector_ret",
+    "turnover_avg",
+    "vol_ratio",
+    "idio_skewness",
+    "idio_vol",
+    "roa",
+    "smart_analyst",
+    "rel_ret",
+    "moneyflow_surge",
+    "block_inst_net",
+    "dt_inst_net",
+    "analyst_rating",
+    "ps_ttm"
+  ],
+  "top6_ic": [
+    [
+      "sector_ret",
+      -0.03061
+    ],
+    [
+      "turnover_avg",
+      -0.02128
+    ],
+    [
+      "vol_ratio",
+      -0.01483
+    ],
+    [
+      "idio_skewness",
+      -0.01211
+    ],
+    [
+      "idio_vol",
+      -0.01006
+    ],
+    [
+      "roa",
+      0.00804
+    ]
+  ],
+  "result": {
+    "vs_best_single": {
+      "best_factor": "smart_analyst",
+      "best_direction": "high",
+      "best_test_excess": 0.005712500917059979,
+      "composite_test_excess": 0.06411073342294696,
+      "increment": 0.0584
+    },
+    "excess": null,
+    "excess_net": null,
+    "sharpe": null,
+    "n": null,
+    "error": null,
+    "n_components": 13,
+    "horizon_days": 5,
+    "available_since": "2025-08-01"
+  }
+}

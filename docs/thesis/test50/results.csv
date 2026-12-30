@@ -1,0 +1,8 @@
+arm,completion_rate,violation_rate,iterations_mean,calls,tokens,latency_ms_mean
+quant_only,0.76,0.44,1.0,0,0,0.0
+multi_agent,1.0,0.0,1.76,50,29483,2671.14
+single_agent,0.24,1.02,1.0,50,29228,2690.8
+unconstrained,1.0,1.02,1.0,50,26496,2444.28
+no_constraint,1.0,1.02,1.0,50,74763,7330.4
+no_feedback,0.24,1.02,1.0,50,27387,2254.24
+flat,0.24,1.02,1.0,50,30112,2722.92

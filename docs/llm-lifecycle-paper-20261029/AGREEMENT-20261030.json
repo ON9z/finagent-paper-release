@@ -1,0 +1,370 @@
+{
+  "n": 40,
+  "po": 0.625,
+  "kappa": 0.5827538247566064,
+  "n_clean": 28,
+  "po_clean": 0.8571428571428571,
+  "kappa_clean": 0.8325859491778772,
+  "detail": [
+    {
+      "num": 1,
+      "slug": "anchor-round-line-time-token",
+      "author_primary": "F6",
+      "coder_primary": "F1",
+      "author_raw": "F6",
+      "coder_raw": "F1",
+      "coder_unsure": "Y"
+    },
+    {
+      "num": 2,
+      "slug": "attribution-needs-the-owner-file",
+      "author_primary": "F10",
+      "coder_primary": "F10",
+      "author_raw": "F10",
+      "coder_raw": "F10",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 3,
+      "slug": "baseline-with-retries-is-not-same-budget",
+      "author_primary": "F2",
+      "coder_primary": "F2",
+      "author_raw": "F2",
+      "coder_raw": "F2",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 4,
+      "slug": "caliber-vs-consumer-domain",
+      "author_primary": "F2",
+      "coder_primary": "F2",
+      "author_raw": "F2",
+      "coder_raw": "F2",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 5,
+      "slug": "cant-tell-is-a-silent-failure",
+      "author_primary": "F3",
+      "coder_primary": "F3",
+      "author_raw": "F3",
+      "coder_raw": "F3",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 6,
+      "slug": "commit-gate-ladder",
+      "author_primary": "F13",
+      "coder_primary": "F11",
+      "author_raw": "F13",
+      "coder_raw": "F11",
+      "coder_unsure": "Y"
+    },
+    {
+      "num": 7,
+      "slug": "consult-existing-tools-first",
+      "author_primary": "F13",
+      "coder_primary": "F1",
+      "author_raw": "F13",
+      "coder_raw": "F1",
+      "coder_unsure": "Y"
+    },
+    {
+      "num": 8,
+      "slug": "correction-must-land-in-next-message",
+      "author_primary": "F5",
+      "coder_primary": "F13",
+      "author_raw": "F5",
+      "coder_raw": "F13",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 9,
+      "slug": "counting-guard-must-assert-its-floor",
+      "author_primary": "F3",
+      "coder_primary": "F3",
+      "author_raw": "F3",
+      "coder_raw": "F3",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 10,
+      "slug": "decided-but-still-flagged-pending",
+      "author_primary": "F7",
+      "coder_primary": "F7",
+      "author_raw": "F7",
+      "coder_raw": "F7",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 11,
+      "slug": "empty-group-is-not-a-tie",
+      "author_primary": "F4",
+      "coder_primary": "F4",
+      "author_raw": "F4",
+      "coder_raw": "F4",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 12,
+      "slug": "explanation-field-is-not-the-verdict-field",
+      "author_primary": "F2",
+      "coder_primary": "F2",
+      "author_raw": "F2",
+      "coder_raw": "F2",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 13,
+      "slug": "extrapolate-by-composition-not-mean",
+      "author_primary": "F8",
+      "coder_primary": "F2",
+      "author_raw": "F8",
+      "coder_raw": "F2",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 14,
+      "slug": "facts-fed-to-outsider-need-selfcheck",
+      "author_primary": "F10",
+      "coder_primary": "F10",
+      "author_raw": "F10",
+      "coder_raw": "F10",
+      "coder_unsure": "Y"
+    },
+    {
+      "num": 15,
+      "slug": "feed-test-syntax-error-masquerades-as-red",
+      "author_primary": "F3",
+      "coder_primary": "F1",
+      "author_raw": "F3",
+      "coder_raw": "F1",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 16,
+      "slug": "fix-not-refreshed-the-artifact",
+      "author_primary": "F5",
+      "coder_primary": "F5",
+      "author_raw": "F5",
+      "coder_raw": "F5",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 17,
+      "slug": "flip-same-caliber",
+      "author_primary": "F2",
+      "coder_primary": "F2",
+      "author_raw": "F2",
+      "coder_raw": "F2",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 18,
+      "slug": "freeze-the-file-shards-read",
+      "author_primary": "F7",
+      "coder_primary": "F11",
+      "author_raw": "F7",
+      "coder_raw": "M:F11+F2",
+      "coder_unsure": "Y"
+    },
+    {
+      "num": 19,
+      "slug": "grep-by-keyname-prints-the-value",
+      "author_primary": "F10",
+      "coder_primary": "F10",
+      "author_raw": "F10",
+      "coder_raw": "F10",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 20,
+      "slug": "grep-tool-skips-gitignored-paths",
+      "author_primary": "F4",
+      "coder_primary": "F4",
+      "author_raw": "F4",
+      "coder_raw": "F4",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 21,
+      "slug": "guard-deletion-needs-reachability",
+      "author_primary": "F9",
+      "coder_primary": "F9",
+      "author_raw": "F9",
+      "coder_raw": "F9",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 22,
+      "slug": "guard-wrong-missing-value",
+      "author_primary": "F3",
+      "coder_primary": "F4",
+      "author_raw": "F3",
+      "coder_raw": "F4",
+      "coder_unsure": "Y"
+    },
+    {
+      "num": 23,
+      "slug": "intermediary-eats-signal",
+      "author_primary": "F6",
+      "coder_primary": "F6",
+      "author_raw": "F6",
+      "coder_raw": "F6",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 24,
+      "slug": "json-valid-is-not-json-loads",
+      "author_primary": "F1",
+      "coder_primary": "F2",
+      "author_raw": "F1",
+      "coder_raw": "F2",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 25,
+      "slug": "liveness-by-cmdline-substring-counts-bystanders",
+      "author_primary": "F11",
+      "coder_primary": "F11",
+      "author_raw": "F11",
+      "coder_raw": "F11",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 26,
+      "slug": "lookup-miss-masquerades-as-false",
+      "author_primary": "F4",
+      "coder_primary": "F4",
+      "author_raw": "F4",
+      "coder_raw": "F4",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 27,
+      "slug": "noise-band-must-name-its-factor",
+      "author_primary": "F2",
+      "coder_primary": "F2",
+      "author_raw": "F2",
+      "coder_raw": "F2",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 28,
+      "slug": "one-sided-assertion-blind-to-loosening",
+      "author_primary": "F3",
+      "coder_primary": "F3",
+      "author_raw": "F3",
+      "coder_raw": "F3",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 29,
+      "slug": "outside-git-index-needs-backup-before-every-write",
+      "author_primary": "F5",
+      "coder_primary": "F6",
+      "author_raw": "F5",
+      "coder_raw": "F6",
+      "coder_unsure": "Y"
+    },
+    {
+      "num": 30,
+      "slug": "parallel-means-table",
+      "author_primary": "F11",
+      "coder_primary": "F7",
+      "author_raw": "F11",
+      "coder_raw": "F7",
+      "coder_unsure": "Y"
+    },
+    {
+      "num": 31,
+      "slug": "passed-is-not-answered",
+      "author_primary": "F12",
+      "coder_primary": "F1",
+      "author_raw": "F12",
+      "coder_raw": "F1",
+      "coder_unsure": "Y"
+    },
+    {
+      "num": 32,
+      "slug": "phrasing-variants-are-not-independent",
+      "author_primary": "F12",
+      "coder_primary": "F12",
+      "author_raw": "F12",
+      "coder_raw": "F12",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 33,
+      "slug": "read-artifact-own-rules",
+      "author_primary": "F13",
+      "coder_primary": "F10",
+      "author_raw": "F13",
+      "coder_raw": "F10",
+      "coder_unsure": "Y"
+    },
+    {
+      "num": 34,
+      "slug": "review-output-must-be-a-field",
+      "author_primary": "F13",
+      "coder_primary": "F5",
+      "author_raw": "F13",
+      "coder_raw": "F5",
+      "coder_unsure": "Y"
+    },
+    {
+      "num": 35,
+      "slug": "select-star-positional-coupling",
+      "author_primary": "F2",
+      "coder_primary": "F2",
+      "author_raw": "F2",
+      "coder_raw": "F2",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 36,
+      "slug": "subagent-citation-format",
+      "author_primary": "F10",
+      "coder_primary": "F10",
+      "author_raw": "F10",
+      "coder_raw": "F10",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 37,
+      "slug": "tier-not-delete",
+      "author_primary": "F5",
+      "coder_primary": "F9",
+      "author_raw": "F5",
+      "coder_raw": "F9",
+      "coder_unsure": "Y"
+    },
+    {
+      "num": 38,
+      "slug": "unit-choice-decides-the-verdict",
+      "author_primary": "F2",
+      "coder_primary": "F2",
+      "author_raw": "F2",
+      "coder_raw": "F2",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 39,
+      "slug": "verbatim-user-turn-must-be-locatable",
+      "author_primary": "F10",
+      "coder_primary": "F10",
+      "author_raw": "F10",
+      "coder_raw": "F10",
+      "coder_unsure": "N"
+    },
+    {
+      "num": 40,
+      "slug": "zero-four-kinds",
+      "author_primary": "F4",
+      "coder_primary": "F4",
+      "author_raw": "F4",
+      "coder_raw": "F4",
+      "coder_unsure": "N"
+    }
+  ]
+}

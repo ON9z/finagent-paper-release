@@ -1,0 +1,361 @@
+{
+  "kinds": {
+    "tests/test_attribution.py::TestMissedWinnersKnownDay::test_band_conservation": [
+      "sqlite",
+      "sqlite_write_tmp"
+    ],
+    "tests/test_attribution.py::TestMissedWinnersKnownDay::test_persist_idempotent": [
+      "sqlite",
+      "sqlite_write_tmp"
+    ],
+    "tests/test_attribution.py::TestCumulativeWeaknesses::test_sorted_desc": [
+      "sqlite"
+    ],
+    "tests/test_attribution.py::TestCumulativeWeaknesses::test_no_signal_is_top": [
+      "sqlite"
+    ],
+    "tests/test_attribution.py::TestCumulativeWeaknesses::test_consistency_bounded": [
+      "sqlite"
+    ],
+    "tests/test_attribution.py::TestCumulativeWeaknesses::test_no_bookkeeping_dimensions": [
+      "sqlite"
+    ],
+    "tests/test_attribution.py::TestCumulativeWeaknesses::test_rank_weaknesses_dual": [
+      "sqlite"
+    ],
+    "tests/test_attribution.py::TestDecayCalibration::test_decay_downweights_older_days": [
+      "sqlite",
+      "sqlite_write_tmp"
+    ],
+    "tests/test_attribution.py::TestSnapshotRanking::test_snapshot_writes_and_is_idempotent": [
+      "sqlite",
+      "sqlite_write_tmp"
+    ],
+    "tests/test_attribution.py::TestSynthesizeReview::test_build_context_has_numbers": [
+      "sqlite"
+    ],
+    "tests/test_attribution.py::TestSynthesizeReview::test_build_context_skips_unguarded": [
+      "sqlite"
+    ],
+    "tests/test_attribution.py::TestSynthesizeReview::test_synthesize_calls_llm": [
+      "sqlite"
+    ],
+    "tests/test_attribution.py::TestSynthesizeReview::test_synthesize_llm_failure_falls_back_to_template": [
+      "sqlite"
+    ],
+    "tests/test_attribution.py::TestSynthesizeReview::test_synthesize_hallucinated_number_falls_back": [
+      "sqlite"
+    ],
+    "tests/test_attribution.py::TestSynthesizeReview::test_synthesize_valid_numbers_passes": [
+      "sqlite"
+    ],
+    "tests/test_attribution.py::TestSynthesizeReview::test_validate_review_rejects_hallucinated_big_number": [
+      "sqlite"
+    ],
+    "tests/test_force_restart_reclaim.py::test_force_restart_does_not_touch_last_tick": [
+      "sqlite",
+      "sqlite_write_REALDB"
+    ],
+    "tests/test_itick_fully_pulled.py::test_main_loop_runs_without_nameerror": [
+      "sqlite",
+      "sqlite_write_tmp"
+    ],
+    "tests/test_itick_fully_pulled.py::test_main_loop_records_fully_pulled_on_clean_eof": [
+      "sqlite",
+      "sqlite_write_tmp"
+    ],
+    "tests/test_itick_fully_pulled.py::test_main_loop_does_not_mark_on_exception": [
+      "sqlite",
+      "sqlite_write_tmp"
+    ],
+    "tests/test_memory.py::TestMemoryInit::test_creates_with_temp_path": [
+      "sqlite",
+      "sqlite_write_tmp",
+      "subprocess"
+    ],
+    "tests/test_memory.py::TestRememberAndRecall::test_remember_stores": [
+      "sqlite",
+      "sqlite_write_tmp"
+    ],
+    "tests/test_memory.py::TestRememberAndRecall::test_recall_finds_similar": [
+      "sqlite",
+      "sqlite_write_tmp"
+    ],
+    "tests/test_memory.py::TestRememberAndRecall::test_recall_empty_on_no_match": [
+      "sqlite",
+      "sqlite_write_tmp"
+    ],
+    "tests/test_memory.py::TestRememberAndRecall::test_get_recent_respects_limit": [
+      "sqlite",
+      "sqlite_write_tmp"
+    ],
+    "tests/test_memory.py::TestRememberAndRecall::test_recall_respects_top_k": [
+      "sqlite",
+      "sqlite_write_tmp"
+    ],
+    "tests/test_memory.py::TestSmartRemember::test_does_not_crash": [
+      "sqlite",
+      "sqlite_write_tmp"
+    ],
+    "tests/test_memory.py::TestSmartRemember::test_different_entries_stored": [
+      "sqlite",
+      "sqlite_write_tmp"
+    ],
+    "tests/test_memory.py::TestMemoryCRUD::test_get_wisdom_returns_list": [
+      "sqlite",
+      "sqlite_write_tmp"
+    ],
+    "tests/test_memory.py::TestMemoryCRUD::test_empty_memory_safe": [
+      "sqlite",
+      "sqlite_write_tmp"
+    ],
+    "tests/test_memory.py::TestMemoryCRUD::test_multiple_categories": [
+      "sqlite",
+      "sqlite_write_tmp"
+    ],
+    "tests/test_memory.py::TestMemoryCRUD::test_importance_in_recall": [
+      "sqlite",
+      "sqlite_write_tmp"
+    ],
+    "tests/test_metrics_verdict_shape.py::test_dead_factors_does_not_crash_on_real_db": [
+      "sqlite",
+      "sqlite_write_REALDB"
+    ],
+    "tests/test_metrics_verdict_shape.py::test_report_renders_for_every_status": [
+      "sqlite",
+      "sqlite_write_REALDB"
+    ],
+    "tests/test_metrics_verdict_shape.py::test_migration_only_row_is_skipped_by_dead_factors": [
+      "sqlite",
+      "sqlite_write_REALDB"
+    ],
+    "tests/test_snapshot_insert_columns.py::test_insert_covers_all_notnull_columns": [
+      "sqlite",
+      "sqlite_write_tmp"
+    ],
+    "tests/test_snapshot_insert_columns.py::test_insert_columns_actually_exist_in_schema": [
+      "sqlite",
+      "sqlite_write_tmp"
+    ],
+    "tests/test_snapshot_insert_columns.py::test_reproduce_the_original_integrity_error": [
+      "sqlite",
+      "sqlite_write_tmp"
+    ]
+  },
+  "evidence": {
+    "tests/test_attribution.py::TestMissedWinnersKnownDay::test_band_conservation": [
+      "CREATE TABLE IF NOT EXISTS attribution_stats (id INTEGER PRIMARY KEY AUTOINCREMENT,date TE  @C:/Users/<USER>\\AppData\\Local\\Temp\\pytest-of-<USER>\\pytest-79\\attr0\\t",
+      "DELETE FROM attribution_stats WHERE date='2026-08-28' AND scenario='missed_winner.main_pap  @C:/Users/<USER>\\AppData\\Local\\Temp\\pytest-of-<USER>\\pytest-79\\attr0\\t",
+      "INSERT INTO attribution_stats (date, dimension, scenario, detail, count) VALUES('2026-08-2  @C:/Users/<USER>\\AppData\\Local\\Temp\\pytest-of-<USER>\\pytest-79\\attr0\\t",
+      "sqlite3.connect(C:/Users/<USER>\\AppData\\Local\\Temp\\pytest-of-<USER>\\pytest-79\\attr0\\t.db)",
+      "sqlite3.connect(<EXCLUDED_DATA_ROOT>\\database\\market_data.db)",
+      "sqlite3.connect(<EXCLUDED_DATA_ROOT>\\minute_bars.db)"
+    ],
+    "tests/test_attribution.py::TestMissedWinnersKnownDay::test_persist_idempotent": [
+      "CREATE TABLE IF NOT EXISTS attribution_stats (id INTEGER PRIMARY KEY AUTOINCREMENT,date TE  @C:/Users/<USER>\\AppData\\Local\\Temp\\pytest-of-<USER>\\pytest-79\\attr0\\t",
+      "DELETE FROM attribution_stats WHERE date='2026-08-28' AND scenario='missed_winner.main_pap  @C:/Users/<USER>\\AppData\\Local\\Temp\\pytest-of-<USER>\\pytest-79\\attr0\\t",
+      "INSERT INTO attribution_stats (date, dimension, scenario, detail, count) VALUES('2026-08-2  @C:/Users/<USER>\\AppData\\Local\\Temp\\pytest-of-<USER>\\pytest-79\\attr0\\t",
+      "sqlite3.connect(C:/Users/<USER>\\AppData\\Local\\Temp\\pytest-of-<USER>\\pytest-79\\attr0\\t.db)",
+      "sqlite3.connect(<EXCLUDED_DATA_ROOT>\\database\\market_data.db)",
+      "sqlite3.connect(<EXCLUDED_DATA_ROOT>\\minute_bars.db)"
+    ],
+    "tests/test_attribution.py::TestCumulativeWeaknesses::test_sorted_desc": [
+      "sqlite3.connect(<EXCLUDED_DATA_ROOT>\\database\\market_data.db)"
+    ],
+    "tests/test_attribution.py::TestCumulativeWeaknesses::test_no_signal_is_top": [
+      "sqlite3.connect(<EXCLUDED_DATA_ROOT>\\database\\market_data.db)"
+    ],
+    "tests/test_attribution.py::TestCumulativeWeaknesses::test_consistency_bounded": [
+      "sqlite3.connect(<EXCLUDED_DATA_ROOT>\\database\\market_data.db)"
+    ],
+    "tests/test_attribution.py::TestCumulativeWeaknesses::test_no_bookkeeping_dimensions": [
+      "sqlite3.connect(<EXCLUDED_DATA_ROOT>\\database\\market_data.db)"
+    ],
+    "tests/test_attribution.py::TestCumulativeWeaknesses::test_rank_weaknesses_dual": [
+      "sqlite3.connect(<EXCLUDED_DATA_ROOT>\\database\\market_data.db)"
+    ],
+    "tests/test_attribution.py::TestDecayCalibration::test_decay_downweights_older_days": [
+      "CREATE TABLE IF NOT EXISTS attribution_stats (id INTEGER PRIMARY KEY AUTOINCREMENT,date TE  @C:/Users/<USER>\\AppData\\Local\\Temp\\pytest-of-<USER>\\pytest-79\\test_de",
+      "INSERT INTO attribution_stats (date, dimension, scenario, detail, count) VALUES('2026-08-2  @C:/Users/<USER>\\AppData\\Local\\Temp\\pytest-of-<USER>\\pytest-79\\test_de",
+      "sqlite3.connect(C:/Users/<USER>\\AppData\\Local\\Temp\\pytest-of-<USER>\\pytest-79\\test_decay_downweights_older_d0\\decay.db)"
+    ],
+    "tests/test_attribution.py::TestSnapshotRanking::test_snapshot_writes_and_is_idempotent": [
+      "CREATE TABLE IF NOT EXISTS weakness_ranking_history (id INTEGER PRIMARY KEY AUTOINCREMENT,  @C:/Users/<USER>\\AppData\\Local\\Temp\\pytest-of-<USER>\\pytest-79\\test_sn",
+      "DELETE FROM weakness_ranking_history WHERE date='2026-08-28' AND acct='main_paper'  @C:/Users/<USER>\\AppData\\Local\\Temp\\pytest-of-<USER>\\pytest-79\\test_snapshot_w",
+      "INSERT INTO weakness_ranking_history (date, acct, rank, weak, dimension, detail, score) VA  @C:/Users/<USER>\\AppData\\Local\\Temp\\pytest-of-<USER>\\pytest-79\\test_sn",
+      "sqlite3.connect(C:/Users/<USER>\\AppData\\Local\\Temp\\pytest-of-<USER>\\pytest-79\\test_snapshot_writes_and_is_id0\\t.db)",
+      "sqlite3.connect(<EXCLUDED_DATA_ROOT>\\database\\market_data.db)"
+    ],
+    "tests/test_attribution.py::TestSynthesizeReview::test_build_context_has_numbers": [
+      "sqlite3.connect(<EXCLUDED_DATA_ROOT>\\database\\market_data.db)"
+    ],
+    "tests/test_attribution.py::TestSynthesizeReview::test_build_context_skips_unguarded": [
+      "sqlite3.connect(<EXCLUDED_DATA_ROOT>\\database\\market_data.db)"
+    ],
+    "tests/test_attribution.py::TestSynthesizeReview::test_synthesize_calls_llm": [
+      "sqlite3.connect(<EXCLUDED_DATA_ROOT>\\database\\market_data.db)"
+    ],
+    "tests/test_attribution.py::TestSynthesizeReview::test_synthesize_llm_failure_falls_back_to_template": [
+      "sqlite3.connect(<EXCLUDED_DATA_ROOT>\\database\\market_data.db)"
+    ],
+    "tests/test_attribution.py::TestSynthesizeReview::test_synthesize_hallucinated_number_falls_back": [
+      "sqlite3.connect(<EXCLUDED_DATA_ROOT>\\database\\market_data.db)"
+    ],
+    "tests/test_attribution.py::TestSynthesizeReview::test_synthesize_valid_numbers_passes": [
+      "sqlite3.connect(<EXCLUDED_DATA_ROOT>\\database\\market_data.db)"
+    ],
+    "tests/test_attribution.py::TestSynthesizeReview::test_validate_review_rejects_hallucinated_big_number": [
+      "sqlite3.connect(<EXCLUDED_DATA_ROOT>\\database\\market_data.db)"
+    ],
+    "tests/test_force_restart_reclaim.py::test_force_restart_does_not_touch_last_tick": [
+      "CREATE INDEX IF NOT EXISTS idx_cached_at ON cache(cached_at)  @<EXCLUDED_DATA_ROOT>\\cache\\cache.db",
+      "CREATE TABLE IF NOT EXISTS cache ( key TEXT PRIMARY KEY, data TEXT NOT NULL, cached_at  @<EXCLUDED_DATA_ROOT>\\cache\\cache.db",
+      "sqlite3.connect(<EXCLUDED_DATA_ROOT>\\cache\\cache.db)"
+    ],
+    "tests/test_itick_fully_pulled.py::test_main_loop_runs_without_nameerror": [
+      "CREATE TABLE IF NOT EXISTS itick_daily ( product TEXT NOT NULL, symbol TEXT NOT NULL,  @:memory:",
+      "sqlite3.connect(:memory:)"
+    ],
+    "tests/test_itick_fully_pulled.py::test_main_loop_records_fully_pulled_on_clean_eof": [
+      "CREATE TABLE IF NOT EXISTS itick_daily ( product TEXT NOT NULL, symbol TEXT NOT NULL,  @:memory:",
+      "sqlite3.connect(:memory:)"
+    ],
+    "tests/test_itick_fully_pulled.py::test_main_loop_does_not_mark_on_exception": [
+      "CREATE TABLE IF NOT EXISTS itick_daily ( product TEXT NOT NULL, symbol TEXT NOT NULL,  @:memory:",
+      "sqlite3.connect(:memory:)"
+    ],
+    "tests/test_memory.py::TestMemoryInit::test_creates_with_temp_path": [
+      "CREATE INDEX IF NOT EXISTS idx_memories_category ON agent_memories(category);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpqnvaxzaj.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_date ON agent_memories(date);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpqnvaxzaj.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_fingerprint ON agent_memories(category, date, fin  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpqnvaxzaj.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_importance ON agent_memories(importance);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpqnvaxzaj.db",
+      "CREATE TABLE IF NOT EXISTS agent_memories ( id INTEGER PRIMARY KEY AUTOI  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpqnvaxzaj.db",
+      "run(lscpu)",
+      "sqlite3.connect(C:/Users/<USER>\\AppData\\Local\\Temp\\tmpqnvaxzaj.db)"
+    ],
+    "tests/test_memory.py::TestRememberAndRecall::test_remember_stores": [
+      "CREATE INDEX IF NOT EXISTS idx_memories_category ON agent_memories(category);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpx_do_ogx.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_date ON agent_memories(date);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpx_do_ogx.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_fingerprint ON agent_memories(category, date, fin  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpx_do_ogx.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_importance ON agent_memories(importance);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpx_do_ogx.db",
+      "CREATE TABLE IF NOT EXISTS agent_memories ( id INTEGER PRIMARY KEY AUTOI  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpx_do_ogx.db",
+      "INSERT INTO agent_memories (category, content, context, outcome, import  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpx_do_ogx.db",
+      "sqlite3.connect(C:/Users/<USER>\\AppData\\Local\\Temp\\tmpx_do_ogx.db)"
+    ],
+    "tests/test_memory.py::TestRememberAndRecall::test_recall_finds_similar": [
+      "CREATE INDEX IF NOT EXISTS idx_memories_category ON agent_memories(category);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpvqmulcfs.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_date ON agent_memories(date);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpvqmulcfs.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_fingerprint ON agent_memories(category, date, fin  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpvqmulcfs.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_importance ON agent_memories(importance);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpvqmulcfs.db",
+      "CREATE TABLE IF NOT EXISTS agent_memories ( id INTEGER PRIMARY KEY AUTOI  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpvqmulcfs.db",
+      "INSERT INTO agent_memories (category, content, context, outcome, import  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpvqmulcfs.db",
+      "UPDATE agent_memories SET access_count = access_count + 1,  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpvqmulcfs.db",
+      "sqlite3.connect(C:/Users/<USER>\\AppData\\Local\\Temp\\tmpvqmulcfs.db)"
+    ],
+    "tests/test_memory.py::TestRememberAndRecall::test_recall_empty_on_no_match": [
+      "CREATE INDEX IF NOT EXISTS idx_memories_category ON agent_memories(category);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpm96on5n6.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_date ON agent_memories(date);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpm96on5n6.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_fingerprint ON agent_memories(category, date, fin  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpm96on5n6.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_importance ON agent_memories(importance);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpm96on5n6.db",
+      "CREATE TABLE IF NOT EXISTS agent_memories ( id INTEGER PRIMARY KEY AUTOI  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpm96on5n6.db",
+      "sqlite3.connect(C:/Users/<USER>\\AppData\\Local\\Temp\\tmpm96on5n6.db)"
+    ],
+    "tests/test_memory.py::TestRememberAndRecall::test_get_recent_respects_limit": [
+      "CREATE INDEX IF NOT EXISTS idx_memories_category ON agent_memories(category);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmp33c0_1bg.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_date ON agent_memories(date);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmp33c0_1bg.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_fingerprint ON agent_memories(category, date, fin  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmp33c0_1bg.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_importance ON agent_memories(importance);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmp33c0_1bg.db",
+      "CREATE TABLE IF NOT EXISTS agent_memories ( id INTEGER PRIMARY KEY AUTOI  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmp33c0_1bg.db",
+      "INSERT INTO agent_memories (category, content, context, outcome, import  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmp33c0_1bg.db",
+      "sqlite3.connect(C:/Users/<USER>\\AppData\\Local\\Temp\\tmp33c0_1bg.db)"
+    ],
+    "tests/test_memory.py::TestRememberAndRecall::test_recall_respects_top_k": [
+      "CREATE INDEX IF NOT EXISTS idx_memories_category ON agent_memories(category);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpdo8lhycc.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_date ON agent_memories(date);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpdo8lhycc.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_fingerprint ON agent_memories(category, date, fin  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpdo8lhycc.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_importance ON agent_memories(importance);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpdo8lhycc.db",
+      "CREATE TABLE IF NOT EXISTS agent_memories ( id INTEGER PRIMARY KEY AUTOI  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpdo8lhycc.db",
+      "INSERT INTO agent_memories (category, content, context, outcome, import  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpdo8lhycc.db",
+      "UPDATE agent_memories SET access_count = access_count + 1,  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpdo8lhycc.db",
+      "sqlite3.connect(C:/Users/<USER>\\AppData\\Local\\Temp\\tmpdo8lhycc.db)"
+    ],
+    "tests/test_memory.py::TestSmartRemember::test_does_not_crash": [
+      "CREATE INDEX IF NOT EXISTS idx_memories_category ON agent_memories(category);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpe1r53hrg.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_date ON agent_memories(date);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpe1r53hrg.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_fingerprint ON agent_memories(category, date, fin  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpe1r53hrg.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_importance ON agent_memories(importance);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpe1r53hrg.db",
+      "CREATE TABLE IF NOT EXISTS agent_memories ( id INTEGER PRIMARY KEY AUTOI  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpe1r53hrg.db",
+      "INSERT INTO agent_memories (category, content, context, outcome, import  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpe1r53hrg.db",
+      "sqlite3.connect(C:/Users/<USER>\\AppData\\Local\\Temp\\tmpe1r53hrg.db)"
+    ],
+    "tests/test_memory.py::TestSmartRemember::test_different_entries_stored": [
+      "CREATE INDEX IF NOT EXISTS idx_memories_category ON agent_memories(category);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpchlpt10c.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_date ON agent_memories(date);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpchlpt10c.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_fingerprint ON agent_memories(category, date, fin  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpchlpt10c.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_importance ON agent_memories(importance);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpchlpt10c.db",
+      "CREATE TABLE IF NOT EXISTS agent_memories ( id INTEGER PRIMARY KEY AUTOI  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpchlpt10c.db",
+      "INSERT INTO agent_memories (category, content, context, outcome, import  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpchlpt10c.db",
+      "sqlite3.connect(C:/Users/<USER>\\AppData\\Local\\Temp\\tmpchlpt10c.db)"
+    ],
+    "tests/test_memory.py::TestMemoryCRUD::test_get_wisdom_returns_list": [
+      "CREATE INDEX IF NOT EXISTS idx_memories_category ON agent_memories(category);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpzho2xdrf.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_date ON agent_memories(date);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpzho2xdrf.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_fingerprint ON agent_memories(category, date, fin  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpzho2xdrf.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_importance ON agent_memories(importance);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpzho2xdrf.db",
+      "CREATE TABLE IF NOT EXISTS agent_memories ( id INTEGER PRIMARY KEY AUTOI  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpzho2xdrf.db",
+      "sqlite3.connect(C:/Users/<USER>\\AppData\\Local\\Temp\\tmpzho2xdrf.db)"
+    ],
+    "tests/test_memory.py::TestMemoryCRUD::test_empty_memory_safe": [
+      "CREATE INDEX IF NOT EXISTS idx_memories_category ON agent_memories(category);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpnwfbsic3.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_date ON agent_memories(date);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpnwfbsic3.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_fingerprint ON agent_memories(category, date, fin  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpnwfbsic3.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_importance ON agent_memories(importance);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpnwfbsic3.db",
+      "CREATE TABLE IF NOT EXISTS agent_memories ( id INTEGER PRIMARY KEY AUTOI  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpnwfbsic3.db",
+      "sqlite3.connect(C:/Users/<USER>\\AppData\\Local\\Temp\\tmpnwfbsic3.db)"
+    ],
+    "tests/test_memory.py::TestMemoryCRUD::test_multiple_categories": [
+      "CREATE INDEX IF NOT EXISTS idx_memories_category ON agent_memories(category);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpd_su_rqu.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_date ON agent_memories(date);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpd_su_rqu.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_fingerprint ON agent_memories(category, date, fin  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpd_su_rqu.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_importance ON agent_memories(importance);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpd_su_rqu.db",
+      "CREATE TABLE IF NOT EXISTS agent_memories ( id INTEGER PRIMARY KEY AUTOI  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpd_su_rqu.db",
+      "INSERT INTO agent_memories (category, content, context, outcome, import  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmpd_su_rqu.db",
+      "sqlite3.connect(C:/Users/<USER>\\AppData\\Local\\Temp\\tmpd_su_rqu.db)"
+    ],
+    "tests/test_memory.py::TestMemoryCRUD::test_importance_in_recall": [
+      "CREATE INDEX IF NOT EXISTS idx_memories_category ON agent_memories(category);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmp8zjrcx0o.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_date ON agent_memories(date);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmp8zjrcx0o.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_fingerprint ON agent_memories(category, date, fin  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmp8zjrcx0o.db",
+      "CREATE INDEX IF NOT EXISTS idx_memories_importance ON agent_memories(importance);  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmp8zjrcx0o.db",
+      "CREATE TABLE IF NOT EXISTS agent_memories ( id INTEGER PRIMARY KEY AUTOI  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmp8zjrcx0o.db",
+      "INSERT INTO agent_memories (category, content, context, outcome, import  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmp8zjrcx0o.db",
+      "UPDATE agent_memories SET access_count = access_count + 1,  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmp8zjrcx0o.db",
+      "sqlite3.connect(C:/Users/<USER>\\AppData\\Local\\Temp\\tmp8zjrcx0o.db)"
+    ],
+    "tests/test_metrics_verdict_shape.py::test_dead_factors_does_not_crash_on_real_db": [
+      "CREATE TABLE IF NOT EXISTS factor_hypotheses ( id INTEGER PRIMARY KEY AUTOINCREMENT,  @<EXCLUDED_DATA_ROOT>\\database\\market_data.db",
+      "sqlite3.connect(<EXCLUDED_DATA_ROOT>\\database\\market_data.db)"
+    ],
+    "tests/test_metrics_verdict_shape.py::test_report_renders_for_every_status": [
+      "CREATE TABLE IF NOT EXISTS factor_hypotheses ( id INTEGER PRIMARY KEY AUTOINCREMENT,  @<EXCLUDED_DATA_ROOT>\\database\\market_data.db",
+      "sqlite3.connect(<EXCLUDED_DATA_ROOT>\\database\\market_data.db)"
+    ],
+    "tests/test_metrics_verdict_shape.py::test_migration_only_row_is_skipped_by_dead_factors": [
+      "CREATE TABLE IF NOT EXISTS factor_hypotheses ( id INTEGER PRIMARY KEY AUTOINCREMENT,  @<EXCLUDED_DATA_ROOT>\\database\\market_data.db",
+      "sqlite3.connect(<EXCLUDED_DATA_ROOT>\\database\\market_data.db)"
+    ],
+    "tests/test_snapshot_insert_columns.py::test_insert_covers_all_notnull_columns": [
+      "CREATE TABLE sim_daily_snapshots( id INTEGER PRIMARY KEY AUTOINCREMENT, portfolio_id INT  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmplhc0zyqx\\t.db",
+      "sqlite3.connect(C:/Users/<USER>\\AppData\\Local\\Temp\\tmplhc0zyqx\\t.db)"
+    ],
+    "tests/test_snapshot_insert_columns.py::test_insert_columns_actually_exist_in_schema": [
+      "CREATE TABLE sim_daily_snapshots( id INTEGER PRIMARY KEY AUTOINCREMENT, portfolio_id INT  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmp7zcsl7sy\\t.db",
+      "sqlite3.connect(C:/Users/<USER>\\AppData\\Local\\Temp\\tmp7zcsl7sy\\t.db)"
+    ],
+    "tests/test_snapshot_insert_columns.py::test_reproduce_the_original_integrity_error": [
+      "CREATE TABLE sim_daily_snapshots( id INTEGER PRIMARY KEY AUTOINCREMENT, portfolio_id INT  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmphl0gnxcl\\t.db",
+      "INSERT OR REPLACE INTO sim_daily_snapshots(portfolio_id,date,total_value,cash,positions_va  @C:/Users/<USER>\\AppData\\Local\\Temp\\tmphl0gnxcl\\t.db",
+      "sqlite3.connect(C:/Users/<USER>\\AppData\\Local\\Temp\\tmphl0gnxcl\\t.db)"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+[
+ {
+  "id": "W36",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 待做（判据：is_loop_stuck/missing_events 的返回值被 health 或 watchdog 消费，且拿已知坏样本喂一遍证明它会红）。出处：docs/audit-staleness-20260925/AUDIT-S7.json 的 #80 条（K13+K5），2026-09-25",
+  "desc": "⚠ #80 的残余②单独立项（用户 2026-09-25 点头） —— #80 主件已闭，但它的两个探针零自动消费方：src/agent/scheduler.py:is_loop_stuck（:801）与 :missin",
+  "trigger": ""
+ },
+ {
+  "id": "W40",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 待做 ⚠⚠ 本条【没有】现成判据可继承：D5 片明确说明它只证明该子项仍活着（拆行前不许关），⛔ 没有替它编 criterion ⇒ 接手的人必须回原文取（⛔ 别以为 D5 的产出覆盖了它）。",
+  "desc": "A54 子项 B②：「异常」为何没进日志 —— 同 W39，从 A54 拆出独立跟踪。⚠ 与 A51 同源（A51 的失败原因走 logger.debug），先查 A51 是否已覆盖，避免重复立项。出处：logs/tmp",
+  "trigger": ""
+ },
+ {
+  "id": "W45",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 待做",
+  "desc": "A72 子项 K3：「16:25 无 daemon 线程」 —— A72 已改判为 📝记录，但 d12-1 实测它带 1 条未标 ✅ 的子项（K3）⇒ 同 W44，拆出独立跟踪。⚠ 与 D1（守护/调度）可能同源，先查命",
+  "trigger": ""
+ },
+ {
+  "id": "W49",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 待做（先复核：构造 fail>0 跑一次看退出码） ✅ 已独立复核（2026-09-25，读码）：fail 只用于打印（:306/:309/:320/:322），⛔ 不进任何退出路径；文件末尾 if name == 'main': main() ⇒ fail > 0 仍退 0。⚠ 未构造 fail>0 实跑（读码 ≠ 实证 —— 本仓准则）。",
+  "desc": "🔴 collect_concept_boards_ths.py::main 在 fail > 0 时仍退 0 —— D3 片实测：生产者自己把失败报成成功（与消费者无关、今天就可判）。⚠ 这使任何「按退出码判断采集是否成",
+  "trigger": ""
+ },
+ {
+  "id": "W52",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 待做。⚠ 修法至少两件：① 让迁移与交易窗口解耦（或启动时跑一次）② except: pass 改成带类型的告警。⚠ 未核：两者的真因归属。出处：logs/tmp_handoff/KS-OUT-2.json · AUDIT-S4.json#126/#129 · 留底 closed:126/closed:129。2026-09-25 ⭐⭐ 2026-09-25 归属已判 = 「没试」（ks-2 用只读通路判掉，四条判据各自可复跑）：① 今天不是交易日 —— 从跑着的那个进程自己读出 \"status\": \"non_trading_day\"（localhost:8888/api/daemon，PID 46072），该状态由 trading_daemon 的日级守卫设置 ⇒ 与时刻无关、全天成立；② 源的答案是确定的 —— SinaClient(cache_enabled=False).get_trade_calendar() 实查 8797 行、2026-09-25 = False（中秋，另核了它是周五）⇒ 日历非空且不含 09-25 ⇒ 不会走 weekday()<5 回退；③ 构造点只剩一个是活的 —— BUY 路径那个构造点在当前配置下不可达（FAST_TRACK_READ_ONLY=True 且 main_paper ∈ FAST_TRACK_ACCOUNTS ⇒ 那个 continue 在构造之前执行）；唯一活的是盘中 tick 块，它在日级守卫之后；④ 时序 —— fbfe5a1（引入该 ALTER）落于 09-25 02:07:58，晚于上一交易窗口、早于今天这个假日 ⇒ 从未被尝试。➕ 顺带排除第三个候选：async_orders.DB 是硬编码绝对路径 ⇒ 不存在「连错库」这一支。⚠ 唯一残留洞（ks-2 点名未藏，我也标未核）：若 13:07 首次 tick 的日历取数失败，_cached_calendar 为空 ⇒ 走 weekday()<5 回退 ⇒ 周五被当成交易日 ⇒ 那时会到达构造点 —— 而那正是「吞掉」那一半能解释的分支。旁证：源此刻健康、日志无取数失败记录 ⇒ 判大概率不成立，但未核。⭐⭐ 带到期日的核对闸（准则 12）：预测——下一个交易日 2026-09-28（周一） 盘中首个 tick 会构造 AsyncOrderManager ⇒ _init_table 跑 ⇒ retry_count 列应出现；核对方式——周一收盘后只读一条 PRAGMA table_info(pending_orders)。出现 ⇒ 「没试」坐实（W52 是部署时序的一次性产物，自行消解，「吞掉」降为潜在机制）；不出现 ⇒ 「吞掉」是运行时真因（ALTER 在生产会抛），⚠ 且它不可自愈：吞掉一次 + _async_orders is None 守卫 ⇒ 一次瞬时失败 = 永久缺列、永不重试 ⇒ 直接后果是 #126 的订单继续卡 pending。➕ 另两条实测：idx_po_status 在生产库在（证明 _init_table 跑到过底；⚠ 索引无时间戳 ⇒ ⛔ 不能据此说「09-25 跑过」）；daemon tick 间隔 90s。",
+  "desc": "🔴🔴 pending_orders.retry_count 列在生产库不存在 ⇒ 「有界重试→终态 failed」这套设计从未运行（两条独立通路同结论，我今天先量到、ks-2 独立复现）—— 实测（只读）：PRAGMA ",
+  "trigger": ""
+ },
+ {
+  "id": "W55",
+  "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订正 + 一条仪器自污染",
+  "status": "⏳ 待做（最小改法：字面量改为从 RiskManager 的唯一事实源派生，或加一条断言两边相等）。⚠ 未核：RiskManager 那份当前值是否与字面量相等（我只读了注释，没读两边定义）",
+  "desc": "⚠ RiskManager 的阈值在生产路径里被【抄成字面量】，两份无机制保证一致 —— 实测 src/agent/trading_daemon.py:215-216 逐字：MAX_DRAWDOWN_HALT = 0.1",
+  "trigger": ""
+ }
+]

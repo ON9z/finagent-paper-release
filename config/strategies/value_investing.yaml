@@ -1,0 +1,27 @@
+strategy:
+  name: "value_investing"
+  display_name: "价值投资策略"
+  type: "fundamental"
+  description: "基于PE/PB/ROE等基本面指标选择低估优质股票"
+
+  params:
+    max_pe: 20
+    max_pb: 3
+    min_roe: 15
+    min_revenue_growth: 10
+    max_debt_to_equity: 1.5
+    min_dividend_yield: 1.0
+    rebalance_frequency: "quarterly"
+    stop_loss: 0.10
+
+  universe:
+    pool: "all_a_shares"
+    exclude_st: true
+
+  position_sizing:
+    method: "equal_weight"
+    max_stocks: 15
+
+  signals:
+    buy_condition: "pe_ttl > 0 AND pe_ttl < max_pe AND pb < max_pb AND roe > min_roe AND revenue_growth > min_revenue_growth"
+    sell_condition: "pe_ttl > max_pe * 1.5 OR roe < min_roe * 0.5 OR stop_loss_hit"

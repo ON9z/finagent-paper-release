@@ -1,0 +1,143 @@
+{
+  "shard": "S6",
+  "total": 22,
+  "items": [
+    {
+      "id": "D3",
+      "verdict": "real_todo",
+      "evidence": "缺陷仍活：AUDIT-S8.json#D3 verdict=ok action=update_cell，why 逐字「①盘后窗口无上界——flag 分支无任何时长上限…②三条(crashed/frozen/stopped_stale)里两条不看 ⇒ 正是 crashed+frozen。缺陷仍活」；classify-open-1.json#D3 class=bug。格内亦自记「✅ 仍在」。⚠ 修法有陷阱：照条目字面「给盘后窗口加硬上界」与 _post_market_active 自己的 docstring 相反（硬窗口正是 09-04 database-is-locked 的成因）。",
+      "source": "docs/backlog-master-20260917.md:2094 · docs/audit-staleness-20260925/AUDIT-S8.json#D3"
+    },
+    {
+      "id": "E2",
+      "verdict": "real_todo",
+      "evidence": "未修：AUDIT-S8.json#E2 verdict=ok action=keep，why 逐字「校验点确实只有一个(采集块后)…该窗口未堵。缺陷活，格写未修准确」；classify-open-1.json#E2 class=bug、waiting_on 为空。我实测 trading_daemon.py 的代际自增仍只在 start/stop/force_restart。⚠ 当前被纸面闸挡住（paper_broker FAST_TRACK_READ_ONLY）⇒ prodtrade-decisions.json#E2 decision=later，但那是延后不是完成。",
+      "source": "docs/backlog-master-20260917.md:2100 · docs/audit-staleness-20260925/AUDIT-S8.json#E2"
+    },
+    {
+      "id": "29",
+      "verdict": "real_todo",
+      "evidence": "接线缺口未做：AUDIT-S6.json#29 verdict=ok action=keep（「结论实测成立，只数 1767→1774」）；classify-open-1.json#29 class=gap；gapfix-1.json#29 do_it=no 但逐字注明「这是【不单独开工】，⛔ 不是【这件事已完成】；活挂在 #4 名下」。我亲手复量：grep -c macro src/analysis/regime.py = 0（与格内「从不消费」一致）。接线决定并入 M10，M10 自身仍未落地。",
+      "source": "docs/backlog-master-20260917.md:2276 · docs/openitems-triage-20260926/classify-open-1.json#29"
+    },
+    {
+      "id": "32",
+      "verdict": "real_todo",
+      "evidence": "零调用未接线：AUDIT-S6.json#32 verdict=ok action=keep「定义在、调用方零——逐字命中」；classify-open-1.json#32 class=gap；gapfix-1.json#32 do_it=later。我亲手复量：grep -rn decay_importance --include=*.py src/ scripts/ 只有 1 处 = 定义处 src/agent/memory.py:980。⚠ 接不接是设计问题（接上会改变记忆检索行为），非已完成。",
+      "source": "docs/backlog-master-20260917.md:2279 · docs/audit-staleness-20260925/AUDIT-S6.json#32"
+    },
+    {
+      "id": "34",
+      "verdict": "real_todo",
+      "evidence": "部分完成、仍开。别名 H1 的表行判词逐字起头是「**未修**」，其末尾 09-26 续写逐字「⚠ 仍未做的（⛔ 别当成已完）：处方①（_load_prev 改读 index）仍然**没做**…必须与上面这半【同批】做」。已落的是处方②（⑧ 分支补 --no-verify，提交 6a1247d）与 ⑤ 的扩展名门放宽。我亲手复核 scripts/audit_write_paths.py:496 _load_prev／:503 `f\"HEAD:{...}\"` 仍在 ⇒ HEAD 基准未改。",
+      "source": "docs/backlog-master-20260917.md:2286 · docs/backlog-master-20260917.md:2008 (H1 判词) · commit 6a1247d"
+    },
+    {
+      "id": "35",
+      "verdict": "real_todo",
+      "evidence": "未修。别名 H2 的表行判词逐字起头「**未修**」，09-26 取证逐字「✅ 仍在，且**写者顺序证实可达**：_tick 先置 status=\"trading\"，同一 tick 内才调 _execute_trading_cycle，而 last_scan 的唯一写点在其末尾 ⇒ 开盘瞬间必扣 15」。我亲手实测 src/web_server.py:1290 仍是 `score -= 15; issues.append(\"守护未扫描\")`（判词引的 :1191 已漂到 :1290）。",
+      "source": "docs/backlog-master-20260917.md:2287 · docs/backlog-master-20260917.md:2009 (H2 判词)"
+    },
+    {
+      "id": "#163",
+      "verdict": "real_todo",
+      "evidence": "半修：账本格内逐字「✅ 2026-09-22 已查明（根因）…⚠ **仅修了一处** —— 全仓另有 15+ 个调用点 max_tokens 在 200~600」；格子尾逐字「⚠ 我【没有改任何代码】…⇒ 只登记」。我亲手复量 `grep -rnE \"max_tokens\\s*=\\s*[0-9]{1,3}\\b\" --include=*.py src/ scripts/` = 17 条（格内自标其中 3 条是注释 ⇒ 14 个真实位点）。⚠ 账本有两条同 id（§十七 :2814 / §十八 :2847），自述「同题重复…按设计保留；本轮不合并」⇒ 收口要两条一起改。",
+      "source": "docs/backlog-master-20260917.md:2814 与 :2847 · docs/openitems-triage-20260926/bugfix-2.json#163"
+    },
+    {
+      "id": "#169",
+      "verdict": "already_done",
+      "evidence": "⭐ 已在格内与代码双落地。账本格内逐字「【⭐ 2026-09-26 **已修**（⛔ 未绑定任何前置件）】…外层 except Exception: 原来是裸 pass ⇒ 加一行 logger.warning(\"成交记忆写入失败(不阻断撮合): %s %s %s\", …)」。提交 10f7d3d（2026-09-26 13:01，已核为 HEAD 祖先）改了 src/agent/trading_daemon.py 并新增回归锁 tests/test_trade_memory_failure_is_audible.py（136 行）。我一手复核 src/agent/trading_daemon.py:2487 现为 logger.warning(...)。⚠ 算 already_done 判的是**本条的登记对象**（trading_daemon._record_trade_memory）；⚠ 残余（未改、且不属本条对象）：同名孪生 src/simulation/async_orders.py::_record_trade_memory 用 logger.debug，而默认级别 INFO ⇒ 那条路仍静默。",
+      "source": "docs/backlog-master-20260917.md:2848 · commit 10f7d3d · src/agent/trading_daemon.py:2487"
+    },
+    {
+      "id": "W2",
+      "verdict": "real_todo",
+      "evidence": "常设守卫未部署：AUDIT-S7.json#W2 verdict=ok action=keep class=[D6,D12]；classify-open-2.json#W2 class=gap（「残余=常设守卫未部署」）；gapfix-1.json#W2 do_it=yes。我亲手实测 tests/test_snapshot_insert_columns.py 存在，但作用域只有 sim_daily_snapshots 一张表（该文件自述针对 #84）⇒ W2 要的「泛化到全部 ORM 表」未做。",
+      "source": "docs/backlog-master-20260917.md:4506 · docs/openitems-triage-20260926/gapfix-1.json#W2"
+    },
+    {
+      "id": "W3",
+      "verdict": "real_todo",
+      "evidence": "订正未落地：stale-rewrites.json#W3 逐字「④ 该条指定的判据测试 tests/test_backfill_money_schedule_claim.py **不存在**（ls 报 No such file）⇒ 订正尚未落地」；它同时逐字复核「文件头仍在」「.claude/skills/data-pipeline.md:95 的『Daily 08:30』仍在」。我亲手 ls tests/test_backfill_money_schedule_claim.py ⇒ No such file。（注：该文件的 verdict 字段写 already_fixed，读全文可知那指的是「**状态格文本本身**无需改写」，⛔ 不是「这件事做完了」。）",
+      "source": "docs/backlog-master-20260917.md:4507 · docs/openitems-triage-20260926/stale-rewrites.json#W3"
+    },
+    {
+      "id": "W7",
+      "verdict": "real_todo",
+      "evidence": "格子自己逐字写「⛔ 但【后半仍未做】，本行⛔ 不 close：① 机制半 —— 『判错条目也要能被推翻』目前只有一条注释在描述那个盲区，⛔ 没有任何机制；② 同一批 19 条注释里仍有未复核的」。AUDIT-S7.json#W7 verdict=stale 但 action=keep class=[D1,D6,D11,D12]（「前半已落地（09-25 订正段已进文件）…⛔ 不 close」）。",
+      "source": "docs/backlog-master-20260917.md:4528 · docs/audit-staleness-20260925/AUDIT-S7.json#W7"
+    },
+    {
+      "id": "W9",
+      "verdict": "needs_user",
+      "evidence": "等用户口径裁决：classify-open-2.json#W9 class=**decision**、waiting_on 逐字「用户对 #160 新闻链路『是否降级为只读参考、不喂学习层』的口径裁决」；APPLY-G7 逐字「『先别修』是等用户裁决，不是技术阻塞」。账本格内逐字「⛔ 先别修，等 #160 的口径定了再动」。AUDIT-S7.json#W9 verdict=ok action=keep（K6 依赖 #160）。",
+      "source": "docs/backlog-master-20260917.md:4530 · docs/openitems-triage-20260926/classify-open-2.json#W9"
+    },
+    {
+      "id": "6",
+      "verdict": "real_todo",
+      "evidence": "部分完成：账本 :86 状态格逐字「🚧 部分完成 2026-09-24 01:1x —— 最小可判核心已落」＋「⛔ **未做**：数据接入 · 悲观填充 · 涨停日按未成交不计观测 · 剔除 >15% 报告 / >30% 审查 · D5 的挂载点」。AUDIT-S5.json#6 verdict=ok action=keep「仍开（K1：数据侧与 D5 挂载点均未做）」；classify-open-1.json#6 class=gap。我亲手实测：全仓 grep forward_shadow 只命中它自己与 tests/test_forward_shadow_gate.py ⇒ 消费者=0。",
+      "source": "docs/backlog-master-20260917.md:86 · docs/audit-staleness-20260925/AUDIT-S5.json#6"
+    },
+    {
+      "id": "1",
+      "verdict": "real_todo",
+      "evidence": "仍在复发、治本未落：账本格内逐字「⭐ 治本（跨进程锁 src/utils/job_lock.py）**仍未落地**，我【未擅自实现】—— 新机制 + 动数据管线 ⇒ 归用户裁」。AUDIT-S5.json#1 verdict=ok action=keep class=[D9]「三条证据逐条只读实测吻合 ⇒ 无脱节、仍开且仍在复发」。我亲手 ls src/utils/job_lock.py ⇒ No such file。prodtrade-decisions.json#1 decision=**do_now**（⚠ 与账本「归用户裁」相左，我按 09-26 两份仪器取 do_now ⇒ 归技术待办，不归 needs_user）。⚠ 判据要按格自己的处方换：裸 GROUP BY date 看不到缺失日（可空满足）。",
+      "source": "docs/backlog-master-20260917.md:2203 · docs/openitems-triage-20260926/prodtrade-decisions.json#1"
+    },
+    {
+      "id": "60",
+      "verdict": "needs_user",
+      "evidence": "闭项条件只能由用户满足：textonly-fixes.json#60 逐字「无文本改法：闭项条件是**用户侧 gh auth login**（凭证类，人工交付）⇒ ⛔ 代码无法自行满足」；gapfix-1.json#60 do_it=later、first_step 逐字「用户侧 `gh auth login`」；AUDIT-S6.json#60 verdict=ok action=keep（未认证状态未变）。⚠ 我按「非技术待办、只等用户交凭证」归 needs_user，而非 real_todo——若你的口径要求 needs_user 仅限「裁决」，请把它改判 real_todo（我未索取、未记录任何 token）。",
+      "source": "docs/backlog-master-20260917.md:2332 · docs/openitems-triage-20260926/textonly-fixes.json#60"
+    },
+    {
+      "id": "#139",
+      "verdict": "real_todo",
+      "evidence": "标注半未做：AUDIT-S7.json#139 verdict=ok action=keep class=[D6,D12]，why 逐字「防重演＝已成（docstring 禁调度 + 环境守卫），标注＝未做（无机器可读清单）…D12=『标注不可归因』无做完判据」；gapfix-1.json#139 do_it=yes 逐字「还差：UNATTRIBUTABLE_DATES 常量 + 一个消费方据此告警」。我亲手复量 grep -rn UNATTRIBUTABLE src/ scripts/ tests/ ⇒ 零命中。⚠ 损失本身不可逆（08-10 那次 DELETE 已执行过）⇒ 能做的只剩这两件。",
+      "source": "docs/backlog-master-20260917.md:2767 · docs/openitems-triage-20260926/gapfix-1.json#139"
+    },
+    {
+      "id": "#199",
+      "verdict": "real_todo",
+      "evidence": "修法未做：账本格内逐字「修法（**未做**，需设计 + 喂靶）：把『心跳新鲜度启发式』换成 PID 归属…⚠ 不在尾部顺手改」。我亲手实测 watchdog.bat:29-32 仍是心跳新鲜度启发式（读 LOCK 的 LastWriteTime，`if %_AGE% LSS 180 exit /b 0`），**无 PID 归属**。AUDIT-S6.json#199 verdict=ok action=keep。⚠ 格内自陈因果（重启风暴）「我没有 trace，不当定案」⇒ 缺陷成立、因果未定案。",
+      "source": "docs/backlog-master-20260917.md:2989 · watchdog.bat:29-32"
+    },
+    {
+      "id": "#170",
+      "verdict": "real_todo",
+      "evidence": "键集漂移未收敛：AUDIT-S6.json#170 verdict=ok action=keep（「差集逐条复现且与总账 09-19 22:5x 补记的 12 条完全一致」）；APPLY-G7 逐字「漂移逐字复现（JSON 减 DEAD = 5 · DEAD 减 JSON = 1）零收敛」；bugfix-2.json#170 给了可落修法（在 registry 加 check_drift() 并由 check 子命令非零退出）。⚠ 格内自陈「⛔ 但我没有把它定性为缺陷」（「种子」语义是设计问题）⇒ 若你认定它是设计裁决而非技术待办，可改判 needs_user；我按「已有可落技术动作 + classify-open-2 判 bug」归 real_todo。",
+      "source": "docs/backlog-master-20260917.md:3014 · docs/openitems-triage-20260926/bugfix-2.json#170"
+    },
+    {
+      "id": "C8",
+      "verdict": "needs_user",
+      "evidence": "纯授权待办：classify-open-2.json#C8 class=**decision**、waiting_on 逐字「用户授权补写 09-15/09-16 观察行（= 写生产库；队员已被权限分类器正当拦下，未绕）」；gapfix/APPLY-G7 逐字「只有用户能解：补观察行 = 写生产库 ⇒ 未授权 ≠ 已闭」。AUDIT-S7.json#C8 verdict=ok action=keep，why 附实测「动作确未执行（6 张表 09-15/09-16 仍缺行）」，并逐字指出账本 §26.B 的「裁决：批准补」只是**账本里的转述**、不构成本会话授权（准则 11）。",
+      "source": "docs/backlog-master-20260917.md:3350 · docs/openitems-triage-20260926/classify-open-2.json#C8"
+    },
+    {
+      "id": "W58",
+      "verdict": "needs_user",
+      "evidence": "用户点名的**授权面已达成**、残余要用户再点名：triage-W.json#W58 逐字「用户点名的授权面逐字是『给 factor_registry 加第 6 态（negative/filter）+ 加不变量』⇒ **这一面已达成**。缺：把因子从 dead 挪进 filter = **写生产库**…账本逐字『仍需用户逐条点名那个动作，本次未做』」。我亲手复核 src/agent/factor_registry.py:82 `FILTER = \"filter\"`、:83 STATES 六态齐全（提交 3ea02dc）。",
+      "source": "docs/backlog-master-20260917.md:3840 · docs/openitems-triage-20260926/triage-W.json#W58"
+    },
+    {
+      "id": "W59",
+      "verdict": "needs_user",
+      "evidence": "机制已建、闸恒 False 的前提「不由我定」：账本格内逐字「⚠ **待裁**：重估容量阈值的测具 scripts/_amihud_capacity_probe.py 已建…但它喂的是 A/B/C 决策页 ⇒ ⛔ **不由我定**」＋「⛔ 未接线三闸的 ①②（会让『维度级』结论可达 = 行为变更，**不在本次授权面内**）」。我亲手实测 src/agent/composite_definer.py:55 `_PREMISES_OK = False` ⇒ 该闸恒为 False（与格内一致）。triage-W.json#W59 verdict=uncertain。",
+      "source": "docs/backlog-master-20260917.md:3868 · src/agent/composite_definer.py:55"
+    },
+    {
+      "id": "W10",
+      "verdict": "needs_user",
+      "evidence": "替代机制已建、本条仍不闭、处置权在用户：账本格内逐字「本条【仍不闭】」＋「② ⛔ 我【没有】做的事（= 审计 K2 指的那件，仍归你）：没有把 .env/凭据移出仓库、没有存进密码管理器…⇒ ⭐ 本条的处置权仍在用户：我建的是互补机制…⛔ 不是对它『要不要另存到密码管理器』这个决定的替代」。相关提交 a253786 / e627c61 / e9bae44（.env 变 tracked 空壳 + 双读 + 守卫）。我亲手实测 git check-ignore -v .env ⇒ `.gitignore:61:.env`。",
+      "source": "docs/backlog-master-20260917.md:4541 · commits e9bae44 / e627c61 / a253786"
+    }
+  ],
+  "counts": {
+    "already_done": 1,
+    "real_todo": 15,
+    "needs_user": 6
+  }
+}

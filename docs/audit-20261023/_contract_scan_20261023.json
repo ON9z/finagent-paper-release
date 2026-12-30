@@ -1,0 +1,1164 @@
+{
+ "as_of_scan": "2026-10-23T12:04:34",
+ "scan_roots": [
+  "evals/frozen",
+  "logs/tmp/_mc4"
+ ],
+ "n_artifacts": 75,
+ "n_compliant": 2,
+ "field_missing_counts": {
+  "model": 21,
+  "ruler": 23,
+  "ruler_sha256": 70,
+  "harness_sha256": 70,
+  "budget_max_tokens": 42,
+  "votes": 12,
+  "positive_control": 73,
+  "negative_control": 73,
+  "noise_floor": 71,
+  "n": 14,
+  "ok": 73
+ },
+ "rows": [
+  {
+   "path": "evals/frozen/mc4_abstain_v1/deepseek-flash_teacher.json",
+   "ruler": "mc4_abstain_v1",
+   "n_missing": 0,
+   "ok": true,
+   "fields_missing": []
+  },
+  {
+   "path": "evals/frozen/mc4_exam_v3/_invalid_py314_teacher.json",
+   "ruler": "evals\\frozen\\mc4_exam_v3",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "evals/frozen/mc4_exam_v3/_stale_v1_teacher.json",
+   "ruler": "evals\\frozen\\mc4_exam_v3",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "evals/frozen/mc4_exam_v3/deepseek-flash_teacher.json",
+   "ruler": "evals\\frozen\\mc4_exam_v3",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "evals/frozen/mc4_exam_v4/deepseek-flash_teacher.json",
+   "ruler": "evals\\frozen\\mc4_exam_v4",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "evals/frozen/mc4_exam_v5/deepseek-flash_teacher.json",
+   "ruler": "evals/frozen/mc4_exam_v5",
+   "n_missing": 6,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "evals/frozen/mc4_exam_v5/deepseek-flash_teacher.prefix-20261019.json",
+   "ruler": "evals/frozen/mc4_exam_v5",
+   "n_missing": 6,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_audit_train_answers_vs_ruler_20261022.json",
+   "ruler": "",
+   "n_missing": 10,
+   "ok": false,
+   "fields_missing": [
+    "model",
+    "ruler",
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "votes",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_census_student_leaks_20261017.json",
+   "ruler": "",
+   "n_missing": 11,
+   "ok": false,
+   "fields_missing": [
+    "model",
+    "ruler",
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "votes",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "n",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_fixt_full_l1_20261020/_ruler_runs/teacher_vote0_mc4_exam_v4_teacher_vote0.json",
+   "ruler": "evals\\frozen\\mc4_exam_v4",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_fixt_full_l1_20261020/_ruler_runs/teacher_vote1_mc4_exam_v4_teacher_vote1.json",
+   "ruler": "evals\\frozen\\mc4_exam_v4",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_fixt_full_l1_20261020/_ruler_runs/teacher_vote2_mc4_exam_v4_teacher_vote2.json",
+   "ruler": "evals\\frozen\\mc4_exam_v4",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_fixt_incons_l1_20261020/_ruler_runs/teacher_vote0_mc4_exam_v4_teacher_vote0.json",
+   "ruler": "evals\\frozen\\mc4_exam_v4",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_fixt_incons_l1_20261020/_ruler_runs/teacher_vote1_mc4_exam_v4_teacher_vote1.json",
+   "ruler": "evals\\frozen\\mc4_exam_v4",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_fixt_incons_l1_20261020/_ruler_runs/teacher_vote2_mc4_exam_v4_teacher_vote2.json",
+   "ruler": "evals\\frozen\\mc4_exam_v4",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_fixt_partial_l1_20261020/_ruler_runs/teacher_vote0_mc4_exam_v4_teacher_vote0.json",
+   "ruler": "evals\\frozen\\mc4_exam_v4",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_fixt_partial_l1_20261020/_ruler_runs/teacher_vote1_mc4_exam_v4_teacher_vote1.json",
+   "ruler": "evals\\frozen\\mc4_exam_v4",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_fixt_partial_l1_20261020/_ruler_runs/teacher_vote2_mc4_exam_v4_teacher_vote2.json",
+   "ruler": "evals\\frozen\\mc4_exam_v4",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_fixture_exam_v3/student.json",
+   "ruler": "",
+   "n_missing": 11,
+   "ok": false,
+   "fields_missing": [
+    "model",
+    "ruler",
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "votes",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "n",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_fixture_exam_v3/teacher.json",
+   "ruler": "",
+   "n_missing": 11,
+   "ok": false,
+   "fields_missing": [
+    "model",
+    "ruler",
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "votes",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "n",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_ruler_runs/teacher_vote0_mc4_exam_v4_teacher_vote0.json",
+   "ruler": "evals\\frozen\\mc4_exam_v4",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_ruler_runs/teacher_vote1_mc4_exam_v4_teacher_vote1.json",
+   "ruler": "evals\\frozen\\mc4_exam_v4",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_ruler_runs/teacher_vote2_mc4_exam_v4_teacher_vote2.json",
+   "ruler": "evals\\frozen\\mc4_exam_v4",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_smoke_shape.json",
+   "ruler": "tasks.jsonl",
+   "n_missing": 4,
+   "ok": false,
+   "fields_missing": [
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_student_prose_B_nf4_20261021.json",
+   "ruler": "",
+   "n_missing": 10,
+   "ok": false,
+   "fields_missing": [
+    "model",
+    "ruler",
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "votes",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_student_prose_R_nf4_20261021.json",
+   "ruler": "",
+   "n_missing": 10,
+   "ok": false,
+   "fields_missing": [
+    "model",
+    "ruler",
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "votes",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_synth_student.json",
+   "ruler": "",
+   "n_missing": 11,
+   "ok": false,
+   "fields_missing": [
+    "model",
+    "ruler",
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "votes",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "n",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_synth_teacher.json",
+   "ruler": "",
+   "n_missing": 11,
+   "ok": false,
+   "fields_missing": [
+    "model",
+    "ruler",
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "votes",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "n",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_synth_teacher_err.json",
+   "ruler": "",
+   "n_missing": 11,
+   "ok": false,
+   "fields_missing": [
+    "model",
+    "ruler",
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "votes",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "n",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_teacher_live_20261023.json",
+   "ruler": "",
+   "n_missing": 9,
+   "ok": false,
+   "fields_missing": [
+    "model",
+    "ruler",
+    "ruler_sha256",
+    "harness_sha256",
+    "votes",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_teacher_live_20261023_v2v3.json",
+   "ruler": "",
+   "n_missing": 8,
+   "ok": false,
+   "fields_missing": [
+    "model",
+    "ruler",
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_teacher_live_20261023_v3_b1024.json",
+   "ruler": "",
+   "n_missing": 8,
+   "ok": false,
+   "fields_missing": [
+    "model",
+    "ruler",
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_teacher_live_20261023_v5.json",
+   "ruler": "",
+   "n_missing": 8,
+   "ok": false,
+   "fields_missing": [
+    "model",
+    "ruler",
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_teacher_live_20261023_v5_b1024.json",
+   "ruler": "",
+   "n_missing": 8,
+   "ok": false,
+   "fields_missing": [
+    "model",
+    "ruler",
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/_teacher_tc_v1_20261023.json",
+   "ruler": "evals\\frozen\\tool_contract_v1\\tasks.jsonl",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "model",
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/contract_shape_deepseek_b2048_v2.json",
+   "ruler": "tasks.jsonl",
+   "n_missing": 3,
+   "ok": false,
+   "fields_missing": [
+    "positive_control",
+    "negative_control",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/contract_shape_deepseek_b512_v2.json",
+   "ruler": "tasks.jsonl",
+   "n_missing": 3,
+   "ok": false,
+   "fields_missing": [
+    "positive_control",
+    "negative_control",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/family_noted_pilot/teacher_233605.json",
+   "ruler": "",
+   "n_missing": 8,
+   "ok": false,
+   "fields_missing": [
+    "model",
+    "ruler",
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/hard_ruler_v1/deepseek-flash_teacher.json",
+   "ruler": "logs\\tmp\\_mc4\\hard_ruler_v1",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/hard_ruler_v1/deepseek-flash_teacher_r3.json",
+   "ruler": "logs\\tmp\\_mc4\\hard_ruler_v1",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/hard_ruler_v1/deepseek-flash_teacher_v2.json",
+   "ruler": "logs\\tmp\\_mc4\\hard_ruler_v1",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/hard_ruler_v1/deepseek-flash_teacher_v3.json",
+   "ruler": "logs\\tmp\\_mc4\\hard_ruler_v1",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/hard_ruler_v1/deepseek-flash_teacher_v4.json",
+   "ruler": "logs\\tmp\\_mc4\\hard_ruler_v1",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/hard_ruler_v1/deepseek-flash_teacher_v5.json",
+   "ruler": "logs\\tmp\\_mc4\\hard_ruler_v1",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/hard_ruler_v2/deepseek-flash_teacher.json",
+   "ruler": "logs\\tmp\\_mc4\\hard_ruler_v2",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/hard_ruler_v3/deepseek-flash_teacher_r1.json",
+   "ruler": "C:/Users/<USER>\\finagent\\logs\\tmp\\_mc4\\hard_ruler_v3",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/hard_ruler_v3/deepseek-flash_teacher_r2_20261023.json",
+   "ruler": "hard_ruler_v3",
+   "n_missing": 0,
+   "ok": true,
+   "fields_missing": []
+  },
+  {
+   "path": "logs/tmp/_mc4/hard_ruler_v4/deepseek-flash_teacher.json",
+   "ruler": "logs/tmp/_mc4/hard_ruler_v4",
+   "n_missing": 6,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/hard_ruler_v5/deepseek-flash_teacher.json",
+   "ruler": "logs/tmp/_mc4/hard_ruler_v5",
+   "n_missing": 6,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/hard_ruler_v6_mapping/deepseek-flash_teacher.json",
+   "ruler": "logs/tmp/_mc4/hard_ruler_v6_mapping",
+   "n_missing": 6,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/hard_ruler_v7_argname/deepseek-flash_teacher.json",
+   "ruler": "logs/tmp/_mc4/hard_ruler_v7_argname",
+   "n_missing": 6,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/hard_ruler_v8_argstated/deepseek-flash_teacher.json",
+   "ruler": "logs/tmp/_mc4/hard_ruler_v8_argstated",
+   "n_missing": 6,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/magnet_probe_v1/deepseek-flash_teacher_trainrows.json",
+   "ruler": "logs\\tmp\\_mc4\\magnet_probe_v1",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/magnet_probe_v1/deepseek-flash_teacher_trainrows2.json",
+   "ruler": "logs\\tmp\\_mc4\\magnet_probe_v1",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/multiconstraint_probe/teacher_232624.json",
+   "ruler": "",
+   "n_missing": 9,
+   "ok": false,
+   "fields_missing": [
+    "model",
+    "ruler",
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "n",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/multiconstraint_probe/teacher_232709.json",
+   "ruler": "",
+   "n_missing": 9,
+   "ok": false,
+   "fields_missing": [
+    "model",
+    "ruler",
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "n",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/multiconstraint_probe/teacher_232850.json",
+   "ruler": "",
+   "n_missing": 9,
+   "ok": false,
+   "fields_missing": [
+    "model",
+    "ruler",
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "n",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/out/q4_layers.json",
+   "ruler": "",
+   "n_missing": 11,
+   "ok": false,
+   "fields_missing": [
+    "model",
+    "ruler",
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "votes",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "n",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/pilot_v6_types/teacher.json",
+   "ruler": "logs/tmp/_mc4/pilot_v6_types",
+   "n_missing": 6,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/pilot_v6_types/teacher_v1_scopeMissing.json",
+   "ruler": "logs/tmp/_mc4/pilot_v6_types",
+   "n_missing": 6,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/pilot_v6_types/teacher_v2_scopeGiven.json",
+   "ruler": "logs/tmp/_mc4/pilot_v6_types",
+   "n_missing": 6,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/pilot_v6_types/teacher_v3_itemsFixed.json",
+   "ruler": "logs/tmp/_mc4/pilot_v6_types",
+   "n_missing": 6,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/probe_v0/diag_h2l_empty_tok1024_5v.json",
+   "ruler": "",
+   "n_missing": 8,
+   "ok": false,
+   "fields_missing": [
+    "ruler",
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "n",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/probe_v0/diag_h2l_empty_tok8192_5v.json",
+   "ruler": "",
+   "n_missing": 8,
+   "ok": false,
+   "fields_missing": [
+    "ruler",
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "n",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/probe_v0/diag_t1_length_rows_256_3v.json",
+   "ruler": "",
+   "n_missing": 8,
+   "ok": false,
+   "fields_missing": [
+    "ruler",
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "n",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/probe_v4/deepseek-flash_teacher.json",
+   "ruler": "logs\\tmp\\_mc4\\probe_v4",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/probe_v4b/deepseek-flash_teacher.json",
+   "ruler": "logs\\tmp\\_mc4\\probe_v4b",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/probe_v4c/deepseek-flash_teacher.json",
+   "ruler": "logs\\tmp\\_mc4\\probe_v4c",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/probe_v4d/deepseek-flash_teacher.json",
+   "ruler": "logs\\tmp\\_mc4\\probe_v4d",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/probe_v4e/deepseek-flash_teacher.json",
+   "ruler": "logs\\tmp\\_mc4\\probe_v4e",
+   "n_missing": 7,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/rat_length_probe.json",
+   "ruler": "",
+   "n_missing": 11,
+   "ok": false,
+   "fields_missing": [
+    "model",
+    "ruler",
+    "ruler_sha256",
+    "harness_sha256",
+    "budget_max_tokens",
+    "votes",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "n",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/v5_pilot_teacher.json",
+   "ruler": "evals/frozen/mc4_exam_v5",
+   "n_missing": 6,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/v6_teacher_deepseek-flash.json",
+   "ruler": "evals/frozen/mc4_exam_v6",
+   "n_missing": 6,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/v6_teacher_deepseek-flash.v2.json",
+   "ruler": "evals/frozen/mc4_exam_v6",
+   "n_missing": 6,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  },
+  {
+   "path": "logs/tmp/_mc4/v6_teacher_deepseek-flash.v3.json",
+   "ruler": "evals/frozen/mc4_exam_v6",
+   "n_missing": 6,
+   "ok": false,
+   "fields_missing": [
+    "ruler_sha256",
+    "harness_sha256",
+    "positive_control",
+    "negative_control",
+    "noise_floor",
+    "ok"
+   ]
+  }
+ ]
+}

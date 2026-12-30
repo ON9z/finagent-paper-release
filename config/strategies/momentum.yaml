@@ -1,0 +1,26 @@
+strategy:
+  name: "momentum"
+  display_name: "动量策略"
+  type: "trend_following"
+  description: "买入近期强势、趋势向上的股票"
+
+  params:
+    lookback_period: 20
+    rank_period: 60
+    top_n: 20
+    rebalance_frequency: "monthly"
+    volume_filter: true
+    trend_filter: true
+    stop_loss: 0.08
+
+  universe:
+    pool: "csi500"
+    exclude_st: true
+
+  position_sizing:
+    method: "equal_weight"
+    max_stocks: 10
+
+  signals:
+    buy_condition: "rank <= top_n AND price > ma60 AND volume > avg_volume_20d"
+    sell_condition: "stop_loss_hit OR rank > top_n * 2"

@@ -1,0 +1,59 @@
+
+══ 2026-11-02 14:5x 追加（同上，§2 段）══
+COMMAND: python -X utf8 logs/tmp/_closure/_closure_evidence_20261102.py
+OUTPUT（§2）:
+§2  #56  「盘后 5 笔 BUY」到底属于哪个账户
+========================================================================
+  sim_trades     总行=  342 hour>=15 =   5
+       1            BUY   2026-07-28 15:05:18.542256
+       1            BUY   2026-07-28 16:10:49.229197
+       1            BUY   2026-07-28 16:13:37.890719
+       1            BUY   2026-07-28 16:40:00.144794
+       2            SELL  2026-08-25 19:21:22.173571
+  sim_orders     无时间列，skip
+  pending_orders 总行=  149 hour>=15 =  41
+       main_paper   BUY   2026-08-14T19:09:23.917608
+       main_paper   BUY   2026-08-14T19:09:23.927903
+       main_paper   BUY   2026-08-14T19:09:23.958228
+       main_paper   BUY   2026-08-15T15:35:44.773815
+       main_paper   BUY   2026-08-15T15:35:44.786316
+       main_paper   BUY   2026-08-15T15:35:44.796078
+       main_paper   BUY   2026-08-16T15:34:48.672881
+       main_paper   BUY   2026-08-16T15:34:48.685419
+       main_paper   BUY   2026-08-16T15:34:48.696627
+       main_paper   BUY   2026-08-28T17:06:22.819040
+       main_paper   BUY   2026-08-28T17:06:22.834911
+       main_paper   BUY   2026-08-28T17:06:22.850688
+       main_paper   BUY   2026-08-29T15:30:34.157260
+       main_paper   BUY   2026-08-29T15:31:03.532307
+       main_paper   BUY   2026-08-29T15:31:03.547932
+       main_paper   BUY   2026-08-30T18:24:21.751727
+       main_paper   BUY   2026-08-30T18:24:21.770981
+       main_paper   BUY   2026-08-30T18:24:21.782582
+       main_paper   BUY   2026-08-31T16:04:25.006093
+       main_paper   BUY   2026-08-31T16:04:25.019877
+       main_paper   BUY   2026-08-31T16:04:25.019877
+       main_paper   BUY   2026-09-01T16:06:21.514095
+       main_paper   BUY   2026-09-01T16:06:21.530697
+       main_paper   BUY   2026-09-06T15:30:50.692819
+       main_paper   BUY   2026-09-06T15:30:50.692819
+       main_paper   BUY   2026-09-06T15:30:50.711094
+       main_paper   BUY   2026-09-07T17:07:04.628650
+       main_paper   BUY   2026-09-07T17:07:04.667654
+       main_paper   BUY   2026-09-07T17:07:04.677070
+       main_paper   BUY   2026-09-08T17:28:30.868114
+       main_paper   BUY   2026-09-08T17:28:30.888462
+       main_paper   BUY   2026-09-08T17:28:30.896091
+       main_paper   BUY   2026-09-09T17:06:28.299826
+       main_paper   BUY   2026-09-09T17:06:28.305096
+       main_paper   BUY   2026-09-09T17:06:28.313159
+       main_paper   BUY   2026-09-12T15:31:54.828845
+       main_paper   BUY   2026-09-12T15:31:54.828845
+       main_paper   BUY   2026-09-12T15:31:54.844453
+       main_paper   BUY   2026-09-13T15:30:25.432204
+       main_paper   BUY   2026-09-13T15:30:25.448200
+       main_paper   BUY   2026-09-13T15:30:25.448200
+  exec_orders    总行=   76 hour>=15 =   0
+  ⇒ 全库 hour>=15 成交只有 sim_trades 的 5 行；其中 portfolio_id=2（鳄鱼）且 BUY = 0
+
+========================================================================

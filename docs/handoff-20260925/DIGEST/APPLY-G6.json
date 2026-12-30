@@ -1,0 +1,405 @@
+[
+ {
+  "id": "107",
+  "lead": "开",
+  "verdict": "T-闭",
+  "decision": "close",
+  "new_lead": "✅",
+  "k_rules": [],
+  "only_append": false,
+  "reason": "三处手写口径签名全部改调唯一事实源 cost_caliber_signature()（已含 BASE_COST_PRE / STAMP_DUTY_CUTOFF），写读两侧同表且对称（8 项 = 7 项映射 + SPLIT_TUNE 特判）",
+  "evidence": "src/agent/param_tuner.py:143-150 · scripts/reverify_nw_t.py:108-122,:136-165 · scripts/reverify_split_0.7.py:113-120 · commit f1ea685（实测全库无第二份手写清单）",
+  "k_rules_ext": []
+ },
+ {
+  "id": "108",
+  "lead": "开",
+  "verdict": "T-闭",
+  "decision": "close",
+  "new_lead": "✅",
+  "k_rules": [],
+  "only_append": false,
+  "reason": "bh_adjust 全库唯一实现，已去 break 改 step-up 扫全表取最大 rank；3 个消费者全部 import 同一实现、无本地副本",
+  "evidence": "src/agent/backtest_overfit.py:108-140（逐字「⚠ #108（09-20 修）…不 break」）· src/agent/family_wise.py:125,130 · scripts/_manager_report_v2.py:31,182 · commit bd17d2f",
+  "k_rules_ext": []
+ },
+ {
+  "id": "109",
+  "lead": "开",
+  "verdict": "T-闭",
+  "decision": "close",
+  "new_lead": "✅",
+  "k_rules": [],
+  "only_append": false,
+  "reason": "gate5 异常路径已翻 fail-closed（pass:False, skipped:True）；另两处 gate4 pass:True 是 #218 审计裁定的软闸设计（always pass + warning），非同一缺陷",
+  "evidence": "src/agent/constraint_judge.py:549-556（逐字「09-17 修 #109(信任级)」）· :497-516 _gate4_pbo docstring 引 #218 · 量纲半 tests/test_threshold_drift_guard.py:test_gate2_exposes_tolerance_and_units（tol_unit==cmp_unit==sharpe）",
+  "k_rules_ext": []
+ },
+ {
+  "id": "110",
+  "lead": "开",
+  "verdict": "T-闭",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [
+   "K5",
+   "K8"
+  ],
+  "only_append": false,
+  "reason": "同族第二处代码自述未修：_keep_bootstrap_ci 已改块 bootstrap 并标定块长 80，但 _block_bootstrap_delta（gate1 + constraint_robustness 6 处消费者）仍 block = max(1, int(h)) ⇒ 半个修复。还差：该函数块长按序列自相关尺度标定，或显式裁定「h 即可」并写进 docstring",
+  "evidence": "src/agent/constraint_judge.py:227（逐字「⚠ 仍存边界(**未修, 本函数范围外**)：_block_bootstrap_delta **同样**用块长=h, 属同一族问题。」）· :145 实测仍 max(1, int(h)) · 消费 src/agent/constraint_robustness.py:101,109,116,122,129,207",
+  "k_rules_ext": []
+ },
+ {
+  "id": "111",
+  "lead": "开",
+  "verdict": "T-闭",
+  "decision": "close",
+  "new_lead": "✅",
+  "k_rules": [],
+  "only_append": false,
+  "reason": "重跑 judge 不再前移 attempted_at（钉死首次），末次另存 last_attempted_at 且全库无第二消费者（不参与判定）；promote 仍以 preregistered_at > attempted_at 拒绝",
+  "evidence": "src/agent/constraint_judge.py:298-308（逐字「09-17 修 #111(信任级)」）· :835-837 promote 硬查 · grep -rn last_attempted_at：1 处写入 0 处读取",
+  "k_rules_ext": []
+ },
+ {
+  "id": "112",
+  "lead": "开",
+  "verdict": "T-真",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [
+   "K6"
+  ],
+  "only_append": false,
+  "reason": "行业分类仍读当前快照（无行业日期列）⇒ 与 #148 同根，须一并修。还差：行业历史表 + PIT 读法，与 #148 同批",
+  "evidence": "src/agent/factor_backtester.py:630-632 _load_industry（13:43 实测仍是 SELECT code, industry_sw_l1 FROM stocks）",
+  "k_rules_ext": []
+ },
+ {
+  "id": "113",
+  "lead": "开",
+  "verdict": "T-闭",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [
+   "K1",
+   "K8"
+  ],
+  "only_append": false,
+  "reason": "注释与机器可读字段已补，但第三段仍未部署：代码自述 [50%,70%) tune 段「无任何消费者」且「tune 段 PBO 选参属诚实标注的未做项」⇒ 设计已定而未部署。还差：实现 tune 段消费者，或把三段降两段写成正式裁定（若裁为设计如此，仍属 §0 的「设计已定而未部署」，不得闭）",
+  "evidence": "src/agent/factor_backtester.py:1377-1381（逐字「[50%,70%) 这一段\"tune\"目前**无任何消费者**」）· :161-162 SPLIT_TRAIN/SPLIT_TUNE · 注释半已改 src/agent/constraint_judge.py:612",
+  "k_rules_ext": [
+   "K11"
+  ]
+ },
+ {
+  "id": "114",
+  "lead": "开",
+  "verdict": "T-真",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [],
+  "only_append": false,
+  "reason": "组合分支仍在相关级多样性闸门之前 return True, \"\"（只做「相同分量集合」结构查重，不跑 |r|>=阈值 冗余判据）；批内 past 不去重",
+  "evidence": "src/agent/factor_researcher.py:281-291（组合分支末尾 return True, \"\"）· :579 past = _load_past(c) 在循环外 · :585 唯一 past_series.append（非循环内）",
+  "k_rules_ext": []
+ },
+ {
+  "id": "115",
+  "lead": "开",
+  "verdict": "T-闭",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [
+   "K5",
+   "K8",
+   "K2"
+  ],
+  "only_append": false,
+  "reason": "域内 3 条阈值已改派生 + 加「绑定是活的」回归样例，但测试文件自述域外同类项未动且「登记在 #115 名下」：trading_daemon.RESTART_COOLDOWN（交易路径禁改 ⇒ 需裁决）· factor_pnl_tracker 死区双阈值 · sina_client/baostock_client/money_flow 各自 *_COOLDOWN。还差：域外各项逐条给「同样加工」或「显式裁定不改」",
+  "evidence": "tests/test_threshold_drift_guard.py:1-25（docstring 逐字「⚠ 域外项…它们的共同形态…**登记在 #115 名下**」）· 域内实现 src/agent/constraint_judge.py:97 · commit bd17d2f",
+  "k_rules_ext": []
+ },
+ {
+  "id": "116",
+  "lead": "开",
+  "verdict": "T-真",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [
+   "K3"
+  ],
+  "only_append": false,
+  "reason": "5 子项打包行，只抽核 3 项（_validate_content 静默丢弃 / 归因无 beta 分解 实测未做）⇒ 另 2 项未核、判不了。还差：先拆成 5 个独立编号再逐项判据",
+  "evidence": "src/agent/memory.py:330-332（丢弃只走 logger.debug）· grep -c beta src/agent/attribution.py → 0（13:43 复测）· ⚠ T+N 永久 WARN / 双计 dimension / trade_learner 单位 3 项未核",
+  "k_rules_ext": []
+ },
+ {
+  "id": "117",
+  "lead": "开",
+  "verdict": "T-真",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [],
+  "only_append": false,
+  "reason": "仅 (a) 成立：4 处 subprocess.run 无一传 timeout=；(b)(c) 已被裁「设计如此」⇒ 只许动 (a)，照原描述全改会踩已裁决项",
+  "evidence": "weekend_pipeline.py:67/95/104/124（grep -c timeout= = 0，13:42）· 裁据 docs/evidence-20260919-defect-guardian.md §4 逐字列 #117(b)/#117(c)",
+  "k_rules_ext": []
+ },
+ {
+  "id": "118",
+  "lead": "开",
+  "verdict": "T-真",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [],
+  "only_append": false,
+  "reason": "删源校验仍只数条数，成立即删全部 json_files（含 skipped_expired/errors）",
+  "evidence": "migrate_cache.py:59-72（13:42 逐行复核：if imported > 0 and stats['entry_count'] >= imported: 即 unlink 全部 json_files，无「实际导入成功集合」判据）",
+  "k_rules_ext": []
+ },
+ {
+  "id": "119",
+  "lead": "开",
+  "verdict": "T-真",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [],
+  "only_append": false,
+  "reason": "半个成立：optimize_db.py 主循环 optimize_database(db) 无 per-db except ⇒ 单库锁失败中止全轮（vacuum_db 侧不成立）",
+  "evidence": "scripts/optimize_db.py（全文件 grep -c except = 1，在 :117 内层；13:42）",
+  "k_rules_ext": [
+   "K9",
+   "K10"
+  ]
+ },
+ {
+  "id": "120",
+  "lead": "开",
+  "verdict": "T-真",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [],
+  "only_append": false,
+  "reason": ".bat 全文 3 行、无任何日期/交易日判断，且名 backfill_task 未点明只跑资金流",
+  "evidence": "backfill_task.bat 全文（13:42 cat；文件在仓库根，非 scripts/）",
+  "k_rules_ext": []
+ },
+ {
+  "id": "121",
+  "lead": "开",
+  "verdict": "T-真",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [],
+  "only_append": false,
+  "reason": "等待的是硬编码 PID 字面量（Windows 会复用 PID）",
+  "evidence": "launch_backfills.py:19 WAIT_PIDS = [27416, 2516] · :33,:36（13:42 复核未变）",
+  "k_rules_ext": []
+ },
+ {
+  "id": "122",
+  "lead": "开",
+  "verdict": "T-真",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [],
+  "only_append": false,
+  "reason": "只读检查器仍对生产库取写锁",
+  "evidence": "check_fetch_status.py:107 c.execute(\"BEGIN IMMEDIATE\")（13:42；⚠ 该文件在仓库根不在 scripts/）",
+  "k_rules_ext": []
+ },
+ {
+  "id": "123",
+  "lead": "开",
+  "verdict": "T-真",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [],
+  "only_append": false,
+  "reason": "死/重复脚本规模未减。判据用派生命令，别写死数字",
+  "evidence": "ls *backfill*.py scripts/*backfill*.py 2>/dev/null | grep -v __pycache__ | wc -l → 64（13:42）",
+  "k_rules_ext": []
+ },
+ {
+  "id": "#1",
+  "lead": "⏳",
+  "verdict": "T-闭",
+  "decision": "close",
+  "new_lead": "✅",
+  "k_rules": [],
+  "only_append": false,
+  "reason": "重活路径已用 60s 长 busy_timeout；同模块另两条「循环内 commit」的写路径经复核不是同类（连接只跨「整表 SELECT + 纯 Python 统计 + 小 INSERT」，无 7.5GB 级 I/O 持锁）⇒ 修法范围完整",
+  "evidence": "src/agent/factor_pnl_tracker.py:230 _BUSY_TIMEOUT_MS_HEAVY=60000 · :235 消费 · :298 c = _conn(heavy=True)（逐字「修 #1: 26min 反复拿写锁, 需要长 busy_timeout」）· 反证复核 :556-601 deadzone() / :676-719 env_deadzone（块内无大 I/O）",
+  "k_rules_ext": []
+ },
+ {
+  "id": "#139",
+  "lead": "开",
+  "verdict": "T-真",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [
+   "K5"
+  ],
+  "only_append": false,
+  "reason": "防重演半已达成（手动脚本 + FINAGENT_SCHEDULED 守卫）；「标注不可归因」半在代码里无任何机器可读标记。还差：UNATTRIBUTABLE_DATES 常量 + 一个消费方据此告警",
+  "evidence": "clean_trades.py:1 docstring「⚠ 禁止接入调度(.bat/计划任务), 手动运行」· :5-6 环境守卫 · grep -rn \"2026-08-10\" src/ scripts/ --include=*.py → 0 命中（13:43 复测）",
+  "k_rules_ext": []
+ },
+ {
+  "id": "#145",
+  "lead": "开",
+  "verdict": "T-幽",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [
+   "K5",
+   "K3"
+  ],
+  "only_append": true,
+  "reason": "账本残留缺口（09-15/09-16）确已回基线，但同表同类新缺口更大且跨 3 日未自愈：stock_daily_qfq 09-22..09-24 行数 2231/2234/2234 vs 自身末好基线 09-21=6882（缺 4651/4648/4648），total_mv 有值仅 1491 vs 基线 ~5207；成因未核（只量了行数与集合差，未查写者与日志）。落在「只增不改」节 ⇒ 只提议在 W 节追加点名，不改既有行。还差：给新缺口另立账并查明写者；完成后 #145 自身可闭",
+  "evidence": "实测 SQL（mode=ro，13:42）SELECT date,COUNT(*),SUM(total_mv IS NOT NULL) FROM stock_daily_qfq WHERE date>='2026-09-08' GROUP BY date · 对照 stock_daily 09-21..09-24 = 7072/7078/7075/7069（正常）· ⚠ 更正上一轮混口径数字：后两个 4,841/4,835 是对 stock_daily 算的，单口径应为 4651/4648/4648",
+  "k_rules_ext": []
+ },
+ {
+  "id": "#147",
+  "lead": "开",
+  "verdict": "T-真",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [
+   "K5"
+  ],
+  "only_append": true,
+  "reason": "半个修复：daemon 半已修（唯一创建点 + 退避）；scheduler 半一行未动（仍单次创建 + except: print），_health_monitor 对 scheduler 只判 is not None、无重建分支。落在「只增不改」节 ⇒ 只提议在 W 节追加点名，不改既有行。还差：照 daemon 半的对称做法给 scheduler 加唯一创建点 + 重建分支",
+  "evidence": "已修 src/web_server.py:42-77 _spawn_daemon() · commit 9920292（提交信息逐字「守护实例生命周期」）· 未修 :3050-3062 · :1553",
+  "k_rules_ext": []
+ },
+ {
+  "id": "#148",
+  "lead": "开",
+  "verdict": "T-真",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [
+   "K6"
+  ],
+  "only_append": false,
+  "reason": "与 #112 第一半同根同处：行业分类无 PIT ⇒ look-ahead。还差：与 #112 同批做行业历史表 + PIT 读法",
+  "evidence": "src/agent/factor_backtester.py:630-632（13:43 复测）· ⚠ 编号搜索会串味：c87e16f 的 #148 指「单次因子回测 >280s」，是另一个编号空间",
+  "k_rules_ext": []
+ },
+ {
+  "id": "#150",
+  "lead": "开",
+  "verdict": "T-真",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [],
+  "only_append": false,
+  "reason": "仍裸布尔 + 无界忙等，无超时强清；09-19 那份补丁（_post_market_since）仍未落盘",
+  "evidence": "src/web_server.py:2719 while _post_market_running:（无上界）· :2817 while _post_market_running or _factor_pnl_running: · grep -n _post_market_since → 0 命中（13:43）",
+  "k_rules_ext": [
+   "K9",
+   "K12"
+  ]
+ },
+ {
+  "id": "#151",
+  "lead": "开",
+  "verdict": "T-真",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [
+   "K7",
+   "K5"
+  ],
+  "only_append": false,
+  "reason": "账本判据本身已腐烂：账本记「33 vs 32，缺 1（holder_change）」，13:44 复量 = FACTORS 44 / MECH 32 / 缺 12（holder_change + 11 个 09-18 后新增因子，反向差集为空）⇒ 要改的是判据（改写成派生命令），不是 close",
+  "evidence": "复跑（项目解释器）：from src.agent import factor_env_map as fem, factor_library as fl; mf=set(fem.MECHANISM_FAMILY); F=set(fl.FACTORS); print(len(F), len(mf), sorted(F-mf)) → 44 32 ['accrual_proxy','amihud_illiq','asset_growth','current_ratio','equity_growth','holder_change','idio_skewness','idio_vol','max_ret_20','operating_margin','quick_ratio','updown_vol_ratio'] · 静默点 src/agent/factor_env_map.py:75 .get(factor, \"\")（对照 :76 direction_defaulted 会外传）",
+  "k_rules_ext": [
+   "K9",
+   "K11"
+  ]
+ },
+ {
+  "id": "#152",
+  "lead": "开",
+  "verdict": "T-真",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [],
+  "only_append": false,
+  "reason": "三处计数与键集与 09-18 记录逐位相同 ⇒ 09-18 之后零动作：DEAD_EVIDENCE=28 · resurrection JSON n=32/updated=2026-09-12 · JSON-DEAD_EVIDENCE=[analyst_upside,dt_inst_net,insider_net,size,smart_analyst] · DEAD_EVIDENCE-JSON=[holder_change]",
+  "evidence": "实测见 TRIAGE-G6.md §附（13:44 口径未变）· scripts/check_summary_consistency.py:111-118 只对账 DEAD_EVIDENCE（:30-39 无另两者）",
+  "k_rules_ext": []
+ },
+ {
+  "id": "#154",
+  "lead": "开",
+  "verdict": "T-真",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [],
+  "only_append": false,
+  "reason": "组合权重仍被硬限为 {-1,0,1}，raise ValueError 在（即跨因子连续权重分配缺失）",
+  "evidence": "src/agent/factor_library.py:1294（13:43 复核；compute_composite 现同在 :1275，账本写的 :925 已漂）",
+  "k_rules_ext": [
+   "K9"
+  ]
+ },
+ {
+  "id": "#158",
+  "lead": "开",
+  "verdict": "T-真",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [],
+  "only_append": false,
+  "reason": "晨报仍只在 body is None 兜底（兜不住空串）；且代码注释自认未修",
+  "evidence": "src/agent/briefing.py:480 if body is None: · :494 · :521-525 逐字「#158 的 1 行修法修不到这里」「morning 的 is None 本身也兜不住空串（那也是 #158 的洞，另行处理）」",
+  "k_rules_ext": [
+   "K9"
+  ]
+ },
+ {
+  "id": "#159",
+  "lead": "开",
+  "verdict": "T-真",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [],
+  "only_append": false,
+  "reason": "前向风险段仍是硬编码常量并无条件拼进每天晨报",
+  "evidence": "src/agent/briefing.py:155 ALLOCATION_FORWARD_RISK = ( · :494 无条件拼接（无首日/变更判断）",
+  "k_rules_ext": [
+   "K9"
+  ]
+ },
+ {
+  "id": "#160",
+  "lead": "开",
+  "verdict": "T-真",
+  "decision": "keep",
+  "new_lead": "开",
+  "k_rules": [],
+  "only_append": false,
+  "reason": "新闻链路价值评估未做（13:44 ls docs/ 无对应产出）；且「现有链路」比账本写的多一条活消费者，盘点口径必须含它",
+  "evidence": "ls docs/ | grep -iE \"news|消息\" → 空 · 记忆 finagent-news-position-fork：news_mult = macro_mult × policy_mult → 只作用 BUY 的仓位幅（trading_daemon.py:1236-1255，record-only）",
+  "k_rules_ext": []
+ },
+ {
+  "id": "#162",
+  "lead": "开",
+  "verdict": "T-闭",
+  "decision": "close",
+  "new_lead": "✅",
+  "k_rules": [],
+  "only_append": true,
+  "reason": "_already_in_index_daily() 按「该库表里是否已存在」动态判断（非纯数字一刀切），且在两个建 pairs 的决策点都被消费；另一入口只是拉起同一脚本 ⇒ 无旁路。落在「只增不改」节 ⇒ 只提议在 W 节追加点名，不改既有行",
+  "evidence": "scripts/pull_itick_all.py:106-120（docstring 逐字「#162 … 不能按『纯数字』一刀切」）· 消费点 :341-342、:358 · 旁路复核 scripts/itick_restart_0805.py:65-68",
+  "k_rules_ext": []
+ }
+]

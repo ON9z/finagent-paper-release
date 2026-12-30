@@ -1,0 +1,138 @@
+{
+ "shard": "S6",
+ "count": 22,
+ "items": [
+  {
+   "id": "D3",
+   "section": "🔴 守护/调度 专项（第 4 路；D=调度 E=daemon B=假阴性）",
+   "desc": "盘后窗口无上界，三条重启路径里两条不看 _post_market_running",
+   "status_head": "未修 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#D3】 【⭐ 2026-09-26 取证（分身 recon-ws，报告已入库 587e0a7）】✅ 仍在：_health_monitor 三支里只有 stopped_st"
+  },
+  {
+   "id": "E2",
+   "section": "🔴 守护/调度 专项（第 4 路；D=调度 E=daemon B=假阴性）",
+   "desc": "代际校验只在采集块后一个点 → stale tick 仍可带旧价下单",
+   "status_head": "未修 ⚠ 与 82 是【同一个对象、两份编号】，详见 82 行。⛔ 不合并。"
+  },
+  {
+   "id": "29",
+   "section": "未接线项（记忆库挖出）",
+   "desc": "macro_data 1767 行 regime.py 从不消费",
+   "status_head": "开 【⚠ 2026-09-25 订正（F 类，用户点头的「改格即可」）：与 #4 合并（同一对象重复登记，断言相容）；数字 1767 → 1774；接线与否的决定并入 M10】 【⚠ 2026-09-26 事实标注（⛔ 不改判决）—— 补两条【已一手核实】的，并记我自己的一个 scope 错】① 模块真身：本行写的 r"
+  },
+  {
+   "id": "32",
+   "section": "未接线项（记忆库挖出）",
+   "desc": "忘记曲线 decay_importance 未接线",
+   "status_head": "开 【⚠ 2026-09-26 事实标注 —— ⛔ 本轮不改判决，只登记五条实测】① 零调用复量确认：全仓扫 decay_importance（排除 docs / logs）只有 1 处 = 定义处 src/agent/memory.py:980 ⇒ ⭐ 前提成立，且与账本 :1677 那条「总账 #32 已记 ⇒ 不"
+  },
+  {
+   "id": "34",
+   "section": "Bug · 健康监控（同一类假阳性）",
+   "desc": "pre-commit 钩子死锁（audit_write_paths.py:386 用 HEAD 作基准）",
+   "status_head": "开 【⭐ 2026-09-26 交叉引用（⚠ 本条 09-26 的结论【全在表行 （别名 H1）里】，本编号行自身没有注记）】⚠ 症状：审计分片 audit-dropped 实测本行含 09-26 注记 = 0，而表行 :2003 那类都有。⇒ ⭐ 而 --open 驱动的正是编号行 ⇒ ⛔ 本条的结论对未收口清单【不"
+  },
+  {
+   "id": "35",
+   "section": "Bug · 健康监控（同一类假阳性）",
+   "desc": "守护未扫描(web_server.py:1191，开盘瞬间固定 −15)",
+   "status_head": "开 【⭐ 2026-09-26 交叉引用（⚠ 本条 09-26 的结论【全在表行 （别名 H2）里】，本编号行自身没有注记）】⚠ 症状：审计分片 audit-dropped 实测本行含 09-26 注记 = 0，而表行 :2003 那类都有。⇒ ⭐ 而 --open 驱动的正是编号行 ⇒ ⛔ 本条的结论对未收口清单【不"
+  },
+  {
+   "id": "#163",
+   "section": "十八、09-18 下午追加（只增不改）",
+   "desc": "_llm.chat 在简报路径高频失败(33%) —— ⬆ 升为 P1",
+   "status_head": "P1 · 开 【同题重复，见 §7h(2)，按设计保留；本轮不合并。】 【⚠ 2026-09-26 复核：⭐ 我的扫描复现了「17 条」，但处方的步骤①【按 task 聚合】拿不到名单 —— 因为它要的那个字段半数以上是 NULL】⚠ 前提：我只读，⛔ 未改任何 max_tokens（⚠ 因为处方自己逐字禁止「把 17"
+  },
+  {
+   "id": "#169",
+   "section": "十八、09-18 下午追加（只增不改）",
+   "desc": "_record_trade_memory 失败静默（try/except: pass）",
+   "status_head": "开 【⭐⭐ 2026-09-26 取证（分身 recon-daemon，报告已入库 587e0a7）】✅ 仍在：原文 except Exception: / pass（现值 L2442-2443；⚠ 总账本条引的 :2155-2191 已过期，现值 L2394-2443），吞掉后无任何出声。⛔⛔ 但这条钉死了修法的【边"
+  },
+  {
+   "id": "W2",
+   "section": "C. 新待办（W 系列）",
+   "desc": "⚠ 另 7 张 ORM 表的同类（default= 无 server_default= 的 NOT NULL 列）—— 目前没有被手写 INSERT 漏点名 ⇒ 属潜伏",
+   "status_head": "⏳ 建议登记为类别（⛔ 不逐个改代码）；或加一道只读巡检：「每个手写 INSERT 点名的列 ⊇ 该表 NOT NULL 且无默认的列」。⚠ 形状须与 A86 一致：只看新增行，否则一上线就红一片"
+  },
+  {
+   "id": "W3",
+   "section": "C. 新待办（W 系列）",
+   "desc": "⚠ 文档声明与实际不符：backfill_money_standalone.py 文件头自称「Run daily at 08:30 via Windows Task Scheduler」，.claude/skills/d",
+   "status_head": "⏳ ⇒ 那两处「每日 08:30」是错的（⚠ 是否有非计划任务的入口我未核 ⇒ 标未核，⛔ 不写成「不存在」）。建议订正文档，或补上真调度"
+  },
+  {
+   "id": "W7",
+   "section": "E. 分片回交后追加（同日 12:0x，只增不改）—— 三条核验结论 + 一条新缺陷",
+   "desc": "⚠ 错判的假阳性确实存在，但【危害机制】被上一轮写反了：docs/backlog-master-20260917.md:4239 格2 逐字把 should_sell 与 validate_buy_intent 合并成「",
+   "status_head": "⏳ 核实等级：分片实测（命令+输出已落盘），我未复跑。建议修法：改注释 + 把「判错条目也要能被推翻」做成机制（⛔ 不是删 PINNED） 【⭐ 2026-09-26 事实标注（⛔ 不改判决，本行保持未收口） —— 依据 logs/tmp_handoff/AUDIT-S7.json 的 verdict=stale，⚠ "
+  },
+  {
+   "id": "W9",
+   "section": "E. 分片回交后追加（同日 12:0x，只增不改）—— 三条核验结论 + 一条新缺陷",
+   "desc": "🔴 新缺陷（本轮核验挖出，不是我原先那条）：is_analyzed 这个列在另一条写者上已经坏了 —— src/data/pipeline.py:1037 的 article.is_analyzed = True 打在一",
+   "status_head": "⏳ 核实等级：分片实测（含 mode=ro 库查询与两通路 grep），我未复跑。⚠ 归属：is_analyzed 的下游用途属账本 #160（新闻链路价值评估，用户 09-18 定调「学习价值偏低，基本都是污染」） 的口径范围 ⇒ ⛔ 先别修，等 #160 的口径定了再动（否则是「给一个可能被判死的通路做体检」）"
+  },
+  {
+   "id": "6",
+   "section": "🧭 2026-09-23 夜场产出入口（⚠ 本节是快照，不是索引 —— 见 A39）",
+   "desc": "前向影子的实现",
+   "status_head": "🚧 部分完成 2026-09-24 01:1x —— 最小可判核心已落：src/agent/forward_shadow_gate.py + tests/test_forward_shadow_gate.py（12 测试）· 全量 1092 passed（1080→1092 = +12 ✔）· ⚠ 消费者审计确认未接生"
+  },
+  {
+   "id": "1",
+   "section": "真待办 · P0（污染结论 — 判据：会让「系统存下来的结论/证据」失真）",
+   "desc": "🔴🔴 factor_pnl 是【活的】—— 09-16 那次修完后又复发，且 09-24 整场失败（⚠ 本行原只写 09-16，订正于 2026-09-25 02:2x；出处＝幽灵普查分片提出、我逐条只读实测复核） 证据",
+   "status_head": "🚧 仍开且仍在复发 —— ⭐ 下一步不是归档，是「把补丁 3 提上台面」（跨进程锁 job_lock.py：本表停更的根因是 rebuild 超时 + 多写者竞争，⛔ 加超时不治根）。我未擅自实现（新机制 + 动数据管线 ⇒ 归用户裁） ④ ⚠ 一处我说重了并已按四查更正的观察（2026-09-25 03:0x）：ch"
+  },
+  {
+   "id": "60",
+   "section": "环境",
+   "desc": "gh CLI 未认证(无 PAT)",
+   "status_head": "开"
+  },
+  {
+   "id": "#139",
+   "section": "十四、09-17 深夜新增编号（只增不改）",
+   "desc": "08-10 sim_trades 可归因性永久丢失 —— clean_trades.py:7 DELETE ... WHERE executed_at LIKE '2026-08-10 15:14%' 已执行过（删成交行",
+   "status_head": "开（防重演 + 标注不可归因）"
+  },
+  {
+   "id": "#199",
+   "section": "21.2 用户批准立项（09-19 11:4x「都要」）",
+   "desc": "多 watchdog 并存 ⇒ 推断的重启风暴（09-21 17:4x 实测：3 个 watchdog 同时跑，最老的从 09-17 00:06 起，已 4 天） FinAgent_Watchdog 定时任务每 5 分钟",
+   "status_head": "修法（未做，需设计 + 喂靶）：把「心跳新鲜度启发式」换成 PID 归属 —— 锁里记所有者 PID，启动时若该 PID（且命令行含 watchdog.bat）仍存活 ⇒ 退出；否则接管。既防并存，又保住自愈（所有者真死 ⇒ PID 不存在 ⇒ 接管）。 ⚠ 不在尾部顺手改：这里的错法比现状更糟（改坏 = 夜里没人监督"
+  },
+  {
+   "id": "#170",
+   "section": "21.3 连带查清：fund_holdings 域（用户 09-19 问「之前好像叫 daily_f",
+   "desc": "factor-resurrection-registry.json 键集漂移（#152 的子项，非取代）",
+   "status_head": "P2 · 开 【⚠ 2026-09-26 订正指向 #152 末格】我此前把本条的处方判成「不可安全执行（会写生产 DDL）」—— ⭐ 同日实测把口径改窄了：生产库 factor_hypotheses 实有 15 列，_migrate() 三条判据要补的 components/logic_score/semantic "
+  },
+  {
+   "id": "C8",
+   "section": "G. ⏳ 待用户（累计）",
+   "desc": "授权补 09-15/09-16 观察行",
+   "status_head": "⏳ 队员被权限分类器拦下（理由：队友消息不是用户授权），没绕。只读预演已完成"
+  },
+  {
+   "id": "W58",
+   "section": "🔴 P0-G-1 结构性缺陷：五状态模式无法表达「反向 / 过滤器价值」",
+   "desc": "factor_registry 五状态无法表达「反向/过滤器价值」⇒ B 栏负向结论被迫落 dead ⚠ 本项原以 ### P0-G-1 节标题形态存在（见本文件 :3798）⇒ 改用 W58 是因为解析器只收 ^#?[",
+   "status_head": "🚧 部分完成（2026-09-25）：用户点名授权后，第 6 态 filter 已加（src/agent/factor_registry.py）+ 不变量已同步（check_summary_consistency.py：dead ∪ filter == DEAD_EVIDENCE + 原子加总 + 报告行）+ 唯一的 "
+  },
+  {
+   "id": "W59",
+   "section": "⭐ §5④ 成本/容量附条件 —— 机制已建，但两个前提当前均不可用（2026-09-25）",
+   "desc": "框架 docs/factor-composite-framework.md §5.4 逐字要求「每个代理级结论都带『在什么换手/容量预算下成立』」；§5 标题逐字是「需要的新基建(没有这些, 上面全是空话)」。①②③ 均",
+   "status_head": "🚧 部分完成 —— 机制已建（提交 178176c），但该闸恒为 False：composite_definer.conditions_of / conditions_line（附三处前提状态；deployable 由单点开关 _PREMISES_OK 派生，⛔ 不是散落的字面量；阈值从 factor_backtest"
+  },
+  {
+   "id": "W10",
+   "section": "F. 分片第二轮回交后的追加（同日 12:2x，只增不改）—— 已动手的、更正的、与一条新隐患",
+   "desc": "🔴🔴 新隐患（分片提出线索，我实测放大）：git clean -X 一条命令会删掉 .env —— git check-ignore -v .env ⇒ .gitignore:61:.env（未跟踪且被忽略），而 git",
+   "status_head": "⏳ 实测（git clean -Xdn，dry-run 无副作用）。⛔ 我没有动 .env、也没有为它做副本（复制密钥=扩大暴露面）⇒ 处置归用户：建议移出仓库或存进密码管理器，⛔ 不要用文件副本 —— ⚠⚠ 2026-09-26 追加（窗口 857d5316）：⭐ 我建了一条替代机制，但本条【仍不闭】 —— 审计的 "
+  }
+ ]
+}

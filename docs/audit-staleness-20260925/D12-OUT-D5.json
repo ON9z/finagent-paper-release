@@ -1,0 +1,85 @@
+[
+ {
+  "id": "A29",
+  "sec": "🚧 活动挂起项",
+  "result": "A",
+  "criterion": "两条只读断言同时成立 —— (1) `SELECT COUNT(*) FROM stocks` > 0；(2) `SELECT COUNT(*) FROM stocks WHERE (list_date IS NOT NULL AND NOT (typeof(list_date)='text' AND length(list_date)=10)) OR (delist_date IS NOT NULL AND NOT (typeof(delist_date)='text' AND length(delist_date)=10))` = 0。期望输出：>0 与 0 ⇒ 「非 ISO 行」不存在 ⇒ `get_universe` 的 `INTEGER <= TEXT` 恒真(多收) / `INTEGER >= TEXT` 恒假(静默漏行) 两个触发条件在库内均不成立。",
+  "crit_check": "① 什么输入下为假：任何写者把 `YYYYMMDD` 写回这两列 —— 列声明是 `DATE` ⇒ NUMERIC 亲和性 ⇒ 立刻变 integer ⇒ 第(2)条变红。该机制已被 `tests/test_universe_date_affinity.py::test_mechanism_numeric_affinity_converts_yyyymmdd_to_integer` 实证。② 排三种坏形：**空满足**由第(1)条挡住（表空时第(2)条恒 0，会假通过）；**恒真**不成立（09-23 实测该数 = 562+100，那时为红）；**单向**——第(2)条只证「没有整数行」，对「丢成 NULL」方向失明，故必须加第三腿：`SELECT COUNT(*) FROM stocks WHERE name LIKE '%ETF%' AND list_date BETWEEN '2026-08-20' AND '2026-09-21'` ≥ 561（⚠ 561 是 2026-09-25 快照，用前须现算，别写死）。",
+  "probe": "python -X utf8 -c \"import sqlite3;c=sqlite3.connect('file:<EXCLUDED_DATA_ROOT>/database/market_data.db?mode=ro',uri=True);c.execute('select count(*) from stocks where list_date is not null and not (typeof(list_date)=chr(39)+chr(116)+chr(101)+chr(120)+chr(116)+chr(39) and length(list_date)=10)')\" —— 实以 SQL 直查（只读 URI，未写库），下同。",
+  "probe_out": "非 ISO list_date = 0 · 非 ISO delist_date = 0 · stocks = 8617 行 · ETF 名含 'ETF' 且 list_date 非空 = 566，其中落在 2026-08-20~2026-09-21 = 561（全为 ISO text）。⚠ 上游「迁移了 vs 变成 NULL 判不了」**已被我判定为「迁移了」**：原整数 562 行全为 ETF(158/159/515)、范围 20260820~20260921；现测该窗口 ETF 名行 = 561 条且全为 ISO text ⇒ 计数指纹一致。",
+  "why": "残留只剩两件、且都已是「当前为真」的状态：(i) 存量迁移 —— 上游称量不到历史、判不了；实测可判且已判为**迁移成立**（见 probe_out 的计数指纹），非丢成 NULL；(ii) 多收加固 —— 谓词侧账本已刻意不动（数据干净+写者已修+`tests/test_universe_date_affinity.py` 代码侧回归锁在位），缺的只是**数据侧不变量**，即上面那条判据。⇒ 本行不再有「无人能闭」的残留：判据可跑、且现在就跑得过。",
+  "evidence": "src/data/universe.py:today_iso（`:222` 定义，只喂两处写库）· 同文件 `today_str` 另有 3 处合法消费者（`fetch_universe` / `_backfill_daily`）· tests/test_universe_date_affinity.py（4 测试，含机制自证+损害直证+AST 回归锁+反向守卫）· 只读 SQL 实测（见 probe_out）· 上游 A29 行原测：整数 list_date 562 行全 ETF、market SH 105 / SZ 457、范围 20260820~20260921",
+  "cost": "small（2 条只读 SQL，单表 stocks；秒级）",
+  "ext_dep": "<EXCLUDED_DATA_ROOT>/database/market_data.db 只读（本机已核存在）"
+ },
+ {
+  "id": "A37",
+  "sec": "🚧 活动挂起项",
+  "result": "A",
+  "criterion": "两半各一条，须**同时**成立（否则整条仍不可闭）—— (1) **决策↔订单可追溯**：`PRAGMA table_info(sim_orders)` 含指向决策的外键列，且 `SELECT COUNT(*) FROM sim_orders o JOIN agent_decisions d ON o.<该外键> = d.id` ≥ 1（期望 ≥1，不是 ≥0）；(2) **L0 的常规量测流程**：`python evals/run.py --live` 的分数**落盘**为带 `{ts, model/prompt 签名, pass, total}` 的记录，且存在 ≥2 份可按签名分组对比（期望：两份的 pass/total 可比）。",
+  "crit_check": "① 什么输入下为假：**今天两半都红** —— (1) `agent_decisions` = 0 行且全仓无写者、`sim_orders` 只有 `signal_id` 无决策外键 ⇒ join 恒 0；(2) `evals/run.py` 的 argparse 只有 `--replay/--live/--providers/--tasks`，**没有落盘选项**，分数只 print ⇒ 答不了「改动前后更好吗」。② 排三种坏形：**空满足**——(1) 必须写「命中 ≥1」，若写成「没有异常的订单」则 0 行表也通过；**恒真**不成立（两半今天都红，有真值）；**单向**——(2) 不能用「`--replay` 全过」充数（录制回答是死的，提示词改动不会反映出来）。③ 尺子自证（准则 10）：`run.py` docstring 自己声明退出码 0=全过 / 1=有 FAIL；2026-09-25 实测 `--replay known_bad` 退出码 = **1**（8 条未过）、`known_good` = **0**（32/32）⇒ 尺子确实会红。",
+  "probe": "只读 SQL 计数 agent_decisions / sim_orders / llm_call_log；`python -X utf8 evals/run.py --replay evals/replays/known_bad.jsonl` 与 `..._good.jsonl`（离线回放，不调 API、不花钱、不写文件）",
+  "probe_out": "agent_decisions = 0 行 · sim_orders = 924 · llm_call_log = 19 · `known_bad` EXIT=1（8 条未过）· `known_good` EXIT=0（32/32）· run.py 无任何落盘参数 ⇒ 判据 (1)(2) 现均未达成。",
+  "why": "上游说「第二件没有可验证判据（『常规』未量化）」是对的，但那不等于不可判：把「常规」落成**落盘 + 可分组**（判据 2），再把「引用关系」落成**join 命中 ≥1**（判据 1），两半就都有二元出口。⚠ 代价须写明：判据 (2) 那条腿要跑 `--live`（**花钱**，`run.py` 自己标注），故它是一条有成本的判据，不是免费的。",
+  "evidence": "只读 SQL 计数（见 probe_out）· `grep -rn agent_decisions src/ scripts/`（仅 models.py 与 optimize_db.py 两处，无写者）· evals/run.py docstring「判据在前，模型在后」+ 退出码 0/1/2 自述 · evals/tasks.jsonl（32 任务）· docs/ai-agent-structure-review-20260923.md §五 表（L0 评估集「✅ 已建（evals/）」/「缺用它量出 LLM 改动前后是否真的更好の常规流程」）",
+  "cost": "large（(2) 要求跑 `evals/run.py --live` 至少两次并落盘成可按签名分组对比的记录＝两批 LLM 调用；(1) 可能需给 sim_orders 加指向决策的外键列并回填；≥6 步）",
+  "ext_dep": "LLM API 凭证（.env 的 DEEPSEEK_API_KEY，本机已核存在——仅核键名，未读值）+ 网络可达 api.deepseek.com（`--live` 必需）—— ⚠ 网络可达性未核。⚠ 探针用的是离线 --replay（不调 API、不花钱）"
+ },
+ {
+  "id": "A44",
+  "sec": "🚧 活动挂起项",
+  "result": "A",
+  "criterion": "把本行自己的判据（「凡写下 `#NNN` 编号，必须有落盘处」）机械化成一次普查，期望输出 = **0**：取 `docs/backlog-master-20260917.md` 里 `#[0-9]{3}` 的**全集**（先打印全集大小，防空满足），逐个在**账本以外**的落盘处（repo 内 `.md`/`.py`、`agent_memory.db`、`git log`）找命中，**排除账本自身与 `*.bak*`**；凡「零外部命中 **且** 未在账本里被标为『幽灵/已断』」的编号即违规，报告违规计数。期望输出：`全集=N` 且 `违规=0`。",
+  "crit_check": "① 什么输入下为假：存在一个编号既无外部落盘处、又未标「幽灵/已断」⇒ **今天 `#350`/`#353` 正是**（本行自己写「说过、勾过、从未落盘」）⇒ 违规计数 = 2 ≠ 0 ⇒ **现红**。② 排三种坏形：**空满足**——必须先打印全集大小并断言 ≥ 下界，否则账本读空也会报 0；**恒真**不成立（该数在 09-16 前为 0，之后为 2，有真值）；**单向**——必须对「编号确实落盘」的方向**放行**（拿一个真落盘的编号喂进去要过）；否则就成 A78(c) 记过的「过严守卫逼人去改对的东西」。③ 自证（准则 10）：拿**已知坏样本 `#350`/`#353`** 喂进去 ⇒ 必须红；贴那次运行输出。",
+  "probe": "全仓 `grep -rn \"next_id\" --include=*.py` · `ls docs/_digest` · 账本 `grep -oE '#[0-9]{3}' | sort -u`（均只读）",
+  "probe_out": "`next_id` 全仓 .py **0 命中**（无铸造器/计数器）· `docs/_digest` **不存在**（原件已搬出 repo，在 `C:/Users/<USER>\\.claude\\projects\\C--Users-<USER>\\digest-20260923\\`）· 账本 `#NNN` 枚举上界 = **#368**（`#350/#352/#353/#354/#357/#362/#366/#368`）。",
+  "why": "本行的动作是「只修机制」，而机制此前没有任何二元出口（判据是句**行为规则**）。上面这条把它落成一次可跑、有真值、且**自带已知坏样本**的普查：今天它必红（`#350/#353`），有人把幽灵标注为「已断」或把编号真正落盘后它才转绿。⚠ 闸的挂载点建议沿用本仓先例 —— 挂进**已有的** `scripts/check_pending.py` 通道（A22「挂到已有通道，别新建入口」、A77④ 同建议），⛔ 不新造入口。",
+  "evidence": "全仓 `grep -rn next_id --include=*.py` = 0 · 账本 `#NNN` 上界 #368 · docs/_digest 不存在 · scripts/check_pending.py（现有闸通道，`--gate` 退出码 1）· A77④ 与 A22 的「挂到已有通道」先例",
+  "cost": "medium（需取账本 #NNN 全集（先打印全集大小防空满足）并逐个跨 repo *.md/*.py、agent_memory.db、git log 四类落盘处普查；全集上百 ⇒ 分钟级全仓扫描）",
+  "ext_dep": "仓内 grep + <EXCLUDED_DATA_ROOT>/database/agent_memory.db（已核存在）+ git 仓库（本机已核：HEAD 9f9a4c6，分支 nightly/20260922-fixes）"
+ },
+ {
+  "id": "A28",
+  "sec": "🚧 活动挂起项",
+  "result": "B",
+  "reclass": "记录",
+  "why": "它不会有「做完」态：动作已被事实取代。(1)「bat 从未跑过」属实且无害（`backfill_10yr.log` 不存在，bat 的 LOG 变量正指向它）；(2)「五步链没有执行痕迹」**过强** —— 3/5 步各有独立 log，各步被**直接跑过**；(3) 唯一未知「深市 2016-2024 约 3.0M 行来源」**已查明** = `backfill_valuation_universe.py`（链的 step 1，直接被跑、不经 bat）；(4) 它自陈「处置不依赖它」而 A11 已闭 ⇒ bat 跑没跑过不影响任何结论。",
+  "evidence": "根目录 `run_backfill_10yr.bat` 存在（其 `set \"LOG=\"` 指向 `backfill_10yr.log`，该文件不存在）；`backfill_block_trade_10yr.log`(09-03 18:01) · `stock_daily_10yr.log`(09-03 07:57，末行「完成: 10872533 行 / 失败 5 / 跳过 654 (共 7110 只)」) · `fund_holdings_10yr.log`(09-07 09:26，「完成: 120952 行 / 失败 782 (共 1121 只)」) 三份存在；`backfill_valuation_universe.py` docstring 逐字「全宇宙估值历史回补 10 年 (baostock 不复权) — 2026-09-02」+ `SINCE = \"2016-01-01\"` + 「宇宙 = stocks 表(SH+SZ, 排除北交所 .BJ)」；`valuation_baostock_hist` 只读实测 11,270,883 行、2016-01-04~2026-09-23（含 00*/30* 深市自 2016 起）。⚠ 若将来要重跑该链，判据 = `backfill_10yr.log` 含 `[DONE] 10yr backfill chain`（bat 自己声明的完成标记）。",
+  "cost": "n/a（B/C 类无判据）",
+  "ext_dep": "n/a（B/C 类无判据）",
+  "cost_note": "⚠ 本键偏离 D12-BRIEF §7.4 的字面枚举（只允许 small/medium/large）：本条 criterion 为空 ⇒ 属 B/C 类（改判为记录/已裁决 或 unverifiable），无可跑判据 ⇒ 写 n/a 而非 small。理由：small 会被读成「很容易关」，而真值是「没有工程（0 步执行，动作仅为改状态标记）」。⚠ 影响 14 条：D1 A85·A72 / D2 K4·K6·K7 / D3「2」·「4」·「5」(🧭 节) 与「5」(P1 节) / D4 116 / D5 A28·A78·A69·A54。ext_dep 同此口径。"
+ },
+ {
+  "id": "A78",
+  "sec": "🚧 活动挂起项",
+  "result": "B",
+  "reclass": "记录",
+  "why": "「定期自查登记」是 **append-only 的自审日志**：正文 4+6+1+1+3 段全是「某个窗口里我当场抓到的错」的归档，处置是**行内已给出正确措辞**（属已完成的动作，不属待办）⇒ 登记本身没有「做完」态，结构上就是常驻记录。⚠ 本仓**已有先例**：A67 是同类行，2026-09-25 02:2x 由 vf-B 判「无残留；唯一子项当日已 ✅ 定案。**属记录性条目**」而可关 —— 上游把 A78/A69 判成「结构上永不可闭」与这条先例不符。",
+  "evidence": "A67 行状态格逐字「✅ 待办（2026-09-24 自查登记）✅ 已核可关（2026-09-25 02:2x，vf-B）：无残留；唯一子项当日已 ✅ 16:25:02 py-spy 定案。属记录性条目。」；本行唯一活性缺口 `#72` **已另有独立承载**（账本另一节第 72 行 + A7 行逐字「#72 是纯接线缺口…`watchdog.bat` 对 `watchdog_ctl` 的引用实测 = 0」）；本行自身也逐字说状态格日期与正文不同步「属同侪审计队列的 `update_cell` 动作」。",
+  "cost": "n/a（B/C 类无判据）",
+  "ext_dep": "n/a（B/C 类无判据）",
+  "cost_note": "⚠ 本键偏离 D12-BRIEF §7.4 的字面枚举（只允许 small/medium/large）：本条 criterion 为空 ⇒ 属 B/C 类（改判为记录/已裁决 或 unverifiable），无可跑判据 ⇒ 写 n/a 而非 small。理由：small 会被读成「很容易关」，而真值是「没有工程（0 步执行，动作仅为改状态标记）」。⚠ 影响 14 条：D1 A85·A72 / D2 K4·K6·K7 / D3「2」·「4」·「5」(🧭 节) 与「5」(P1 节) / D4 116 / D5 A28·A78·A69·A54。ext_dep 同此口径。"
+ },
+ {
+  "id": "A69",
+  "sec": "🚧 活动挂起项",
+  "result": "B",
+  "reclass": "记录",
+  "why": "与 A78 同族：正文 (a)(c)(d) 三条全是「我在某窗口里犯的错」的归档，处置 = **当轮就把措辞订正了**（行内逐字给出正确措辞，如「那批数据的该闸结论零信息；闸当前状态未核」）⇒ 它记的是【判据缺陷的发现】，发现即已完成，登记本身没有「做完」态。⚠ 同 A78，本仓已有 A67「属记录性条目」可关的先例。⚠ 未丢活：(c)(d) 带出的「容量闸当前状态未核」**不是本行的动作**，已在本片报告里点名上报队长（⛔ 不据以关本行，也不替它编判据）。",
+  "evidence": "A67 先例（同上一行的逐字引文）；本行状态格逐字「⏳ 待办（2026-09-24 自查登记）」而正文全为过去时；(c) 引 `docs/evidence-20260919-factor-defects.md` §6b 逐字 N5【已收口】；(d) 逐字「直接量是『它在什么输入下会过』⇒ 我标了『候选/未查』」；同内容亦见 A72 行 (c)(d)。",
+  "cost": "n/a（B/C 类无判据）",
+  "ext_dep": "n/a（B/C 类无判据）",
+  "cost_note": "⚠ 本键偏离 D12-BRIEF §7.4 的字面枚举（只允许 small/medium/large）：本条 criterion 为空 ⇒ 属 B/C 类（改判为记录/已裁决 或 unverifiable），无可跑判据 ⇒ 写 n/a 而非 small。理由：small 会被读成「很容易关」，而真值是「没有工程（0 步执行，动作仅为改状态标记）」。⚠ 影响 14 条：D1 A85·A72 / D2 K4·K6·K7 / D3「2」·「4」·「5」(🧭 节) 与「5」(P1 节) / D4 116 / D5 A28·A78·A69·A54。ext_dep 同此口径。"
+ },
+ {
+  "id": "A54",
+  "sec": "🚧 活动挂起项",
+  "result": "B",
+  "reclass": "记录",
+  "why": "它是 **09-23 一轮的时点快照汇总**（用户要求逐字「先把队员和这一轮未处理的挂进待办，发现、优点等不要丢」）⇒ 目的在**留存**，快照没有「做完」态。A 段/B③/B④/D 段已由后续事实终结（`_digest` 已搬出 repo 并在账本顶部声明 · #354 已由 A53 定案 · A50 幽灵已定）。⚠ 但仍挂 4 件活的子项：B① 回补 40852 的 py-spy 复测 · B② A51「异常」为何未进日志 · E「Step 3.5 口径」· E「#352 的 29 条字段取哪几条」⇒ ⛔ 关它前必须先把这 4 件拆成独立行，否则静默丢活（E 两件需用户点名）。",
+  "evidence": "`docs/_digest` 已不存在（搬出 repo；原件在 `C:/Users/<USER>\\.claude\\projects\\C--Users-<USER>\\digest-20260923\\`，现 18 文件）；A53 行逐字已定案（拆名：时序维翻号已被 PBO 吸收 / 干预轴维走 `_gate5_signflip`）；A63 行逐字「A50 是编号幽灵…没有内容可还原」；本行状态格写「⏳ 待办」而内容是 09-23 快照 ⇒ 与 A78 同族的「状态格↔正文不同步」。",
+  "cost": "n/a（B/C 类无判据）",
+  "ext_dep": "n/a（B/C 类无判据）",
+  "cost_note": "⚠ 本键偏离 D12-BRIEF §7.4 的字面枚举（只允许 small/medium/large）：本条 criterion 为空 ⇒ 属 B/C 类（改判为记录/已裁决 或 unverifiable），无可跑判据 ⇒ 写 n/a 而非 small。理由：small 会被读成「很容易关」，而真值是「没有工程（0 步执行，动作仅为改状态标记）」。⚠ 影响 14 条：D1 A85·A72 / D2 K4·K6·K7 / D3「2」·「4」·「5」(🧭 节) 与「5」(P1 节) / D4 116 / D5 A28·A78·A69·A54。ext_dep 同此口径。"
+ }
+]

@@ -1,0 +1,128 @@
+[
+ {
+  "b_id": "B1",
+  "factor": "amihud_illiq",
+  "verdict": "CONSISTENT",
+  "death_claim": "未找到把它当死的下游。现行机器可读态 = untested（生产库 market_data.db::factor_registry 以 mode=ro 实读，2026-09-25：amihud_illiq | untested | 2026-09-20）。⚠ 唯一带 dead 字样的命中是 docs/evidence-20260919-factor-design-audit.md:153「新增 dead 的因子: [... amihud_illiq ...]」——但同文件 :147 写明那是临时库 %TEMP%\\_sc_probe_seed.db 上跑 seed() 的 dry-run，:166-172 记录当时设计默认是「未测→dead」；该默认已于 09-19 拆出 untested，因子实读为 untested ⇒ 该行是过期诊断快照，非现行判决。另 src/agent/factor_library.py:475-477（读于2026-09-25）主动护 B1，逐字「⚠⚠ 但不能据此推翻 falsified-registry.md:108 的 B1 … 与本表的 h=20 是两个不同 horizon ⇒ 不可互推」。",
+  "b_usage": "docs/falsified-registry.md:108 B1「amihud_illiq h=60 净 PASS(t=3.40, net+5.07%, DSR0.968) … 窄而真 + 有条件可交易」；专门文档 docs/decision-capacity-floor-20260922.md:5/57/64/88；docs/backlog-master-20260917.md:3070 S4「amihud_illiq 现行口径 + h=60 重测」为挂起待办。",
+  "why": "无任何现行下游判死；唯一的 dead 字样出自 09-19 一次临时库 seed() dry-run（见 death_claim），口径未覆盖 B1 的『窄而真 h=60』，且 library 层显式拒绝用 h=20 结果外推推翻 B1。",
+  "searched": "grep 全仓 1088 个 .py/.md/.json（src/docs/scripts/tests）词 amihud；src/agent/factor_registry.py::DEAD_EVIDENCE（:70-115 全表，无 amihud）；src/agent/factor_graveyard.py::DEAD_BUY_SOURCES（:44-51）；src/agent/factor_library.py::FACTORS（:1003 描述正向无死语）；docs/backlog-master-20260917.md；生产库 factor_registry 只读实读；memory 408 文件 grep amihud+死语（仅 1 命中，为 overfalsification-review 的『同缺口』举例）。"
+ },
+ {
+  "b_id": "B2",
+  "factor": "连板高度 / 打板口径",
+  "verdict": "MIS_KILL",
+  "death_claim": "docs/evidence-20260919-futures-cup.md:236（读于2026-09-25）逐字：「> **已死清单（不重复）**：**追涨/打板/连板**、资金流、龙虎榜/大宗交易、ML 方向预测…」。紧接 :237 自述死因逐字：「杀死 A 股「打板/龙头」的**「买不到」不可交易性**在这里不存在」。另一处更早且口径较窄：memory/finagent-four-charges-resolution.md:17（modified 2026-09-13T07:01）「追涨/题材/连板龙头**全证伪**（…连板≥3板 h20 -2.65% 越高越亏）」。该 futures-cup 文件 09-25 仍被 docs/handoff-20260925/DIGEST/S06.md:40/251、S12.md:73 引用为在用底稿 ⇒ 『已死清单』仍在生效。",
+  "b_usage": "docs/falsified-registry.md:109 B2「连板高度在『T日打板』口径下是正向独立α … 1板+1.78%→6板+4.88%」；同条写死反驳执行墙「可买占比 70-76%(非一字板)」。源记忆 memory/finagent-theme-engine-leader-dead.md『⚠️ 复审修正』节逐字「可买性: 3板+ 可买占比 70-76%(seal_min>=570 非一字板), 高连板股**并非封死买不到**」；判据 b_board=+0.0066 t=+16.78 (n=1403日)。",
+  "why": "futures-cup 的死因写的是「买不到」（执行墙），而 B2 正面驳掉该前提（可买占比 70-76%、t=+16.78 控市值独立）⇒ 口径不覆盖；是「把执行墙当信号证伪」的原样复现。",
+  "searched": "grep 全仓词 连板/board_height/打板 + 死语（证伪|已死|全证伪）共 13 命中逐条读；docs/evidence-20260919-futures-cup.md 全文 322 行；memory/finagent-theme-engine-leader-dead.md 与 finagent-four-charges-resolution.md 全文；docs/backlog-master-20260917.md:3788（★3 记『FACTORS 44 个里 board/连板/daban/limitup/seal 全无』= 无载体，非判死）；src/agent/factor_researcher.py:51（口径=次日开买）；src/agent/trading_daemon.py:1246（口径=昨日涨停次日禁买）；src/analysis/short_term_sentiment.py:576-590（观察层保留连板为独立第二因子 t=+10.49）。"
+ },
+ {
+  "b_id": "B3",
+  "factor": "封板时序 / seal_time",
+  "verdict": "CONSISTENT",
+  "death_claim": "memory/finagent-limitup-no-chase.md:21（读于2026-09-25）标题「2026-08-29 封板时间因子定论(研究最强单因子也证伪)」，但其正文口径逐字收窄：「铁结论: **可交易子集(次日开盘买)无一突破0**」；memory/finagent-event-driven-dead-20260829.md:3 亦逐字「三回测**全无次日可交易alpha**」。",
+  "b_usage": "docs/falsified-registry.md:110 B3 三样价值：①最强次日收益预测因子(理解层) ②隔夜跳空定价微观结构 ③亢奋反转反向回避信号(题材龙头→跟风股 IC-0.021/ICIR-2.30/分年全负，可执行)；判据「多因素边际 b_seal=-0.0172 t=-15.93(控市值+连板)」。",
+  "why": "两处死判决都把口径写死在「可交易 / 次日开盘买」，未声称整条线无价值 ⇒ 与 B3 的①理解层、③反向回避不冲突；三样在下游均有留痕（见 searched）。",
+  "searched": "grep 全仓词 封板时序/seal_time/封板时间 + 死语共 68 命中逐条筛；docs/falsified-registry.md 第5节★4；docs/evidence-20260919-futures-cup.md（未含封板时序）；memory/finagent-limitup-no-chase.md / finagent-event-driven-dead-20260829.md / finagent-seal-time-backtest.md；src/analysis/short_term_sentiment.py:418-427 观察层逐字保留「封板时间 = 次日溢价**最强**预测因子(全市场 t=-15.93…)」；docs/d5-execution-gate-spec.md:106 逐字「同族的反向/回避口径仍然活」；docs/backlog-master-20260917.md:3789 记 ★4 = seal_quality 有 src 消费者 ✅；src/agent/factor_registry.py（无封板类因子）。"
+ },
+ {
+  "b_id": "B4",
+  "factor": "sector_rel_ret",
+  "verdict": "MIS_KILL",
+  "death_claim": "src/agent/factor_registry.py::DEAD_EVIDENCE 的 sector_rel_ret 条目（:107，读于2026-09-25）逐字「板块内相对强弱=强短周期反转, **双探针均证伪**: 做多板块内胜者单调负(-0.69%/-1.02%/-1.47%) + 行业内中性动量 spread -1.253%(11年10年负), 价值=负向过滤器非正 alpha 源(回测 09-10 FAIL)」；机器可读态 = dead（生产库 factor_registry 只读实读：sector_rel_ret | dead | 2026-09-16）。状态列无「仅正向口径」限定。⚠ 旁证（不计为死判决，因其自述不判死）：docs/factor-secular-trajectory.md:20 判定列写「从未有 alpha(峰值<=0, 死)」，而 :40 自述「此表只做候选分层, **不判死**」。",
+  "b_usage": "docs/falsified-registry.md:111 B4「sector_rel_ret = 单边负向过滤器(真信号) … 做多『板块内近期胜者』全样本 -1.5%(net-of-cost), size 中性化完全不缩水(-1.525%→-1.571%) … NWt -8.4」。已落地：src/analysis/chase_filters.py::_check_sector_winner（:143-146 docstring 逐字引用该证据）作为 #29 板块内胜者追高回避闸，模块头 :11 列出「#29 板块内胜者」。",
+  "why": "死判决口径是全称（『双探针均证伪』+ 状态列 dead），非「仅正向选股无效」；B4 用法 = 回避/排除过滤器且已落地为生产闸门 ⇒ 口径不覆盖。减轻情节：同行 note 尾部确写了「价值=负向过滤器非正 alpha 源」，被吞的是状态列这一全称标签。",
+  "searched": "grep 全仓词 sector_rel_ret/板块内 共 233 命中逐条筛死语；src/agent/factor_registry.py::DEAD_EVIDENCE + 生产库 factor_registry 只读实读（STATES 实读仍为 5 态，无第 6 态）；src/analysis/chase_filters.py 全文；memory/finagent-factor-dead-alpha-direction-buried.md 全文（09-24，独立同向结论）；docs/dead-factor-regime-symmetry.md:18（保留方向）；docs/backlog-master-20260917.md:3798-3815 P0-G-1（已独立识别该缺陷为「五状态模式无法表达反向/过滤器价值」，建议未做、归用户裁）。"
+ },
+ {
+  "b_id": "B5",
+  "factor": "main_net_flow / super_large_flow（回避端）",
+  "verdict": "MIS_KILL",
+  "death_claim": "src/agent/factor_registry.py::DEAD_EVIDENCE 的 main_net_flow 条目（:101，读于2026-09-25）逐字「主力净流入水平=追高马甲, **无 alpha**。见 [[finagent-moneyflow-factor-dead]]。」；super_large_flow 条目「超大单净流入同族, 资金流死。」；机器可读态均为 dead。docs/factor-secular-trajectory.md:31 判定列亦写「已死(当前转负)」。",
+  "b_usage": "docs/falsified-registry.md:112 B5「资金流追高 = 负向α的回避用法 … 已落 #30 闸(主力净流入近5日均>+8%≈p95 → 否决), 与 #27(流出)是同一 main_net 两端」。已落地：src/analysis/chase_filters.py::_check_money_flow_chase（:120-123「追高接盘」）与 apply_chase_filters 的 #27 主力净流出段（:79-101），模块头 :9/:12 列出 #27/#30。",
+  "why": "死判决口径写「无 alpha」，而同一张表自己的方向证据是显著负 α（high 方向实测 t=-3.56/−3.63）⇒ 「无 alpha」把方向性发现格式化成空结论，回避/排除价值随之被埋。口径不覆盖 B5 的回避用法。",
+  "searched": "grep 全仓词 main_net/主力净流入/资金流 + 死语共 583 命中逐条筛；src/agent/factor_registry.py::DEAD_EVIDENCE；src/analysis/chase_filters.py 全文（#27/#30 落地证据）；memory/finagent-factor-dead-alpha-direction-buried.md（09-24 独立同向，逐字点名 factor_registry.py:101 与 :107「这两条没有」= 本仓已自证此病但未改）、finagent-moneyflow-factor-dead.md；docs/factor-secular-trajectory.md、docs/evidence-20260919-capped-sources.md:133、docs/evidence-20260919-factor-design-audit.md:1133/1144（写「均已判死」）。"
+ },
+ {
+  "b_id": "B6",
+  "factor": "恐慌反弹 / panic_extreme",
+  "verdict": "MIS_KILL",
+  "death_claim": "src/agent/briefing.py::ALLOCATION_FORWARD_RISK（:155-166，系统固化、每日随简报输出到飞书，读于2026-09-25）逐字「- **择时全证伪：均线/恐慌/估值股息率都防不住外生宏观崩盘**（2018 去杠杆、2020 COVID）。」——「恐慌」被并入一个『全证伪』列表。",
+  "b_usage": "docs/falsified-registry.md:113 B6「恐慌反弹成立(买恐慌 > 空亢奋) … 跌停 z>2 后 20日 +1.33% = 4x 基线(n=67) … 退出 fixed_20 完胜 trail_ma10」。已接线：src/agent/factor_registry.py::ROLE + seed() 里 panic_extreme = wired（生产库实读 panic_extreme|wired）；docs/effective-factor-wiring.json:49-50；src/agent/panic_rebalance.py。",
+  "why": "该行判定尺 = 「防不住外生宏观崩盘」（防御性择时），B6 用法 = 恐慌极值后逆势加仓持有 20 日（进攻/入场时机）⇒ 不是同一件事。同尺来源全篇无恐慌（见 searched），且同仓把恐慌列为三样结构性之一 ⇒ 口径不覆盖。",
+  "searched": "grep 全仓词 恐慌/panic + 死语共 606 命中逐条筛；src/agent/briefing.py:150-172；memory/finagent-regime-beta-timing.md 全文（实测只有 buyhold 小盘β / MA200 rotate_cash / 红利低波三样，**全篇无恐慌**）、finagent-sentiment-extreme.md 全文；docs/falsified-registry.md 第1节 A30（只列 MA200 / 红利MA200 / 估值择时，同样无恐慌）；docs/allocation-engine-riskbudget.md:45 逐字把「打新/恐慌的规则性」列为「真正结构性的只有三样」之一（= 文件间自相矛盾）；docs/allocation-engine-backtest-plan.md:13/28/190；生产库 factor_registry 实读（panic_extreme=wired）。"
+ },
+ {
+  "b_id": "B7",
+  "factor": "dt_inst_net 2016-17 真实 regime",
+  "verdict": "CONSISTENT",
+  "death_claim": "未找到把它当死的下游。最接近的是 docs/factor-secular-trajectory.md:9「dt_inst_net | 重定价候选(secular 水平下移 >70%, 不可逆)」，且该表 :40 自述「只做『临时弱 vs 永久死』的候选分层, **不判死**」。",
+  "b_usage": "docs/falsified-registry.md:114 B7「2016-17 dt_inst_net 高 α = 真实 regime, 非数据伪影」；源记忆 memory/finagent-early-data-authenticity.md:11 逐字「2016-17 的 dt_inst_net 高 alpha 是真实 regime…不是数据伪影」。",
+  "why": "B7 主张「2016-17 那段高 α 是真的」，下游无一处否认；factor-secular-trajectory 的「水平下移 >70% 不可逆」说的是当前已衰减，与「当年是真的」不冲突（B7 与 A4 在 registry 第5节★5 本就并列分层）⇒ 无口径冲突。",
+  "searched": "grep 全仓词 dt_inst_net 共 700 命中、筛死语 33 命中逐条读；memory/finagent-early-data-authenticity.md、finagent-dt-inst-net-factor.md、finagent-dtinstnet-overlay-reframe.md、finagent-dtinstnet-regime-deepening.md、finagent-constraint-p6.md；src/agent/factor_registry.py + 生产库实读（dt_inst_net|observing）；docs/factor-secular-trajectory.md。"
+ },
+ {
+  "b_id": "B8",
+  "factor": "dt_inst_net 窄而真/理解层",
+  "verdict": "CONSISTENT",
+  "death_claim": "未找到判死的下游。机器可读态 = observing（生产库只读实读 dt_inst_net|observing，note「NW-t 存活但 DSR<0.95+覆盖<20% 双闸 FAIL, 观察层 record-only」）；src/agent/factor_registry.py:271。",
+  "b_usage": "docs/falsified-registry.md:115 B8「dt_inst_net 的窄而真/理解层价值 … 独立验证: 跑赢 HS300 +2.37% t2.98 / 中证1000 +2.56% t3.63 且非小盘β马甲; 裸因子 PBO=0.133(OOS 正占比 87%)」。",
+  "why": "无下游判死 ⇒ 无被杀。⚠ 反向风险（非误杀、属可能过度捞回）：出处记忆 overlay-reframe.md:13（09-15，晚于 B8 所引 09-11 证据）逐字「不是「窄而真的候选」」，只保留理解层+净卖回避 ⇒ B8 标签与自身出处冲突。",
+  "searched": "同 B7 的 700 命中面；另对照 memory/finagent-dtinstnet-overlay-reframe.md 全文与 mtime（2026-09-14T23:25 = 09-15）、memory/finagent-factor-vs-index-benchmark.md mtime（2026-09-11）、memory/finagent-dtinstnet-regime-deepening.md；docs/backlog-master-20260917.md:3790（★5 记 observing ✅）。"
+ },
+ {
+  "b_id": "B9",
+  "factor": "size（小盘 β）",
+  "verdict": "CONSISTENT",
+  "death_claim": "src/agent/factor_registry.py 的 observing note（生产库实读 size|observing）「小市值 β 非 α(regime 顺风), 观察层基线对照」——措辞为「非 α」而非「死」。",
+  "b_usage": "docs/falsified-registry.md:116 B9「size = 真风险补偿 β(非可 ship α, 但不是零) … 月频毛超额全时段正(2016-2021 年化+28% / 2022-23 +28% / 2024-26 +15%, 正胜率 58-71%)」。",
+  "why": "死判决口径 = 「可 ship 的 α」这一把尺，B9 自己也说「不是可 ship α，是 β（风险暴露）⇒ 正确用法=β tilt / 风险预算输入」⇒ 两侧同尺同结论、无冲突。",
+  "searched": "grep 全仓词 size/小市值/小盘 + 死语共 638 命中、筛 22 命中逐条读；memory/finagent-size-survivorship-bias.md 末节逐字「从活信号清单降级…是便宜但风险的 β tilt」（与 B9 一致）、finagent-size-value-validation.md、finagent-pandaai-size-dominates.md、finagent-real-trading-gap.md:42；docs/factor-secular-trajectory.md:11；生产库 factor_registry 实读。"
+ },
+ {
+  "b_id": "B10",
+  "factor": "红利低波 / dividend_lowvol",
+  "verdict": "CONSISTENT",
+  "death_claim": "最接近的是 docs/allocation-engine-backtest-plan.md:28（读于2026-09-25）「| **红利低波 = 防御 β** | 已证伪（Sharpe 0.62 vs 0.48，**无 α**）|」——死亡尺写在括号里 = 「无 α」。同表 :22 自述该节是『诚实边界（先说清楚）』的披露表，不是判死登记表。",
+  "b_usage": "docs/falsified-registry.md:117 B10「红利低波 = 真防御 β … 超额尺(alpha)确实 t≈0, 但『不输给市场』尺成立: Sharpe 0.62 vs 等权市场 0.48, 最大回撤 -19.3% vs -29.5%」。已接线：dividend_lowvol=wired（生产库实读 + docs/effective-factor-wiring.json）；src/agent/dividend_lowvol_selector.py、src/agent/structural_validator.py:213-242（防御β退化出 WARN 而非删除）。",
+  "why": "死判决的尺 = α（超额）尺，B10 自己承认同一把尺 t≈0，并把 FAIL 定性为「未达标的告警非无价值」⇒ 口径一致、不冲突。⚠ 残留措辞风险（非误杀），见 searched。",
+  "searched": "grep 全仓词 红利低波/dividend_lowvol + 死语共 177 命中、筛 4 命中逐条读；src/agent/factor_registry.py::ROLE/seed() + 生产库实读；src/agent/briefing.py:157-165；src/agent/structural_validator.py:213-242；src/agent/dividend_lowvol_selector.py:1-22；docs/allocation-engine-backtest-plan.md:18-40；memory/finagent-dividend-lowvol-defensive.md、finagent-allocation-engine-p2.md。⚠ 措辞风险：该格把信念名「红利低波 = 防御 β」与「已证伪」并置，粗读会读成「防御 β 信念已证伪」，而括号内数据（0.62>0.48）实际支持防御 β —— 交 lead 判是否收紧措辞。"
+ },
+ {
+  "b_id": "B11",
+  "factor": "国债（唯一真分散器）",
+  "verdict": "CONSISTENT",
+  "death_claim": "未找到判死命中。全域内唯一带死语的是 src/agent/briefing.py:162「多资产**全证伪**：**唯一真分散器是国债**」——该句把国债排除在证伪之外。",
+  "b_usage": "docs/falsified-registry.md:118 B11「国债 = 唯一真分散器(结构性) … 与 A股日收益 -0.23 负相关; 2018 慢熊 -1.33% / 2020 闪崩 -1.28% 几乎不动」。落地：src/agent/allocation_rebalance.py:23 逐字「BOND_ETF = 511010 # 国债ETF(**唯一已证负相关的结构分散器**)」。",
+  "why": "无死判决；下游反复以正向口径复述 B11，且 B11 自陈的限度（20% 仓位下被 80% 权益淹没、需 50-80%）在 briefing.py:162 如实保留 ⇒ 完全一致。",
+  "searched": "grep 全仓词 国债/511010/分散器 + 死语共 161 命中、筛 5 命中逐条读；src/agent/briefing.py:155-166；src/agent/allocation_rebalance.py、allocation_backtester.py:48-50、execution_pipeline.py:204/302/390；docs/allocation-engine-riskbudget.md:45「真正结构性的只有三样：国债+现金…」；生产库 factor_registry（无国债条目，非因子）。"
+ },
+ {
+  "b_id": "B12",
+  "factor": "打新 / ipo_reminder",
+  "verdict": "CONSISTENT",
+  "death_claim": "未找到判死。唯一近似的是 docs/full-roadmap-20260906.md:14「**regime 顺风（会归零/反转）**：红利价值牛、黄金牛、美股牛、**打新高收益期**」——这是对高收益期的证伪，不是对打新本身；B12 自己也写「依赖政策(注册制收紧后 17%→5-8%)」。",
+  "b_usage": "docs/falsified-registry.md:119 B12「打新 = 真实结构性红利 … 每万元市值期望收益: 沪(60/688) 12.0%/年、深 6.2%/年(7年) … 部署为低成本 add-on(ipo_reminder.py)」。落地：src/agent/ipo_reminder.py、src/web_server.py:1935-1951（盘前打新指令 + 推飞书）、src/agent/execution_pipeline.py:345、src/agent/cash_flow_planner.py:17。",
+  "why": "无死判决；生产侧接线密集且在跑（盘前打新指令是 web_server 调度里明写的两条盘前动作之一）；docs/allocation-engine-backtest-plan.md:29「打新收益 regime 依赖」与 B12 自陈 caveat 同向 ⇒ 一致。",
+  "searched": "grep 全仓词 打新/ipo_reminder/new_share + 死语共 246 命中、筛 10 命中逐条读；src/web_server.py:1867-1957/2323-2326；src/agent/ipo_reminder.py、execution_pipeline.py、cash_flow_planner.py、allocation_backtester.py:40-42/419；docs/full-roadmap-20260906.md:14；docs/allocation-engine-backtest-plan.md:27-29；memory/finagent-ipo-allotment-scheduler.md、finagent-nonquant-research-20260903.md。"
+ },
+ {
+  "b_id": "B13",
+  "factor": "可转债低价半 / 债底 carry",
+  "verdict": "CONSISTENT",
+  "death_claim": "docs/revenue-source-map.md:30（读于2026-09-25）「| **转债双低** | L3 | 低价+低溢价转债的债底 carry | 无（可转债账户）| ❌ 无转债数据（bonds/bond_daily 空表）| **数据墙，已判不投全量** |」；:61「低价半 = **真债底 carry** 但 **regime 依赖**；判 **不投全量**」。",
+  "b_usage": "docs/falsified-registry.md:120 B13「可转债低价半 = 债底 carry(非α非现金的中间层) … 前向20日 +1.25%(剔尾仍 +0.63%), 非重叠 t=+4.33 … 定位=现金与股票之间的债性中间层; regime 依赖(2024-25 相对高价转负); **启用需补退市债/流动性/历史溢价率**」。",
+  "why": "「不投全量」的死因栏写的是「数据墙（bonds/bond_daily 空表）」= 零对象（registry 第4节报 0 必注类型的第③类），不是「信号无价值」；同一行同时逐字保留「真债底 carry」，regime 依赖亦与 B13 自陈 caveat 对齐 ⇒ 口径一致。",
+  "searched": "grep 全仓词 转债/可转债低价/债底 + 死语共 13 命中（全仓）逐条读；docs/revenue-source-map.md:17/30/56-62/107；memory/finagent-cb-low-price-bond-floor.md、finagent-convertible-bond-assessment.md、finagent-nonquant-research-20260903.md；src/ 内无转债因子实现（仅 src/agent/web_learner.py:147 一条教学文本）。"
+ },
+ {
+  "b_id": "B14",
+  "factor": "市场宽度 / daily_breadth",
+  "verdict": "CONSISTENT",
+  "death_claim": "scripts/_breadth_panic_backtest.py:9（读于2026-09-25）「若反转命中率≈基线或前向收益为负, 说明「普跌≠拐点」(阴跌可更深), **宽度触发源证伪**, 不接线」；正文只证伪「3 日宽度崩塌 <-0.25」这一具体触发（memory/finagent-breadth-panic-fix.md:25「610 事件, 后 20 日≈基线 → 证伪」）。",
+  "b_usage": "docs/falsified-registry.md:121 B14「市场宽度是监控层一等公民(极端区有 edge) … **只有「中间衰减」区无可交易信号**」。已落地：src/analysis/market_breadth.py::compute_daily_breadth（:58）+ src/analysis/regime.py:141 w_daily_breadth = 1.5 正交项（:185-187/:222）+ src/agent/orchestrator.py:755-778/2353-2375。",
+  "why": "被证伪的正是 B14 自己承认无信号的那一段（3 日崩塌 = 中间衰减）；生产代码把该证伪当边界说明留着：orchestrator.py:2407-2409 逐字「只有绝对低位(up_ratio<15%)才有反向边际」⇒ 与 B14「极端区有 edge」精确互补，口径一致。",
+  "searched": "grep 全仓词 宽度/breadth/daily_breadth + 死语共 359 命中、筛 7 命中逐条读；scripts/_breadth_panic_backtest.py 全文；src/analysis/market_breadth.py、src/analysis/regime.py:94-222、src/agent/orchestrator.py:750-780/2350-2420；memory/finagent-four-charges-resolution.md 第④条「宽度唯一 edge 在『极端』…『中间衰减』区无可交易信号，留作观察原语不接卖出」；docs/backlog-master-20260917.md:4690（risk_manager.check_market_breadth 生产调用者=0 —— ⚠ 与 market_breadth.py **同名不同物**，是命名空间撞车风险，非 B14 误杀）；memory/finagent-index-vs-breadth-blindspot.md。"
+ }
+]

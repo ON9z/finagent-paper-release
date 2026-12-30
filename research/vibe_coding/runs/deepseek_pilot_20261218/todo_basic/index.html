@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>待办清单</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --done: #9ca3af;
+      --shadow: 0 18px 45px rgba(31, 41, 55, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 56px 18px;
+      background:
+        radial-gradient(circle at top left, rgba(79, 70, 229, 0.12), transparent 34rem),
+        radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.10), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 620px;
+      background: var(--card);
+      border: 1px solid rgba(229, 231, 235, 0.9);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 26px 26px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 25px;
+      letter-spacing: -0.02em;
+    }
+
+    .counter {
+      flex: none;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .subtitle {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .composer {
+      display: flex;
+      gap: 10px;
+      padding: 20px 26px;
+      border-bottom: 1px solid var(--border);
+      background: #fafbff;
+    }
+
+    #todo-input {
+      flex: 1;
+      min-width: 0;
+      height: 46px;
+      padding: 0 14px;
+      border: 1px solid #d7dbe7;
+      border-radius: 12px;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    #todo-input::placeholder {
+      color: #9ca3af;
+    }
+
+    #todo-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+
+    #add-button {
+      height: 46px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.08s ease;
+    }
+
+    #add-button:hover {
+      background: var(--primary-dark);
+    }
+
+    #add-button:active {
+      transform: translateY(1px);
+    }
+
+    .list-wrap {
+      padding: 12px 12px 16px;
+    }
+
+    #todo-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 12px 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: #fff;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .todo-item:hover {
+      border-color: #d5d9e8;
+      background: #fcfcff;
+    }
+
+    .todo-check {
+      flex: none;
+      width: 19px;
+      height: 19px;
+      margin: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .todo-text {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      line-height: 1.45;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .todo-item.completed .todo-text {
+      color: var(--done);
+      text-decoration: line-through;
+    }
+
+    .delete-button {
+      flex: none;
+      padding: 6px 11px;
+      border: 1px solid #fecaca;
+      border-radius: 9px;
+      background: #fff;
+      color: var(--danger);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .delete-button:hover {
+      background: var(--danger-bg);
+      border-color: #fca5a5;
+    }
+
+    .empty-state {
+      padding: 38px 18px 34px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .empty-state strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #4b5563;
+      font-size: 16px;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 24px 12px;
+      }
+
+      .header,
+      .composer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .composer {
+        flex-direction: column;
+      }
+
+      #add-button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="title-row">
+        <h1>待办清单</h1>
+        <span class="counter" id="counter">0 项待办</span>
+      </div>
+      <p class="subtitle">写下要做的事，完成后勾选标记。</p>
+    </header>
+
+    <form class="composer" id="todo-form" autocomplete="off">
+      <input
+        id="todo-input"
+        type="text"
+        placeholder="新的待办"
+        aria-label="新的待办"
+        maxlength="300"
+      >
+      <button id="add-button" type="submit">添加</button>
+    </form>
+
+    <section class="list-wrap" aria-label="待办列表">
+      <ul id="todo-list"></ul>
+      <div class="empty-state" id="empty-state">
+        <strong>还没有待办</strong>
+        在上方输入内容，然后点击「添加」。
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "single-page-todo-list-v1";
+      var form = document.getElementById("todo-form");
+      var input = document.getElementById("todo-input");
+      var list = document.getElementById("todo-list");
+      var emptyState = document.getElementById("empty-state");
+      var counter = document.getElementById("counter");
+
+      var todos = loadTodos();
+
+      function loadTodos() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+
+          return parsed
+            .filter(function (item) {
+              return item && typeof item.text === "string";
+            })
+            .map(function (item) {
+              return {
+                id: String(item.id || createId()),
+                text: item.text,
+                completed: Boolean(item.completed)
+              };
+            });
+        } catch (error) {
+          return [];
+        }
+      }
+
+      function saveTodos() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+        } catch (error) {
+          // 如果浏览器禁止本地存储，页面仍可在当前会话中使用。
+        }
+      }
+
+      function createId() {
+        return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+      }
+
+      function updateSummary() {
+        var remaining = todos.filter(function (todo) {
+          return !todo.completed;
+        }).length;
+
+        counter.textContent = remaining + " 项待办";
+        emptyState.hidden = todos.length > 0;
+      }
+
+      function render() {
+        list.textContent = "";
+
+        todos.forEach(function (todo) {
+          var item = document.createElement("li");
+          item.className = "todo-item" + (todo.completed ? " completed" : "");
+          item.dataset.id = todo.id;
+
+          var checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.className = "todo-check";
+          checkbox.checked = todo.completed;
+          checkbox.setAttribute("aria-label", todo.completed ? "标记为未完成" : "标记为完成");
+          checkbox.addEventListener("change", function () {
+            todo.completed = checkbox.checked;
+            saveTodos();
+            render();
+          });
+
+          var text = document.createElement("span");
+          text.className = "todo-text";
+          text.textContent = todo.text;
+          text.title = "点击切换完成状态";
+          text.addEventListener("click", function () {
+            todo.completed = !todo.completed;
+            saveTodos();
+            render();
+          });
+
+          var deleteButton = document.createElement("button");
+          deleteButton.type = "button";
+          deleteButton.className = "delete-button";
+          deleteButton.textContent = "删除";
+          deleteButton.setAttribute("aria-label", "删除待办：" + todo.text);
+          deleteButton.addEventListener("click", function () {
+            todos = todos.filter(function (current) {
+              return current.id !== todo.id;
+            });
+            saveTodos();
+            render();
+          });
+
+          item.appendChild(checkbox);
+          item.appendChild(text);
+          item.appendChild(deleteButton);
+          list.appendChild(item);
+        });
+
+        updateSummary();
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        var text = input.value.trim();
+        if (!text) {
+          input.focus();
+          return;
+        }
+
+        todos.push({
+          id: createId(),
+          text: text,
+          completed: false
+        });
+
+        input.value = "";
+        saveTodos();
+        render();
+        input.focus();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+ "file": "PREREG-C1-corpus-block-20261102.md",
+ "bytes": 19353,
+ "sha256": "79757573e569c6df07c8f91082d59eddbd3e4fd1d398570404c521e6d0b435ee",
+ "sha16": "79757573e569c6df",
+ "pinned_at_utc": "2026-11-01T17:37:00Z",
+ "pinned_at_local": "2026-11-02 01:37:00 +0800",
+ "pinned_by": "docs/research/marathon-20261102/scripts/s10_prereg_pin.py",
+ "purpose": "C1 语料腿配对区组确认实验 —— 在任何 GPU 任务之前冻结"
+}

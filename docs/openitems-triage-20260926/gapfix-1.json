@@ -1,0 +1,369 @@
+{
+ "task": "gap 类前一半的分诊",
+ "generated": "2026-09-26",
+ "precheck_run": true,
+ "half": "前 35 / 70",
+ "per_item": [
+  {
+   "uid": "🧭 2026-09-23 夜场产出入口（⚠ 本节是快照，不是索引 —— 见 A39）#6",
+   "id": "6",
+   "do_it": "yes",
+   "first_step": "读该模块 docstring 定性「最小可判核心」边界，再 grep D5 挂载点",
+   "cost": "large",
+   "risk": "logic",
+   "why": "本片实读：`src/agent/forward_shadow_gate.py`(10496B,09-24)+`tests/test_forward_shadow_gate.py`(8460B) 均在位；全仓 grep `forward_shadow` 除该文件自身外零命中 ⇒ 消费者=0（与格内「消费者审计确认未接生产」一致）。账本 L86 逐字列剩余=数据接入/悲观填充/涨停日不计观测/剔除>15%报告·30%审查/D5 挂载点 —— 设计已定、只差实现。第一步=读该模块 docstring 定性「最小可判核心」边界，再 grep D5 挂载点。",
+   "note": "内部含 timer 子件（白名单闸门 durable 核对日 2026-10-08 / 决策日 2026-10-22），⛔ 不要把它当本条主性质"
+  },
+  {
+   "uid": "09-19 新发现的缺陷（未处置，见下）#N5",
+   "id": "N5",
+   "do_it": "yes",
+   "first_step": "python -m src.agent.factor_env_map run  # 刷新 docs/factor-environment-map.json + .md（生产者自带入口）",
+   "cost": "small",
+   "risk": "text_only",
+   "why": "实测 `docs/factor-environment-map.json` mtime=09-11 15:31（今 09-26 ⇒ 15 天）；生产者唯一=`src/agent/factor_env_map.py:38-39`；`grep -rn factor-environment-map --include=*.py` 仅命中生产者自己的常量 ⇒ 消费者=0。判定：该更新没更新 → 一条命令即可刷新（生产者自带 `run` 入口）。⚠ 「零消费者」那半是设计问题（留作参考/删除/接线），不是维护动作。",
+   "note": "consumer 那半建议单列一个决策，⛔ 不要混进本次刷新"
+  },
+  {
+   "uid": "📄 2026-09-22 晚：孤儿待办回收（建入口，用户点破「做了又丢」）#4",
+   "id": "4",
+   "do_it": "uncertain",
+   "first_step": "",
+   "cost": "medium",
+   "risk": "logic",
+   "why": "实测 `SELECT COUNT(*) FROM macro_data`=1774（与账本 F 类订正数字一致，非转述）；`grep -rn macro_data src/` 仅 `src/data/sources/miaoxiang_client.py` 里的端点名 `mx_macro_data`（源客户端，非表消费者）⇒ 生产消费者=0。⚠ 账本点名 `regime.py` 未消费，而我实测 `src/agent/regime.py` **不存在**，真模块是 `src/analysis/regime.py`（24054B）且其中 **macro 零命中** ⇒ 结论方向成立、路径名是错的。第一步=先定「该不该接」：macro_data 三列(indicator,period,value) 是否本就是 regime 的合法输入。",
+   "note": "⚠ 与 #29 是同一对象重复登记（账本自陈「建议合并非新增」）"
+  },
+  {
+   "uid": "O. 其他#O4",
+   "id": "O4",
+   "do_it": "later",
+   "first_step": "在 `collect_concept_boards_ths.py:214` 决定锁跳过该不该非零退出（改它会动调度语义）",
+   "cost": "small",
+   "risk": "logic",
+   "why": "实测 `collect_concept_boards_ths.py:214-215` 逐字 `if not _acquire_lock(): sys.exit(0)` ⇒ 锁跳过退出码 0 = 成功假象（这是可一手复现的机制）。同时实测 `check_readiness.py:74` 只判「能不能 /QUERY 到」，**不读** LastTaskResult；`grep -rn LastTaskResult --include=*.py` 零读取点 ⇒ 危害路径当前不存在（潜伏）。账本 F 类已把判据定为「改看产物」而非返回码。第一步=在 `collect_concept_boards_ths.py:214` 决定锁跳过该不该非零退出（改它会动调度语义）。",
+   "note": "⚠ 与 #40 是同一对象两个编号（账本自陈）。另有独立存活哨兵 `longrun_sentinel.py` 盯真游标兜住「采全误判」⇒ 优先级可降"
+  },
+  {
+   "uid": "🔴 守护/调度 专项（第 4 路；D=调度 E=daemon B=假阴性）#D1",
+   "id": "D1",
+   "do_it": "later",
+   "first_step": "读 `scripts/watchdog_ctl.py` 的 CLI 确定精确调用式，再排一个停守护窗口",
+   "cost": "small",
+   "risk": "logic",
+   "why": "本片实跑：`grep -n watchdog_ctl watchdog.bat` ⇒ **零命中**；`grep -n timeout.exe watchdog.bat` ⇒ 4 处(:52,82,84,87)；`ls -la scripts/watchdog_ctl.py`=9469B、`tests/test_watchdog_budget.py`=9048B 均在位 ⇒ 工具+测试齐备、无人调用（准则 09）。⛔ 但落地前置=必须先停守护（A78 记「cmd.exe 按字节偏移读 .bat ⇒ 边跑边改会跳进垃圾」）⇒ 属「改看护行为」+需用户点名。第一步=读 `scripts/watchdog_ctl.py` 的 CLI 确定精确调用式，再排一个停守护窗口。",
+   "note": "⚠ 与 #72 / A7 同对象；账本 F 类明写「与 #72 合并（同对象两行、断言不相容 ⇒ D7）」"
+  },
+  {
+   "uid": "真待办 · P1〔研究/开发 — 原 P0 下移〕#4",
+   "id": "4",
+   "do_it": "later",
+   "first_step": "无代码前置，只差排期决定",
+   "cost": "medium",
+   "risk": "logic",
+   "why": "实测 `src/agent/factor_registry.py` 存在且自带 CLI 入口(:210-322 有 SELECT/UPDATE/INSERT)；账本 L2217 状态格逐字「设计·待排期」，同节 :1927 逐字「唯一调用方是 CLI、零程序化调用 ⇒ 未脱节，仍是设计项（K1：有意未自动化，等排期）」⇒ **有意不做**，不是缺口。第一步=无代码前置，只差排期决定。",
+   "note": "审计判「有意为之（不是漏洞）」⇒ 归 later 而非 yes"
+  },
+  {
+   "uid": "真待办 · P1〔研究/开发 — 原 P0 下移〕#6",
+   "id": "6",
+   "do_it": "yes",
+   "first_step": "读 `src/agent/t3_band.py:36` 找到「该卖被拦」的丢弃点",
+   "cost": "medium",
+   "risk": "logic",
+   "why": "实测 `src/agent/t3_band.py:36 def select_t3_candidates(...)`；`grep -n INSERT src/agent/t3_band.py` ⇒ **零命中** ⇒ 确认全只读、无观察层出口。账本同节 :1929 逐字注明「完成后会新建 INSERT 写路径，须重跑 `audit_write_paths.py` 验证」。第一步=读 `src/agent/t3_band.py:36` 找到「该卖被拦」的丢弃点。",
+   "note": "⚠ 落地会**新建写路径** ⇒ 必须重跑 `audit_write_paths.py`（账本已自记）"
+  },
+  {
+   "uid": "真待办 · P1（可观测性 / 静默累积）#10",
+   "id": "10",
+   "do_it": "uncertain",
+   "first_step": "",
+   "cost": "medium",
+   "risk": "logic",
+   "why": "实测全仓**无** daily-check 计划任务（`schtasks /QUERY /FO LIST` 过滤无 daily 项）；`.claude/skills/daily-check.md` 是**扁平 .md 技能**（12134B），不是 .bat/.ps1 ⇒ 无任何机器可跑入口 ⇒ 账本「7c 检测因此每天不会被跑」成立。⚠ 但「该不该接 cron」本身没裁定：它是一个给 agent 用的技能，把它做成计划任务 = 设计变更（要先把里面的检查抽成脚本）。第一步=读 `.claude/skills/daily-check.md` 抽出可机器跑的检查清单。",
+   "note": "⚠ 与「环境#60」同属环境/调度缺口但对象不同（60 是凭证、本条是调度），非重复"
+  },
+  {
+   "uid": "真待办 · P1（可观测性 / 静默累积）#18",
+   "id": "18",
+   "do_it": "uncertain",
+   "first_step": "",
+   "cost": "small",
+   "risk": "text_only",
+   "why": "本片实跑：`glob('.pipeline_done_*')` 于 `<EXCLUDED_DATA_ROOT>` ⇒ **43 个**，最新 = `.pipeline_done_2026-09-09_post/_pre` ⇒ 与格内「停在 09-09」逐字吻合（今 09-26 ⇒ 19 天）。写者 `src/cli/app.py:90` 仍在（`marker = marker_dir / f\".pipeline_done_{dt}_{_session}\"`），读者 `check_fetch_status.py:74` 也在 ⇒ **不是代码没了，是没人再写**。第一步=判「残留机制」性质：这些标记还应存在吗、09-09 后为何不再写。",
+   "note": "⚠ 格内 D12 判据缺失（无「做完判据」）⇒ 按账本自己口径永不可闭；本条先补判据再谈清理"
+  },
+  {
+   "uid": "真待办 · P1（可观测性 / 静默累积）#19",
+   "id": "19",
+   "do_it": "uncertain",
+   "first_step": "",
+   "cost": "small",
+   "risk": "text_only",
+   "why": "本片实读 `<EXCLUDED_DATA_ROOT>\\database\\structural_validation_state.json`：mtime=**09-07 02:16**，内容逐字 `{\"红利低波防御\": {\"consec_fail\": 2, \"last_date\": \"2026-09-07\"}, ...}` ⇒ 与格内「停在 09-07(红利低波防御 consec_fail=2)」**逐字吻合**（今 09-26 ⇒ 19 天）。定义处 `src/agent/structural_validator.py:59 _STATE_FILE`。第一步=查 `_STATE_FILE` 的写者是否还在被调用（scheduler/daemon）——「文件停更」可能是「没人跑」也可能是「没变化」。",
+   "note": "⚠ 两者含义完全不同，先分开再定 do_it"
+  },
+  {
+   "uid": "真待办 · P2（研究/接线）#25",
+   "id": "25",
+   "do_it": "later",
+   "first_step": "先量「未做全」到底剩什么（读 #198 的部分扫描产出）",
+   "cost": "medium",
+   "risk": "logic",
+   "why": "本片实读 `src/agent/factor_backtester.py:1451 selection: float = 0.10`（顶/底 10%，:1458 注释逐字）⇒ 「selection 固定」成立；「市值权/逆波动率权未做全」半本片**未独立复核**（审计也未核）。第一步=先量「未做全」到底剩什么（读 #198 的部分扫描产出）。⚠ 与 #154 不同对象：本条是**选股后的持仓权重**，#154 是**跨因子合成权重**（`factor_library.compute_composite` 的 {-1,0,1}）。",
+   "note": "⚠ 审计明确未核「#198 部分扫」这半 ⇒ 我不代它下结论"
+  },
+  {
+   "uid": "真待办 · P2（研究/接线）#27",
+   "id": "27",
+   "do_it": "yes",
+   "first_step": "把它升格进常设载体（`docs/` 或 lesson 机制），内容=「长跑脚本必须写代码签名(mtime/commit)」",
+   "cost": "small",
+   "risk": "text_only",
+   "why": "本片实读 `scripts/_fix_366_split_field.py` 头注（`\"\"\"#366 补字段...` 起 22 行），逐字含「三件套(用户点名)：备份/幂等/验证」+「用法(⚠ 必须在 69584 进程退出后手动执行)」⇒ 教训**只活在这一个一次性脚本的头注里**（该脚本本身是一次性载体）⇒ 格内「未沉淀」成立。第一步=把它升格进常设载体（`docs/` 或 lesson 机制），内容=「长跑脚本必须写代码签名(mtime/commit)」。",
+   "note": "⛔ 是「搬运到常设位置」不是「重写教训」；原脚本头注保留"
+  },
+  {
+   "uid": "未接线项（记忆库挖出）#29",
+   "id": "29",
+   "do_it": "no",
+   "first_step": "",
+   "cost": "small",
+   "risk": "text_only",
+   "why": "**重复登记**：账本 L1657（孤儿待办回收#4）与本节 #29 是**同一对象**（`macro_data` 有行、无消费者），账本自己在 L1657 逐字写「并**合并三处重复登记**（本行 / #29 / §四的同一对象行）—— 这是重复登记不是矛盾，**建议合并非新增**」⇒ ⛔ 本条不应单独开工。工作挂在 #4（uid=📄 2026-09-22 晚…）名下。",
+   "note": "⚠ 重复登记在本仓是**有意为之**；本条标 no 是「不单独做」，⛔ 不是「不做这件事」"
+  },
+  {
+   "uid": "未接线项（记忆库挖出）#32",
+   "id": "32",
+   "do_it": "later",
+   "first_step": "读 `src/agent/memory.py:936-975` 看既定 decay 口径，再找 importance 被排序消费的位置",
+   "cost": "medium",
+   "risk": "logic",
+   "why": "本片实跑 `grep -rn decay_importance --include=*.py` ⇒ **仅 1 处命中** = 定义处 `src/agent/memory.py:936`；`docs/capability-map.md:263` 逐字独立记为「全仓零调用」⇒ 定义在、调用方零，逐字命中。⚠ 但「接不接」是设计问题：接上遗忘曲线会**改变记忆检索行为**（记忆只增不减 → 会减）。第一步=读 `src/agent/memory.py:936-975` 看既定 decay 口径，再找 importance 被排序消费的位置。",
+   "note": "⚠ 与本片「未接线项#5」同族但不同对象（#5 是 `AgentMemory.decay_importance` 的另一处登记，账本 L1658 已自记「总账 #32 已记 ⇒ 不重复建条目」）"
+  },
+  {
+   "uid": "Bug · 其他手查#40",
+   "id": "40",
+   "do_it": "no",
+   "first_step": "",
+   "cost": "small",
+   "risk": "text_only",
+   "why": "**重复登记**：本条与「O. 其他#O4」是**同一对象**（`FinAgent_ConceptBoard` 被打断却记 LastTaskResult=0），账本 F 类在 O4 行逐字写「⚠ 与『Bug · 其他手查#40』同一对象两个编号」⇒ ⛔ 本条不单独开工，判据与做法都挂在 O4 名下。",
+   "note": "同 #29：标 no = 不单独做，⛔ 不是不做"
+  },
+  {
+   "uid": "数据 / 回补#44",
+   "id": "44",
+   "do_it": "yes",
+   "first_step": "改 `grid_backtester.py:18-19` 与 `:60` 的 `source` 注释（text_only、可立刻动），再排「用真 ETF 重跑网格/情绪反转」",
+   "cost": "medium",
+   "risk": "logic",
+   "why": "本片实读 `src/agent/grid_backtester.py:18-19` 仍**逐字**写「stock_daily 的 ETF 日线只有 2026-01-05 起(约 8 个月)。#31 只回补个股(60/00/30/688), 未回补 ETF(51/15)。故牛熊周期用 --source index 读 index_daily(指数全历史, 代理 ETF beta)」⇒ 账本 F 类点名的「同一条错注释」**原样还在**（与 ETF 已覆盖 2016 起的实测相反）。第一步=改 `grid_backtester.py:18-19` 与 `:60` 的 `source` 注释（text_only、可立刻动），再排「用真 ETF 重跑网格/情绪反转」。",
+   "note": "⚠ 本条含两半：注释订正(small/text_only/立即可动) vs 重跑回测(medium/logic)"
+  },
+  {
+   "uid": "数据 / 回补#45",
+   "id": "45",
+   "do_it": "yes",
+   "first_step": "改 `diag_pead.py:4,8` 为按等价列 `pub_date` 查（text_only），再排 PEAD 重测本身",
+   "cost": "medium",
+   "risk": "logic",
+   "why": "本片实读 `diag_pead.py:4` 逐字「report_date 分布…有无公告日 ann_date?」+ `:8` 逐字「关键已知缺口: fundamental_indicators 只有 report_date(报告期), 无 ann_date(公告日)」⇒ 账本 F 类点名的**单通路判据**（只按字段名 `ann_date` 找、没换词找等价列 `pub_date`）原样还在。第一步=改 `diag_pead.py:4,8` 为按等价列 `pub_date` 查（text_only），再排 PEAD 重测本身。",
+   "note": "⚠ 前提已变：账本 F 类称 pub_date 在库 10 年且已接 `factor_backtester.py` ⇒ 残项只是**重测**"
+  },
+  {
+   "uid": "执行 / 稳定性#52",
+   "id": "52",
+   "do_it": "later",
+   "first_step": "按「有年龄上限的**保留策略**」设计，⛔ 不是一刀切作废",
+   "cost": "medium",
+   "risk": "prod_or_trade",
+   "why": "本片实查库（只读 SELECT）：`pending_orders` 共 149 行，`GROUP BY status` = `{'cancelled':68,'filled':81}` ⇒ **pending = 0 行**；`MAX(created_at)` = `2026-09-13T15:30:25` ⇒ 与账本 F 类「当前 0 行 pending 且 09-13 后不再产生」**逐字吻合**（属被默认值挡着的隐患，非现行故障）。且 `src/simulation/async_orders.py` 模块 docstring 逐字声明三项重构（动态限价/分批入场/信号后验证）⇒ 跨日 pending **是设计**。第一步=按「有年龄上限的**保留策略**」设计，⛔ 不是一刀切作废。",
+   "note": "⚠ 表在**生产库** `<EXCLUDED_DATA_ROOT>\\database\\market_data.db`；⛔ 本片只标注、不设计做法。⚠ 被 `FAST_TRACK_READ_ONLY` 闸门挡着"
+  },
+  {
+   "uid": "执行 / 稳定性#57",
+   "id": "57",
+   "do_it": "later",
+   "first_step": "先修 `src/replay/universe.py` 的宇宙模型（把 main_paper 的 750 轮转建进去），再谈回测",
+   "cost": "large",
+   "risk": "logic",
+   "why": "本片实读 `src/agent/trading_daemon.py:867-868` 逐字 `_full_phase = 0 if portfolio_name == \"portfolio_2\" else FULL_SCAN_EVERY_N // 2` / `_is_full_scan = (_at % FULL_SCAN_EVERY_N) == _full_phase` ⇒ **猎豹(main_paper) 相位=5 ⇒ 确实每 10 个自己的 tick 走一次全扫**（:873「Full scan: rotating 750-stock batches」）。而 `src/replay/universe.py` 开头 docstring 逐字断言「猎豹稳态只跑核心扫描」⇒ **模型与现码矛盾**（D11 成立）⇒ 重放回测**不覆盖**这个行为变更。第一步=先修 `src/replay/universe.py` 的宇宙模型（把 main_paper 的 750 轮转建进去），再谈回测。",
+   "note": "⚠ 阻断它的是一条真代码缺陷（replay 宇宙模型作废），⛔ 必须先修模型；格内 D12 无「测什么/几天/什么算过」"
+  },
+  {
+   "uid": "环境#60",
+   "id": "60",
+   "do_it": "later",
+   "first_step": "用户侧 `gh auth login`",
+   "cost": "small",
+   "risk": "text_only",
+   "why": "本片实跑 `gh auth status` ⇒ 逐字「You are not logged into any GitHub hosts. To log in, run: gh auth login」⇒ 未认证状态未变、逐字命中。判据可证伪（已登录即闭）。⚠ 补齐需**用户提供 GitHub PAT**（凭证，属人工交付）⇒ ⛔ 代码无法自行满足，且本片**不索取、不记录任何凭据**。第一步=用户侧 `gh auth login`。",
+   "note": "⚠ 凭证类：⛔ 不要在对话/文件里落任何 token"
+  },
+  {
+   "uid": "审计 · 守护/调度#72",
+   "id": "72",
+   "do_it": "later",
+   "first_step": "读 `scripts/watchdog_ctl.py` CLI 定调用式",
+   "cost": "small",
+   "risk": "logic",
+   "why": "同 D1：本片实跑 `grep -n watchdog_ctl watchdog.bat` ⇒ 零命中；四处 `timeout.exe`(:52,82,84,87) 原样；`scripts/watchdog_ctl.py` 9469B + `tests/test_watchdog_budget.py` 9048B 就绪 ⇒ 纯接线缺口（准则 09）。⛔ 前置=停守护（A78）+ 用户点名（K2）。第一步=读 `scripts/watchdog_ctl.py` CLI 定调用式。",
+   "note": "⚠ 与 D1 / A7 同对象；本行账本自承原标 `✅ 已修` 是【过度声明】"
+  },
+  {
+   "uid": "审计 · 数据层#100",
+   "id": "100",
+   "do_it": "later",
+   "first_step": "**先确认还有没有生产消费者**（本片 grep 仅 `scripts/_selfproof_fix96.py` 一处）——若确为零，补运行时闸/测试锁**可能是空满足**（无可保护的调用点）",
+   "cost": "small",
+   "risk": "logic",
+   "why": "本片实读 `src/data/storage/repositories.py:96 def get_daily_by_date(self, d: date, limit: int = 5000)` ⇒ 默认 `limit=5000` 成立、`.limit(limit)` 且**无 ORDER BY**（截断非确定）；其 docstring 已自带「不要用它做估值/市值类筛选（#96）」并逐字写「保留本方法…见 work-style-tier-not-delete」⇒ **设计已定（保留+限用）**，与账本 F 类「按零生产消费者订正」一致。第一步=**先确认还有没有生产消费者**（本片 grep 仅 `scripts/_selfproof_fix96.py` 一处）——若确为零，补运行时闸/测试锁**可能是空满足**（无可保护的调用点）。",
+   "note": "⚠ 我未找到格内所称 `date.today()`；账本 F 类已把残项收窄为「默认 limit 无 ORDER BY」⇒ 本条按收窄后的口径判"
+  },
+  {
+   "uid": "审计 · 数据层#105",
+   "id": "105",
+   "do_it": "uncertain",
+   "first_step": "",
+   "cost": "medium",
+   "risk": "logic",
+   "why": "本片实读 `src/data/pipeline.py:706` 逐字「Check 600519 as canary」+ `:726 _CANARY_CODES = (\"600519\",\"688981\",\"300750\",\"000001\",\"601318\")`（5 只）+ `:733 for code in self._CANARY_CODES` ⇒ 「只看 5 只 canary × 单日」原样成立。账本 F 类已拆：① 已闭=历史污染不再不可见（另一仪器 `data_integrity_sentinel.py --full-history`）；② 未动=哨兵自身覆盖面。第一步=读 `src/data/pipeline.py:700-745` 看哨兵的作用域声明，再判「扩面」是否与已存在的 --full-history 重复。",
+   "note": "⚠ 两仪器（APPLY-G5 判 T-幽 / AUDIT-S4 判 stale）对「已闭多少」不同；本片按 F 类拆句后的②判"
+  },
+  {
+   "uid": "审计 · 因子研究 / 学习（中低）#113",
+   "id": "113",
+   "do_it": "yes",
+   "first_step": "`src/agent/backtest_overfit.py:9` 与 `:155` 两处「60/40」改为实际切分（纯文案，可立刻动）",
+   "cost": "small",
+   "risk": "text_only",
+   "why": "**一手证据（推翻 APPLY-G6 的 T-闭）**：本片实读 `src/agent/backtest_overfit.py:9` 逐字仍含「Gate 3(单次 60/40)」+ `:155` 逐字仍含「单次 60/40 切分可能漏判」；且本片实跑 `git log -S \"60/40\" --oneline -- src/agent/backtest_overfit.py` ⇒ **仅 `4686b76 基线快照`** 一条 ⇒ 这两行**从未被改** ⇒ AUDIT-S4 判对、G6 判 T-闭 判错。第一步=`src/agent/backtest_overfit.py:9` 与 `:155` 两处「60/40」改为实际切分（纯文案，可立刻动）。",
+   "note": "⚠ 本条另有第二半「第三段仍未部署（代码自述 [50%,70%) tune 段无任何消费者）」= design，不在本 first_step 内。⚠ 账本 §四 已裁「#113 与 #22 重复，并入 #22」而两条仍并列在册 ⇒ 又一组 D7"
+  },
+  {
+   "uid": "审计 · 因子研究 / 学习（中低）#115",
+   "id": "115",
+   "do_it": "later",
+   "first_step": "读 `trading_daemon.py:345-375` 确认该常量语义，再走裁决",
+   "cost": "small",
+   "risk": "prod_or_trade",
+   "why": "本片实读 `src/agent/trading_daemon.py:351 RESTART_COOLDOWN = 300` 且 `:369` 有消费（`if hist and now - hist[-1] < self.RESTART_COOLDOWN`）⇒ 它**是活代码、在交易路径上**（`trading_daemon.py`）。账本 F 类逐字「交易路径禁改 ⇒ 需裁决」⇒ 本片残余的域外同类项卡在裁决上。第一步=读 `trading_daemon.py:345-375` 确认该常量语义，再走裁决。",
+   "note": "⛔ 交易路径，本片只标注、不裁定、不设计做法"
+  },
+  {
+   "uid": "十四、09-17 深夜新增编号（只增不改）##139",
+   "id": "139",
+   "do_it": "yes",
+   "first_step": "定常量落点（`clean_trades.py` 或 `sim_trades` 的读取层）+ 一个消费方据此告警",
+   "cost": "small",
+   "risk": "logic",
+   "why": "本片实跑 `grep -rn \"UNATTRIBUTABLE_DATES\\|UNATTRIBUTABLE\" src/ scripts/ tests/` ⇒ **零命中** ⇒ 代码里确无任何机器可读标记，账本 F 类「『标注不可归因』半在代码里无任何机器可读标记」成立。第一步=定常量落点（`clean_trades.py` 或 `sim_trades` 的读取层）+ 一个消费方据此告警。",
+   "note": "⚠ 08-10 那次删除已执行过、损失不可逆（D13）⇒ 本条能做的只剩「防重演 + 标注」"
+  },
+  {
+   "uid": "十七、09-18 凌晨追加（只增不改）##154",
+   "id": "154",
+   "do_it": "later",
+   "first_step": "读 `factor_library.py:1350-1380` 摸清 composite 契约，再谈 risk_parity/inv_vol/ic_weight",
+   "cost": "large",
+   "risk": "logic",
+   "why": "本片实读 `src/agent/factor_library.py:1350 def compute_composite(df, components, weights: list[int], ...)`、`:1361` 长度校验、`:1369 raise ValueError(f\"权重必须 ∈ {{-1,0,1}}, 得 {w}\")` ⇒ 「weights 被硬性限为符号 {-1,0,1} ⇒ 各分量等权」**逐字成立**（`parts.append(w*zs)` 后 sum ⇒ 符号即等权）。第一步=读 `factor_library.py:1350-1380` 摸清 composite 契约，再谈 risk_parity/inv_vol/ic_weight。",
+   "note": "⚠ #154 正文逐字自陈「与『组合权重』是同一处（不是并列两个环节）」⇒ 勿重复立项；与 P2#25 不同对象（#25 是持仓权重）"
+  },
+  {
+   "uid": "十七、09-18 凌晨追加（只增不改）##160",
+   "id": "160",
+   "do_it": "yes",
+   "first_step": "盘点 `src/data/news/**` + `policy_position.py` + `news_articles`/`news_sentiments`(账本 F 类复量 2,711 行, is_analyzed 分布 {0:972,1:1739}) 各自被谁消费、产出过什么可验证信号",
+   "cost": "medium",
+   "risk": "text_only",
+   "why": "本片实跑 `ls docs/ | grep -iE \"news|新闻\"` ⇒ **无任何新闻链路盘点产物** ⇒ 账本 F 类「(a) 盘点**未做**」成立。第一步=盘点 `src/data/news/**` + `policy_position.py` + `news_articles`/`news_sentiments`(账本 F 类复量 2,711 行, is_analyzed 分布 {0:972,1:1739}) 各自被谁消费、产出过什么可验证信号。",
+   "note": "⚠ 账本自陈「须先证伪『无价值』」（见 negative-claim-gate）⇒ 结论⛔ 不能写成「无价值」了事"
+  },
+  {
+   "uid": "二十四、09-20 追加（只增不改）—— 卖方金工知识档的可执行条目 K1–K7#K1",
+   "id": "K1",
+   "do_it": "yes",
+   "first_step": "换通路抓 S3(`stock.10jqka.com.cn`) 与 S5/S6(`baijiahao`) —— 用带 JS 渲染/浏览器会话的通路重试",
+   "cost": "medium",
+   "risk": "text_only",
+   "why": "本片实读 `docs/knowledge-gf-quant-sources.md` 四之零「读序进度（2026-09-23 更新）」表：①S1 ⚠未读完(JS 正文) ②S2 ✅已读 ③S3 ❌抓不到正文(JS 加载, HTTP200 只 2022 字符) ④S4 ✅已读(2026-09-23) ⑤S5 ❌抓取失败(baijiahao 百度安全验证) ⑥S6 ❌同上 ⇒ **2/6**，与 APPLY-G7 逐字一致；而本条判据是「至少覆盖 Alpha 因子月报 / Level-2 系列 / CogAlpha 三类正文」⇒ **三类一条未达**。⚠ 卡点是**通路**不是「源没有」（S3/S5/S6 都是 JS/反爬，非 404）。第一步=换通路抓 S3(`stock.10jqka.com.cn`) 与 S5/S6(`baijiahao`) —— 用带 JS 渲染/浏览器会话的通路重试。",
+   "note": "⚠ 见记忆 `work-style-tool-layer-degradation-not-absence`：⛔ 「抓不到」≠「不存在」，须写明哪条通路失败+用什么替代复核过"
+  },
+  {
+   "uid": "二十四、09-20 追加（只增不改）—— 卖方金工知识档的可执行条目 K1–K7#K2",
+   "id": "K2",
+   "do_it": "yes",
+   "first_step": "读 `docs/knowledge-gf-quant-sources.md` 的 §三（「T 月末只能取到 T-1，用 T-1 与 T-2 差分预测 T+1」）与 `factor_registry` 的 `available_since` 清单，出左列/右列对照表",
+   "cost": "medium",
+   "risk": "text_only",
+   "why": "本片实跑：全仓**无** PIT 对照表 —— `docs/finance-pit-probe.md` 经实读是「`finance_stock` 参数探针(A2 产出)」，**与 PIT 对照无关**；`grep -rln available_since docs/*.md` 命中 9 文件但**无一为对照表**（均为既有因子档案/设计文档）。第一步=读 `docs/knowledge-gf-quant-sources.md` 的 §三（「T 月末只能取到 T-1，用 T-1 与 T-2 差分预测 T+1」）与 `factor_registry` 的 `available_since` 清单，出左列/右列对照表。",
+   "note": "⚠ **与 S5(`docs/backlog-master-20260917.md:3074`) 是同一件事的两条登记**，账本自己与 TRIAGE-G7 都判「合并做一条、单闭其一=假收口」⇒ 本条应**与 S5 合并后**开工"
+  },
+  {
+   "uid": "二十四、09-20 追加（只增不改）—— 卖方金工知识档的可执行条目 K1–K7#K3",
+   "id": "K3",
+   "do_it": "later",
+   "first_step": "读 `docs/knowledge-gf-quant-sources.md` 的 §五（据账本：104 指标、N 网格 3~19 ⇒ N=13）取准检验规格",
+   "cost": "large",
+   "risk": "logic",
+   "why": "本片实跑 `grep -rln \"众数投票\\|mode_vote\\|rolling_select\" src/ scripts/` ⇒ **零命中** ⇒ 「零实现、零检验」成立（账本自己框为「候选，先检验」⇒ 非 bug）。第一步=读 `docs/knowledge-gf-quant-sources.md` 的 §五（据账本：104 指标、N 网格 3~19 ⇒ N=13）取准检验规格。",
+   "note": "⚠ 判据自带前置：「必须过我们现有 PBO/置换闸」（它的 N 网格本身是多重检验）⇒ 先确认闸在"
+  },
+  {
+   "uid": "C. 新待办（W 系列）#W2",
+   "id": "W2",
+   "do_it": "yes",
+   "first_step": "把该断言从单表泛化到全部 ORM 表，⚠ 按 A86 的形状**只看新增行**（否则一上线就红一片）",
+   "cost": "medium",
+   "risk": "logic",
+   "why": "**一手证据**：本条自提的形状**已存在、但只对一个表** —— 本片实读 `tests/test_snapshot_insert_columns.py:1-12`：它用 `PRAGMA` 取 DDL 的 NOT NULL 列集 + 从源码提 INSERT 列清单，断言 `NOT NULL ⊆ 列清单`，且逐字自述「schema 变了、或 INSERT 又漏列，测试都会红」⇒ **形状与 W2 提的完全一致，但作用域只有 `sim_daily_snapshots` 一张表**（针对 #84）。第一步=把该断言从单表泛化到全部 ORM 表，⚠ 按 A86 的形状**只看新增行**（否则一上线就红一片）。",
+   "note": "⚠ 本会话有 `census-orm-defaults` / `census-schema-drift` 两个在跑的分片，对象可能重叠 ⇒ 开工前先对一下它们的产出"
+  },
+  {
+   "uid": "E. 分片回交后追加（同日 12:0x，只增不改）—— 三条核验结论 + 一条新缺陷#W7",
+   "id": "W7",
+   "do_it": "uncertain",
+   "first_step": "",
+   "cost": "small",
+   "risk": "text_only",
+   "why": "**实读推翻「机制未做」这个转述**：本片实读 `tests/test_tick_path_network_registry.py` ⇒ 已含 `test_registry_has_no_stale_entries`(:146 「反向：登记簿里**已经消失**的条目要清掉」) + `test_the_check_itself_can_go_red`(:158 双向喂靶 `fake - PINNED` 与 `PINNED - fake2`)；`git log -S` 实测两者均由 **`af03197`**（该登记簿的初版 commit）引入 ⇒ 集合级机制**早已在位**，与 F 类转述「机制未做」不符。⚠ 但本条真正的危害是「对**注释对错**完全失明」—— 集合差**翻不动一条标签**（FP↔真缺陷），故「判错条目也要能被推翻」若指标签级，则确实缺。第一步=读该测试 docstring(:1-60) 找它自己声明的边界，再定「推翻」到底是集合级还是标签级。",
+   "note": "⚠ 这是本片**最不确定**的一处：结论取决于「机制」指集合级(已有)还是标签级(缺)"
+  },
+  {
+   "uid": "🚧 活动挂起项#A7",
+   "id": "A7",
+   "do_it": "later",
+   "first_step": "见 #72",
+   "cost": "small",
+   "risk": "logic",
+   "why": "同 #72/D1（本条是**追踪行**）：本片实读账本 L163 逐字「**A7** ⚠⚠ 2026-09-24 复核（三独立证据）：真实剩余【只有 `#72`】…`#74`/`#75`/`#76` 早已做完且有回归锁」+「`scripts/watchdog_ctl.py`（9469 B）与 `tests/test_watchdog_budget.py`（16 passed）**都已就绪，而 `watchdog.bat` 对 `watchdog_ctl` 的引用实测 = 0**」⇒ 本片实跑 grep 复核一致（零命中）。第一步=见 #72。",
+   "note": "⚠ A7 的对象 = 「#72 未做」本身 ⇒ 与 #72/D1 三行同对象，⛔ 不要当三件事派活"
+  },
+  {
+   "uid": "🚧 活动挂起项#A11",
+   "id": "A11",
+   "do_it": "later",
+   "first_step": "用户点名后再动（这是**写生产库**的重跑，负载 1.8h）",
+   "cost": "large",
+   "risk": "prod_or_trade",
+   "why": "**本片实查库（只读）**：`SELECT COUNT(DISTINCT symbol) FROM valuation_baostock_hist WHERE date<'2025-01-01' AND symbol LIKE '6%'` = **2346** ⇒ 已**超过**账本 L167 写死的判据「从 0 ⇒ ≥ 2,322」（标定：价格表 2,348 × 深市重合率 98.9%）⇒ 沪市回补**已达标**（我实算，非转述）。残余 = 账本 L167 尾句「补完并达标后，才**重跑 `ps_ttm`/`pcf_ncf`** 于同口径窗口，再谈改声明」。第一步=用户点名后再动（这是**写生产库**的重跑，负载 1.8h）。",
+   "note": "⚠ 写**生产库** `market_data.db`(14.7GB)；⛔ 本片只标注、不设计做法、不启动任何重跑。⚠ 账本另记一处**仍未定**(不猜)：深市 2016-2024 有 ~3.0M 行与记忆「未扩」表面矛盾，来源未查明"
+  }
+ ],
+ "summary": {
+  "yes": 12,
+  "no": 2,
+  "later": 15,
+  "uncertain": 6,
+  "by_cost": {
+   "small": 16,
+   "medium": 14,
+   "large": 5
+  }
+ }
+}

@@ -1,0 +1,110 @@
+{
+  "asof": "2026-09-28",
+  "factor": "dt_inst_net",
+  "h": 20,
+  "n": 2583,
+  "combo_stats": {
+    "enumerated": 286,
+    "passed": 62,
+    "rejected_keep": 203,
+    "rejected_maxdd": 21
+  },
+  "candidates": [
+    {
+      "name": "baseline(裸因子)",
+      "keep": 1.0,
+      "pbo": 0.0,
+      "n_paths": 15,
+      "oos_mean_excess": 0.0236,
+      "oos_pos_frac": 1.0
+    },
+    {
+      "name": "ma_filter(115)×kelly(0.05) [结构赢家]",
+      "keep": 0.435,
+      "pbo": 0.0,
+      "n_paths": 15,
+      "oos_mean_excess": 0.009447,
+      "oos_pos_frac": 1.0
+    },
+    {
+      "name": "ma_filter×kelly×ema_filter †boundary",
+      "keep": 0.346,
+      "pbo": 0.0,
+      "n_paths": 15,
+      "oos_mean_excess": 0.035492,
+      "oos_pos_frac": 1.0
+    },
+    {
+      "name": "ma_filter×ema_filter×shrink_kelly †boundary",
+      "keep": 0.346,
+      "pbo": 0.0,
+      "n_paths": 15,
+      "oos_mean_excess": 0.035384,
+      "oos_pos_frac": 1.0
+    },
+    {
+      "name": "kelly×own_vol_target×state_switch †boundary",
+      "keep": 0.338,
+      "pbo": 0.0,
+      "n_paths": 15,
+      "oos_mean_excess": 0.054435,
+      "oos_pos_frac": 1.0
+    },
+    {
+      "name": "own_vol_target×state_switch×shrink_kelly †boundary",
+      "keep": 0.338,
+      "pbo": 0.0,
+      "n_paths": 15,
+      "oos_mean_excess": 0.054293,
+      "oos_pos_frac": 1.0
+    },
+    {
+      "name": "kelly×ema_filter×state_switch †boundary",
+      "keep": 0.326,
+      "pbo": 0.0,
+      "n_paths": 15,
+      "oos_mean_excess": 0.03292,
+      "oos_pos_frac": 1.0
+    },
+    {
+      "name": "ema_filter×state_switch×shrink_kelly †boundary",
+      "keep": 0.326,
+      "pbo": 0.0,
+      "n_paths": 15,
+      "oos_mean_excess": 0.032846,
+      "oos_pos_frac": 1.0
+    },
+    {
+      "name": "ma_filter×own_vol_target×state_switch †boundary",
+      "keep": 0.34,
+      "pbo": 0.0,
+      "n_paths": 15,
+      "oos_mean_excess": 0.026718,
+      "oos_pos_frac": 1.0
+    },
+    {
+      "name": "kelly×state_switch †boundary",
+      "keep": 0.338,
+      "pbo": 0.0,
+      "n_paths": 15,
+      "oos_mean_excess": 0.033145,
+      "oos_pos_frac": 1.0
+    },
+    {
+      "name": "kelly×state_switch×shrink_kelly †boundary",
+      "keep": 0.338,
+      "pbo": 0.0,
+      "n_paths": 15,
+      "oos_mean_excess": 0.06616,
+      "oos_pos_frac": 1.0
+    },
+    {
+      "name": "state_switch×shrink_kelly †boundary",
+      "keep": 0.338,
+      "pbo": 0.0,
+      "n_paths": 15,
+      "oos_mean_excess": 0.033074,
+      "oos_pos_frac": 1.0
+    }
+  ]
+}

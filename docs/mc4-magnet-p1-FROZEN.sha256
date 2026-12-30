@@ -1,0 +1,18 @@
+# MC-4 · 磁铁臂 P1（等剂量安慰剂）冻结旁挂 —— 生成于 2026-10-17
+# 口径 = docs/mc4-magnet-p1-prereg-20261017.md（本件落盘后，以下全部视为冻结；任何改动 = 新预注册）
+# 校验：cd C:/Users/<USER>/finagent && sha256sum -c docs/mc4-magnet-p1-FROZEN.sha256
+
+b19bf02f73320544372cd36eed1291516859c84cecc303df064cec36ef665ab7  docs/mc4-magnet-p1-prereg-20261017.md
+9bd057919f34da0b0caeb18283a46239a5783bb025e277fb12889c12be9ddb13  docs/mc4-magnet-p1-verdict.py
+ba34712b55e3663a804d177a37e2c36cf554ca4e7d30f0f32e2bd995ccd3f4b8  evals/_gen_mc4_magnet_corpus_p1.py
+60f54b82a8e0f781b8a77b306092d4db09e246474a469cc73d0d4b7dfa7f07d5  logs/tmp/_mc4/_chain_magnet_p1.sh
+ca65c36977abd3a7c1c0af91e5e379790a88369a332d93863654e29109963a82  logs/tmp/_mc4/_f4_margin_20261017.py
+d2841faa201daa0d89536ef28bc7b3d3dc64111e64ff50863ae75d4912f4b52e  logs/tmp/_mc4/magnet_corpus_p1/tasks.jsonl
+0c09e7d07875338645b996f7f9c90b641c18be8d800cfa54b2c0a394b0c3dcf7  logs/tmp/_mc4/magnet_corpus_p1/y_hard.jsonl
+0bafe5dffb21e1e8d99a64d421d2607b11728654b488dfe4bd875b6ee7aa87cc  logs/tmp/_mc4/magnet_corpus_p1/train_prompts.jsonl
+
+# ── 组分出处（⛔ 不改，只为证明 P1 由它们派生）──
+7dce89ff4777b4b92bad84f7b000b935beadc763e30d4afc176665efdbc2001d  logs/tmp/_mc4/distill_v2_corpus_mix71/tasks.jsonl
+d59829d53282172a7dd9b3ec74e88068d8ce59dbfab040cc19bcfe6839ed12b4  logs/tmp/_mc4/distill_v2_corpus_mix71/y_hard.jsonl
+fdec2ed944ff98cfbb21b3e4d2ad804ee0282a234fde8db4e18a7bbdc8f096fc  logs/tmp/_mc4/distill_v2_corpus_mix71/train_prompts.jsonl
+d5831955f36afd791418053bafb74cdd5198b8c02014b9e4a86fc19228ecb214  logs/tmp/_mc4/magnet_corpus_v2/tasks.jsonl

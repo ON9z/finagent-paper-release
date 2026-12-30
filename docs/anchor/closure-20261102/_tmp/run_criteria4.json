@@ -1,0 +1,100 @@
+{
+ "A153": {
+  "n_p": 9,
+  "n_f": 9,
+  "diff": [
+   "alpha",
+   "dropout",
+   "epochs",
+   "lr",
+   "r",
+   "seq"
+  ],
+  "same": [
+   "grad_accum",
+   "seed",
+   "warmup_ratio"
+  ],
+  "satisfied": true
+ },
+ "52_cols": [
+  "id",
+  "symbol",
+  "direction",
+  "quantity",
+  "limit_price",
+  "order_type",
+  "status",
+  "portfolio",
+  "confidence",
+  "created_at",
+  "execute_at",
+  "parent_id",
+  "notes",
+  "signal_id",
+  "strategy_name",
+  "retry_count"
+ ],
+ "A143": {
+  "n": 10,
+  "loc": [
+   [
+    "docs/anchor/closure-20261102/PROGRESS.md",
+    249,
+    "| 51 | A143 | (b) 已挂起 | 判决行固定写 margin / σ，仍无强制 | 主会话（02:14 裁「待执行 · 归主会话」） | 判决件里出现「K-906 过」或「F-fin 过」而同句无 marg"
+   ],
+   [
+    "docs/anchor/closure-20261102/PROGRESS.md",
+    249,
+    "| 51 | A143 | (b) 已挂起 | 判决行固定写 margin / σ，仍无强制 | 主会话（02:14 裁「待执行 · 归主会话」） | 判决件里出现「K-906 过」或「F-fin 过」而同句无 marg"
+   ],
+   [
+    "docs/anchor/closure-20261102/_tmp/apply_b5.py",
+    87,
+    "+ R + \"判决件里出现「K-906 过」或「F-fin 过」而同句无 margin/σ 的件数 = 0\" + Z,"
+   ],
+   [
+    "docs/anchor/closure-20261102/_tmp/apply_b5.py",
+    87,
+    "+ R + \"判决件里出现「K-906 过」或「F-fin 过」而同句无 margin/σ 的件数 = 0\" + Z,"
+   ],
+   [
+    "docs/anchor/closure-20261102/_tmp/backlog-before-D2D5-20261102-010052.md",
+    2973,
+    "| **A143** | ⭐ **三道闸的余量不在一个档：P 组 −1.09σ · K-906 +0.14σ · F-fin +1.35σ** —— P 组 n=33 线 24 实际 21（margin −3，σ 2.7"
+   ],
+   [
+    "docs/anchor/closure-20261102/_tmp/backlog-before-D2D5-20261102-010052.md",
+    2973,
+    "| **A143** | ⭐ **三道闸的余量不在一个档：P 组 −1.09σ · K-906 +0.14σ · F-fin +1.35σ** —— P 组 n=33 线 24 实际 21（margin −3，σ 2.7"
+   ],
+   [
+    "docs/anchor/closure-20261102/_tmp/backlog-before-D2D5-20261102-010052.md",
+    2973,
+    "| **A143** | ⭐ **三道闸的余量不在一个档：P 组 −1.09σ · K-906 +0.14σ · F-fin +1.35σ** —— P 组 n=33 线 24 实际 21（margin −3，σ 2.7"
+   ],
+   [
+    "docs/anchor/closure-20261102/_tmp/backlog-before-D2D5-20261102-010052.md",
+    2973,
+    "| **A143** | ⭐ **三道闸的余量不在一个档：P 组 −1.09σ · K-906 +0.14σ · F-fin +1.35σ** —— P 组 n=33 线 24 实际 21（margin −3，σ 2.7"
+   ],
+   [
+    "docs/anchor/closure-20261102/_tmp/items/51_A143.md",
+    6,
+    "⏳ 未收口（判决行仍未强制写 margin/σ） ⭐⭐ 2026-11-01 01:58 D1 政策判定（team-lead 2026-11-01「默认拒绝」；⚠ MECH_FROZEN 不解冻）：① 最近 30 天（2"
+   ],
+   [
+    "docs/anchor/closure-20261102/_tmp/items/51_A143.md",
+    6,
+    "⏳ 未收口（判决行仍未强制写 margin/σ） ⭐⭐ 2026-11-01 01:58 D1 政策判定（team-lead 2026-11-01「默认拒绝」；⚠ MECH_FROZEN 不解冻）：① 最近 30 天（2"
+   ]
+  ]
+ },
+ "A139": {
+  "files": 136,
+  "kinds": {
+   "'训练集拟合门禁（⚠ 评测集 = 训练集，N=32；⛔ 这不是泛化）'": 107,
+   "None": 29
+  }
+ }
+}

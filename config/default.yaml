@@ -1,0 +1,347 @@
+# ============================================================
+# FinAgent — Master Configuration
+# All paths use ${data_root} variable — change one line, fix everything.
+# ============================================================
+
+system:
+  project_name: "FinAgent"
+  version: "0.1.0"
+  data_root: "<EXCLUDED_DATA_ROOT>"   # ← 统一根目录：换电脑只需改这一行
+  log_level: "INFO"
+  timezone: "Asia/Shanghai"
+
+# ============================================================
+# Storage — all persistent paths in one place
+# ============================================================
+storage:
+  database:
+    market_db: "${data_root}/database/market_data.db"
+    memory_db: "${data_root}/database/agent_memory.db"
+    minute_db: "${data_root}/minute_bars.db"
+  cache:
+    dir: "${data_root}/cache"
+    ttl: 3600
+    max_size_mb: 500
+  logs:
+    dir: "${data_root}/logs"
+    max_files: 10
+    max_size_mb: 50
+  briefings:
+    dir: "${data_root}/briefings"
+  models:
+    dir: "${data_root}/models"
+
+# ============================================================
+# Database (legacy keys kept for backward compatibility)
+# ============================================================
+database:
+  type: "sqlite"
+  path: "${data_root}/database/market_data.db"
+  memory_path: "${data_root}/database/agent_memory.db"
+  echo_sql: false
+  pool_size: 3
+
+# ============================================================
+# Cache (legacy keys kept for backward compatibility)
+# ============================================================
+cache:
+  dir: "${data_root}/cache"
+  default_ttl: 3600
+  max_size_mb: 500
+
+# ============================================================
+# Data Pipeline
+# ============================================================
+data_pipeline:
+  fetch:
+    stocks: true
+    funds: true
+    bonds: false
+    indices: true
+    northbound_flow: true
+    margin_trading: true
+    dragon_tiger: true
+
+  sources:
+    primary: "akshare"
+    fallback: null
+
+  rate_limit:
+    max_requests_per_minute: 30
+    cooldown_seconds: 2
+
+  news:
+    enabled: true
+    sources: ["eastmoney", "sina", "cls"]
+    max_articles_per_source: 200
+    lookback_days: 1
+
+  nlp:
+    jieba_dict_path: null
+    sentiment:
+      method: "rule"
+
+  policy:
+    enabled: true
+    departments:
+      - "央行"
+      - "证监会"
+      - "国务院"
+      - "发改委"
+      - "财政部"
+      - "银保监会"
+      - "工信部"
+    keywords:
+      - "降准"
+      - "降息"
+      - "减税"
+      - "补贴"
+      - "监管"
+      - "整顿"
+      - "利好"
+      - "利空"
+      - "加息"
+      - "提准"
+
+# ============================================================
+# AI Agent
+# ============================================================
+agent:
+  llm:
+    provider: "deepseek"
+    model: "deepseek-flash"
+    api_key_env: "DEEPSEEK_API_KEY"
+    api_base: "https://api.deepseek.com/v1"
+    max_tokens: 4096
+    temperature: 0.3
+    request_timeout: 60
+
+  fallback_llm:
+    provider: "qwen"
+    model: "qwen-turbo"
+    api_key_env: "QWEN_API_KEY"
+    api_base: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+
+  memory:
+    embedding_model: "paraphrase-multilingual-MiniLM-L12-v2"
+    top_k_retrieval: 5
+    importance_decay: 0.95
+    reflection_interval: 7
+
+  briefing:
+    enabled: true
+    output_format: "markdown"
+    save_to_file: true
+    output_dir: "${data_root}/briefings"
+
+  strategist:
+    enabled: true
+    active_strategies:
+      - "momentum"
+      - "mean_reversion"
+      - "value_investing"
+    voting_method: "weighted"
+    min_confidence: 0.6
+
+  # H1 function-calling: 全 tier 日(STRONG_BULL/STRONG_BEAR)给 LLM 工具(问财资讯/问财AI选股/
+  # 行情/持仓/知识图谱)拉真实数据再推理 + 问财选股转候选信号。false 全关(回退纯 prompt)。
+  tools:
+    enabled: true
+
+# ============================================================
+# Portfolios — Dual-account architecture
+# ============================================================
+portfolios:
+  hunter:       # 猎豹账户 — 日内高频，激进仓位，T+0 ETF优先
+    initial_capital: 50000
+    max_positions: 4                    # 8→4，集中火力
+    single_position_pct: 0.20           # 5%→20%，每笔1万元
+    single_position_pct_high_conf: 0.25 # 置信度>70%时加码至25%
+    stop_loss: 0.03                     # 3%硬止损
+    take_profit: 0.08                   # 8%止盈
+    cool_down_minutes: 15               # 开仓15分钟不触发止损
+    min_holding_minutes: 5              # 最短持有5分钟，防过频
+    max_trades_per_day: 20              # 日内上限
+    min_confidence: 0.55                # 最低置信度
+    allowed_assets: ["stock", "etf"]    # 放开ETF（T+0品种）
+    force_liquidate_at_close: true      # 14:50强制平仓（仅股票）
+    force_liquidate_time: "14:50"       # 平仓时间
+    etf_priority: true                  # T+0 ETF优先路由
+    account_type: "small"
+
+  validator:    # 鳄鱼账户 — 盘后策略，Orchestrator 专属
+    initial_capital: 500000
+    max_positions: 15
+    single_position_pct: 0.10
+    stop_loss: 0.05
+    take_profit: 0.15
+    trailing_stop: 0.05
+    max_trades_per_day: 20
+    min_confidence: 0.50
+    account_type: "large"
+
+# ============================================================
+# Simulation (Paper Trading) — legacy, kept for compatibility
+# ============================================================
+simulation:
+  enabled: true
+  portfolio:
+    initial_capital: 50000
+    name: "main_paper"
+
+  fees:
+    commission_rate: 0.00025
+    min_commission: 5.0
+    stamp_tax_rate: 0.0005
+    transfer_fee_rate: 0.00001
+
+  constraints:
+    t1_settlement: true
+    board_lot: 100
+    limit_up_action: "reject_buy"
+    limit_down_action: "reject_sell"
+
+  risk:
+    max_position_pct: 0.20
+    max_sector_pct: 0.40
+    max_drawdown_halt: 0.15
+    max_trades_per_day: 10
+    kelly_fraction: 0.5
+    stop_loss_pct: 0.05
+    take_profit_pct: 0.15
+    exclude_st: true
+
+  # Slippage floor (下限) — 账户感知滑点(hunter 0.1%/validator 0.05%)+冲击成本为主,
+  # 本值仅作下限兜底(防极端情况滑点归零), 不再是主滑点(旧 0.002=0.2% 会压过账户差异)。
+  # 0.0 = ideal-fill mode.
+  slippage_penalty: 0.0005
+
+  backtesting:
+    default_lookback_years: 3
+    benchmark_index: "000300"
+    train_ratio: 0.7
+    min_trades_for_validation: 30
+
+# ============================================================
+# Analysis Engine
+# ============================================================
+analysis:
+  technical:
+    indicators:
+      sma: [5, 10, 20, 60, 120, 250]
+      ema: [12, 26]
+      rsi: [6, 14, 24]
+      macd: {fast: 12, slow: 26, signal: 9}
+      bollinger: {period: 20, std: 2}
+      kdj: {k: 9, d: 3, j: 3}
+      atr: {period: 14}
+
+  regime:
+    method: "heuristic"
+    lookback_days: 60
+    indicators:
+      - "market_breadth"
+      - "volume_ratio"
+      - "northbound_trend"
+      - "volatility"
+    # Scoring weights for the 5-dimension heuristic classifier
+    weights:
+      trend: 2.0
+      breadth: 1.0
+      volume: 0.5
+      volatility: 1.0
+      northbound: 0.5
+    # Regime classification thresholds
+    thresholds:
+      strong_bull: 2.5
+      weak_bull: 1.0
+      weak_bear: -1.0
+      strong_bear: -2.5
+    # Baseline volatility assumption (annualized)
+    baseline_volatility: 0.20
+
+  screening:
+    universe: "all_a_shares"
+    exclude_st: true
+    exclude_new_listings_days: 60
+
+  # Adaptive learning parameters — synchronized with learning_params.yaml
+  adaptive:
+    signal_thresholds:
+      WEAK_BULL:
+        min_change_pct: 0.8
+        min_confidence: 0.45
+        position_size_pct: 0.10
+        max_positions: 5
+      WEAK_BEAR:
+        min_change_pct: 2.0
+        min_confidence: 0.55
+        position_size_pct: 0.05
+        max_positions: 3
+      RANGING:
+        min_change_pct: 1.0
+        min_confidence: 0.50
+        position_size_pct: 0.08
+        max_positions: 4
+    risk_params:
+      stop_loss_pct: 0.05
+      take_profit_pct: 0.15
+      max_daily_trades: 5
+      max_drawdown_halt: 0.15
+      cooldown_after_losses: 3
+    learning_rate:
+      signal_confidence_adjust: 0.05
+      strategy_weight_adjust: 0.1
+      wisdom_boost: 0.03
+
+# ============================================================
+# Stop-Loss / Take-Profit Hierarchy
+# (strategy > risk_profile > global_simulation)
+# ============================================================
+# Global defaults (lowest priority):
+#   simulation.risk.stop_loss_pct: 0.05
+#   simulation.risk.take_profit_pct: 0.15
+# Risk profile overrides (⚠ 2026-10-05：【本层文件已不在生产目录】，见下):
+#   risk.stop_loss.hard_stop_pct: 0.08
+#   risk.take_profit.target_pct: 0.20
+#   ⚠ 2026-10-02 实测：这一层在生产上【零加载器】(曾被读的 config/risk/default.yaml 从不被读)
+#   ✅ 2026-10-05：该文件已【移出生产配置命名空间】⇒ tests/fixtures/risk_profile.dead.yaml
+#      ⇒ 上面两行是【设计值】⛔ 不是生效值；生效值在别处 —— 见账本 U2 / U18。
+# Strategy overrides (highest priority):
+#   strategies/momentum.yaml:  stop_loss: 0.08
+#   strategies/mean_reversion.yaml: stop_loss: 0.05
+#   strategies/value_investing.yaml: stop_loss: 0.10
+#   strategies/event_driven.yaml: stop_loss: 0.05
+
+# ============================================================
+# Performance Goals — differentiated by account role
+# ============================================================
+# Hunter (猎豹/5万): "动起来" > "赚多少" — 周转率 + 胜率优先
+# Validator (鳄鱼/50万): 稳健复利 — 收益率 + 回撤控制优先
+performance_goals:
+  hunter:
+    monthly_turnover_ratio: 2.0    # 月周转率 ≥ 200%（总交易额/本金）
+    min_win_rate: 0.55             # 胜率 ≥ 55%
+    monthly_return: 0.01           # 月收益 ≥ 1%（次要）
+    max_holding_days: 7            # 单笔持仓 ≤ 7天（超时强制减半）
+    min_cash_ratio: 0.20           # 保留 ≥ 20% 现金捕捉机会
+  validator:
+    monthly_return: 0.02           # 月收益 ≥ 2%（主要）
+    max_drawdown: 0.05             # 最大回撤 ≤ 5%
+    max_holding_days: 20           # 单笔持仓 ≤ 20天
+
+# ============================================================
+# Alerting (Phase 2 — disabled)
+# ============================================================
+alerting:
+  enabled: false
+  channels: []
+
+# ============================================================
+# Trading (Phase 3 — disabled)
+# ============================================================
+trading:
+  enabled: false
+  broker: null
+  confirmation_required: true
+  max_daily_trade_value: 50000

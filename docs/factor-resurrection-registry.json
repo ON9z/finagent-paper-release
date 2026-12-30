@@ -1,0 +1,198 @@
+{
+  "updated": "2026-09-12",
+  "_note": "死因子复活登记簿种子(32原子因子)。death_category 见 factor_resurrection_registry.DEATH_CATEGORIES。revived=false 均待人审。",
+  "factors": {
+    "ret": {
+      "name": "ret", "death_category": "truly_dead",
+      "death_detail": "动量, 7技术因子21死之一; 分钟/日线方向预测AUC≈0.50",
+      "revive_condition": "换另类数据或高频信号维度, 否则不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "rel_ret": {
+      "name": "rel_ret", "death_category": "truly_dead",
+      "death_detail": "相对动量, 技术因子全证伪",
+      "revive_condition": "换另类数据维度, 否则不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "sector_ret": {
+      "name": "sector_ret", "death_category": "truly_dead",
+      "death_detail": "板块动量, L1/L2/行业内/地域32省全sign-flip",
+      "revive_condition": "换板块定义或交互维度, 否则不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "sector_rel_ret": {
+      "name": "sector_rel_ret", "death_category": "truly_dead",
+      "death_detail": "板块相对强弱唯一真值=单边负向过滤器(做多输家≈0不对称反转), size中性后不缩水",
+      "revive_condition": "仅作为单边负向过滤器(排除做多输家)可用, 非选股alpha", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "turnover_avg": {
+      "name": "turnover_avg", "death_category": "truly_dead",
+      "death_detail": "换手率均值, 量价技术因子",
+      "revive_condition": "不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "turnover_zscore": {
+      "name": "turnover_zscore", "death_category": "truly_dead",
+      "death_detail": "换手z-score, 量价技术因子",
+      "revive_condition": "不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "vol_ratio": {
+      "name": "vol_ratio", "death_category": "truly_dead",
+      "death_detail": "量比=流动性幻觉, 非真放量信号(科创板volume~100x量纲bug已修, 比值~100x是bug/20-50x且VWAP≈close才是真放量)",
+      "revive_condition": "不复测(量比本质无alpha)", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "close_pos": {
+      "name": "close_pos", "death_category": "truly_dead",
+      "death_detail": "收盘位置, 技术因子",
+      "revive_condition": "不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "ret_vol": {
+      "name": "ret_vol", "death_category": "truly_dead",
+      "death_detail": "波动率, 技术因子(逆波动率翻正=低波动β马甲NWt<2)",
+      "revive_condition": "不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "gap": {
+      "name": "gap", "death_category": "truly_dead",
+      "death_detail": "缺口因子(gap落刀), 技术因子",
+      "revive_condition": "不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "pe_ttm": {
+      "name": "pe_ttm", "death_category": "truly_dead",
+      "death_detail": "市盈率, 估值全死",
+      "revive_condition": "不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "pb": {
+      "name": "pb", "death_category": "truly_dead",
+      "death_detail": "市净率, 估值全死",
+      "revive_condition": "不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "size": {
+      "name": "size", "death_category": "beta_disguise",
+      "death_detail": "小盘β非alpha; 幸存者修正后超额转负; 动态成本下h5/h10净转负仅h20活(唯一双regime稳健=β)",
+      "revive_condition": "在幸存者完整宇宙+诚实成本+行业/规模中性化后h20仍净超额且不缩水→升真alpha; 否则保持β定性(用于防御/择时暴露非选股)",
+      "review_cadence": "cost_sensitivity", "revived": false, "last_review": "2026-09-12"
+    },
+    "ps_ttm": {
+      "name": "ps_ttm", "death_category": "truly_dead",
+      "death_detail": "市销率, 估值(ps/pcf n=251数据气候)",
+      "revive_condition": "不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "pcf_ncf": {
+      "name": "pcf_ncf", "death_category": "truly_dead",
+      "death_detail": "市现率, 估值(ps/pcf n=251数据气候)",
+      "revive_condition": "不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "dt_inst_net": {
+      "name": "dt_inst_net", "death_category": "regime_tailwind",
+      "death_detail": "机构净流入, 横截面alpha但DSR0.404 fail/覆盖3.74%(<5%窄通道下界)/regime顺风(机构净卖出-1076亿却选股+8-9%)",
+      "revive_condition": "DSR≥0.95且regime条件化后各桶同号显著→升NARROW候选; 波动率/回撤深度分面(低波ir0.517)是真杠杆→转constraint预注册",
+      "review_cadence": "oos_2mo", "revived": false, "last_review": "2026-09-12"
+    },
+    "insider_net": {
+      "name": "insider_net", "death_category": "truly_dead",
+      "death_detail": "股东增减持, 实名增减持≠信息(t≈0), 资金流突变t≈0",
+      "revive_condition": "不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "block_premium": {
+      "name": "block_premium", "death_category": "truly_dead",
+      "death_detail": "大宗折溢价率, 12回测全FAIL",
+      "revive_condition": "不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "block_inst_net": {
+      "name": "block_inst_net", "death_category": "truly_dead",
+      "death_detail": "大宗机构专用净买入, 全FAIL(机构alpha是龙虎榜通道特有非普遍机构事件)",
+      "revive_condition": "不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "main_net_flow": {
+      "name": "main_net_flow", "death_category": "truly_dead",
+      "death_detail": "主力资金流, 09-07双确认显著负α(资金流全死)",
+      "revive_condition": "不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "super_large_flow": {
+      "name": "super_large_flow", "death_category": "truly_dead",
+      "death_detail": "超大单资金流, 资金流全死",
+      "revive_condition": "不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "roe": {
+      "name": "roe", "death_category": "truly_dead",
+      "death_detail": "净资产收益率, 基本面全死; 仅回撤轴单桶正t≈2.3<Bonferroni k=288(描述性尾风)",
+      "revive_condition": "不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "roa": {
+      "name": "roa", "death_category": "truly_dead",
+      "death_detail": "总资产收益率, 基本面全死",
+      "revive_condition": "不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "net_margin": {
+      "name": "net_margin", "death_category": "truly_dead",
+      "death_detail": "净利率, 基本面全死",
+      "revive_condition": "不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "revenue_growth": {
+      "name": "revenue_growth", "death_category": "data_defect",
+      "death_detail": "营收增速, pub_date PIT证伪look-ahead(t4.7→0.11), 曾PASS 09-12是未来函数马甲",
+      "revive_condition": "用真实披露日PIT(pub_date)重测; 若PIT修正后|IC|≥0.03且NW t≥2→复活为候选",
+      "review_cadence": "quarterly", "revived": false, "last_review": "2026-09-12"
+    },
+    "profit_growth": {
+      "name": "profit_growth", "death_category": "truly_dead",
+      "death_detail": "利润增速, 基本面全死",
+      "revive_condition": "不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "debt_to_asset": {
+      "name": "debt_to_asset", "death_category": "truly_dead",
+      "death_detail": "资产负债率, 是过滤器非选股alpha",
+      "revive_condition": "仅作质量过滤(筛除高杠杆), 不单独选股", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "analyst_rating": {
+      "name": "analyst_rating", "death_category": "data_defect",
+      "death_detail": "研报评级, ⭐死于【覆盖闸】(⛔ 非 α≈0): analyst_upside 覆盖 17.9% 被 gate8(<20%) 卡 ⇒ 判 FAIL，但 FAIL≠死(同 dt_inst_net 口径)。2026-10-16 重判 truly_dead→data_defect",
+      "revive_condition": "覆盖≥20% 且报告 PIT 修正后重测(⭐ 覆盖若修得动=可复活候选杠杆), 否则不复测", "review_cadence": "quarterly", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "analyst_upside": {
+      "name": "analyst_upside", "death_category": "beta_disguise",
+      "death_detail": "分析师目标价空间, 毛0.756%=费用+动量β; 成本修正后h20活但仍是β非α",
+      "revive_condition": "费用+PIT修正后若仍有净α且中性化动量后不缩水→升真alpha; 否则保持β定性",
+      "review_cadence": "cost_sensitivity", "revived": false, "last_review": "2026-09-12"
+    },
+    "rating_upgrade": {
+      "name": "rating_upgrade", "death_category": "truly_dead",
+      "death_detail": "评级上调(研报评级), 覆盖极稀疏(0.42%)+前视修正后不显著(会员溢价 t1.84→0.71)。⚠ 原文『仅回撤轴单桶正t≈2.3<Bonferroni』系从 roe 误复制(2026-10-16 订正); ⚠ 三处记录互不等·未对账(本簿/代码簿10年重验FAIL t=1.04/−0.37/−3.06/因子自产物 t=2.77)",
+      "revive_condition": "不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "moneyflow_surge": {
+      "name": "moneyflow_surge", "death_category": "truly_dead",
+      "death_detail": "资金流突变, t≈0(资金流全死)",
+      "revive_condition": "不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    },
+    "smart_analyst": {
+      "name": "smart_analyst", "death_category": "truly_dead",
+      "death_detail": "聪明钱×分析师交互, 全死",
+      "revive_condition": "不复测", "review_cadence": "never", "revived": false,
+      "last_review": "2026-09-12"
+    }
+  }
+}

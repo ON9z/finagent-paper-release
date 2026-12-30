@@ -1,0 +1,11 @@
+stem	verdict	quote	reason
+finagent-distillation-verdict-not-yet	NO	该「不做」已被【用户】推翻	文件开头即逐字标明该「不做」已被用户 10-08 推翻并改判为「做」，属同文件内显式更正。
+finagent-factor-family-synthesis-p0	NO	限【等权】单一口径——⛔ 非整类	文件头把结论限定为等权单一口径、非整类；加权/正交化/条件/ML 算子未测。
+finagent-factorpnl-rebuild-oom-fix	NO	若走这条路**取不到**, 必须照实标「未完成」	负面表述均绑在具体崩溃现场或该路径上，并显式禁止把「未完成」读成「无增量」。
+finagent-llm-researcher-phase1	YES	次日方向、事件驱动、估值、单因子、线性组合均已证伪	以 n=3/n=6 的结果对五条研究线下「均已证伪」的整类判决；文件内 n=6 告警只挂在 Phase2 组合段，未覆盖该行。
+finagent-mc4-residual-is-ruler-not-model	NO	真作用域 = **该轴**（§19/§20 的新闻工具轴）·⛔ **不是**「全训练路径」	「训练路径收线」的越界已有 10-15 ① 订正，并在同一文件内逐字把作用域收回为该轴。
+finagent-minute-data-infeasible	NO	限【已枚举 tushare/baostock/akshare-东财/新浪-腾讯 ~4源】	存在性否定已限定为已枚举的 4 个源、并声明「非全域」；正文另限 2016 起年际回补。
+finagent-overfalsification-review	NO	四问都过 + 多因素边际不显著 + 多执行方式全负 + 反向也≈0	每个「真死」均附四问与多因素、多执行、反向证据；未过四问者标为修正或待验证。
+finagent-p08-dsr-drift-already-fixed	NO	DSR 为唯一失败闸门的行数 = 0	「没有一条失败是计数器造成」限定在 99 行产物，并按 fix_scope/stale_artifact/verdict_impact 分字段限定。
+finagent-pcf-source-availability	NO	只证伪 3 端点 + `/disclosure/fund/etf/` 公告页	正文自标「未核」并限定为只否定 3 个端点与公告页，明确非全域。
+finagent-regime-beta-timing	NO	限【一类择时规则 300>MA200 + buyhold/rotate 三形状】——⛔ 未见其它 regime 信号/择时族	「闭合」结论已在文件头限定为 MA200 一类择时规则三形状，未覆盖其它 regime 族。

@@ -1,0 +1,14 @@
+COMMAND (git.exe called directly with cwd=C:/Users/<USER>\finagent; no shell, no MSYS path translation):
+  git rev-list --all --objects   -> count lines ending in .env
+  git cat-file -t e99eb7e250c7
+  git remote -v
+
+OUTPUT:
+git rev-list --all --objects : rc=0 ; total object lines=22039 ; lines ending .env = 0
+  .env blob lines: (none)
+git cat-file -t e99eb7e250c7 : rc=128 ; stdout='' ; stderr='fatal: Not a valid object name e99eb7e250c7'
+git remote -v : rc=0 ; stdout='' ; stderr=''
+
+READ: 0 .env blobs remain in git history; the old blob id no longer exists; no remote is configured.
+      => the objective half of W10 was already done. The remaining half (where .env should live,
+      or moving it out of the repo) is a user decision (K2).

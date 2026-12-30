@@ -1,0 +1,201 @@
+{
+  "slice": "s2",
+  "items": [
+    {
+      "uid": "O2",
+      "ledger_line": 2048,
+      "lead": "未",
+      "sec": "O. 其他",
+      "class": "BLOCKED-AUTH",
+      "the_thing": "把写生产库的采集脚本（含 collect_concept_boards_ths.py）那把「裸 PID 锁」换成内核锁（msvcrt.locking / 原子句柄），并让「锁跳过」不再静默退 0。",
+      "done_criterion": "复跑 python -X utf8 -m pytest tests/test_lock_stale_delete_race_is_closed.py -q ⇒ 那条 xfail(strict) 转 pass 且余下保持绿（今日实测 = 5 passed, 1 xfailed ⇒ 缺陷仍钉着）；且 collect_concept_boards_ths.py 里不再存在 os.path.exists(LOCK_FILE)+os.remove 的手写 PID 文件锁。",
+      "why": "引格内原文：「⭐ 而 src/web_server.py:1826-1828 早已给出一条同时关掉【两个方向】的修法：内核锁 msvcrt.locking（**原子** ⇒ 无 TOCTOU；**进程死亡由 OS 自动释放** ⇒ 无陈旧锁）」·「⑥ ⛔ 处置：本条【保持未修】—— 它要的是「把内核锁接进 5 个**写生产库**的脚本」= **改设计 + 触生产边界** ⇒ 按用户指令**只判不动**」·「⛔ **所以哪怕将来授权迁移，也【必须同时】处理「跳过要变响」那半**（⚠ 而本脚本现是 sys.exit(0)）」",
+      "evidence": [
+        "ls collect_concept_boards_ths.py -> 18003 bytes, 仓根（非 src/agent/，账本旧引用 src/agent/… 已漂）",
+        "sed -n '160,240p' collect_concept_boards_ths.py -> 逐字含 `if os.path.exists(LOCK_FILE)` / `_pid_running` 用 `return str(pid) in r.stdout` / `os.remove(LOCK_FILE)` / `open(LOCK_FILE, \"x\")` / `_release_lock` 无条件 os.remove（无属主校验）",
+        "grep -n '^DB' collect_concept_boards_ths.py -> :46 DB = r\"<EXCLUDED_DATA_ROOT>\\database\\market_data.db\" ⇒ 写生产库成立",
+        "python -m pytest tests/test_lock_stale_delete_race_is_closed.py -q -> 5 passed, 1 xfailed（strict ⇒ 缺陷仍在）"
+      ],
+      "blockers": [
+        "改生产路径代码（5 个脚本均写生产库 market_data.db）",
+        "改设计（换锁的原语）＋ 加机制（MECH_FROZEN 生效中）",
+        "⚠ 与 exec53-authmap.md §2 片2「可改代码修缺陷」冲突：本条在片2 分诊口径（src/生产行为）下判 BLOCKED-AUTH，请领队按同一口径复核"
+      ]
+    },
+    {
+      "uid": "O4",
+      "ledger_line": 2050,
+      "lead": "未",
+      "sec": "O. 其他",
+      "class": "BLOCKED-AUTH",
+      "the_thing": "决定要不要加那条「按返回码/产物判完成」的守卫（须双向判据），并把「被打断≠成功」这条信息接进一个运行期消费者。",
+      "done_criterion": "grep -rn \"LastTaskResult\" --include=*.py --include=*.bat . 的结果里出现【运行期消费者】（今日实测 13 处全是注释/一次性脚本/测试）；且该判据双向——「被打断」时为假、「真跑完」时为真（⛔ 只断言非 0 会被「表本来就空」空满足）。",
+      "why": "引格内原文：「⭐ AUDIT-S6.json 的 cell_claim 逐字 ——「FinAgent_ConceptBoard 被打断却记 LastTaskResult=0（蓝屏打断但 schtasks 报成功 → **若下游有「看返回码判完成」逻辑会误判采全**）」⇒ ⭐ **即：「完成判定」= 那条【按返回码判完成】的守卫**」·「③ ⚠ 故本行剩余半（要不要加「按返回码判完成」的那道守卫）确实住在 longrun_sentinel.py = **机制** ⇒ MECH_FROZEN ⇒ 归属不变（需解冻事件）」·「⚠ 判据必须【双向】：既要在「被打断」时为假，也要在「真跑完」时为真」",
+      "evidence": [
+        "grep -rn LastTaskResult (src/scripts/tests/*.bat) -> 13 处，逐条归类：backup_task.bat:8 / mairui_task.bat:8 = .bat 注释；collect_concept_boards_ths.py:216,357 = 注释；scripts/optimize_db.py:552 = 注释；logs/tmp/* = 一次性；tests/* = 测试 ⇒ 无运行期消费者",
+        "grep -n concept_boards_ths -A6 scripts/longrun_sentinel.py -> :145-149 已有 job（table=_concept_snapshot_state, col=last_snapshot_date, tol=50, regular_producer=True）⇒ 产物型判据已在哨兵里（age 型）"
+      ],
+      "blockers": [
+        "解冻机制冻结面（加守卫 = 新机制，MECH_FROZEN 生效中；三类解冻事件之外不做）",
+        "⚠ 账本内部口径冲突：KS-OUT-3.json 写「不需要用户」，10-02 复核写「需解冻事件」⇒ 归记录，本分类按后者"
+      ]
+    },
+    {
+      "uid": "52",
+      "ledger_line": 2347,
+      "lead": "开",
+      "sec": "执行 / 稳定性",
+      "class": "BLOCKED-AUTH",
+      "the_thing": "给跨日 pending 挂单加一条「有年龄上限的保留/作废策略」（落在交易路径里）——今天只有可见性闸、没有任何策略。",
+      "done_criterion": "代码里出现年龄上限常量 + AsyncOrderManager 内的回收/告警分支，且有一条测试用临时库喂一条 created_at 为 2 天前的 pending 行 ⇒ 被处置（或出告警）；原来的可见性断言 python -X utf8 -m pytest tests/test_pending_orders_have_age_visibility.py -q 仍 2 passed。",
+      "why": "引格内原文：「⚠ 我**未改代码**：加作废策略 = **改交易路径行为** ⇒ 归用户裁。⛔ 本条仍 ⏳ 开。」·「⭐ 且 src/simulation/async_orders.py 的模块 docstring **自己声明**了三项重构（动态限价 / 分批入场 / 信号后验证）⇒ **跨日 pending 是【设计】** ⇒ ⛔「一刀切作废」从一开始就不该是候选」·「④ ⚠ 边界（照实）：本闸**只测得到「有没有」**，⛔ 测不到「该不该作废」（⚠ 那是口径）」",
+      "evidence": [
+        "python -m pytest tests/test_pending_orders_have_age_visibility.py -q -> 2 passed（可见性闸在位且绿 = 空满足）",
+        "sqlite3 mode=ro: SELECT status,COUNT(*) FROM pending_orders GROUP BY status -> cancelled 68 / filled 81",
+        "sqlite3 mode=ro: SELECT COUNT(*) FROM pending_orders WHERE status='pending' AND created_at < datetime('now','-1 day') -> 0"
+      ],
+      "blockers": [
+        "改交易路径行为（src/simulation/async_orders.py）",
+        "策略口径本身也需先裁（「一刀切作废」已被 docstring 排除）"
+      ]
+    },
+    {
+      "uid": "58",
+      "ledger_line": 2353,
+      "lead": "开",
+      "sec": "执行 / 稳定性",
+      "class": "DONE_RECORD",
+      "the_thing": "把已生效的裁定（anomaly BUY 的 confidence=0.45 = 【借来的安全】型隐性耦合，非「有意兜底」、非「当前正在造成危害的缺陷」）写进格首并让首标记与裁决对齐。",
+      "done_criterion": "格首出现该裁定逐字 + 首标记按用户裁决对齐；机制侧的派生复跑 SELECT COUNT(*), COUNT(DISTINCT confidence) FROM pre_gate_signals WHERE strategy_name='anomaly' AND signal_type='BUY' ⇒ (667, 1)（数值来自本行自己给的派生命令）。",
+      "why": "引格内原文：「⭐ 2026-10-02 轮 111 —— 本行 ⑥ 的裁定（**用户 2026-10-02 点名「58 的 0.45」**…）：判决 = ⛔ 不是「有意兜底」，⛔ 也不是「当前正在造成危害的缺陷」，而是【**借来的安全**】型隐性耦合。⚠ 只 append；⛔ 未动首标记（本行 ⑤ 自裁 action=update_cell ≠ 可闭）」· NOW.md 逐字：「**58**(已裁·判决待对齐)」· 审计处方（OPEN-FOR-YOU-20261001.md 第 7 行）：action=update_cell「这一格写错了，去改格」",
+      "evidence": [
+        "sqlite3 mode=ro: SELECT COUNT(*), COUNT(DISTINCT confidence) FROM pre_gate_signals WHERE strategy_name='anomaly' AND signal_type='BUY' -> (667, 1)",
+        "grep -n '58' docs/anchor/NOW.md -> 「**58**(已裁·判决待对齐)」列在「仍归你」",
+        "docs/OPEN-FOR-YOU-20261001.md:377 -> 处方 = 「改格」（把已生效的裁定写进格首）"
+      ],
+      "blockers": [
+        "关闭/改格归用户（本仓口径：关记录不解给 agent）"
+      ]
+    },
+    {
+      "uid": "126",
+      "ledger_line": 2419,
+      "lead": "⏳",
+      "sec": "审计 · 交易/执行",
+      "class": "BLOCKED-AUTH",
+      "the_thing": "在 AsyncOrderManager（src/simulation/async_orders.py）内给 failed 终态加「有年龄上限的保留策略 + 一个计数告警」（⛔ 不是让 clean_test_orders 也删 failed）。",
+      "done_criterion": "存在一个能看见 failed 计数的消费者（现有 get_pending_stats 只数 status='pending'），且有一条测试喂一条很老的 failed 行（临时库）⇒ 被回收且计数可见；今天 failed 恒 0（SELECT COUNT(*) FROM pending_orders WHERE status='failed' = 0）只是「还没开始累积」。",
+      "why": "引格内原文：「⏳ 待办（⚠ 修法**不能**是「让 clean_test_orders 也删 failed」 —— 该脚本本身已因「无 test/live 判别」被记为 A5 危险项；应在 AsyncOrderManager 内做**有年龄上限**的保留策略并配一个计数告警）」·「⭐ 根因是**我自己的改动**：以前异常后订单**留在 pending** ⇒ 会被那个脚本扫走；改成终态 failed 后 ⇒ **掉出 WHERE 子句 ⇒ 永久驻留**」·「⚠ 且 failed **对现有每一个计数器都不可见**（get_pending_stats 只数 status='pending'）⇒ 没人会看到它在涨」",
+      "evidence": [
+        "sed -n '486,492p' src/simulation/async_orders.py 侧证：写者存在（账本逐字「UPDATE pending_orders SET status='failed', retry_count=?」）",
+        "sqlite3 mode=ro: SELECT status,COUNT(*) FROM pending_orders GROUP BY status -> cancelled 68 / filled 81（无 failed）",
+        "sqlite3 mode=ro: SELECT COUNT(*) FROM pending_orders WHERE status='failed' -> 0"
+      ],
+      "blockers": [
+        "改交易路径代码（src/simulation/async_orders.py）",
+        "加机制（保留策略 + 计数告警，MECH_FROZEN 生效中）",
+        "⚠ 与 exec53-authmap.md §2 片2 授权面冲突（同 52），请领队统一口径"
+      ]
+    },
+    {
+      "uid": "127",
+      "ledger_line": 2420,
+      "lead": "⏳",
+      "sec": "审计 · 交易/执行",
+      "class": "BLOCKED-AUTH",
+      "the_thing": "按【数据流】口径（返回值是否真的进了 if/门禁）把「读状态失败 ⇒ 静默默认值」这一类普查完，并修掉其中真实的 fail-open 点。",
+      "done_criterion": "python -X utf8 logs/tmp/_127_failopen_census.py 打出分母（扫过 N 个 .py / 484 / 248）且每个候选点都标了「消费表达式是否门禁」；每个被修的点都有一条能喂出「读不到」而变红的测试（形状照 limitup_pool_mairui 那处已做到的）。",
+      "why": "引格内原文：「⚠⚠ **「读状态失败 ⇒ 静默返回默认值」这一类只修了 2 处**（#7）」·「⛔ 别用「调用**行**里含比较符」当判据（f-string 会骗人）；✅ 要顺着那个返回值找它的**消费表达式**，看它是否**真的进了 if ／ 门禁** ⇒ ⭐ 即从「**行的形状**」改到「**数据流**」」·「准确说法是**这个配额闸【fail-open】**（⛔ 不是「不影响采集」，而是「**影响采集，且方向是放行**」）」",
+      "evidence": [
+        "find . -name <member>.py -> 22 条清单里 src/ 占多数：src/agent/account_optimizer.py · constraint_experience.py · constraint_judge.py · dividend_lowvol_selector.py · factor_backtester.py · src/data/market/limitup_pool_mairui.py · src/utils/source_quota.py · src/utils/sqlite_cache.py（scripts/ 只 3 条：backfill_daily / checklist_hook / defect_claim_gate）",
+        "ls logs/tmp/_127_failopen_census.py -> 4149 bytes（现成仪器，gitignore 目录）"
+      ],
+      "blockers": [
+        "多数成员在 src/（生产路径）⇒ 修它们 = 改生产行为",
+        "新增闸/机制（MECH_FROZEN）",
+        "⚠ 子步骤「按数据流重跑普查」本身是只读、可 DOABLE，但本条完成仍卡在上面两条"
+      ]
+    },
+    {
+      "uid": "106",
+      "ledger_line": 2438,
+      "lead": "开",
+      "sec": "审计 · 数据层",
+      "class": "BLOCKED-AUTH",
+      "the_thing": "修完「9→sh/sz」北交所前缀那一类的剩余 3 处（src/agent/execution_pipeline.py::_ts_code · src/data/sources/zzshare_client.py::_to_ts_code · sina_prefix），并按 backfill_minute 的写法给 KNOWN_GAPS 里那 3 条依赖会变的量的豁免补触发条件。",
+      "done_criterion": "两条可复跑：(a) SELECT COUNT(*) FROM stock_daily WHERE code LIKE '4%' OR code LIKE '8%' OR code LIKE '92%' 应恒为 0（今日实测 = 0）· (b) grep -c \"NOT LIKE '8%'\" src/data/pipeline.py 应为 1（今日实测 = 1）⇒ 两条任一变化 ⇒ 那两条豁免立刻过期；另 tests/test_exchange_prefix_census.py 保持全绿。",
+      "why": "引格内原文：「⭐ **src/agent/execution_pipeline.py::_ts_code ⚠【仍未修】** · ⭐ **src/data/sources/zzshare_client.py::_to_ts_code ⚠【仍未修】**」·「⭐ **结论：#106 收口的前置是【把那 3 条豁免的触发条件补上并让它们重新可判】**…⚠ **并记**：⚠ 而那是一次**改被守卫守着的表**的动作（⚠ 表已被 test_known_gaps_still_exist 守着）⇒ ⭐ **一次决定**」·「⛔ **本行不得 close**（K5 同类只修一处，还剩别的）」",
+      "evidence": [
+        "sqlite3 mode=ro: SELECT COUNT(*) FROM stock_daily WHERE code LIKE '4%' OR code LIKE '8%' OR code LIKE '92%' -> 0",
+        "grep -c \"NOT LIKE '8%'\" src/data/pipeline.py -> 1（排除行仍在 :405-407）",
+        "grep -n KNOWN_GAPS tests/test_exchange_prefix_census.py -> 表在 :41 起，准入判据写在 :36-40",
+        "python -m pytest tests/test_exchange_prefix_census.py -q（与另两条合跑）-> 21 passed"
+      ],
+      "blockers": [
+        "改生产数据路代码（src/data/sources/*、src/agent/execution_pipeline.py）",
+        "改被 test_known_gaps_still_exist 守着的表 = 一次决定",
+        "⚠ 4/8/92 码今天不可达（stock_daily 0 行）⇒ 部分修复无法就地验证"
+      ]
+    },
+    {
+      "uid": "112",
+      "ledger_line": 2449,
+      "lead": "开",
+      "sec": "审计 · 因子研究 / 学习（中低）",
+      "class": "DECIDE",
+      "the_thing": "决定「建不建带生效日的行业/ST 历史表」——那是唯一的真修法；决定之前，换列（name LIKE → is_st）或加 flag 都不解 PIT。",
+      "done_criterion": "用户回「建」或「不建」；若「建」⇒ 库里有 industry_history（或 stocks 增 industry_sw_l1_effective_date）且 grep -n \"name LIKE '%ST%'\" src/agent/factor_backtester.py = 0 命中；若「不建」⇒ 把「当前快照 + 机器可读标注」的口径写进输出契约并保持 tests/test_industry_snapshot_caveat_in_output.py 绿。",
+      "why": "引格内原文：「⇒ ⭐ **真修法只有一条：建带生效日的行业/ST 历史**（bugfix-2 的 112/148 处方也这么说：「建 industry_history(...) 或加 industry_sw_l1_effective_date」）⇒ ⚠ **那是【数据依赖的设计决定】，⛔ 我不自行做**」·「⛔ 本条 ⏳ 开（**两半都仍在**）」· NOW.md 逐字：「⭐**#112**(ST名史·口径①已标价·建表待裁)」",
+      "evidence": [
+        "grep -n \"name LIKE '%ST%'\" src/agent/factor_backtester.py -> :720 命中 1（判据「应 0 命中」⇒ 未修）",
+        "grep -n 'def _load_industry' src/agent/factor_backtester.py -> :733（账本旧引 :543/:729 ⇒ 行号已漂，用符号名）",
+        "sqlite3 mode=ro: 含 industry/sector 的表 = ['sector_performances']（业绩表，非分类历史）",
+        "sqlite3 mode=ro: PRAGMA table_info(stocks) -> code/name/market/industry_sw_l1..l3/list_date/delist_date/is_st/total_shares/float_shares/updated_at/area ⇒ 无任何生效日列"
+      ],
+      "blockers": [
+        "建表 = 写生产库（须用户点名 / 走片4 型授权）",
+        "数据依赖的设计决定（历史行业分类数据从哪来、能否取到）"
+      ]
+    },
+    {
+      "uid": "#148",
+      "ledger_line": 2824,
+      "lead": "开",
+      "sec": "十五、09-18 凌晨新增编号（只增不改）",
+      "class": "DECIDE",
+      "the_thing": "与 #112 是同一对象的另一份编号（同一处、同一决定）——#148 只把影响面写宽（DEFAULT_NEUTRALIZE=\"sector,size\" ⇒ 喂每一个因子的中性化），已落地的是可见性 note + 回归锁；待裁的仍是「建不建带生效日的历史表」。",
+      "done_criterion": "同 #112；#148 特有的复跑：python -X utf8 -m pytest tests/test_industry_snapshot_caveat_in_output.py -q ⇒ 6 passed（note 仍在输出里）。⚠ 改一次要【同时销两条】。",
+      "why": "引格内原文：「#148 是**同根同处**的富条目（它自己也逐字写「与 #112 第一半同根同处」）⇒ 改一次要**同时销两条**」·「⭐ **本行仍【不闭】**（行业分类那一半仍无 PIT；⚠ 真修法仍缺**带生效日的历史表**）」·「⭐ **这一列喂的是【每一个因子】的中性化**，⛔ 不止 sector_ret/sector_rel_ret」",
+      "evidence": [
+        "python -m pytest tests/test_industry_snapshot_caveat_in_output.py -q（与另两条合跑）-> 21 passed（含本文件的 6 条）",
+        "ls tests/test_industry_snapshot_caveat_in_output.py -> 5108 bytes（回归锁在位）",
+        "grep -n \"name LIKE '%ST%'\" src/agent/factor_backtester.py -> :720 ⇒ 与 #112 同一处、同一未修状态"
+      ],
+      "blockers": [
+        "与 #112 同一决定（建表 = 写生产库 + 设计决定）",
+        "必须与 #112 同时销账，⛔ 不许只销一条"
+      ]
+    },
+    {
+      "uid": "#163",
+      "ledger_line": 2846,
+      "lead": "开",
+      "sec": "十七、09-18 凌晨追加（只增不改）",
+      "class": "BLOCKED-AUTH",
+      "the_thing": "全仓复查 15+ 个 max_tokens 过小的 LLM 调用点（逐个定值，⛔ 不盲目抬到 2000），把「空返回」按调用点各自的用途修掉。",
+      "done_criterion": "grep -rnE \"max_tokens\\s*=\\s*[0-9]{1,3}\\b\" --include=*.py src/ scripts/ 的每个真实代码位点，要么被抬到该调用点的实测安全值、要么带一句「为什么这么小」；并能复跑证明不再出 finish_reason='length' + 正文空（llm_calls 表在本仓生产库 market_data.db）。",
+      "why": "引格内原文：「⚠ **仅修了一处** —— 全仓另有 **15+ 个调用点 max_tokens 在 200~600**（briefing.py:277/470/508 · retriever…）」·「⛔ **我不改任何一个 max_tokens**（⚠ 处方禁止盲目抬）」·「⭐ 所以：先修【task 传播】才谈得上按 task 聚合 —— ⚠ 即 #163 的步骤①有一个前置件」（⚠ 该前置件已于 2026-10-01 落地：见 tests/test_llm_chat_call_sites_pass_task.py 的 docstring 与 21 passed）",
+      "evidence": [
+        "grep -rnE \"max_tokens\\s*=\\s*[0-9]{1,3}\\b\" --include=*.py src/ scripts/ | wc -l -> 18（其中至少 3 条是注释：announcement_parser.py:228 · briefing.py:531 · briefing.py:584）",
+        "grep -rn '.chat(' --include=*.py src/ -> 25 处，其中带 task= 的 4 处（含 llm_client.py:701 的转发）；src/agent/memory.py:1533 consolidate_weekly 那处逐字无 task=",
+        "ls tests/test_llm_chat_call_sites_pass_task.py -> 21792 bytes（A131 默认拒绝守卫在位）；合跑 python -m pytest 该文件 + 另两条 -> 21 passed",
+        "sqlite3 mode=ro 逐备份扫 llm_calls：<EXCLUDED_DATA_ROOT>/database/market_data.db -> (517 行, 228 行 task IS NULL) = 44% NULL"
+      ],
+      "blockers": [
+        "改生产 LLM 调用路径（src/agent/{briefing,orchestrator,memory,reflector,strategist,...}.py）",
+        "抬 max_tokens = 增 token 花费（不在「不花钱」内）",
+        "src/agent/memory.py 写生产库 agent_memory.db"
+      ]
+    }
+  ]
+}

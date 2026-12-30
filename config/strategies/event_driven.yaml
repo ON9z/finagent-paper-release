@@ -1,0 +1,36 @@
+strategy:
+  name: "event_driven"
+  display_name: "事件驱动策略"
+  type: "event_driven"
+  description: "基于政策利好、业绩预告、北向资金异动等事件进行交易"
+
+  params:
+    policy_impact_threshold: 2.0
+    sentiment_threshold: 0.6
+    northbound_anomaly_std: 2.0
+    earnings_surprise_min: 0.1
+    max_holding_days: 10
+    stop_loss: 0.05
+
+  universe:
+    pool: "all_a_shares"
+    exclude_st: true
+
+  events:
+    - type: "policy_boost"
+      weight: 0.3
+    - type: "earnings_surprise"
+      weight: 0.25
+    - type: "northbound_anomaly"
+      weight: 0.25
+    - type: "sentiment_spike"
+      weight: 0.2
+
+  position_sizing:
+    method: "kelly"
+    max_position_pct: 0.05
+    max_stocks: 20
+
+  signals:
+    buy_condition: "combined_event_score > 0.5 AND price > ma20"
+    sell_condition: "holding_days >= max_holding_days OR event_score < 0.2 OR stop_loss_hit"

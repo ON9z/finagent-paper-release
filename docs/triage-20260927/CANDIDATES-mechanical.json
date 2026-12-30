@@ -1,0 +1,762 @@
+{
+ "why": "代理量：格内出现 7-8 位十六进制(像 commit) 或 完成语 ⇒ ⚠ 不等于已完成，需人读核实",
+ "count": 108,
+ "items": [
+  {
+   "id": "6",
+   "section": "🧭 2026-09-23 夜场产出入口（⚠ 本节是快照，不是索引 —",
+   "sig": "commit",
+   "head": "前向影子的实现",
+   "status_head": "🚧 部分完成 2026-09-24 01:1x —— 最小可判核心已落：src/agent/forward_shadow_gate.py + tests/test_forward_shadow_gate.py（12 测试）· 全量 1092 passed（10"
+  },
+  {
+   "id": "A8",
+   "section": "🚧 活动挂起项",
+   "sig": "commit/word",
+   "head": "#62/#63 + 6 项新发现（正式编号 #128-#134，含 #129 盘满打爆实盘 / #128 分钟线零备份）—— 已授权（3 前",
+   "status_head": "🚧 ⚠ 口径订正（2026-09-25 02:3x，独立复核 + 我读码复核）：本行原写「已授权未做」【两头都不准】—— 实际 5 子项已修、3 项未修、1 项半：已修 #62（manifest AI记忆 0.1MB→1.5MB）/ #63（68d6cef ∈"
+  },
+  {
+   "id": "A9",
+   "section": "🚧 活动挂起项",
+   "sig": "commit",
+   "head": "⑤A 拒绝标签：写入侧 @res:schema vs 迁移侧 @legacy（两边分支均 0 行、无下游区分）",
+   "status_head": "⏳ 待裁（team-lead 推荐 ①；页 docs/decision-5a-reject-tagging.md） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S1.json#"
+  },
+  {
+   "id": "A11",
+   "section": "🚧 活动挂起项",
+   "sig": "commit/word",
+   "head": "AVAILABLE_SINCE[\"valuation_baostock\"] 的前提为错 —— 声明「baostock 源仅 1 年」，实测 ",
+   "status_head": "🚧 进行中（2026-09-23 12:0x 诊断完成 + 已挂执行） ⚠⚠ 诊断推翻了我自己的两版说法：① 那「10.7 年」不是全市场 —— 2016-2024 只有深市（沪市 6* 每年 0 行；价格表同期沪市 2,348 只都在）② 源侧完好：直接探 "
+  },
+  {
+   "id": "A13",
+   "section": "🚧 活动挂起项",
+   "sig": "/word",
+   "head": "竞赛池 4/5 因子不在 FACTORS（v_bm_ttm/v_sp_ttm/v_ev_ebit_lyr/v_bm_lf；44 项里只有 s",
+   "status_head": "⏳ 待裁（page 待建） 【2026-09-26 已实现（⛔ 命名与「族大小算几条假设」仍待用户点头）】4 个因子以 bm_ttm/sp_ttm/bm_lf/ev_ebit_lyr 补进 FACTORS（44→48），DSR_N_TRIALS 同批 44→4"
+  },
+  {
+   "id": "A16",
+   "section": "🚧 活动挂起项",
+   "sig": "commit/word",
+   "head": "🔴 events_status 对「跑了但 0 产出」报 status:\"ok\"（实测 09-23：{\"itick_daily\": {\"st",
+   "status_head": "🚧 部分完成 2026-09-23 13:3x —— ①已修「无 handler 分支」（scheduler.py else: _mark(..., \"unwired\", \"no handler\")，原为 \"ok\"）。⚠ 但这不是本项的主症状：主症状是「han"
+  },
+  {
+   "id": "A56",
+   "section": "🚧 活动挂起项",
+   "sig": "commit/word",
+   "head": "📌 verify-honest-eval 核验判决（2026-09-23 22:0x）—— ⚠ 半句属实、半句是断言未列表 —— 论文 = ",
+   "status_head": "⏳ 待裁 —— 是否把「时间门禁」写进 v4（我推荐）；⚠ 该论文的架构性解法在本项目【不适用】，因为拦不住提案分布 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S1.json"
+  },
+  {
+   "id": "A57",
+   "section": "🚧 活动挂起项",
+   "sig": "commit/word",
+   "head": "⭐⭐⭐ 时间门禁核验（2026-09-23 22:1x）：用户 v5 方向对，但还差一步 —— 而【本项目早就写对了，v4 把它反过来了】 ",
+   "status_head": "⏳ 待裁 —— 是否按 ⑤ 改 v5 的判决为三值 + 单位改观测数；⚠ 且 MinTRL 的【输入端循环】仍未解（见 A52/A53 讨论：预注册填的预期 Sharpe 来自被知识窗抬高的回测 ⇒ MinTRL 偏短 ⇒ 门偏松） 【⚠ 2026-09-25"
+  },
+  {
+   "id": "A58",
+   "section": "🚧 活动挂起项",
+   "sig": "commit/word",
+   "head": "⭐⭐⭐ 架构层核验（2026-09-23 22:2x）—— 全场最有价值的一份：它同时证伪了我、也证伪了用户两处 —— 报告 docs/_d",
+   "status_head": "⏳ 待裁 —— v7 三处（④ 降级为「尝试」· ③ 去掉「数切换」改固定观测数下界 · 加前置 D1 钉知识窗截止日）· 0.5 常量拆不拆（一切探针的前置，不涉交易路径、可逆）· ⚠️ 2026-09-23 22:2x 定期自查（当轮落盘）：(i) 单向否"
+  },
+  {
+   "id": "A20",
+   "section": "🚧 活动挂起项",
+   "sig": "commit",
+   "head": "⚠ defect_claim_gate（约束我\"下缺陷断言\"的那道 Stop 钩子）的三个盲区（09-23 实测）：①无 pytest 回归",
+   "status_head": "⏳ 待裁 —— ⚠ ③ 的治根不是\"加配额恢复\"，而是换判据形状（按\"同一论断重复\"去重，而非按会话总次数） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S3.json#A20"
+  },
+  {
+   "id": "A43",
+   "section": "🚧 活动挂起项",
+   "sig": "commit",
+   "head": "⚠ master 落后两整天 —— 169 个提交停在 nightly/20260922-fixes（侧枝）（⚠ 由记忆审计器指出 + 我独",
+   "status_head": "⏳ 待裁 —— ⚠ 我不动分支（合并/改名是你的工作流决定）。要问的只有一件： 「约定是『一条 nightly 分支持续用』还是『每天一条』？」 —— 若是后者，则 09-23 的活应另起 nightly/20260923-*，而现在这批混在 0922 里。 "
+  },
+  {
+   "id": "A42",
+   "section": "🚧 活动挂起项",
+   "sig": "commit/word",
+   "head": "⚠⚠ 记忆库普查：19 条\"未验证断言\"（用户假说被证实） —— 两个只读审计器分片扫 364 个记忆文件（finagent-* 299 +",
+   "status_head": "⏳ 待裁 —— ⚠ 不批量改：三类的处置不同（①补证据 ②裁决 ③实测或降级为\"未核\"）。 ⚠ ②最急：两条记忆不可能同时为真 ⇒ 说明记忆之间从不交叉校验（而 MEMORY.md 只有 51% 在索引里 —— A31）⇒ 交叉校验无从谈起。 ⚠ 分身的结论是"
+  },
+  {
+   "id": "A41",
+   "section": "🚧 活动挂起项",
+   "sig": "commit/word",
+   "head": "🔴🔴 关于环境/源的\"性质断言\"没有【复验日】—— 第二个同形状实例已确认 实例①（今晚）：work-style-external-rese",
+   "status_head": "🚧 2026-09-23 13:4x 部分完成 —— ①量具已落地：scripts/_scan_nature_claims.py（扫描「性质词 × 目标词 且无复验标记」的记忆/docs 行）。 ⚠⚠ 先量了精度，结论是【不配当闸】：命中 116 行 / 37"
+  },
+  {
+   "id": "A40",
+   "section": "🚧 活动挂起项",
+   "sig": "commit/word",
+   "head": "🔴 蒸馏裁决的一条腿【依据已过期】—— 而这条腿是\"语义层不可蒸馏\"的根 裁决 :556-600 的 C2 第 5 条 = 「靠蒸馏提升语义",
+   "status_head": "⏳ 待裁 —— ⚠ 另三条腿不受影响、我不倒向另一边：① 格式层上界 ≈ 2 题（已达 22/24）② 无语义 ground truth（「LLM 错」零持久化）③ 成本上界低于人力（32 次 = 0.0136 CNY）；⚠ 且 P3 的重启条件本就是\"模型表"
+  },
+  {
+   "id": "A34",
+   "section": "🚧 活动挂起项",
+   "sig": "commit",
+   "head": "⚠⚠ 孤儿扫描器的\"词表\"是白名单（元发现，扫描器提出、我逐条复核并改正了它的两处引错）—— 判据行 = scripts/check_pen",
+   "status_head": "⏳ 待办 —— ⚠ 与 work-style-guard-shape-default-deny 同族（白名单形状 ⇒ 名单外永远沉默）。修法：把\"有没有未做事项\"改成默认拒绝的形状（⚠ 但\"什么算未做事项\"难定义 ⇒ 需先想清判据，别急着改） 【⚠ 2026-"
+  },
+  {
+   "id": "A35",
+   "section": "🚧 活动挂起项",
+   "sig": "commit",
+   "head": "⚠ docs/knowledge-gf-quant-sources.md 的 K8/K9/K11/K13b/K14/K16/K17/K18 ",
+   "status_head": "⏳ 待裁 —— ⚠ 不批量搬：那 8 条里有待办也有待核，性质不同；⚠ 且该文是卖方金工源清单，其\"待核\"多指源侧未读（⚠ 未读 ≠ 待办）。建议逐条读后再决定（⚠ 不许凭 ID 表批量挂） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/a"
+  },
+  {
+   "id": "A37",
+   "section": "🚧 活动挂起项",
+   "sig": "commit",
+   "head": "⚠ 缺「决策↔订单的引用关系」+「L0 评估集的常规量测流程」（ai-agent-structure-review-20260923.md:",
+   "status_head": "⏳ 待办 —— ⚠ 与 D1（闭环缺失）同源：决策落了库、订单也落了库，但两者没有可追溯的引用（⚠ 这正是 A16「跑了但 0 产出没人知道」的上游） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260"
+  },
+  {
+   "id": "A38",
+   "section": "🚧 活动挂起项",
+   "sig": "commit",
+   "head": "⚠ 架构建议：「把 LLM 从决策后移到决策前」（ai-agent-structure-audit-20260923.md:151-159，",
+   "status_head": "⏳ ⚠ 口径订正（2026-09-25 02:5x，我逐字复核）：本行原只写「待裁」—— ⛔ 那是个【半个修复】：本条的方向【已裁】，裁决逐字落在【邻居格 A52】里。① 裁决原文（A52 的状态格内，逐字）：「✅✅ 2026-09-23 21:0x 用户裁决"
+  },
+  {
+   "id": "A26",
+   "section": "🚧 活动挂起项",
+   "sig": "commit",
+   "head": "🔴 ai_select（唯一由 LLM 产生信号的通道）默认关闭 —— 从没进过总账（用户 09-23 问过，我称它\"待裁\"，⚠ 但只在对话",
+   "status_head": "⏳ 待裁 —— 该问的是「要不要开」，不是「为什么关了」（注释已说明是有意的闸门）。⚠ 若开：它是交易路径，我不自行打开；⚠ 且开之前先答「LLM 出候选进同一套 10 闸门」的口径 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit"
+  },
+  {
+   "id": "A27",
+   "section": "🚧 活动挂起项",
+   "sig": "commit/word",
+   "head": "⚠ 词表闸分不清「断言」与「引用/自省」 —— 09-23 一天内被这类闸拦 3 次，而每次都拦在措辞上、不在实质上（例：我引用历史事故「E",
+   "status_head": "⏳ 待办（低优先） —— ⚠ 我两次说\"记下了\"却只落在对话里，故挂此。⚠ 难点：区分「断言」与「引用」在词表层面做不到（要读懂语义）⇒ 可能的缓解 = 出口更便宜，而不是更准的触发词 · ➕ 2026-09-23 13:5x 第 6 次实例（本项自己记的\"类"
+  },
+  {
+   "id": "A29",
+   "section": "🚧 活动挂起项",
+   "sig": "commit/word",
+   "head": "⚠ stocks.list_date 混三种类型（脚本注释实测：536 int / 1212 null / 5892 text）⇒ ⚠ ge",
+   "status_head": "⏳ 待办（低优先） —— ⚠⚠ 2026-09-25 02:5x 我实测：本行【两半里有一半已过期】：① 「存量 662 行（list_date 564 + delist_date 100）未迁移」—— 已不成立（实测：库内【没有任何一行是整数格式】）：只读 "
+  },
+  {
+   "id": "A31",
+   "section": "🚧 活动挂起项",
+   "sig": "commit",
+   "head": "⚠ 记忆库孤儿 181 个（49%）—— 无人管 ⚠≠ 已有的 U15（那个只管文档孤儿） 实测：记忆文件 370 个 · MEMORY.m",
+   "status_head": "⏳ 待裁 —— ⚠ 不擅自\"把 181 个塞回索引\"（它们出局的原因正是 MEMORY.md 的长度上限，塞回去会挤掉别的：同族 work-style-tier-not-delete = 分层不是删/塞）。已写记忆 work-style-list-memory"
+  },
+  {
+   "id": "A24",
+   "section": "🚧 活动挂起项",
+   "sig": "commit",
+   "head": "⚠ selfcheck [6] 只查「有没有同名 tag」，不查「有没有 Release」 ⇒ \"tag 已推、Release 页没建\"这个",
+   "status_head": "⏳ 待裁 —— ⚠ 我倾向\"不加\"：gh 未登录时它会跳过 ⇒ 又是一道可能静默的闸（本会话刚在 defect_claim_gate 上见过这个形状）；若要加，必须同时定\"gh 不可用时怎么算\" 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs"
+  },
+  {
+   "id": "A45",
+   "section": "🚧 活动挂起项",
+   "sig": "commit",
+   "head": "⚠⚠ 2026-09-24 普查结果（原本只有标题没有分桶，补上）：⚠⚠ 基线 13，当日已在 15:38 变成 11 —— holding",
+   "status_head": "⏳ 待裁 —— 选项：①给 handoff-* 加替代链（新快照生成时自动标注旧的「已替代」并移入 archive/）②给待办型记忆加复验日字段（像 data_source_registry 的 expiry）③只加扫描报告不改文件。⚠ 我倾向 ①+③：替代链"
+  },
+  {
+   "id": "A51",
+   "section": "🚧 活动挂起项",
+   "sig": "commit/word",
+   "head": "🔴 沪市回补 21:0x 实测：跑到 ~2400/8079 后【100% 失败】，且失败原因被丢弃 —— 2026-09-23 20:27 ",
+   "status_head": "⏳ 部分完成 · 2026-09-26 撤回收口 —— ✅ ③（失败原因走 debug 级）已真落地：新增 _log_failure()，同一（分支, 错误类型）首次 warning、之后退 debug，13 处失败分支全覆盖（提交 b0f0d7d；tests"
+  },
+  {
+   "id": "A60",
+   "section": "🚧 活动挂起项",
+   "sig": "commit/word",
+   "head": "📌 D1（钉知识窗）交付：精确 cutoff 钉不住，但门禁要的 C_upper 钉住了 = 2026-09-10 —— 报告 docs/_",
+   "status_head": "⏳ 待裁：A 还是 B（我推 A + 「空窗期只约束 LLM 因子」，因为 B 的\"历史\"是低能力模型的历史 ⇒ 用不可信产出换来的作用域等于把门禁扩到一个没有意义的域上） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-stal"
+  },
+  {
+   "id": "A61",
+   "section": "🚧 活动挂起项",
+   "sig": "commit",
+   "head": "🔴🔴 D5 执行层核验（2026-09-23 23:0x）—— 判词「你的怀疑对了一半，但打错了目标」 —— 报告 docs/_digest",
+   "status_head": "⏳ 待裁：① P_max 改成本项目量级下有意义的值 or 明确标注「本判据在现资金量级下不约束」（⛔ 别留一个抄来的 10% 摆在那里——它会看起来在工作）② η 用上界 + 标「不可点识别」③ D5 产出改三值 + 标口径 ④ paper_broker.p"
+  },
+  {
+   "id": "A62",
+   "section": "🚧 活动挂起项",
+   "sig": "commit",
+   "head": "📌 sigma_eta 为何「不可点识别」—— 2026-09-24 凌晨我独立复核，理由比转述更硬： ① ✅ D5 核验的结论成立：exe",
+   "status_head": "⏳ 待办（低优先） —— sigma_eta 大概率长期无值；⚠ 而 ④ 那条值得单独立项（它是\"状态对不上数据\"的又一实例） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S3"
+  },
+  {
+   "id": "A52",
+   "section": "🚧 活动挂起项",
+   "sig": "commit/word",
+   "head": "🔴🔴 A38/A26 裁决材料（外部学习队员产出；⚠ ①② 我读源码复核过，③④⑤ 是他拉的 arXiv、我未复拉）—— 报告 docs/_",
+   "status_head": "🚧 已裁待执行（2026-09-23 用户裁决，格内逐字在） · Step 0–3.5 纯增量可逆 ⇒ 可做；⚠ Step 4（把 AI_SELECT_ENABLED 置为真）是交易路径 ⇒ 需你点名 · 原首词口径已订正 2026-09-24 22:1x —"
+  },
+  {
+   "id": "A53",
+   "section": "🚧 活动挂起项",
+   "sig": "commit/word",
+   "head": "✅ #354 / #352 的外部学习答案（队员 learn-quant，五类源全覆盖） —— 报告 docs/_digest/learn-",
+   "status_head": "🚧 主体已定案（拆名）；残留 ①后半·②③ · ⚠ ① 只答了一半（不引入新触发词 ✅ 由拆名推出：时序维已被 PBO 吸收、干预轴维走 _gate5_signflip；⛔ 而「是否把 Prob[OOS<0] 落成显式量」拆名答不了 ⇒ 仍未定) · 原首词口"
+  },
+  {
+   "id": "A84",
+   "section": "🚧 活动挂起项",
+   "sig": "commit/word",
+   "head": "⭐⭐ 幽灵普查（4 个只读分片，2026-09-25 02:4x）挖出的两条【系统性伪「未做」】+ 一个总量 ① ⚠⚠ docs/_dige",
+   "status_head": "⏳ 待办（_digest 断链需处置：要么把指针改成新路径、要么在账本顶部声明「该目录已移出」） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S2.json#A84】 【⚠ 2"
+  },
+  {
+   "id": "A79",
+   "section": "🚧 活动挂起项",
+   "sig": "commit",
+   "head": "⚠⚠ 「全集」是假的 + 一个被 glob 漏掉的决策页（2026-09-24 22:3x，我自己查出） ① ⛔ 我把【一个筛选口径】叫成了",
+   "status_head": "⏳ 待办（2026-09-24 自己查出） ⭐ ③ 2026-09-26 补第三类命名（⚠ 本行原先只记了两类）：① 单数 docs/decision-*.md = 7 页；② 复数 docs/decisions-pending-*.md = 2 页；③ do"
+  },
+  {
+   "id": "A93",
+   "section": "🚧 活动挂起项",
+   "sig": "/word",
+   "head": "⚠⚠ 账本【出处格】里写字会静默翻转该行的收口判定（2026-09-26 我本人实伤） 现场：我在 W23 的末格（该行是 id · 描述 ",
+   "status_head": "⏳ 待做（⚠ 先判：要不要给【出处格】单列一条与状态格分开的解析口径 —— ⛔ 但这动的是解析器，须与 125 那条待裁一并判） 【⭐ 2026-09-26 同日补：第 2 个现场证据 —— 本条不再只是「一个隐患」】A5 行（clean_test_order"
+  },
+  {
+   "id": "A98",
+   "section": "🚧 活动挂起项",
+   "sig": "commit/word",
+   "head": "⚠⚠ 12 条【真未收口】被解析器静默丢弃，从未出现在任何未收口清单里（2026-09-26 我复核 D7′ 时查出；机制同 A89/W56",
+   "status_head": "⏳ 待裁（⚠ 这是【结构决策】，⛔ 不动 12 行 id 前先请裁决）：① 改名（D1′→正常 id、就地可见，⛔ 不复制内容）⚠ 但动 id 空间、须先查外部引用 · ② 另立 12 条（合 A89 先例，⚠ 内容重复）· ③ 放宽 :280 正则 —— ⛔"
+  },
+  {
+   "id": "A99",
+   "section": "🚧 活动挂起项",
+   "sig": "commit/word",
+   "head": "⚠⚠ 「转义静默吃字」的第二形态：把字符渲染成【码点记号】，而它落在现有守卫的盲区里（2026-09-26 我在账本 U9 格内发现）。实例",
+   "status_head": "⏳ 待做（⚠ 先判修法：扩判据 vs 只守新行；⚠ 并先普查「码点记号」在仓内还有几处、是真残留还是有意写） 【⭐ 2026-09-26 续：普查完成 + 已还原（⛔ 全断言）。普查结果（tracked 文本，含 .md/.py/.json/.bat）：U+X"
+  },
+  {
+   "id": "A100",
+   "section": "🚧 活动挂起项",
+   "sig": "commit/word",
+   "head": "⚠ 同侪的账本检查工具 scripts/_check_ledger_row.py 会【假红】：它的列数期望是写死的 4，而账本里有【3 列】",
+   "status_head": "⏳ 待做（⚠ 属同侪的在飞工具 ⇒ 先告知/点名，⛔ 我不擅改） ✅ 2026-09-26 夜 —— 已修（cf90671），⭐ 且查出同侪没报的另一半： ⭐ 同侪 <USER>-63 报的那半是真的（假红）⚠ 而普查显示规模更大：老判据逐字 = n != 4，"
+  },
+  {
+   "id": "A105",
+   "section": "🚧 活动挂起项",
+   "sig": "commit",
+   "head": "⚠⚠ etf_premium_daily 的采集器【每天在跑、每天报「完成」，而表里的数据日期卡在 09-18】—— 这是「有产出物但没前进",
+   "status_head": "⏳ 待做（⚠ 先分清「源停」还是「取数错」—— 那是两个不同的人负责的事） 【⭐ 2026-09-26 08:05 补：py-spy 只读采样 + 我的证据强度分级】dump 结果（PID 42872 @ 2026-09-26 08:05:45，Process"
+  },
+  {
+   "id": "A86",
+   "section": "🚧 活动挂起项",
+   "sig": "commit",
+   "head": "⭐⭐ 教训落到机制：今晚最贵的那条【没有任何会自动跑的东西】—— 我把「id 形状错了 ⇒ 条目不进账本」这个坑一晚踩了两次（#7-a、T1",
+   "status_head": "⏳ 待办（含实测与否定，设计就绪） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S1.json#A86】 【⚠ 2026-09-25 订正（F 类，用户点头的「改格即可」）：格"
+  },
+  {
+   "id": "A77",
+   "section": "🚧 活动挂起项",
+   "sig": "commit",
+   "head": "⭐⭐ 「幽灵待办」普查首轮 + 两个结构发现（2026-09-24 22:0x） —— ⛔ 结论只取【逐条读提交】验证过的，未用机械推断 ①",
+   "status_head": "⏳ 待办（2026-09-24 登记） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S3.json#A77】"
+  },
+  {
+   "id": "A74",
+   "section": "🚧 活动挂起项",
+   "sig": "commit",
+   "head": "📌 2026-09-24 晚收口登记（两件：PandaAI 巡检 + 今晚落盘进展） ① PandaAI 今日巡检（⚠ 巡检只读，⛔ 未花算",
+   "status_head": "⏳ 待办（2026-09-24 登记） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S1.json#A74】"
+  },
+  {
+   "id": "A73",
+   "section": "🚧 活动挂起项",
+   "sig": "commit/word",
+   "head": "🔁🔁 DEAD_EVIDENCE 普查的【严肃自查】+ 消费者审计（用户 2026-09-24 「请你检查有没有批评教训等行为（严肃）」） ",
+   "status_head": "⏳ 待办（2026-09-24 自查登记） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S1.json#A73】 ⭐⭐⭐ 2026-09-26 夜 —— 按审计把【做完判据】补"
+  },
+  {
+   "id": "A70",
+   "section": "🚧 活动挂起项",
+   "sig": "commit/word",
+   "head": "⭐ 应计因子 accrual_bs 的三栏分析（用户 2026-09-24 要求：「发掘单个因子的长处、优点、缺点；最后排列组合、权重」）—",
+   "status_head": "⏳ 待办（2026-09-24 登记） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S2.json#A70】 【⚠ 2026-09-25 订正（F 类，用户点头的「改格即可」）"
+  },
+  {
+   "id": "A68",
+   "section": "🚧 活动挂起项",
+   "sig": "commit",
+   "head": "🔁🔁 复发：把单因子 FAIL 写成「判决 = dead」= 二值框 + 以偏概全（用户 2026-09-24 17:0x 当场纠正） 事实",
+   "status_head": "⏳ 待办（2026-09-24 登记） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S1.json#A68】"
+  },
+  {
+   "id": "A66",
+   "section": "🚧 活动挂起项",
+   "sig": "commit",
+   "head": "⚠⚠ 2026-09-24 会话【未挂项】汇总 —— 发现跑在落盘前面（用户当日问「检查有没有发现没挂进待办的」时，机械核对实测出来的；⛔ ",
+   "status_head": "⏳ 待办（2026-09-24 登记） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S3.json#A66】"
+  },
+  {
+   "id": "A110",
+   "section": "🚧 活动挂起项",
+   "sig": "commit",
+   "head": "🔴🔴 _scan_signals 的 BUY 信号【没有 source/strategy_name】⇒ 被生死簿按【默认标签 momentu",
+   "status_head": "⏳ 待裁 —— ⚠ 分片的两向实测：未命名(归一后)的 BUY ⇒ 被挡 · news_event BUY / SELL ⇒ 放行 ⇒ 说明挡的是标签不是方向。⚠ 未核：分片说「100% 被挡」只对 _scan_signals 成立（另有 82 条 chase"
+  },
+  {
+   "id": "A111",
+   "section": "🚧 活动挂起项",
+   "sig": "commit/word",
+   "head": "🔴🔴 成交侧写记忆时【不带 context】⇒ 学习环读不到 + 【永不可回填】（2026-09-26 只读分片 p9buy 查出，⭐ 我逐",
+   "status_head": "⏳ 待裁 —— ⚠ 三条候选：① 给两个写者补 context=（⇒ 只对将来生效，21 条历史仍隐形）；② ① + 写一次性脚本回填那 21 条（⚠ 要动 agent_memory.db）；③ 只在 memory.py 的 continue 处出声（⚠ 最小"
+  },
+  {
+   "id": "N6",
+   "section": "09-19 新发现的缺陷（未处置，见下）",
+   "sig": "commit/word",
+   "head": "or 0 家族全仓 597 处；主采集路径 pipeline.py:281-286 实测触发过（pre_close<=0 760 行 / 近",
+   "status_head": "⏳ backlog（不盲改 597 处） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S6.json#N6】 【⭐ 2026-09-26 处置记录（不改判决：本条的 OBJEC"
+  },
+  {
+   "id": "U4",
+   "section": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第",
+   "sig": "/word",
+   "head": "资金流通道全死（push2 被拒 ⇒ get_cached 恒 None ⇒ B→A 升级 + ±0.08 规则全失效）",
+   "status_head": "🚧 口径订正（2026-09-24 22:2x）—— 保留，不关闭 · 「全死」过强：日频采集活（money_flow_daily 11,356,139 行 / 最新 2026-09-24，本会话实查）· ⚠ 实时 push2 盘后断连是服务端行为（src/d"
+  },
+  {
+   "id": "U6",
+   "section": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第",
+   "sig": "commit",
+   "head": "20 道闸门里 10+ 从未触发 ⇒ 不能算「已验证的防线」",
+   "status_head": "🟠 待裁（只是定性，不必动） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S6.json#U6】 【⚠ 2026-09-25 订正（F 类，用户点头的「改格即可」）：三个数字全"
+  },
+  {
+   "id": "U14",
+   "section": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第",
+   "sig": "commit",
+   "head": "_SYSTEM 提示词的「情感仍是 62.9% 中性」（提示词只解释了一部分）",
+   "status_head": "🟡 待裁：是否继续调，或接受「多数公告对股价中性」 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S6.json#U14】 【⚠ 2026-09-25 订正（F 类，用户点头的「"
+  },
+  {
+   "id": "U17",
+   "section": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第",
+   "sig": "commit",
+   "head": "limit_board_ladder 的消费者（a/b/c）",
+   "status_head": "🟡 待裁 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S6.json#U17】 【⚠ 2026-09-25 订正（F 类，用户点头的「改格即可」）：① 删掉「⚠ 三选项内容在原"
+  },
+  {
+   "id": "3",
+   "section": "📄 2026-09-22 晚：孤儿待办回收（建入口，用户点破「做了又",
+   "sig": "commit",
+   "head": "问财 iwencai 未接线",
+   "status_head": "⬜ 未做（.env 无 IWENCAI_API_KEY ⇒ 选股路径不可用；资讯路径未接线） 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S6.json#3】 【⚠ 2026-"
+  },
+  {
+   "id": "H1",
+   "section": "H. 健康监控 —— 同一类假阳性，三个实例",
+   "sig": "commit/word",
+   "head": "scripts/audit_write_paths.py:386",
+   "status_head": "未修 【⭐⭐ 2026-09-26 取证（分身 recon-wpaudit，报告 docs/handoff-20260926/recon-wpaudit.md，已入库 587e0a7；⚠ 我已【独立复核】其中 3 条，见下）】⚠⚠ 先推翻我自己昨天/今天的一句"
+  },
+  {
+   "id": "H2",
+   "section": "H. 健康监控 —— 同一类假阳性，三个实例",
+   "sig": "commit",
+   "head": "web_server.py:1191",
+   "status_head": "未修 【⭐ 2026-09-26 取证（分身 recon-ws，报告 docs/handoff-20260926/recon-ws.md，已入库 587e0a7；⚠ 未逐条复核）】✅ 仍在，且写者顺序证实可达：TradingDaemon._tick 先置 st"
+  },
+  {
+   "id": "O2",
+   "section": "O. 其他",
+   "sig": "commit",
+   "head": "collect_concept_boards_ths.py:177",
+   "status_head": "未修 【⭐ 2026-09-26 复核（一手实测）—— ⚠ 我先按新闸的拦截把内容并到这里，⛔ 不另立新条】⚠ 前提：我⛔ 没有改这个脚本 —— collect_concept_boards_ths.py 的 DB = r\"<EXCLUDED_DATA_ROOT>\\da"
+  },
+  {
+   "id": "D3",
+   "section": "🔴 守护/调度 专项（第 4 路；D=调度 E=daemon B=假",
+   "sig": "commit",
+   "head": "盘后窗口无上界，三条重启路径里两条不看 _post_market_running",
+   "status_head": "未修 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#D3】 【⭐ 2026-09-26 取证（分身 recon-ws，报告已入库 587e0a7）】✅ 仍在：_h"
+  },
+  {
+   "id": "T4",
+   "section": "🔴 交易/执行路径 专项（第 1 路；5 = 与第 4 路独立互证）",
+   "sig": "/word",
+   "head": "trading_daemon.py:1743 pf._session.commit() 在 sqlite 路径抛 AttributeErro",
+   "status_head": "未修【⚠ 2026-09-25 全文普查（我做的，替下一个人省一趟）——「use_sqlite3 路径上碰 ORM 三件套」这一类】全仓只有 3 处外部访问，真正有问题的只有 1 处：① src/simulation/paper_broker.py:62-66"
+  },
+  {
+   "id": "14",
+   "section": "真待办 · P1（可观测性 / 静默累积）",
+   "sig": "commit",
+   "head": "699 万根期货分钟线无人消费(未立项)",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S5.json#14】"
+  },
+  {
+   "id": "16",
+   "section": "真待办 · P1（可观测性 / 静默累积）",
+   "sig": "commit",
+   "head": "观察表普遍落后(plate_boom −5d / daban −2d / sentiment −1d / overseas_macro 1 ",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S5.json#16】 保留原文与既有【2026-09-25 复核】指针不动，在格尾叠层追加：【⚠ 2026-09-26 订正（"
+  },
+  {
+   "id": "17",
+   "section": "真待办 · P1（可观测性 / 静默累积）",
+   "sig": "commit",
+   "head": "pre_gate_signals 量骤降(09-16 仅 67 行)",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S5.json#17】 保留原文与既有指针，格尾叠层追加：【⚠ 2026-09-26 订正（我一手复算）：「09-16 仅 67"
+  },
+  {
+   "id": "42",
+   "section": "数据 / 回补",
+   "sig": "commit",
+   "head": "valuation 回补",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S6.json#42】 保留原文与既有指针，格尾叠层追加：【⚠ 2026-09-26 订正（我一手复算，只读连生产库）：「val"
+  },
+  {
+   "id": "44",
+   "section": "数据 / 回补",
+   "sig": "commit/word",
+   "head": "ETF 日线回补后用真 ETF 重跑网格/情绪反转",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S6.json#44】 【⚠ 2026-09-25 订正（F 类，用户点头的「改格即可」）：前提已被推翻：「未回补 ETF」→ "
+  },
+  {
+   "id": "45",
+   "section": "数据 / 回补",
+   "sig": "commit/word",
+   "head": "PEAD 补 ann_date 后重测",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S6.json#45】 【⚠ 2026-09-25 订正（F 类，用户点头的「改格即可」）：前提已完成：「PEAD 补 ann_"
+  },
+  {
+   "id": "52",
+   "section": "执行 / 稳定性",
+   "sig": "commit",
+   "head": "挂单无过期/自动作废机制 → 永久 pending",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#52】 【⚠ 2026-09-25 订正（F 类，用户点头的「改格即可」）：补两件：① 「无过期机制」成立，但当"
+  },
+  {
+   "id": "53",
+   "section": "执行 / 稳定性",
+   "sig": "commit/word",
+   "head": "sim_trades 26 只净额≠0 但无持仓(未验证)",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#53】 保留原文与既有指针，格尾叠层追加：【⚠ 2026-09-26 订正（我一手复算，只读连生产库）：「26 "
+  },
+  {
+   "id": "55",
+   "section": "执行 / 稳定性",
+   "sig": "commit",
+   "head": "新闻无实体映射(词典缺口)",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#55】 保留原文与既有指针，格尾叠层追加：【⚠ 2026-09-26 订正（我一手复算）：「无实体映射」不成立 "
+  },
+  {
+   "id": "56",
+   "section": "执行 / 稳定性",
+   "sig": "commit",
+   "head": "鳄鱼盘后 5 笔 BUY 从未对次日收益回测",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#56】"
+  },
+  {
+   "id": "57",
+   "section": "执行 / 稳定性",
+   "sig": "commit",
+   "head": "猎豹全宇宙扫描是未测的行为变更(需 replay 回测)",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#57】"
+  },
+  {
+   "id": "58",
+   "section": "执行 / 稳定性",
+   "sig": "commit",
+   "head": "330 笔 BUY 异常全硬编码 confidence 0.45",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#58】"
+  },
+  {
+   "id": "67",
+   "section": "审计 · 高",
+   "sig": "commit",
+   "head": "同一列两种时间戳格式(T vs 空格，≈38% 成交被查询漏掉)",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S4.json#67】 保留原文与既有指针，格尾叠层追加：【⚠ 2026-09-26 订正（我一手复算）：「同一列两种时间戳格式"
+  },
+  {
+   "id": "70",
+   "section": "审计 · 高",
+   "sig": "/word",
+   "head": "学习层多个指标「构造性真」(realized_vol 恒 high / 涨跌比 n=3 / 准确率样本全未执行)",
+   "status_head": "开 【⚠ 2026-09-26 只做完 3 个子项里的 1 个 ⇒ 本行【不闭】】① realized_vol 恒 high —— 已修 ✓：原查询 SELECT close FROM minute_bars WHERE timestamp LIKE ? LI"
+  },
+  {
+   "id": "71",
+   "section": "审计 · 高",
+   "sig": "commit",
+   "head": "500k 账户学习记录无账户标签(整个学习栈对鳄鱼账户盲)",
+   "status_head": "开 【⭐⭐ 2026-09-26 取证（分身 recon-daemon，报告 docs/handoff-20260926/recon-daemon.md，已入库 587e0a7；⚠ 未逐条复核）】✅ 三个数全对：实测 9 个调用点 / 7 个不传 portfo"
+  },
+  {
+   "id": "79",
+   "section": "审计 · 守护/调度",
+   "sig": "commit/word",
+   "head": "days_old>2 压在周循环上(每周一必报)",
+   "status_head": "开 【⭐⭐ 2026-09-26 取证（分身 recon-ws，报告已入库 587e0a7）—— ⭐ 已从「结构推导」升级为【只读实测】】✅ 仍在，且实测成立：只读跑 _load_cache()（读本地 JSON，无网络无写）模拟未来 8 个周一 ⇒ days"
+  },
+  {
+   "id": "86",
+   "section": "审计 · 交易/执行",
+   "sig": "commit/word",
+   "head": "执行轨分红双重扣税(−36%)",
+   "status_head": "⏳ 待做 —— ⚠⚠ 2026-09-26 我曾误闭本行，现已【撤回】（窗口 857d5316）。误闭依据 = 别名行 T3 的三条通道证伪了「−36% / 同一次分红被扣两次」这个量级与框架。⚠ 但那不关闭本条：docs/audit-staleness-20"
+  },
+  {
+   "id": "89",
+   "section": "审计 · 交易/执行",
+   "sig": "commit",
+   "head": "risk_manager 宽度恐慌恒触发且无复位，⚠ 但零生产调用者 ⇒ 本意恐慌保护从未生效（⚠ 影响面 = 0，反方向）。⚠ 2026-",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S4.json#89】 【⭐⭐ 2026-09-26 P0 级分歧已定案（两方各对一半，两条通路实跑）：① 全仓 grep ch"
+  },
+  {
+   "id": "125",
+   "section": "审计 · 交易/执行",
+   "sig": "commit/word",
+   "head": "⚠ backlog_status._is_done 对状态格做子串匹配 ⇒ 正文写着「仍留」的行被判【已完成】（2026-09-25 实测：",
+   "status_head": "⏳ 待裁 —— ⚠⚠ 2026-09-26 我曾误闭本行，现已【撤回】（窗口 857d5316）。⚠ 误闭的形状值得单独记：我先查了审计否决票（AUDIT-S4.json 逐字 action=keep · k_rules=[K1,K9]，why「⛔ 不许 cl"
+  },
+  {
+   "id": "126",
+   "section": "审计 · 交易/执行",
+   "sig": "commit",
+   "head": "⚠⚠ #4 的 failed 终态【没有任何清理路径】⇒ 单调累积（准则 13：只做准入、没有回收的守卫）。全仓唯一的清理脚本 clean_",
+   "status_head": "⏳ 待办（⚠ 修法不能是\"让 clean_test_orders 也删 failed\" —— 该脚本本身已因\"无 test/live 判别\"被记为 A5 危险项；应在 AsyncOrderManager 内做有年龄上限的保留策略并配一个计数告警） 【⚠ 202"
+  },
+  {
+   "id": "127",
+   "section": "审计 · 交易/执行",
+   "sig": "commit/word",
+   "head": "⚠⚠ 「读状态失败 ⇒ 静默返回默认值」这一类只修了 2 处（#7）。判据（类别，⛔ 不是形状）：被读回来做决策 + 读侧把解析失败当成合法",
+   "status_head": "⏳ 待办（复算命令：扫 src/+scripts/ 的 json.load 后 8 行内 except 直接返回默认值 —— ⚠ 写命令别写数字，数字会腐烂） 【⚠ 2026-09-25 订正（F 类，用户点头的「改格即可」）：标注「格内 22 条清单是形状法"
+  },
+  {
+   "id": "129",
+   "section": "审计 · 交易/执行",
+   "sig": "commit/word",
+   "head": "⚠⚠ SELECT * + 位置解包 = 加列即线上崩（2026-09-25 实伤，pending_orders）。process_pend",
+   "status_head": "🚧 本处已修，但该类未普查（按列名取值 + row_factory=sqlite3.Row）；⚠ 其余表未查 —— 全仓仍有多处 SELECT *，需按表名 grep 一次（INSERT ... SELECT * / 位置解包）⇒ ⚠ 首标记刻意用 🚧 而非 "
+  },
+  {
+   "id": "103",
+   "section": "审计 · 数据层",
+   "sig": "commit/word",
+   "head": "fund_holdings/fundamentals 无公告日(created_at 是采集时间)",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S4.json#103】 保留原文与既有指针，格尾叠层追加：【⚠ 2026-09-26 订正（我一手复算，只读连生产库）：本格两"
+  },
+  {
+   "id": "105",
+   "section": "审计 · 数据层",
+   "sig": "commit",
+   "head": "单位哨兵只看今天 + 5 只 canary，历史污染不可见",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S4.json#105】 【⚠ 2026-09-25 订正（F 类，用户点头的「改格即可」）：拆成两句：① 已闭=历史污染不再不"
+  },
+  {
+   "id": "106",
+   "section": "审计 · 数据层",
+   "sig": "commit/word",
+   "head": "数据路中低 6 项(datalen=500 静默截断 / cache 淘汰算错 / itick min(t) / 残bar 缓存 / 北交所",
+   "status_head": "开 【⭐⭐ 2026-09-26 处置记录（子项②「evict_by_size 把保留量当删除量」—— ✅ 已修；⚠ 并把缺陷描述改准了：它不是「总是超删」，而是【符号随比例翻转】）】一手复核（属实）：src/utils/sqlite_cache.py::SQ"
+  },
+  {
+   "id": "115",
+   "section": "审计 · 因子研究 / 学习（中低）",
+   "sig": "commit",
+   "head": "阈值漂移同族(_UTIL_TOL/COOLDOWN/…)需回归样例",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S5.json#115】"
+  },
+  {
+   "id": "116",
+   "section": "审计 · 因子研究 / 学习（中低）",
+   "sig": "/word",
+   "head": "学习层中低(_validate_content 静默丢记忆 / T+N 永久 WARN / 归因无 beta 分解 / 双计 dimensi",
+   "status_head": "开 【⭐ 2026-09-26 处置记录（子项①「_validate_content 静默丢记忆」—— ✅ 已修；⚠ 本条其余 4 子项仍未定位，见末段）】一手核对（属实）：src/agent/memory.py 的 _validate_content() 原"
+  },
+  {
+   "id": "119",
+   "section": "根脚本 · 其余",
+   "sig": "commit/word",
+   "head": "optimize_db/vacuum_db 单库锁失败即中止全部",
+   "status_head": "开 【⭐⭐ 2026-09-26 取证（分身 recon-dbmaint，报告 docs/handoff-20260926/recon-dbmaint.md，已入库 bd7525d；⚠ 我未逐条复核）—— ⛔ 五处推翻，其中两处决定「修了有没有用」】① ⛔ 推"
+  },
+  {
+   "id": "120",
+   "section": "根脚本 · 其余",
+   "sig": "commit",
+   "head": "backfill_task.bat 每日跑无交易日守卫 + 名实不符",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#120】 保留原文与既有指针，格尾叠层追加：【⚠ 2026-09-26 订正（我一手复算，两条独立通路）：「每日"
+  },
+  {
+   "id": "121",
+   "section": "根脚本 · 其余",
+   "sig": "commit",
+   "head": "launch_backfills.py 硬编码 PID 等待(Windows 会复用 PID)",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#121】 【⚠ 2026-09-25 订正（F 类，用户点头的「改格即可」）：把「等的是两个已消失的 PID（本"
+  },
+  {
+   "id": "123",
+   "section": "根脚本 · 其余",
+   "sig": "commit",
+   "head": "死/重复脚本(6 个 readiness checker、5 个 money-flow 写入方、7 个 backfill 变体)",
+   "status_head": "开 【⚠ 2026-09-25 复核：本格与实测不符，详见 docs/audit-staleness-20260925/AUDIT-S8.json#123】"
+  },
+  {
+   "id": "#147",
+   "section": "十五、09-18 凌晨新增编号（只增不改）",
+   "sig": "commit/word",
+   "head": "自愈模式 =「存在才检查」⇒ web_server 内部两处零自愈 —— TradingDaemon(web_server.py:1669)",
+   "status_head": "开；修复方向见 docs/selfheal-audit.md §5（建议先 C 告警、再 A 若不存在则创建） 【⭐⭐ 2026-09-26 取证（分身 recon-ws，报告已入库 587e0a7）—— ⛔ 「两处」现在只剩【一处】】Daemon 那半【已修"
+  },
+  {
+   "id": "#150",
+   "section": "十五、09-18 凌晨新增编号（只增不改）",
+   "sig": "commit",
+   "head": "纯标志无超时清除 —— _post_market_running(web_server.py:1317) / _factor_pnl_run",
+   "status_head": "开（建议加 >4h 超时强制 False + 告警） 【⭐ 2026-09-26 取证（分身 recon-ws，报告已入库 587e0a7）】✅ 仍在：web_server.py::_post_market_running 是模块级裸布尔；赋值仅 3 处（初值"
+  },
+  {
+   "id": "#152",
+   "section": "十五、09-18 凌晨新增编号（只增不改）",
+   "sig": "commit",
+   "head": "死因子记录三处不一致 —— factor_registry.DEAD_EVIDENCE(28条) / factor_graveyard.DE",
+   "status_head": "开 【⚠⚠ 2026-09-26 新增：子项 #170 的处方【不可安全执行】—— 它会写生产库】分片 bugfix-2#170 给的修法是「在 factor_resurrection_registry 里加 check_drift() 比对 JSON 键集与"
+  },
+  {
+   "id": "#163",
+   "section": "十七、09-18 凌晨追加（只增不改）",
+   "sig": "/word",
+   "head": "_llm.chat 在简报路径高频失败（33%） —— 实测 daily_briefings 近 12 条中 4 条正文为空/极短（09-1",
+   "status_head": "开 【同题重复，见 §7h(2)，按设计保留；本轮不合并。】 【⚠ 2026-09-26 复核：⭐ 我的扫描复现了「17 条」，但处方的步骤①【按 task 聚合】拿不到名单 —— 因为它要的那个字段半数以上是 NULL】⚠ 前提：我只读，⛔ 未改任何 max"
+  },
+  {
+   "id": "#163",
+   "section": "十八、09-18 下午追加（只增不改）",
+   "sig": "/word",
+   "head": "_llm.chat 在简报路径高频失败(33%) —— ⬆ 升为 P1",
+   "status_head": "P1 · 开 【同题重复，见 §7h(2)，按设计保留；本轮不合并。】 【⚠ 2026-09-26 复核：⭐ 我的扫描复现了「17 条」，但处方的步骤①【按 task 聚合】拿不到名单 —— 因为它要的那个字段半数以上是 NULL】⚠ 前提：我只读，⛔ 未改任"
+  },
+  {
+   "id": "#169",
+   "section": "十八、09-18 下午追加（只增不改）",
+   "sig": "commit/word",
+   "head": "_record_trade_memory 失败静默（try/except: pass）",
+   "status_head": "开 【⭐⭐ 2026-09-26 取证（分身 recon-daemon，报告已入库 587e0a7）】✅ 仍在：原文 except Exception: / pass（现值 L2442-2443；⚠ 总账本条引的 :2155-2191 已过期，现值 L2394"
+  },
+  {
+   "id": "#170",
+   "section": "21.3 连带查清：fund_holdings 域（用户 09-19",
+   "sig": "commit",
+   "head": "factor-resurrection-registry.json 键集漂移（#152 的子项，非取代）",
+   "status_head": "P2 · 开 【⚠ 2026-09-26 订正指向 #152 末格】我此前把本条的处方判成「不可安全执行（会写生产 DDL）」—— ⭐ 同日实测把口径改窄了：生产库 factor_hypotheses 实有 15 列，_migrate() 三条判据要补的 co"
+  },
+  {
+   "id": "C8",
+   "section": "G. ⏳ 待用户（累计）",
+   "sig": "/word",
+   "head": "授权补 09-15/09-16 观察行",
+   "status_head": "⏳ 队员被权限分类器拦下（理由：队友消息不是用户授权），没绕。只读预演已完成"
+  },
+  {
+   "id": "W58",
+   "section": "🔴 P0-G-1 结构性缺陷：五状态模式无法表达「反向 / 过滤器价",
+   "sig": "commit/word",
+   "head": "factor_registry 五状态无法表达「反向/过滤器价值」⇒ B 栏负向结论被迫落 dead ⚠ 本项原以 ### P0-G-1 节",
+   "status_head": "🚧 部分完成（2026-09-25）：用户点名授权后，第 6 态 filter 已加（src/agent/factor_registry.py）+ 不变量已同步（check_summary_consistency.py：dead ∪ filter == DEA"
+  },
+  {
+   "id": "W59",
+   "section": "⭐ §5④ 成本/容量附条件 —— 机制已建，但两个前提当前均不可用",
+   "sig": "commit/word",
+   "head": "框架 docs/factor-composite-framework.md §5.4 逐字要求「每个代理级结论都带『在什么换手/容量预算下成",
+   "status_head": "🚧 部分完成 —— 机制已建（提交 178176c），但该闸恒为 False：composite_definer.conditions_of / conditions_line（附三处前提状态；deployable 由单点开关 _PREMISES_OK 派生，"
+  },
+  {
+   "id": "W7",
+   "section": "E. 分片回交后追加（同日 12:0x，只增不改）—— 三条核验结论",
+   "sig": "/word",
+   "head": "⚠ 错判的假阳性确实存在，但【危害机制】被上一轮写反了：docs/backlog-master-20260917.md:4239 格2 逐字",
+   "status_head": "⏳ 核实等级：分片实测（命令+输出已落盘），我未复跑。建议修法：改注释 + 把「判错条目也要能被推翻」做成机制（⛔ 不是删 PINNED） 【⭐ 2026-09-26 事实标注（⛔ 不改判决，本行保持未收口） —— 依据 logs/tmp_handoff/AU"
+  },
+  {
+   "id": "W10",
+   "section": "F. 分片第二轮回交后的追加（同日 12:2x，只增不改）—— 已动",
+   "sig": "commit/word",
+   "head": "🔴🔴 新隐患（分片提出线索，我实测放大）：git clean -X 一条命令会删掉 .env —— git check-ignore -v ",
+   "status_head": "⏳ 实测（git clean -Xdn，dry-run 无副作用）。⛔ 我没有动 .env、也没有为它做副本（复制密钥=扩大暴露面）⇒ 处置归用户：建议移出仓库或存进密码管理器，⛔ 不要用文件副本 —— ⚠⚠ 2026-09-26 追加（窗口 857d5316"
+  },
+  {
+   "id": "W29",
+   "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订",
+   "sig": "commit/word",
+   "head": "🔴🔴🔴 本轮最有价值的一条：stock_daily_qfq 正在静默缺行，连续 3 个交易日、缺口 ~4,840 只/日（≈68% 宇宙），",
+   "status_head": "我亲自实测（6 日逐日对账 · code 前缀分布 · ORDER BY code 第 2230-2234 名 · 读 _fill() 的提交与异常处理 · 读 adb3a3d 的逐字注释）。⭐ 我原假设「提交粒度」被实测修正了一半：提交本来就是每块，真根因是"
+  },
+  {
+   "id": "W26",
+   "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订",
+   "sig": "commit",
+   "head": "⚠ W24 的三条补正 + 一处我自己的措辞错误（独立复核分片 DIAG-FEISHU-SPAM.md，我读过其 §0/证据段）。① ⛔ 我",
+   "status_head": "核实等级：分片实测（.env 键名与长度、两把日志逐条配对、库查询），我未复跑。⚠ 另一个未核：运行时到底哪条 _post 腿在 400（分片只证明三个 webhook 值为空，未直读进程 env）· ServerChan 400 的机制（09-24 09:2"
+  },
+  {
+   "id": "W37",
+   "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订",
+   "sig": "commit",
+   "head": "📌 带到期日的预测（核对日 = 2026-09-28 周一） —— audit-S5 的 D9 明细结掉了账本自己标「未核」的一问：obse",
+   "status_head": "⏳ 待核对（09-28）。核对方式：读当日 freshness_sentinel 对 observation_factor_pnl 的报告行（或它自己的落盘记录），看 status 是否由 ✅ 变 FAIL。出处：docs/audit-staleness-20"
+  },
+  {
+   "id": "W38",
+   "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订",
+   "sig": "commit/word",
+   "head": "📌 「表格行被硬换行切断」这一类的收口 + 两个新盲区单独立项（用户 2026-09-25 点头授权）—— 本轮实测：tests/test_",
+   "status_head": "⏳ 待裁（三件）：(a) 总账 L2752-2755 有一段归属未定的外溢内容（看着像因子架构审计的发现清单）；(b) #6 的内容截断 —— 结构已修，但它格尾断在 所以真相是：，续文在紧跟的代码围栏之后（L91）⇒ 机械合并会把块级元素塞进格内，怎么办请你"
+  },
+  {
+   "id": "W48",
+   "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订",
+   "sig": "/word",
+   "head": "🔴 news_sentiments.entities_json 大量行不是合法 JSON —— D2 片实测：json.loads 只成功 ",
+   "status_head": "⏳ 待做（⚠ 先复核 1823 这个数，再决定修写者还是改列注释） ✅ 已独立复核（2026-09-25，只读 SQL）：生产库 news_sentiments 总行 2,711、json_valid 888 ⇒ 非法 1,823（与分片数字逐字一致）；样本逐"
+  },
+  {
+   "id": "W50",
+   "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订",
+   "sig": "commit",
+   "head": "⚠ attrs['source'] / attrs['adjust'] 只写不读 —— D3 片实测：这两个口径标记只有写者（source_",
+   "status_head": "⏳ 待做 ✅ 已独立复核（2026-09-25，读码）：fetch_stock_daily 用 ORM 逐列构造 StockDaily(...)（src/data/market/stocks.py），全程不读 attrs ⇒ 口径标记在这条写路上被丢弃。⚠ 未"
+  },
+  {
+   "id": "W52",
+   "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订",
+   "sig": "commit",
+   "head": "🔴🔴 pending_orders.retry_count 列在生产库不存在 ⇒ 「有界重试→终态 failed」这套设计从未运行（两条独立",
+   "status_head": "⏳ 待做。⚠ 修法至少两件：① 让迁移与交易窗口解耦（或启动时跑一次）② except: pass 改成带类型的告警。⚠ 未核：两者的真因归属。出处：logs/tmp_handoff/KS-OUT-2.json · AUDIT-S4.json#126/#129"
+  },
+  {
+   "id": "W57",
+   "section": "H. 分片第三轮（同日 12:2x，只增不改）—— 改单 v2 的订",
+   "sig": "commit",
+   "head": "⭐⭐ P3 普查的最重要结论（p3-census v2，我未独立复算、标转述）：212 条「已建未使用」里 48 条（23%）属于【已被证伪",
+   "status_head": "⏳ 待做。判据：① 把 93 条未核的族定位做完（查登记簿+记忆库）② 48 条已证伪族改判为「记录·不再跟踪」（⚠ 用户已点头的 P3 政策原文是「统一登记 + 写触发条件」⇒ ⚠ 但对已证伪族不该写触发条件）③ 61 条按三分法判。出处：docs/audi"
+  }
+ ]
+}

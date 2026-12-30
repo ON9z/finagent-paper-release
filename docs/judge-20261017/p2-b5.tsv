@@ -1,0 +1,10 @@
+stem	verdict	quote	q2
+finagent-distillation-verdict-not-yet	NO	裁决：不做（2026-09-23 定）	该句自带日期、且下一节即写明已被用户 10-08 推翻并改为「做」；Q1=否（限时快照），读者不会把它当无条件指令。
+finagent-factor-family-synthesis-p0	YES	**结论**: 通用因子维度(价值/质量/低波)真死透,**合成降噪不造 alpha**	读者会对全部合成算子判死/不投入；而 hook 与 10-15 订正明写只测【等权】单一口径，加权/正交化/条件/ML 未测、⛔ 非整类。
+finagent-factorpnl-rebuild-oom-fix	NO	⭐ **09-09 的修复(逐因子增量 + `gc.collect()`)对这个面【无效】**	头条是事故与修复记录、非绝对规则；hook 与正文都先写明该修复对另一路径无效，读者不会把它当全域治法。
+finagent-mc4-residual-is-ruler-not-model	YES	MC-4 的「残败」绝大多数是题面缺契约（ruler），不是 3B 模型的能力缺口	读者会把 A 族残败归为题面、只改题面；而正文 10-11 订正明说 A 族=能力/覆盖问题、⛔ 不是题面缺契约（另有容量轴未测）。
+finagent-minute-data-infeasible	YES	免费深历史分钟线不存在, 已搁置	读者会停止全部免费分钟源排查（含未枚举源与近端单日缺口）；而 hook/09-07 节写明只枚举约 4 源、⛔ 非全域存在性否定，近端缺口可补。
+finagent-overfalsification-review	YES	反向信号、回避信号、窄而真(子集)、理解层发现, 一出现就被判「死」	读者会推翻所有「死」判决；而正文「第二批复审(维持死)」明写复审不是「推翻所有死」，三候选维持死。
+finagent-p08-dsr-drift-already-fixed	YES	P0-8（总账 §九 B1）**已于 2026-09-17 修复**，非「开」状态。	读者会把「已修复」当全域结论、不再核 09-17 旧产物；而正文 10-16 节写明 stale artifact 仍在漂移且仍被消费，引用前须先问它是不是那批产物。
+finagent-pcf-source-availability	YES	| SSE | ✅ 全 | ❌ **只最新交易日** |	读者会判定上交所无历史 PCF 并停止找归档入口；而正文「未核」段写明只证伪 3 端点+公告页、⛔ 非全域。
+finagent-regime-beta-timing	YES	**结论**: regime 条件化 β 这条 L6 方向**闭合**	读者会关闭整个 regime 择时方向、不再试其它信号族；而 hook 限定只测 300>MA200 + buyhold/rotate 三形状、⛔ 未见其它 regime 信号/择时族。

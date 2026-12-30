@@ -1,0 +1,17 @@
+file	ref_written	span	rule_actual_today	pos_after_strip_block	delta	verdict	note	phrase
+work-style-grep-hit-may-be-a-comment	11	2	16	11	0	MATCH		问「**X 是否被设置/是否存在**」
+work-style-quantized-baseline-detects-corruption	24	1	29	24	0	MATCH		某格比它的邻格高【一个数量级】以上
+work-style-quantized-baseline-detects-corruption	40	3	45	40	0	MATCH		先证明邻域平坦
+work-style-select-star-positional-coupling	36	1	41	36	0	MATCH		用 `INSERT OR IGNORE` 而非 `OR REPLACE`
+work-style-select-star-positional-coupling	91	2	97	91	0	MATCH		不是 `INSERT OR REPLACE` 本身
+work-style-tier-not-delete	30	1	35	30	0	MATCH		太长 ⇒ **分层/折叠/分级预算**
+work-style-tier-not-delete	36	1	43	38	2	MATCH2	2nd-insertion 2 line(s) at stripped L36-37	「削减」的默认手段是分层
+work-style-probe-must-use-the-objects-own-builder	26	2	32	26	0	MATCH		grep` 出 Y 的**官方入口**
+work-style-probe-must-use-the-objects-own-builder	28	1	33	28	0	MATCH		自查信号
+work-style-salvage-must-scan-credentials	47	1	52,56	47	0	MATCH		判据只有这一个
+work-style-self-proof-must-not-touch-prod	72	2	78	72	0	MATCH		只要它【字面量】出现在调用里
+work-style-selfcheck-zero-findings-is-not-clean	31	2	3,37,38	31	0	MATCH		自查坏了
+work-style-selfcheck-zero-findings-is-not-clean	25	3	30	25	0	MATCH		四问里根本没问到
+work-style-term-before-claim	33	1	38	33	0	MATCH		设计如此」优先于「缺陷」
+work-style-term-before-claim	40	1	45	40	0	MATCH		必须查三处
+work-style-widening-a-filter-needs-blast-radius	41	1	46	41	0	MATCH		收紧要「减掉已知的坏值」

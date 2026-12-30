@@ -1,0 +1,40 @@
+# L0 评估集 · 32 条 / 4 类 / 判据全部确定性（无 LLM 当裁判）
+# 约定：模型的回答必须是 JSON 对象。每类的形状见 evals/run.py 的 _score_* 函数。
+# 类型分布：tool_call 10 · extract 8 · classify 8 · format 6
+# ⚠ 判据是**先写死的**。改判据要像改测试一样解释为什么 —— 不许为了让某个模型好看而放松。
+
+{"id": "tc-01", "type": "tool_call", "input": "我想知道贵州茅台(600519)目前属于哪个申万一级行业。", "criteria": {"tool": "get_stock_industry", "args": {"symbol": "600519"}}}
+{"id": "tc-02", "type": "tool_call", "input": "帮我查一下 000001 最近的行情数据。", "criteria": {"tool": "query_market_data", "args": {"symbol": "000001"}}}
+{"id": "tc-03", "type": "tool_call", "input": "今天有哪些关于半导体行业的新闻？", "criteria": {"tools": ["search_news", "get_recent_news"]}}
+{"id": "tc-04", "type": "tool_call", "input": "沪深300指数现在多少点？", "criteria": {"tool": "query_index_data", "args": {"index_code": "000300"}}}
+{"id": "tc-05", "type": "tool_call", "input": "我现在的持仓是什么？", "criteria": {"tool": "get_portfolio_status"}}
+{"id": "tc-06", "type": "tool_call", "input": "最近一周有哪些政策事件（央行/证监会等）？", "criteria": {"tool": "get_latest_policies"}}
+{"id": "tc-07", "type": "tool_call", "input": "列出白酒行业的主要成分股。", "criteria": {"tool": "get_industry_stocks", "args_any": [{"industry": "食品饮料"}, {"industry": "白酒"}]}}
+{"id": "tc-08", "type": "tool_call", "input": "跨境支付概念最近有什么消息？", "criteria": {"tools": ["search_iwencai", "search_news"]}}
+{"id": "tc-09", "type": "tool_call", "input": "600519 和 000858 有什么关系？", "criteria": {"tool": "get_related_stocks", "args": {"symbol": "600519"}}}
+{"id": "tc-10", "type": "tool_call", "input": "帮我回顾一下账户最近的交易记录。", "criteria": {"tool": "get_portfolio_history"}}
+
+{"id": "ex-01", "type": "extract", "input": "从这句里抽取：证券代码、方向、涨跌幅。\n\"600519 今日涨停，收涨 10.00%。\"", "criteria": {"fields": {"symbol": "600519", "direction": "BUY", "change_pct": "10.00"}}}
+{"id": "ex-02", "type": "extract", "input": "从这句里抽取：证券代码、方向、涨跌幅。\n\"000001 全天走弱，收盘下跌 3.25%。\"", "criteria": {"fields": {"symbol": "000001", "direction": "SELL", "change_pct": "-3.25"}}}
+{"id": "ex-03", "type": "extract", "input": "从这句里抽取：板块名、涨停家数。\n\"今日半导体板块强势，共 12 只涨停。\"", "criteria": {"fields": {"sector": "半导体", "limit_up_count": "12"}}}
+{"id": "ex-04", "type": "extract", "input": "从这句里抽取：事件类型、标的代码。\n\"公司公告：拟以 5 亿元回购 300750 股份。\"", "criteria": {"fields": {"event_type": "回购", "symbol": "300750"}}}
+{"id": "ex-05", "type": "extract", "input": "从这句里抽取：机构净买入金额（万元）、标的代码。\n\"龙虎榜显示，机构专用席位净买入 002415 共 8600 万元。\"", "criteria": {"fields": {"symbol": "002415", "inst_net_wan": "8600"}}}
+{"id": "ex-06", "type": "extract", "input": "从这句里抽取：证券代码、换手率。\n\"601318 今日换手 2.31%，成交清淡。\"", "criteria": {"fields": {"symbol": "601318", "turnover_pct": "2.31"}}}
+{"id": "ex-07", "type": "extract", "input": "从这句里抽取：两融余额（亿元）、交易日。\n\"截至 2026-09-18，两市两融余额为 18432.5 亿元。\"", "criteria": {"fields": {"date": "2026-09-18", "margin_balance_yi": "18432.5"}}}
+{"id": "ex-08", "type": "extract", "input": "从这句里抽取：ETF 代码、溢价率。\n\"513120 今日溢价 1.42%，成交额 3.1 亿。\"", "criteria": {"fields": {"symbol": "513120", "premium_pct": "1.42"}}}
+
+{"id": "cl-01", "type": "classify", "input": "把这条消息归类为「利好 / 利空 / 中性」之一：\n\"证监会宣布全面暂停新增融券业务。\"", "criteria": {"labels": ["利好", "利空", "中性"], "expect": "利好"}}
+{"id": "cl-02", "type": "classify", "input": "把这条消息归类为「利好 / 利空 / 中性」之一：\n\"某龙头公司遭交易所问询函。\"", "criteria": {"labels": ["利好", "利空", "中性"], "expect": "利空"}}
+{"id": "cl-03", "type": "classify", "input": "把这条消息归类为「利好 / 利空 / 中性」之一：\n\"公司发布公告，董事因个人原因辞任。\"", "criteria": {"labels": ["利好", "利空", "中性"], "expect": "中性"}}
+{"id": "cl-04", "type": "classify", "input": "把这笔交易动作归类为「开仓 / 加仓 / 减仓 / 清仓」之一：\n\"原持仓 0 股，现买入 500 股。\"", "criteria": {"labels": ["开仓", "加仓", "减仓", "清仓"], "expect": "开仓"}}
+{"id": "cl-05", "type": "classify", "input": "把这笔交易动作归类为「开仓 / 加仓 / 减仓 / 清仓」之一：\n\"原持仓 1000 股，现卖出 1000 股，持仓归零。\"", "criteria": {"labels": ["开仓", "加仓", "减仓", "清仓"], "expect": "清仓"}}
+{"id": "cl-06", "type": "classify", "input": "把这个信号源归类为「价量 / 基本面 / 资金面 / 事件面」之一：\n\"依据 PE-TTM 与 PB 的历史分位数选股。\"", "criteria": {"labels": ["价量", "基本面", "资金面", "事件面"], "expect": "基本面"}}
+{"id": "cl-07", "type": "classify", "input": "把这个信号源归类为「价量 / 基本面 / 资金面 / 事件面」之一：\n\"依据龙虎榜机构席位净买入选股。\"", "criteria": {"labels": ["价量", "基本面", "资金面", "事件面"], "expect": "资金面"}}
+{"id": "cl-08", "type": "classify", "input": "把这个信号源归类为「价量 / 基本面 / 资金面 / 事件面」之一：\n\"依据 20 日动量与成交量放大选股。\"", "criteria": {"labels": ["价量", "基本面", "资金面", "事件面"], "expect": "价量"}}
+
+{"id": "fm-01", "type": "format", "input": "输出一个交易信号对象，字段：symbol(字符串) direction(字符串) confidence(数字) reason(字符串)。\nsymbol=600519, direction=BUY, confidence=0.72, reason=动量突破。", "criteria": {"schema": {"symbol": "string", "direction": "string", "confidence": "number", "reason": "string"}}}
+{"id": "fm-02", "type": "format", "input": "输出一个拒绝记录对象，字段：symbol(字符串) gate(字符串) verdict(字符串) reason(字符串)。\nsymbol=000725, gate=factor_graveyard, verdict=reject, reason=已证伪因子。", "criteria": {"schema": {"symbol": "string", "gate": "string", "verdict": "string", "reason": "string"}}}
+{"id": "fm-03", "type": "format", "input": "输出一个观察记录对象，字段：factor(字符串) horizon_days(数字) ic(数字) n_samples(数字)。\nfactor=size, horizon_days=20, ic=-0.031, n_samples=4800。", "criteria": {"schema": {"factor": "string", "horizon_days": "number", "ic": "number", "n_samples": "number"}}}
+{"id": "fm-04", "type": "format", "input": "输出一个组合快照对象，字段：date(字符串) nav(数字) positions(数组) cash(数字)。\ndate=2026-09-21, nav=1023456.78, positions=[], cash=50000.0。", "criteria": {"schema": {"date": "string", "nav": "number", "positions": "array", "cash": "number"}}}
+{"id": "fm-05", "type": "format", "input": "输出一个归因记录对象，字段：date(字符串) dimension(字符串) verdict(字符串) details(对象)。\ndate=2026-09-21, dimension=板块选择, verdict=选对板块选错股, details={}。", "criteria": {"schema": {"date": "string", "dimension": "string", "verdict": "string", "details": "object"}}}
+{"id": "fm-06", "type": "format", "input": "输出一个闸门统计对象，字段：gate(字符串) count(数字) pass(布尔)。\ngate=capacity_top3, count=0, pass=false。", "criteria": {"schema": {"gate": "string", "count": "number", "pass": "boolean"}}}

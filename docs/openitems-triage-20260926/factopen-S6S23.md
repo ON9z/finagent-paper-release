@@ -1,0 +1,71 @@
+# FACT_STILL_OPEN 只读复核 —— 片 S6(12) + S2(2) + S3(3)
+
+**只读**。⛔ 未改任何被跟踪文件 · ⛔ 未写账本 · ⛔ 未跑 git 写命令 · ⛔ 未打印任何凭据 · ⛔ 未碰生产库（SQLite 全部 `mode=ro`）· ⛔ 未动任何 `docs/dead-factor-regime-symmetry*` 等他人在飞文件。
+
+## 0. 分母：指定「19 条」，实际清单只有 **17 条**
+
+队长给的清单逐条数：S6 **12**（`U4 U8 U9 4 29 32 #199 #170 60 O2 O4 N5`）+ S2 **2**（`A44 A7`）+ S3 **3**（`A51 A79 A71`）= **17**。
+⛔ 三个小标题括号里写的「5 条」（S3）与总数「19」对不上。我按**清单里的 id** 做（17 条），并回查分母文件 `docs/keep-reason-taxonomy-20260926/README.md` §1：它列的 FACT_STILL_OPEN 里 S6 = 12 · S2 = 2 · **S3 = 3** ⇒ **17 与分工文件一致，19 是多计的**。⚠ 复盘时请以 17 为准（否则「S3 还差 2 条」会变成一次凭空的补做）。
+
+## 0.1 测量口径与指纹（⚠ 先记这个，再读数）
+
+- 账本：`docs/backlog-master-20260917.md` · **sha256 `2e1f75b09c33c6f7b220a25a46853625f512dd9e280c00b646e92ab287b7ff42`** · 1,746,934 B · mtime `2026-09-27T14:41:37` · 与 `HEAD a91ac310`（`2026-09-27T14:42:40`）**一致**、`git status --porcelain` 对该路径为空。
+  ⇒ ⚠ 我**开工第一次读**（约 14:40）时账本正在被写 ⇒ 同一脚本两次跑出 `U9` 的 `done` 不一致（`False`/`True`）。**本报告全部结论以上面这个指纹为准**，并在收尾时复量过（指纹未变）。
+- 首标记 = `scripts/backlog_status.py::_lead_mark()` 的口径（剥空白/`*`/`~`/`<br>` 后取首字符）。
+- ⚠ **一个顺带实测到的工具分歧**（⛔ 不是本片任务，只登记）：`_state_of()` 的规则④仍是**全文子串** `any(m in status for m in DONE_MARKS)`，而 `_is_done()` 的规则④**已收窄为只认首标记**。后果实测：`O2`/`O4`/`S6-32`/`#170` 四条 `_is_done=False`（未收口 ✓）而 `_state_of` 报 `done` ✗（它们的格内叙述里有「完」字，如 O2 的「修**完**即串行化」）。⇒ 读判决请用 `_is_done`/首标记，⛔ 别用 `_state_of`。
+
+## 1. 逐条判决
+
+| 条目 | 账本当前首标记 | 判决 | 证据（本轮一手实测） | 修法 | 做完判据（可复跑） |
+|---|---|---|---|---|---|
+| **S6/U4** | `🚧`（格内逐字「保留，不关闭」）→ 未收口 | **仍开** | `grep -rn get_flow_by_codes src/ scripts/ tests/` = 7 命中，**除定义处外全部在判据脚本自己**（定义 `src/data/money_flow.py:293`；其余 6 处在 `scripts/verify_money_flow_scaling.py:2/4/40/43/69/71`）⇒ 零外部调用方 ✓。`scripts/verify_money_flow_scaling.py` 在盘（3,405 B，2026-08-27）。`money_flow_daily` = (11,361,723, '2016-01-04', **'2026-09-24'**) —— ⚠ 最新 09-24 **不是停更**：09-25 中秋 + 09-26/27 周末，09-24 是最后一个交易日 ⇒ 这个日期**不能**用来判活/死（准则20：沉默被「日历」这个默认值挡着） | 二选一：① 把 `get_flow_by_codes` 接进 daemon（一处调用点替换）；② **裁决「不接」**并把那个已零引用的判据脚本归档，格内写明裁决 | `python -X utf8 -c "import re,pathlib;t=pathlib.Path('src/data/money_flow.py').read_text(encoding='utf-8')" ` 之替代：`grep -rn "get_flow_by_codes" src/ --include=*.py` **去掉定义行后计数 ≥ 1**。现在 = **0** |
+| **S6/U8** | `🟡`（含「待办」）→ 未收口 | **仍开** | `src/agent/announcement_parser.py` 对「LLM 空响应」的判据 = **0**：全文只有 `MIN_CHARS = 200`（:38），它是**入参正文**下限（用在 :128/:136/:145 的 SQL 与打印），⛔ 不是对返回串的判据。`llm_call_log` 的 schema（`src/agent/orchestrator.py:506-516`）= `id/date/account/llm_tier/thinking_reasoning/reasoning/recommendations_json/executed_json/created_at` ⇒ **无 prompt、无原始回复** ⇒ 「2/37」这个数不可再造 ✓（与原审计逐字一致） | 加「返回串长度 < N 或与前 N 次重复率 > X」判据，并把该判据与返回串一并落进 `llm_call_log` | 判据函数存在且**喂靶会红**（喂一个已知空响应/重复响应必须命中），且 `llm_call_log` 新增列在 `PRAGMA table_info` 里可见 |
+| **S6/U9** | `✅` → **已收口** | ✅ **已闭** | ① 代码已是两阶段：`src/agent/announcement_parser.py:105-130` —— 阶段① `UPDATE … SET parse_model=? WHERE content IS NOT NULL`（**⛔ 不碰 `summary/importance/sentiment_ai`**），阶段② 选行改按哨兵 `parse_model = _REPARSE_PENDING`（`_REPARSE_PENDING` 定义 :44）⇒ `summary` 全程不动 ✓。② 我实跑 `pytest tests/test_reparse_two_phase_keeps_summary.py -q` ⇒ **`5 passed in 0.33s`**。③ 提交 `59f49a695bd0`（`2026-09-27T12:02:51`）「U9: --reparse 从【先清后写】改成【两阶段】—— 中断不再丢标注」 | 无（已完成） | 已满足：原 `why` 的「两个可选处方都没落地 ⇒ 仍开」已失效 |
+| **S6/4** | `⬜`（含「未做」）→ 未收口 | **仍开** | `SELECT COUNT(*) FROM macro_data`（只读）= **1774**（与账本 09-25 的订正 1767→1774 一致）· `grep -c macro src/analysis/regime.py` = **0** ⇒ 仍不消费 ✓。⚠ 账本自己已把措辞订正为「无下游分析消费者」：`./collect_macro.py`（**仓库根**，不在 `src/`）:73/:75 读该表，但只为自派生 `m1_m2_scissor` 并**写回同表** | 接线（regime 消费 macro）**或**裁决「不接」并把本行与 #29 合成一行（同一对象的重复登记） | `grep -c macro src/analysis/regime.py` **≥ 1**。现在 = **0** |
+| **S6/29** | `开` → 未收口 | **仍开** | 同 #4（同一次实测）。⚠ 两行是**同一对象的重复登记**，断言**相容**（都说未消费）⇒ 不是矛盾，是重复 | 合并非新增（账本 09-25 已建议） | 该对象在账本里只剩 **1 行**（现为 2：`:1608` 区与 `:2222` 区） |
+| **S6/32** | `开` → 未收口 | **仍开**（⚠ 但性质 = **已声明的有意暂缓 + 缺前置件**） | 全仓扫 `decay_importance`（排除 docs/logs）= **1 处**，即定义 `src/agent/memory.py:985`，零调用方 ✓。⭐ 且该函数**自己的 docstring**（:986-1000）逐字自陈：「⚠️ 当前**零调用者**(死代码)：「遗忘曲线」实际未生效…**接线前需回测**（会压低长期教训的 importance，可能弱化已沉淀的规则），**勿在无回测下贸然挂进调度**」⇒ 按准则 19（先读它自己声明的规矩），这**不是**被漏掉的接线 | 给该行一个**前置件标记**（首标记改 `🧊` 或加「前置：回测」），⛔ 别让它以「缺陷」形态躺在未收口里 | 要么那一次回测的报告落盘 + 决策写明；要么首标记不再是「开」 |
+| **S6/#199** | `修`（含「未做」）→ 未收口 | **仍开** | `watchdog.bat:29-32` 仍是心跳新鲜度启发式：`_AGE = (Get-Date) - (Get-Item LOCK).LastWriteTime` / `if %_AGE% LSS 180 exit /b 0` ⇒ **无 PID 归属**（文件内 PID 只用于 `:85 taskkill`）。`.watchdog.lock` 在盘（11 B，14:46）。`wmic` 实测**恰好 1 个** `cmd.exe /c watchdog.bat __hidden__`（症状当前**未发作**）。`schtasks` 的 `\FinAgent_Watchdog` 仍是**两行**（= 两个**触发器**，⛔ 不是两个任务，易误读；LastResult 均 0） | 锁里记所有者 PID（+ 命令行含 `watchdog.bat`）：存活则退出、不存在则接管。⚠ 先喂靶「模拟一个卡死的在位者」 | 新喂靶必须含一端「假存活 PID（进程在但命令行不含 watchdog.bat）⇒ 必须接管」与一端「真在位者 ⇒ 必须退出」；两者都绿才算。现在该喂靶**不存在** |
+| **S6/#170** | `P`（格内「P2 · 开」）→ 未收口 | **仍开**（漂移 = **16**，严格单向） | 我独立复算：`docs/factor-resurrection-registry.json` = **32** 键（`updated=2026-09-12`）· `src/agent/factor_library.py::FACTORS` = **48** 键 · `FACTORS − registry` = **16**（含 `bm_ttm/bm_lf/sp_ttm/ev_ebit_lyr` 四个当天补入的竞赛池因子）· `registry − FACTORS` = **0** ⇒ **严格子集** ✓。⭐ 该 JSON `_note` 全文 = 「死因子复活登记簿种子(32原子因子)。death_category 见 …。revived=false 均待人审。」⇒ **没有「全覆盖」三字** ⇒ 原审计的 D11「自称全覆盖与实际不符」是**误引**（账本 09-26 已订正，我复核属实） | **待裁**（⛔ 不是我能自判的）：「种子」= 冻结起点 还是 应覆盖全景。前者 ⇒ 把 `_note` 写死（「本条只覆盖 09-12 的 32 个原子因子，⛔ 不随 FACTORS 增长」）；后者 ⇒ 补 16 条 | `FACTORS − registry` 与 `registry − FACTORS` **双向均为 0**；**或** `_note` 里逐字含「不随 FACTORS 增长」 |
+| **S6/60** | `开` → 未收口 | **仍开** | 实跑 `gh auth status` ⇒ `You are not logged into any GitHub hosts. To log in, run: gh auth login`，**rc=1** | `gh auth login`（需人/PAT） | `gh auth status` **rc=0**。现在 = **1** |
+| **S6/O2** | `未修` → 未收口 | **仍开** | ⭐ **队长今天那段复核，我逐条复核属实**：① `open(..., "x")` **已在** `collect_concept_boards_ths.py:196`（提交 `2724d3a`「fix(D-5): 锁的 _acquire_lock 改原子独占（open w -> x）——并把作用域从 1 个文件扩到 4 个」）⇒ ⚠ 首格「未修」**已经不准**，准的是「**没修好**」。② 「`x` 挡不住『读陈旧→删』」**被钉在测试里**：我实跑 `pytest tests/test_lock_stale_delete_race_is_closed.py -q` ⇒ **`5 passed, 1 xfailed`**，那条 xfail 逐字 = `test_x_mode_still_double_acquires - 已知缺陷：open(x) 挡不住「读陈旧→删」；修法见 KernelLock（内核锁）`。③ 更好的修法**早已在仓内**：`src/web_server.py:1814 def _acquire_instance_lock()` + `:1840 msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)`（docstring `:1824-1836` 逐字「内核级原子 ⇒ 无 TOCTOU ✓」「进程死亡时由 OS 自动释放 ⇒ **不会留陈旧锁** ✓」—— 正是 `_pid_running` 那个病的现成模板）。④ 未接线（有意）：带 `_acquire_lock` 的文件**恰好 5 个**：`backfill_fund_holdings_2016.py:59` · `collect_concept_boards_ths.py:176` · `src/data/market/limitup_pool.py:164` · `limitup_pool_mairui.py:183` · `limitup_pool_ths.py:139` | ⭐ **补充（我收尾时实测，⛔ 我未改它，只读）**：修法的**实现已经在盘**（未跟踪/在飞）：`src/utils/resource_lock.py`（标题逐字「**准入闸门**的跨进程资源锁 —— 单一实现（2026-09-27 建，账本 `O2`）」，`msvcrt.locking(LK_NBLCK)` 在 `:78`，并明确「⛔ 不 unlink——unlink 会造出『两个 inode 都算持有』」）+ `tests/test_resource_lock_is_a_real_gate.py` + 准入闸 `tests/test_no_new_handrolled_pid_locks.py`。⇒ **但 5 个调用点一处都没迁**：`grep -rn "resource_lock" src/ scripts/ tests/` 除它自己与两个测试外 **0 引用**。⚠ 我按嘱**不再往下推方案** | `tests/test_lock_stale_delete_race_is_closed.py` 那条 xfail **转为 pass**（去掉 strict 后 6 passed）+ 5 个 `_acquire_lock` 迁到 `resource_lock`；`test_no_new_handrolled_pid_locks.py` 绿。现在 = **5 passed / 1 xfailed**，且迁移数 = **0/5** |
+| **S6/O4** | `未修` → 未收口 | **仍开**（账本自己 09-26 已声明「判不准，留给下一轮或用户」） | `schtasks /query /tn "\FinAgent_ConceptBoard" /fo CSV /nh /v` ⇒ LastRunTime **2026/9/26 23:30:01**、LastResult = **0**、执行 `concept_board_daily.bat`。全仓 `LastTaskResult` 的**代码**消费者 = **0**（只有 `backup_task.bat:8` 与 `mairui_task.bat:8` 两处 REM 注释）。`grep -c concept_board check_readiness.py` = **0**。⭐ 处方说的「看产物」判据**确已存在**，但落在 `scripts/longrun_sentinel.py:145`（job `concept_boards_ths`：`table=_concept_snapshot_state, col=last_snapshot_date, tol=50, regular_producer=True`）⇒ ⚠ 与 O2 是**两个不同对象**（`collect_concept_boards_ths.py:359-360` 自己写了「⛔ 不碰 `if not _acquire_lock(): sys.exit(0)` 那条 —— 那是 O2」） | **待裁**：「本行的『完成判定』指哪一处」—— 若指计划任务返回码 ⇒ 已有等价判据（哨兵盯真游标）⇒ 改为指向它并收口；若指 `check_readiness.py` ⇒ 需新增 concept_board 段 | 格内**逐字点名**「完成判定 = `<脚本>:<行>`」，且首标记不再是「未修」 |
+| **S6/N5** | `⏳` → 未收口 | **仍开**（且**处方跑不了**） | `ls -la docs/factor-environment-map.json` ⇒ mtime **Sep 11 15:31**、178,931 B ⇒ 停更 **16 天**。「零消费者」复核：非 docs 扫描（`*.py/*.bat/*.ps1/*.json`）只命中 `src/agent/factor_env_map.py` **自己**（`:38 JSON_PATH`/`:39 MD_PATH`/`:16-19` 用法）+ 唯一手工触发者 `scripts/_run_envmap_detached.bat:3` ✓（`tests/` 里两处 import `factor_env_map` 是**测试**，不是该 JSON 的消费者）。⚠ 生产者跑不完（已另立 **A95**：`run` 9 分钟涨到 ~5GB、`selftest` 150s 未完） | 先修生产者（A95），再谈重跑与接线。⛔ 不要把它当「重跑一次就完」 | `python -m src.agent.factor_env_map selftest` 在超时内退 0，**且** `docs/factor-environment-map.json` 的 mtime 晚于本轮 |
+| **S2/A44** | `⏳` → 未收口 | **仍开**（⚠ 剩余面已收窄） | `#350`/`#353` 在 `src/ scripts/ tests/` 命中 **4 处**，**全部**在 `scripts/_evidence_20260924_MASTER.txt`（那是账本行的导出证据，⛔ 不是落盘处）⇒「说过、从未落盘」仍成立。编号**铸造器**仍为零：`grep -rn "next_id\|next_number\|_alloc_id\|mint_id" src/ scripts/ tests/` = **0**。⭐ 而处方那半**已落地**：`scripts/_ledger_edit.py:361 cmd_set_id`（`set-id` 子命令，文件 mtime 2026-09-27 13:17），自带三道守卫 —— ③ 新号必须被 `parse()` 的 id 正则认（⛔ 不自己编正则，从 `backlog_status.py` 里读）· ③b 铸号前先 grep 对象名（**只报行不判**）· ①② 不撞号/不复用、**按原样拼写精确匹配**（⛔ 不归一化）。⚠ 而 set-id **只校验不铸号**（有意） | 二选一：① 把剩余那半边（「凡写 `#NNN` 必有落盘处」的**检测器**）按 `docs/audit-staleness-20260925/D12-OUT-D5.json` 的设计挂进已有的 `scripts/check_pending.py`；② **明写「本条交付物 = set-id」并收口**（⛔ 这是裁决，不是我能定的） | `grep -c "set-id" scripts/_ledger_edit.py` ≥ 1 **且**格内写明交付物；**或**幽灵检测器可复跑且拿 `#350/#353` 喂出**红** |
+| **S2/A7** | `✅` → **已收口** | ✅ **已闭** | 复跑本行引用的命令（⛔ 不靠转述）：`grep -c watchdog_ctl watchdog.bat` = **7**（原文记 0）· `grep -n timeout.exe watchdog.bat` ⇒ 只剩 `:101` 一处 **REM 注释**（代码里 = 0，原文记 4 处）· 提交 `bb21053`（`2026-09-26T18:31:16`）「feat(B-3): watchdog.bat 接上重启预算安全网（走仓库规定的派生器，先停后改）」 | 无（已完成） | 已满足：原 `why` 的「工具与测试就绪而不被调用（K1）+ A78(b) 连锁风险（K6）」两条前提均已失效 |
+| **S3/A51** | `⏳`（「部分完成」）→ 未收口 | **仍开**（残留 = D12 的「做完判据」缺口） | `src/data/sources/baostock_client.py::get_valuation_history`（`:620`）仍**吞异常**：`:667 except Exception as e:` → `:668 _log_failure("valuation", …)` → `:670 return pd.DataFrame()` ⇒ 异常**永不传到** `backfill_valuation_universe.py:143` 的 `print("… 异常 {e}")`；而 `:124 if df is None or len(df) == 0: failed += 1` **就是 failed 计数的来源** ⇒ 原审计 D6「现码三行内就是答案」**成立**（我独立复现）。③ 确已完成：`_log_failure` 在 `baostock_client.py` 内 14 处引用 · `tests/test_baostock_failure_visibility.py` 在盘 · 提交 `b0f0d7d`（`2026-09-26T20:57:59`） | 把「failed 来源」写成一句**可复跑的判据**落进格里，并把 09-23 那句「failed 计数的来源**仍未确认**」**划掉**（它已被现码取代，留着会让下一个人重跑一遍那条已放弃的路） | 格内那句话本身可复跑：`grep -n "return pd.DataFrame()" src/data/sources/baostock_client.py` 与 `grep -n "len(df) == 0" backfill_valuation_universe.py` 两条链能对上（现在**能**，只是格里没写） |
+| **S3/A79** | `⏳` → 未收口 | **仍开**（且**比审计时更严重**） | 我现算（⛔ 非引用账本）：三类 glob = `docs/decision-*.md` **11** · `docs/decisions-*.md` **2** · `docs/pending-decisions-*.md` **2** ⇒ **并集 15 页**。⚠ 账本 09-27 **上午**记的是 7/2/2 = 11 ⇒ **同一天下午已长到 11/2/2 = 15**（新增 `decision-all-pending-20260927.md` · `decision-cell-says-user-20260927.md` · `decision-my-nine-20260927.md` · `decision-sheet-mine-20260927.md`）⇒ 混名空间**只增不减** ✓。⭐ 账本那句「判据可现算、⛔ 别引用本行的数」**按设计工作了**（我引用它就会写出 11） | 三类并集落盘成索引页（每页一行 + 它的首个待裁 id），并把「找待裁清单」的通路统一到它 | `python -c "import glob;print(len(set(glob.glob('docs/decision-*.md'))|set(glob.glob('docs/decisions-*.md'))|set(glob.glob('docs/pending-decisions-*.md'))))"` 的页数与索引页**行数相等**。现在 = **15 vs 索引页不存在** |
+| **S3/A71** | `⏳` → 未收口 | **仍开**（**一次未完成的测量**，⛔ 不是缺陷） | `"accrual_bs" in FACTORS` 实测 = **False**（`FACTORS` 现 **48**）· `scripts/_verify_accrual_bs_neutralized.py` 在盘（4,948 B，2026-09-24 19:13）· `backtest_generated` 通路仍在（`src/agent/factor_backtester.py` · `factor_generator.py` · `factor_library.py`）⇒ 三项逐个复现 ✓。⚠ ⑤ `vs_best_single` 增量**未完成**（账本 09-27 记：`--out generated_factors/accrual_neut.json` 后台跑 10 分钟输出 **0 字节**，可用内存 9.6GB 单调掉到 0.23GB、RSS 4.46GB 仍涨 ⇒ 被主动中止） | 按账本 09-27 已写的建议重跑一次：**先量可用内存并独占**、stdout **直落文件 ⛔ 不过管道**。⛔ 「设计如此（走 `backtest_generated` 为内存安全）」与「实测 4.46GB」的冲突**先记录、别急着改设计** | `generated_factors/accrual_neut.json` **非 0 字节**且含 `vs_best_single` 增量字段。现在 = **0 字节 / 文件不存在** |
+
+## 2. 判决计数（分母 = 17）
+
+| 判决 | 条数 | 条目 |
+|---|---|---|
+| **已闭** | **2** | `S6/U9` · `S2/A7` |
+| **仍开** | **15** | `S6/U4` `U8` `4` `29` `32` `#199` `#170` `60` `O2` `O4` `N5` · `S2/A44` · `S3/A51` `A79` `A71` |
+| **判不了** | **0** | —— |
+
+⚠ 与 09-25 快照的差：那 17 条**当时全部**被归 `FACT_STILL_OPEN`；今天 **2 条已闭**（U9 由窗口 857d5316 于 09-27 12:02 闭 · A7 于 09-26 18:31 闭）⇒ ⭐ **「照 09-25 的清单做」会把这两条重做一遍**（`U9` 尤其贵：它涉及生产库 `apocdata_announcements` 的标注表）。
+
+⭐ 另：15 条「仍开」里，**性质不是「缺陷」的占 5 条** —— `S6/32`（docstring 自陈「有意暂缓 + 前置：回测」）· `S3/A71`（一次未完成的测量）· `S6/#170`（一个待裁的设计口径）· `S6/O4`（归属未定的判据）· `S2/A44`（处方已大部落地，缺的是「什么叫做完」）。⇒ 它们的共同出路是**一次裁决或一次测量**，⛔ 不是一次修。
+
+## 3. 最有把握 3 条 / 最没把握 3 条
+
+**最有把握**（结论自带可复跑的命令与输出，且我实跑过）：
+1. **`S6/U9` = 已闭** —— 代码两阶段 + 我实跑 `5 passed in 0.33s` + 提交 `59f49a6` 三头对上，`why` 的「两个处方都没落地」前提已失效。
+2. **`S6/O2` = 仍开** —— `5 passed / 1 xfailed` 里那条 xfail 的**测试名**逐字就是缺陷本身（`test_x_mode_still_double_acquires`），比任何文字证据都硬；且 5 个 `_acquire_lock` 的位置我数过。
+3. **`S6/60` = 仍开** —— `gh auth status` 一条命令、rc=1、无解释空间。
+
+**最没把握**（换一条口径就会翻）：
+1. **`S6/O4`** —— 我判「仍开」是照首标记 `未修`，但**「本行的完成判定指哪一处」我判不准**（账本自己 09-26 也这么写）。若裁决「指哨兵」⇒ 该条可闭（判据已在 `longrun_sentinel.py:145`）；若「指 `check_readiness.py`」⇒ 需新增。⛔ 我没有替它选。
+2. **`S6/#170`** —— 漂移 16 是**事实**，但「16 条漂移算不算缺陷」取决于「种子」的语义 ⇒ 我按账本口径记「仍开」，**但我核过：它今天更接近一个设计问题而不是缺陷**。若队长裁「种子=冻结起点」⇒ 只剩把 `_note` 写死，属「改格即可」。
+3. **`S2/A44`** —— 处方（`set-id` + 三道守卫）**今天已经落地**，而它的两条子断言（无铸造器、幽灵只在引用处）也确实还成立 ⇒ 「已闭 / 仍开」取决于把交付物定成 `set-id` 还是定成「幽灵检测器」。⛔ 我按首标记记「仍开」，但**这条最可能被裁成「已闭」**。
+
+**边界条**（没进 top3 但同类风险）：`S3/A51`（残留只剩「把答案写下来」这一半 —— 若接受「现码即答案」则它其实是**已闭**）· `S6/32`（docstring 已自陈「有意暂缓」，按准则 19 它更该是 `BY_DESIGN_HOLD`，而分类文件把它放进了 `FACT_STILL_OPEN`）。
+
+## 4. ⛔ 我没做的
+
+- ⛔ 未核：`S6/#199` 的「多 watchdog 并存」在历史上是否真的发作过（我**只**测了今天**恰好 1 个**，⛔ 不能反推昨天）；`S6/#170` 的 `death_category`/`revived` 两列的实际使用；`S3/A51` 的 10002007 错误码是否仍是源抖动。
+- ⛔ 未跑任何采集/回补/reparse 命令；未对生产库执行任何写；未重启任何进程。
+- ⛔ 未改账本、未改 `src/`、未改 `tests/`、未建目录、未跑 git 写命令。
+- ✅ 我落盘的文件只有**本文件**一个（`git status --porcelain` 复核：我名下只多出 `?? docs/openitems-triage-20260926/factopen-S6S23.md`）。
+- ⚠ 工作树里有**他人在飞**的改动（我**一个字节都没动**，只在上面读了 O2 那三个文件）：`docs/dead-factor-regime-symmetry.md` + `.snapshot.json` · `generated_factors/accrual_neut.json` · `scripts/pull_all_futures_minute.py`（M）· `src/utils/resource_lock.py` · `tests/test_resource_lock_is_a_real_gate.py` · `tests/test_no_new_handrolled_pid_locks.py`（??）。⚠ 其中**后三个正对着 O2** ⇒ 提交时请分清归属。

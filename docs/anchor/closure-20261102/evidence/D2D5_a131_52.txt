@@ -1,0 +1,43 @@
+== production rows with task NULL (近30日) ==
+  (None, 'deepseek', 'portfolio_2', 59, '2026-10-12 17:27:56', '2026-10-30 18:28:54')
+== 逐日 ==
+  ('2026-10-12', 5)
+  ('2026-10-14', 5)
+  ('2026-10-15', 5)
+  ('2026-10-16', 5)
+  ('2026-10-19', 5)
+  ('2026-10-20', 2)
+  ('2026-10-21', 2)
+  ('2026-10-22', 5)
+  ('2026-10-23', 2)
+  ('2026-10-26', 6)
+  ('2026-10-27', 5)
+  ('2026-10-28', 2)
+  ('2026-10-29', 5)
+  ('2026-10-30', 5)
+== 近10行样本 ==
+  ('2026-10-30 18:28:54', 'deepseek', 'deepseek-flash', 'portfolio_2', 315, 1, None)
+  ('2026-10-30 18:28:39', 'deepseek', 'deepseek-flash', 'portfolio_2', 503, 1, None)
+  ('2026-10-30 18:28:32', 'deepseek', 'deepseek-flash', 'portfolio_2', 0, 1, None)
+  ('2026-10-30 18:28:26', 'deepseek', 'deepseek-flash', 'portfolio_2', 40, 1, None)
+  ('2026-10-30 18:28:24', 'deepseek', 'deepseek-flash', 'portfolio_2', 329, 1, None)
+  ('2026-10-29 17:37:42', 'deepseek', 'deepseek-flash', 'portfolio_2', 333, 1, None)
+  ('2026-10-29 17:37:31', 'deepseek', 'deepseek-flash', 'portfolio_2', 1137, 1, None)
+  ('2026-10-29 17:37:25', 'deepseek', 'deepseek-flash', 'portfolio_2', 0, 1, None)
+  ('2026-10-29 17:37:19', 'deepseek', 'deepseek-flash', 'portfolio_2', 0, 1, None)
+  ('2026-10-29 17:37:18', 'deepseek', 'deepseek-flash', 'portfolio_2', 312, 1, None)
+== 各库里的 pending/order 类表 ==
+  <EXCLUDED_DATA_ROOT>/database\agent_memory.db | pending/order: [] | sim/exec: []
+  <EXCLUDED_DATA_ROOT>/database\convertible_bond.db | pending/order: [] | sim/exec: []
+  <EXCLUDED_DATA_ROOT>/database\fuyao_basis.db | pending/order: [] | sim/exec: []
+  <EXCLUDED_DATA_ROOT>/database\insider_trades.db | pending/order: [] | sim/exec: []
+  <EXCLUDED_DATA_ROOT>/database\market_data.db | pending/order: ['sim_orders', 'pending_orders', 'exec_orders'] | sim/exec: ['sim_portfolios', 'sim_positions', 'sim_orders', 'sim_trades', 'sim_daily_snapshots', 'sim_daily_snapshots_bak_20260825', 'exec_account', 'exec_positions', 'exec_orders', 'exec_repos', 'exec_events', 'exec_dividend_state', 'exec_nav', 'exec_fills']
+  <EXCLUDED_DATA_ROOT>\minute_bars.db | pending/order: [] | sim/exec: []
+  <EXCLUDED_DATA_ROOT>\minute_bars_sina.db | pending/order: [] | sim/exec: []
+  <EXCLUDED_DATA_ROOT>\ml_training.db | pending/order: [] | sim/exec: []
+type: [('table', 'pending_orders')]
+cols: ['id', 'symbol', 'direction', 'quantity', 'limit_price', 'order_type', 'status', 'portfolio', 'confidence', 'created_at', 'execute_at', 'parent_id', 'notes', 'signal_id', 'strategy_name', 'retry_count']
+total: (149,)
+status: [('cancelled', 68), ('filled', 81)]
+pending rows: [(0, None, None)]
+newest: no updated_at

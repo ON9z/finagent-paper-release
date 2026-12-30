@@ -1,0 +1,126 @@
+{
+  "shard": "U",
+  "generated": "2026-09-26",
+  "_method": "只读普查。全部证据为本次亲自执行的命令输出、亲自读到的源码/账本逐字、或对生产库的只读 SQL；⛔ 未采信任何状态格自述、⛔ 未采信审计 JSON 的转述（凡引用审计结论处均已用代码/库/账本逐字独立复算，不一致处如实标出）。⚠ 本片按 uid（节标题#id）寻址，⛔ 未按「编号相同」判断任何两条为同一条目。判据三值同 triage-W.json。",
+  "items": [
+    {
+      "uid": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「记得挂待办」）#U2",
+      "id": "U2",
+      "verdict": "still_open",
+      "evidence": "缺陷【逐条实测仍在】，且【无任何修复动作】。① 死配置：`grep -rn 'ConfigLoader(' src/ scripts/ tests/` ⇒ 带 `risk=` 的调用全仓只有 1 处，即 `src/utils/config_loader.py:75`，而该行位于 `:68-76` 的 class docstring「Usage:」示例块内（我读了 `:68-80` 逐字确认是 docstring，不是代码）⇒ `config/risk/default.yaml` 无生产加载路径。② 死路径：`grep -rn 'check_trade' src/ scripts/ tests/` ⇒ 生产侧命中只有 `src/agent/risk_manager.py:21`（同类 docstring 示例）、`:131`（`def check_trade` 定义本身）、`src/agent/trading_daemon.py:1503`（一句注释），无任何生产调用点；活入口只有 `src/agent/orchestrator.py:1682` 的 `calculate_position_size`。③ 硬编码副本：`src/agent/trading_daemon.py:215-216` 逐字 `MAX_DRAWDOWN_HALT = 0.15` / `MAX_SECTOR_PCT = 0.40`，与 `config/risk/default.yaml` 的 `max_drawdown_halt: 0.15` / `max_sector_pct: 0.40` 逐值相同。④ 提交侧：`git log --oneline -3 -- src/agent/risk_manager.py config/risk/default.yaml` ⇒ 仅 `4686b76`（09-15 基线快照），此后零提交。",
+      "note": "缺的是一条【用户裁决】（改注释 / 接线 / 不动），不是缺一个动作 —— 账本格自己写的就是「待用户裁」。已进 `docs/audit-staleness-20260925/DECISIONS.md:12` 的 P2（我逐字读到 `| P2 | 授权改交易路径语义 | … | #128 · #89 · #67 · 52 · U2 · U3 |`），而该文件通篇是待用户「点头」的清单，无任何裁决记录。"
+    },
+    {
+      "uid": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「记得挂待办」）#U3",
+      "id": "U3",
+      "verdict": "still_open",
+      "evidence": "不对称【逐字仍在】：我读 `src/agent/factor_graveyard.py:26-33` —— `:27` 有口径逐字「短线 alpha 收口(总纲 ⑤ 裁定, 09-06): 42 因子已证「短线规则交易扣费后 <=0」」；`:30` 无口径逐字「RECORD_ONLY = False 立即生效 —— 短线 alpha 已死, 这是「承认短线不该做」的显式收口。」；`:32` 又把范围收窄回「动量/形态/异动/ML」。⇒ 行 30 的过度概括未改。提交侧：`git log --oneline -3 -- src/agent/factor_graveyard.py` ⇒ `54a2708`（security 提交）与 `4686b76`（基线）；我实读 `git show 54a2708 -- src/agent/factor_graveyard.py` 的 +/- 行，该提交只改了一行「死因出处」的指路文字，⛔ 未触及 `:27`/`:30`/`:32`。",
+      "note": "「建议改注释不改逻辑」这个动作本身极小，但它归在 DECISIONS.md:12 的 P2（授权改交易路径语义）名下等用户点头 ⇒ 仍是「缺一条裁决」。⚠ 与 W54（`factor_graveyard.py:34` 的 `ACTIVATE_DATE` 注释只解释 False 那一向）是同一文件同一族但【不同行、不同对象】，⛔ 不是重复。"
+    },
+    {
+      "uid": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「记得挂待办」）#U6",
+      "id": "U6",
+      "verdict": "uncertain",
+      "evidence": "审计要求的动作（`action: update_cell`）【已执行】，且其两条「零记录 ≠ 从未触发」的机理我独立复算【成立】：① 我读 `market_data.db` 的 `sqlite_master` 建表语句逐字含 `UNIQUE(date,symbol,portfolio,signal_type,gate)`，且 `src/agent/trading_daemon.py:2590` 逐字 `INSERT OR IGNORE INTO gate_rejections` ⇒ 同日同键重复拒绝被静默丢弃；② `:2535-2597` 整个函数体被 `except Exception: pass` 罩住（我在 `:2597` 逐字读到 `except Exception:` / `:2598` `pass`）⇒ 写入失败与从未触发在表里同形。③ 库内实测（本次只读）：`SELECT gate,COUNT(*) FROM gate_rejections GROUP BY 1` ⇒ **只有 9 个 gate 有行**（factor_graveyard 3084 / t1_no_position 378 / chase_tail_filter 82 / ST 21 / board_lot 9 / chase_filter 3 / t1_qty 1 / min_trade_value_shrink 1 / circuit_breaker 1）。⚠ 但【分母这个数在同一格里自相矛盾】：该格先写「25 个 gate 名」，同格后文又写「26 个字面量」——我实测两个都对不上 25：按该格自己写下的枚举命令 `grep -rho '_log_gate_rejection(sig, \"[a-z_0-9]*\"' src/agent/trading_daemon.py | sort -u | wc -l` = **22**；用 AST 取 `_log_gate_rejection`/`_log_gate_rejections_bulk` 第 2 个字符串实参，在 trading_daemon.py 内 = **26**、全仓（含 scripts/tests）= **仍是 26**；单函数拆分亦非 25（单个 24 / 批量 2 / 并集 26）。",
+      "note": "缺两条：① 【可复现的分母】—— 格内「25」这个数是 F 类订正当天新写进去的，但两条枚举通路都给不出它（22 或 26）；这恰好是本仓准则「写命令别写数字」的又一个实例，而它发生在一次以「把数字改成可复算」为名的订正里。② 【实质裁决】——「零触发的那些能不能算已验证的防线」仍未裁，已进 `DECISIONS.md:14` 的 P3（我逐字读到该行点名 `U6`），其推荐做法是「统一登记为『已实现未使用』+ **每条写触发条件**」，而本格只登记了事实、⛔ 未写任何触发条件。"
+    },
+    {
+      "uid": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「记得挂待办」）#U7",
+      "id": "U7",
+      "verdict": "uncertain",
+      "evidence": "⭐ 本格的前提【已被我今天的实测推翻】，但结论仍不可下。按该格与审计共同援引的口径（`src/agent/memory.py:1082` `compute_tn_signal_accuracy(window_days=30)`，列名是 `context`、⛔ 不是 `ctx`；判据 = `category='trade_decision'` ∧ `outcome IN ('profitable','loss')` ∧ `json(context).tn_backfilled` ∧ `context.direction`）对 `<EXCLUDED_DATA_ROOT>/database/agent_memory.db` 只读复算：**n_buy = 5 / n_sell = 15**（不是 0）。这 5 行逐条可查：`id=2610..2614`，`date=2026-09-22`，`created_at=2026-09-22T17:38:42`，`check_date=2026-09-25`，`direction=BUY`，`outcome` 分别为 loss/profitable/loss/loss/loss，均带 `actual_change_tn`（如 id=2613 `+0.1333`）。⇒ 与审计 09-25 读到的 n_buy=0 不矛盾：这 5 行的 T+N 回填发生在 09-25（`check_date` 逐字 2026-09-25），审计读到的是回填【之前】的时点。⚠ 更关键的一层：`n = n_buy + n_sell = 20`，而消费侧 `src/agent/orchestrator.py:1943-1944` 逐字 `_MIN_N_REPORT = 5` / `_MIN_N_WEIGHT = 20`，`:1983` 逐字 `if n < _MIN_N_WEIGHT: … 不调权重`、`:1984` 逐字 `if ba is not None and accuracy.get(\"n_buy\", 0) >= _MIN_N_REPORT:` ⇒ 今日 n=20 **恰好不再小于** 20 且 n_buy=5 **恰好不小于** 5 ⇒ `perf[\"momentum\"]` 这一支【今天会命中】，「momentum 权重永不更新」在当前时点【不成立】。",
+      "note": "缺两条：① 【裁决】—— 账本格是「🔴 待裁」，已进 `DECISIONS.md:19` 的 P9（我逐字读到该行点名 `U7`，推荐 (C) 先证伪）；② 【结构性 vs 时点】—— 上句的成立是【压在阈值上】的：窗口是 30 天滑动（`cutoff = today-30`，本次 = 2026-08-27），任何一条 BUY 行滑出窗口 ⇒ n_buy 回到 4 < 5 ⇒ 该支立即再次失效。⛔ 所以我不能判 completed（那不是「做完了」，是「此刻恰好过了线」），也不能判 still_open（它的前提句已被实测否证，不该原样再挂一轮）。⚠ 附：该格与 `docs/decision-sheet-20260924.md:138` 的不相容（一处「未核」一处「已断结构性为空」）现在有了第三个答案 —— 既不是「没买过」也不是「买了没记」，是「记了、且 09-25 已回填」。"
+    },
+    {
+      "uid": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「记得挂待办」）#U14",
+      "id": "U14",
+      "verdict": "uncertain",
+      "evidence": "订正数【逐字复算正确】：对 `market_data.db` 只读跑 `SELECT sentiment_ai,COUNT(*) FROM apocdata_announcements WHERE sentiment_ai IS NOT NULL GROUP BY 1` ⇒ `中性 75 / 利空 23 / 利好 17`，n=115，中性占比 75/115 = **65.2%**，与格内订正值逐字一致（原 62.9% 基于 n=37，样本已长到 115）。提示词位置亦在：`src/agent/announcement_parser.py:53` `_SYSTEM`。⚠ 我另测到格内未记的一个事实：全表 1,702 行中 `sentiment_ai IS NULL` 的有 **1,587** 行 ⇒ 非空样本只占 6.8%，「65.2% 中性」这个比例所覆盖的总体极小（⛔ 该事实格内没有，我不替它下结论）。",
+      "note": "缺的是一条【用户裁决】（继续调提示词 / 接受「多数公告对股价中性」）。已进 `DECISIONS.md:18` 的 P8（我逐字读到该行点名 `U14`，与 `N12`/`#160`/`U16` 同一口径）。审计 K2（不许闭）成立 ⇒ 判 uncertain 而非 completed。"
+    },
+    {
+      "uid": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「记得挂待办」）#U16",
+      "id": "U16",
+      "verdict": "still_open",
+      "evidence": "三层静默与停更【逐层实测仍在】，且【零修复提交】。① 文件位置先订正：采集器【不在】`scripts/`，而在仓库根 `collect_etf_premium.py`（`find . -name '*etf_premium*'` ⇒ `./collect_etf_premium.py`，且它被 git 跟踪）—— ⚠ 审计与决策页引用时都只写了裸文件名，下一轮按 `scripts/` 去找会找不到（与 `DECISIONS.md` 自己记的「路径写漏目录」同族）。② 三层逐字：`:46-48` 非交易日 `return 0`；`:51-55` `except Exception as e: … return 0`；`:56-58` `if df is None or df.empty: … return 0`；调用侧 `:108` 逐字 `if n > 0:`，全文件无 errorlevel/退出码检查。③ 表仍停更：只读 `SELECT date,COUNT(*) FROM etf_premium_daily GROUP BY date ORDER BY date DESC LIMIT 8` ⇒ MAX = **2026-09-18**（24,016 行；今天 2026-09-26）。④ 提交侧：`git log --oneline -3 -- collect_etf_premium.py` ⇒ 仅 `4686b76`（09-15 基线）。",
+      "note": "缺一条【用户裁决】（修 / 换源 / 接受并登记），已进 `DECISIONS.md:18` 的 P8。⚠ 该格还有一半被审计显式标为【未核】且今天仍未核：上游 akshare 把该接口搬到了 `push2delay` 主机之后，「返回的值是否真的延迟」没测（审计逐字说明是「故意不测 —— N12 已记录东财在拒这个 IP，再打会延长封禁」）⇒ 那半句我不替它补，标未核。"
+    },
+    {
+      "uid": "📌 2026-09-22 深夜 · 之前未处理的，全部挂这里（用户第 4 条：「记得挂待办」）#U17",
+      "id": "U17",
+      "verdict": "uncertain",
+      "evidence": "订正内容【我独立复算成立】：`grep -rn 'limit_board_ladder' --include=*.py src/ scripts/ tests/` ⇒ 除定义/建表处（`src/data/market/limit_board_ladder.py:54` 建表、`:125` `INSERT OR REPLACE`）外，消费者实存 **4 处**：`src/agent/scheduler.py:82`（注释）· `src/web_server.py:2030/2052`（A16 产出声明）· ⭐ `src/web_server.py:2039` 逐字 `from src.data.market.limit_board_ladder import collect as _collect_ladder` 后调用，是真生产写路 · `scripts/freshness_sentinel.py:135` · `scripts/post_deploy_verify.py:237`。⇒ 条目原话「无消费者」确实是假的。⚠ 但按订正后的拆法，**分析消费仍 = 0**（无任何分析/回测读它），运维/哨兵/验收类 ≥3。",
+      "note": "缺的是一条【用户裁决】：选项 a/b/c 的原文在 `docs/decisions-pending-20260922.md:52`（我读到该行逐字给出 (a) 接消费者 / (b) 明确标为原料层 / (c) 退役，且验证列写 ✅），而总账格只剩「（a/b/c）」这个悬空引用。审计标 D9-①：选项 (b)「不做任何事也能满足」⇒ 判据可被空满足。⛔ 判 uncertain 而不是 completed，正是因为这句订正把「无消费者」【reframe】成「分析消费=0」，而不是把它关掉。"
+    },
+    {
+      "uid": "审计 · 交易/执行#125",
+      "id": "125",
+      "verdict": "uncertain",
+      "evidence": "机制【实测仍在】：我直接调用真函数（⛔ 没读代码猜）`scripts.backlog_status._is_done('⚠ 虚报已修；自伤写锁仍留')` ⇒ **True**（`_lead_mark` = `'⚠'`）；同族喂靶 `_is_done('⚠ 已修但有残留')` ⇒ **True**。⚠ 格内举的那个例子（T6 行）**已不成立** —— 我读 `docs/backlog-master-20260917.md:2090`，T6 行状态格首标记现在是 `✅`（09-25 用户裁决后两半都修完），所以那条现场样本已消失；但机制本身未动。影响面我做了全量普查：495 条里，被【子串通路】判成 done（`done=True` 且首标记不在 `{_LEAD_OPEN, NOT_TODO_MARKS, ✅}` 且格内含 `DONE_MARKS` 词）的恰好 **12 条**，其中确有假阳，例：`十四、09-17 深夜新增编号（只增不改）##140` 首标记是 `开`、格内写「只需 portfolio.py 4 行」，因含「完**整**」被 `'完'` 命中而判 done；`🔴🔴 审计 3/3 —— BUY 通路被自断#P1` 格内写「因果链不完整，须回退重查」同样被 `'完'` 命中判 done。另有 **126 条**走规则 3（格内一个标记都没有）兜成 done —— 那是设计使然（解析器 docstring 逐字说明规则 3 保护非状态表），⛔ 不计入本缺陷。格内要求的【前置条件：先在正确总体上量 delta】此前未做，我本次补量（口径 = 对 `parse()` 出来的同一批 495 条、换掉 `_is_done` 判据重算，⛔ 未改文件）—— 基线未收口 **193**（open 193 / done 162 / unknown 126 / not_todo 14）：字面读法「首标记必须命中某个已知标记，否则默认拒绝」⇒ 未收口 **330（+137，且 137 条全是 done→open，反向 0 条）**；较松读法（`✅`→done、`_LEAD_OPEN`→open、其余一律拒绝）⇒ **+151**（同为单向）；整格只读首标记那版（parser docstring 记的已否决方案）⇒ 我复算 **93（−100）**。",
+      "note": "缺两条：① 【用户裁决】—— 已进 `DECISIONS.md:14` 的 P4（我逐字读到该行点名 `#125`，推荐 (B)「只改会移动计数的那条并事先量 delta」，即政策本身也在等点头）。② 【格内那个数已腐烂】—— 该格逐字写「改它会整体移动头条数 **226**」，而本次权威复量是 **193**（`parse()` 直出；`226` 是解析器 docstring 里记的 09-24 快照值，且那是加词前后的差量、不是当时的头条数，两个口径都可能被误读）。⇒ 与同批 F 类的处方一致，应改成「现算命令」而非数字。⚠ 我另核到：本格所属的机制族【已有实质推进】—— `_is_done` 现在先查首标记、空状态格默认拒绝、并新增了 `NOT_TODO_MARKS`（四值 `_state_of`），这些落在提交 `fbfe5a1` / `3acfa9c`（`git log -S '_LEAD_OPEN' -- scripts/backlog_status.py` 实测）⇒ 所以本格不是「完全没动」，是「动了相邻口径、本格的病与前置量都还没处置」。"
+    }
+  ],
+  "duplicate_id_findings": [
+    {
+      "section": "🔴🔴 [4] §C 反面 —— 蒸馏的前提不成立（llm-distill，关键一条我复核且它指的是我）",
+      "id": "P2",
+      "occurrences": 2,
+      "uids": [
+        "🔴🔴 [4] §C 反面 —— 蒸馏的前提不成立（llm-distill，关键一条我复核且它指的是我）#P2",
+        "🔴🔴 [4] §C 反面 —— 蒸馏的前提不成立（llm-distill，关键一条我复核且它指的是我）#P2.2"
+      ],
+      "note": "⚠ 是**真重复**（同一节内同 id 两行），但形态是【原行 + 划掉的订正行】，⛔ 不是两个独立条目。原始两行（节头在 `:721`，两行在节内第 56/57 行 = 总账 `:776`/`:777`）：`| P2 | 换成派生 schema 后…失败率 →0 | 那些失败是重复循环… |` 与 `| ~~P2~~ | ⚠ 2026-09-22 当晚已答掉…是 max_tokens 被推理吃光… |`。解析器 `_clean()` 会剥掉 `~~`，于是 `~~P2~~` 归一成 `P2` 命中 id 正则 ⇒ 第二次入账。"
+    },
+    {
+      "section": "真待办 · P0（污染结论 — 判据：会让「系统存下来的结论/证据」失真）",
+      "id": "1",
+      "occurrences": 2,
+      "uids": [
+        "真待办 · P0（污染结论 — 判据：会让「系统存下来的结论/证据」失真）#1",
+        "真待办 · P0（污染结论 — 判据：会让「系统存下来的结论/证据」失真）#1.2"
+      ],
+      "note": "节头 `:2171`。第 2 行来自同节内的**第二张表**「🔴 09-19 集体复核订正（agent team）」—— 那张表用同一批 id 重列 09-19 的复核结论。⚠ 语义上是对同一对象的**修订行**，⛔ 不是新条目；两行的 done 相反（#1 false / #1.2 true）⇒ 任何「按 (节,id) 去重」的动作会把它们合成一条并丢掉一方的判决。"
+    },
+    {
+      "section": "真待办 · P0（污染结论 — 判据：会让「系统存下来的结论/证据」失真）",
+      "id": "7",
+      "occurrences": 2,
+      "uids": [
+        "真待办 · P0（污染结论 — 判据：会让「系统存下来的结论/证据」失真）#7",
+        "真待办 · P0（污染结论 — 判据：会让「系统存下来的结论/证据」失真）#7.2"
+      ],
+      "note": "同 1：原表行 + 09-19 订正表行。两者 done 均为 true。"
+    },
+    {
+      "section": "真待办 · P0（污染结论 — 判据：会让「系统存下来的结论/证据」失真）",
+      "id": "8",
+      "occurrences": 2,
+      "uids": [
+        "真待办 · P0（污染结论 — 判据：会让「系统存下来的结论/证据」失真）#8",
+        "真待办 · P0（污染结论 — 判据：会让「系统存下来的结论/证据」失真）#8.2"
+      ],
+      "note": "同 1：原表行 + 09-19 订正表行。两者 done 均为 true。"
+    },
+    {
+      "section": "真待办 · P0（污染结论 — 判据：会让「系统存下来的结论/证据」失真）",
+      "id": "9",
+      "occurrences": 2,
+      "uids": [
+        "真待办 · P0（污染结论 — 判据：会让「系统存下来的结论/证据」失真）#9",
+        "真待办 · P0（污染结论 — 判据：会让「系统存下来的结论/证据」失真）#9.2"
+      ],
+      "note": "同 1：原表行 + 09-19 订正表行。两者 done 均为 true。"
+    },
+    {
+      "_meta": "⚠⚠ 上面 5 组不是新发现 —— 解析器自己的 docstring 已逐字记下同一件事，且数量完全一致",
+      "where": "scripts/backlog_status.py 的 parse() 函数 docstring（uid 后置 pass 的存在理由一段）",
+      "verbatim": "账本 493 条 / 399 个不同 id ⇒ 44 个 id 重号（涉 138 条），其中 15 个「一开一闭」，且 (节, id) 也仍有 5 组重复（涉 10 条）",
+      "note": "我独立数出的是 **5 组 / 10 行**，与它自述的「5 组（涉 10 条）」逐数相等（⛔ 我数的是 495 条时的快照，它写的是 493 条时的，条目数差 2 而重复组数不变）。⇒ 本条应按「**复核确认**」而非「发现」入账（准则 19：先读对象自己声明的规矩）。5 组全部【不在】本片的 U 节，本片 8 个目标项的 uid 也都不带 `.2` 后缀。"
+    }
+  ],
+  "_evidence_types": {
+    "added": "运行时一手实测（两类）：(d1) 对生产库的只读 SQL；(d2) 直接执行真函数喂靶",
+    "why": "派活给的三种（代码位置 / 提交 / 文档逐字）对**本片一半的条目在本体上就不适用**：U6 的分母、U7 的 n_buy、U14 的中性占比、U16 的停更日期，这四条的判据都是「关于**运行时/库内状态**的断言」，读代码只能证明「通路存在」，⛔ 证不了「这个数是多少」；读提交只能证明「代码变过」，⛔ 证不了「表现在有没有行」。而且本仓准则 09/14/16 都是同一根（接线≠生效；改了文件≠行为变了；代理量当锚点会双向错）⇒ 必须有「从跑着的那一方/库里直接取数」这一路。d2 比 d1 更强一档：`_is_done('⚠ 虚报已修…')` 是我**把真函数叫起来**跑出来的，不是读它的代码推的。⚠ 两者的代价是**值会漂**（U7 的 n_buy 从审计当天的 0 变成今天的 5，只隔 1 天）⇒ 故本文件凡 d1/d2 证据一律带**时点**与**现算命令**。",
+    "not_used": "⛔ 未采信：状态格自述 · 别的账本条目说它完成 · 审计 JSON 的结论（凡引用处均已复算，并已如实标出一处不一致：U6 的「25」两路枚举都给不出）"
+  }
+}

@@ -1,0 +1,8 @@
+<stdin>:10: RuntimeWarning: divide by zero encountered in divide
+n=601 MDE(alpha=0.05, power=0.80)
+  pi_d=0.050  MDE=2.31 pp  (13.9 items)
+  pi_d=0.063  MDE=2.60 pp  (15.6 items)
+  pi_d=0.100  MDE=3.30 pp  (19.8 items)
+  pi_d=0.150  MDE=4.04 pp  (24.3 items)
+  pi_d=0.226  MDE=4.95 pp  (29.7 items)
+teacher headroom in compute face: 4/601 = 0.67 pp (4.0 items)

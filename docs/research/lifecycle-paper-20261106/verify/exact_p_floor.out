@@ -1,0 +1,19 @@
+== 精确 McNemar: 头寸 k 道全翻对时的最小 p（b=0,c=k）==
+k= 1  one-sided p=0.5^1=0.500000  | alpha=.025 FAIL | alpha=.05 FAIL
+k= 2  one-sided p=0.5^2=0.250000  | alpha=.025 FAIL | alpha=.05 FAIL
+k= 3  one-sided p=0.5^3=0.125000  | alpha=.025 FAIL | alpha=.05 FAIL
+k= 4  one-sided p=0.5^4=0.062500  | alpha=.025 FAIL | alpha=.05 FAIL
+k= 5  one-sided p=0.5^5=0.031250  | alpha=.025 FAIL | alpha=.05 PASS
+k= 6  one-sided p=0.5^6=0.015625  | alpha=.025 PASS | alpha=.05 PASS
+k= 8  one-sided p=0.5^8=0.003906  | alpha=.025 PASS | alpha=.05 PASS
+k=10  one-sided p=0.5^10=0.000977  | alpha=.025 PASS | alpha=.05 PASS
+k=13  one-sided p=0.5^13=0.000122  | alpha=.025 PASS | alpha=.05 PASS
+k=14  one-sided p=0.5^14=0.000061  | alpha=.025 PASS | alpha=.05 PASS
+k=20  one-sided p=0.5^20=0.000001  | alpha=.025 PASS | alpha=.05 PASS
+
+alpha=0.025 单侧  -> 最小头寸 k=6 (p=0.015625)
+alpha=0.05  双侧  -> 最小头寸 k=6 (p=0.031250)
+
+计算面头寸 headroom_items=4
+=> 即使学生把 4 道全翻对: 单侧 p=0.0625 > 0.025 (不显著); 双侧 p=0.1250 > 0.05 (不显著)
+=> 结论由脚本判：头寸不足以在任何检验下显著

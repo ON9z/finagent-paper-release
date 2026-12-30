@@ -1,0 +1,7 @@
+COMMAND:
+sqlite3 (mode=ro) SELECT COUNT(*) FROM llm_calls; task NULL 占比
+
+OUTPUT:
+total=10185  task NULL/''=7172 (70.42%)
+ts range=2026-09-22 22:53:33 .. 2026-10-30 23:26:17
+by month (month, rows, missing): [('2026-09', 515, 226), ('2026-10', 9670, 6946)]

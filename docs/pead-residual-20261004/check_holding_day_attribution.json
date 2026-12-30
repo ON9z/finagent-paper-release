@@ -1,0 +1,105 @@
+{
+  "artifact": "Q3b 独立只读审计（账本 id 45 · 日历时间组合的持仓日归属）",
+  "date": "2026-10-04",
+  "item": "Q3b",
+  "kind": "independent_audit",
+  "source_hashes": {
+    "pead-result-20261002.json": "219810d39b92f923",
+    "pead-prereg-20261002.md": "5697f712c460ea4e",
+    "pead_event_study.py": "fcff5b89e6a50e9f"
+  },
+  "tol": 1e-12,
+  "input_note": "⛔ 本仓无落盘的持仓/权重表；日历组合由 pead_event_study.py:509 的 day 长表现算",
+  "n_events_kept": 86984,
+  "n_day_rows_all": 1713666,
+  "n_day_rows_v2": 1651322,
+  "checks": {
+    "duplicate_ei_date_pairs": 0,
+    "known_bad_feed_duplicate_reported": 5,
+    "rel_day_out_of_range": 0,
+    "rel_day_date_not_found": 0,
+    "ok_events_daycount_ne_ndays": 0,
+    "same_event_rel_day_duplicated": 0,
+    "same_event_rel_day_not_increasing": 0,
+    "observations_not_failures": {
+      "non_ok_rows_with_ndays_gt_0": 15,
+      "events_with_interior_rel_day_gaps": 252,
+      "note": "右删失行(:388)也写 ndays=int(good.sum())但不发日行 —— 两义共用一列，而 car_h20 为 NaN 故该列对删失行从不被消费；窗口内 rel_day 有洞 = :384-391 的 good 过滤跳过 AR 为 NaN 的日子（设计）"
+    },
+    "day_eventset_eq_ok_eventset": true
+  },
+  "recompute_max_abs_diff": {
+    "V2": {
+      "mean_daily_spread": 0.0,
+      "null_holding_days_ratio": 0.0,
+      "n_active_days": 0.0,
+      "n_days": 0.0,
+      "t_NW_active": 0.0,
+      "t_NW_allcal": 0.0,
+      "t_naive_daily_lag0": 0.0
+    },
+    "V1": {
+      "mean_daily_spread": 0.0,
+      "null_holding_days_ratio": 0.0,
+      "n_active_days": 0.0,
+      "n_days": 0.0,
+      "t_NW_active": 0.0,
+      "t_NW_allcal": 0.0,
+      "t_naive_daily_lag0": 0.0
+    }
+  },
+  "landed": {
+    "V2": {
+      "null_holding_days_ratio": 0.17759103641456586,
+      "t_NW_active": 1.7635792730520736,
+      "t_NW_allcal": 1.7189325198290268,
+      "t_naive_daily_lag0": 1.804883698307616,
+      "n_active_days": 1468,
+      "n_days": 1785,
+      "mean_daily_spread": 0.0008843643720308488
+    },
+    "V1": {
+      "null_holding_days_ratio": 0.19104155423637348,
+      "t_NW_active": 2.1124584999197817,
+      "t_NW_allcal": 2.0436989179208385,
+      "t_naive_daily_lag0": 2.446127909611194,
+      "n_active_days": 1499,
+      "n_days": 1853,
+      "mean_daily_spread": 0.0011759609574238392
+    }
+  },
+  "recomputed": {
+    "V2": {
+      "mean_daily_spread": 0.0008843643720308488,
+      "null_holding_days_ratio": 0.17759103641456586,
+      "n_active_days": 1468,
+      "n_days": 1785,
+      "t_NW_active": 1.7635792730520736,
+      "t_NW_allcal": 1.7189325198290268,
+      "t_naive_daily_lag0": 1.804883698307616
+    },
+    "V1": {
+      "mean_daily_spread": 0.0011759609574238392,
+      "null_holding_days_ratio": 0.19104155423637348,
+      "n_active_days": 1499,
+      "n_days": 1853,
+      "t_NW_active": 2.1124584999197817,
+      "t_NW_allcal": 2.0436989179208385,
+      "t_naive_daily_lag0": 2.446127909611194
+    }
+  },
+  "csv_shape_deviation": {
+    "advisor_literal": "每行 portfolio_id,date,event_id,rel_day,attribution,session?",
+    "delivered": "每行 version,portfolio_id,date,active,mean_ar,n_events",
+    "why": "事件级长表为百万行级，写盘数十 MB；四项事件级判据已在内存实测并落进本 JSON"
+  },
+  "observation_not_defect": {
+    "calendar_series_h_param_unused": "pead_event_study.py:451 的形参 h 在函数体内未被引用；唯一调用点 :556 传 H_MAIN 且 day 已按该 h 构建 ⇒ ⛔ 不影响任何输出"
+  },
+  "differences_explained_by_registered_items": [],
+  "overwrote_original_outputs": false,
+  "rerun_main": false,
+  "changed_decision": false,
+  "verdict": "pass",
+  "failures": []
+}

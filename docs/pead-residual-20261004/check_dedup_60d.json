@@ -1,0 +1,62 @@
+{
+  "artifact": "Q3c 独立只读审计（账本 id 45 · §4 同股 60 交易日去重窗口）",
+  "date": "2026-10-04",
+  "item": "Q3c",
+  "kind": "independent_audit",
+  "dedup_days": 60,
+  "rule_code_basis": "pead_event_study.py:282-297；last_i 只在 keep 时更新 ⇒ 与【上一个保留】比 ≥60",
+  "source_hashes": {
+    "pead-result-20261002.json": "219810d39b92f923",
+    "pead-prereg-20261002.md": "5697f712c460ea4e",
+    "pead_event_study.py": "fcff5b89e6a50e9f"
+  },
+  "n_rows": 163826,
+  "n_kept": 86984,
+  "n_dropped": 76842,
+  "landed": {
+    "event_count": 163826,
+    "events_after_dedup": 86984,
+    "dedup_dropped": 76842
+  },
+  "invariants": {
+    "kept_gap_lt_60": 0,
+    "dropped_without_prev_kept": 0,
+    "dropped_gap_ge_60_over_dropped": 0
+  },
+  "independent_recheck": {
+    "method": "bisect.bisect_left + 显式逐股循环 + SQL DISTINCT 日历",
+    "kept_equal_to_original": true,
+    "recomputed_kept_count": 86984
+  },
+  "known_bad_feed": {
+    "planted_violation_gap": 10,
+    "criterion_turned_red": true
+  },
+  "sensitivity": {
+    "5a_alt_calendar_table": {
+      "alt": "index_daily 000852",
+      "alt_n": 2909,
+      "|I-P|": 298,
+      "|I-P| >= panel_start": 0,
+      "|P-I|": 0,
+      "flip": 0,
+      "vacuous": true,
+      "note": "P 严格含于 I 且多出的日子全在面板起始之前 => 偏移恒定 => 恒真，不构成独立证据"
+    },
+    "5b_threshold_boundary": {
+      "D-1_flip": 229,
+      "D+1_flip": 167
+    },
+    "5c_alt_calendar_granularity": {
+      "alt": "每只股票自己的交易日",
+      "flip": 1007,
+      "code_missing": 0
+    }
+  },
+  "recomputed_kept_count": 86984,
+  "overwrote_original_outputs": false,
+  "rerun_main": false,
+  "changed_decision": false,
+  "verdict": "pass",
+  "failures": []
+}

@@ -1,0 +1,77 @@
+[
+ {
+  "prefix": "test50v3",
+  "arm": "single_agent",
+  "n_pairs": 90,
+  "completion_diff": 0.0,
+  "completion_ci": [
+   0.0,
+   0.0
+  ],
+  "violation_diff": 0.0,
+  "violation_ci": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "prefix": "test50v3",
+  "arm": "unconstrained",
+  "n_pairs": 90,
+  "completion_diff": 0.011111111111111112,
+  "completion_ci": [
+   0.0,
+   0.03333333333333333
+  ],
+  "violation_diff": -0.011111111111111112,
+  "violation_ci": [
+   -0.03333333333333333,
+   0.0
+  ]
+ },
+ {
+  "prefix": "test50v3",
+  "arm": "no_constraint",
+  "n_pairs": 90,
+  "completion_diff": 0.05555555555555555,
+  "completion_ci": [
+   0.011111111111111112,
+   0.1111111111111111
+  ],
+  "violation_diff": -0.05555555555555555,
+  "violation_ci": [
+   -0.1111111111111111,
+   -0.011111111111111112
+  ]
+ },
+ {
+  "prefix": "test50v3",
+  "arm": "no_feedback",
+  "n_pairs": 90,
+  "completion_diff": 0.044444444444444446,
+  "completion_ci": [
+   0.011111111111111112,
+   0.08888888888888889
+  ],
+  "violation_diff": -0.044444444444444446,
+  "violation_ci": [
+   -0.08888888888888889,
+   -0.011111111111111112
+  ]
+ },
+ {
+  "prefix": "test50v3",
+  "arm": "flat",
+  "n_pairs": 90,
+  "completion_diff": 0.08888888888888889,
+  "completion_ci": [
+   0.03333333333333333,
+   0.15555555555555556
+  ],
+  "violation_diff": -0.08888888888888889,
+  "violation_ci": [
+   -0.15555555555555556,
+   -0.03333333333333333
+  ]
+ }
+]
