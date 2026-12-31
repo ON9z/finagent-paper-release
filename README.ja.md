@@ -1,109 +1,250 @@
-# FinAgent：中国金融市場のペーパートレーディング研究試作
+# FinAgent：中国金融市場のペーパートレーディング研究用プロトタイプ
 
-**English** | [中文](README.zh.md) | [日本語](README.ja.md)
+[English](README.md) | [中文](README.zh.md) | **日本語**
 
-![License](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue) ![verify](https://img.shields.io/badge/verify.py-passing-brightgreen) ![status](https://img.shields.io/badge/status-paper--trading%20prototype-orange)
+[![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#ライセンス)
+[![Verify](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml)
+![Release](https://img.shields.io/badge/release-v0.2.0-blue)
+![Status](https://img.shields.io/badge/status-paper--trading%20prototype-orange)
 
-FinAgent は中国の金融市場を分析し、ペーパートレーディングの実験を行う研究試作です。A 株、投資信託、債券、指数、転換社債を対象にしています。使うのは模擬口座だけで、証券会社には接続せず、実注文の経路もありません。このリポジトリは匿名化済みのアプリケーションコード、テスト、スクリプト、評価コード、文書アーカイブ、集計結果に加えて、28 件の主張を検証した記録を公開しています。
+> **これは何か。** FinAgent は中国金融市場の分析とペーパートレーディング実験のための研究用プロトタイプです。A 株、投資信託、債券、指数、転換社債を対象に、相場データのパイプライン、テクニカル・レジーム分析、ファクター研究ループ、LLM オーケストレーション層、ベクトル記憶、2 口座のペーパートレーディング・シミュレーター、ローカルの Web ダッシュボードを備えています。取引するのは模擬口座だけで、**証券会社への接続も自動の実売買発注経路もありません**。人が証券会社の端末で入力した約定を記録する手入力の記録帳（`src/agent/live_track.py`）が別にあります。
+>
+> **何が面白いか。** より持ち出しやすい成果は **28 件の主張台帳**（C01–C28）です。何を立証でき、何を立証できなかったか——範囲を限定して残した主張、測定系の交絡 2 件、撤回 1 件、未確認 2 件——を記録しています。記録は意図的に「負の結果」の形をとっています。
 
-## 概要
+## 要点
 
-| 項目 | このリポジトリの内容 |
+- **何か。** FinAgent アプリケーションコードの除染済み公開版：`src/` 配下 351 本の Python ファイル、`tests/` 465 本の Python ファイル + 2 フィクスチャ、`evals/` の評価コード、`scripts/` 1,788 本の Python ファイル、`docs/` 6,104 ファイルの研究アーカイブ、集計結果。
+- **何ではないか。** 実売買システムではなく、証券会社との接続もなく、投資助言でもなく、alpha や優越性も主張しません。研究用の模擬口座 2 つは読み取り専用ガードで発注を禁止されています（`FAST_TRACK_READ_ONLY = True`）。`replay_*` 口座はシミュレーション再生専用です。
+- **台帳。** 裁定済み 28 件：**保持 23 件**（明示された範囲内。C28 は探索的と明記）、**測定系の交絡 2 件**（モデルではなく測定器側が結果を左右する。C01、C11）、**撤回 1 件**（C14）、**未確認 2 件**（Markdown 表では C02、C18）。代表例：C14 撤回（プログラム蒸留サンプル 158/164 件が学習銘柄コードを埋め込み）；C11 測定系の交絡（61 ファクター予備調査：弱い/未決 44、逆方向 6、測定不能 6、保留 5。台帳の「ハードゲート通過 0/61」は不引用）；C28 探索的（6 アームの銘柄選択比較で alpha は検出されず）。
+- **除外したもの。** 相場データベース、分足、生成ファクター、凍結評価タスク、モデル重み、認証情報、旧 `.git` 履歴。これらがなければ、パイプライン全体・ダッシュボード・数値評価は再現できません。旧認証情報がローテーション済みかは検証できず、済んだとも主張しません。
+
+**まずここから：** 5 分 → [主張台帳](#28-件の主張台帳c01c28) を読む。動かす → [クイックスタート](#クイックスタートと検証)。パッケージを監査 → `python -X utf8 verify.py`。
+
+## リポジトリ概要
+
+| 項目 | このリポジトリにあるもの |
 |---|---|
-| 言語・実行環境 | Python（`pyproject.toml` は >=3.11 を要求。`verify.py` は標準ライブラリのみで 3.10 以上） |
-| 入口 | Typer CLI（`finagent ...`）とローカル HTTP ダッシュボード（`python -m src.web_server`、既定 `localhost:8888`） |
-| ストレージ | SQLite：市場データ、分足、agent メモリ、replay。**データベースは含みません** |
-| LLM 層 | 環境変数で設定する OpenAI 互換クライアント（コードでは DeepSeek が主）。**キーは含みません** |
-| 取引モード | ペーパートレーディングのみ。研究用の模擬口座 2 つは読み取り専用ガードで発注を禁止。別にカレンダー駆動の執行台帳（紙面上のワークフロー）があります |
-| 証拠 | `docs/mc4-conclusion-ledger-20261214.md` / `.jsonl`（C01–C28）、評価コード、集計結果 |
-| パッケージ確認 | `python -X utf8 verify.py`（manifest、ファイル種別、認証情報、PII のみ。科学計算の再実行ではありません） |
+| 言語 / 実行環境 | Python（パッケージメタデータは >=3.11 を要求。`verify.py` は標準ライブラリのみで 3.10+ で動作） |
+| インターフェース | Typer CLI（`finagent ...`、8 コマンドグループ・28 コマンド）とローカル HTTP ダッシュボード（`python -m src.web_server`、既定ポート 8888） |
+| ストレージ | SQLAlchemy（ORM モデル 28、具体的なリポジトリ 12 + `BaseRepository`）；SQLite に相場・分足・agent 記憶・リプレイを保存——**DB は同梱しません** |
+| LLM 層 | 環境変数で設定する OpenAI 互換クライアント（コード上の主プロバイダは DeepSeek）。**キーは一切含みません** |
+| 取引モード | ペーパートレーディングのみ。研究用模擬口座 2 つ（`main_paper`、`portfolio_2`）は読み取り専用ガードで発注禁止。`replay_*` はシミュレーション再生専用。カレンダー駆動の執行台帳はペーパーのワークフロー |
+| エビデンス | `docs/mc4-conclusion-ledger-20261214.md` / `.jsonl`（C01–C28）、評価コード、集計結果 |
+| パッケージ検査 | `python -X utf8 verify.py`（manifest ハッシュ・ファイル種別・認証情報・PII のみ。科学的な再実行はしない） |
+
+## 28 件の主張台帳（C01–C28）
+
+台帳（`docs/mc4-conclusion-ledger-20261214.md` / `.jsonl`、2026-12-14）は各主張に欠陥コード（D1–D18、D24）、証拠レベル（E1–E3）、判定ステータスを付けています。Markdown 表での内訳：
+
+| ステータス | 件数 | ID |
+|---|---:|---|
+| 保持（明示された範囲内） | 23 | C03–C10、C12、C13（項目ごとに限定）、C15–C17、C19–C27、C28（探索的） |
+| 測定系の交絡（問題はモデルではなく測定器側にある） | 2 | C01、C11 |
+| 撤回 | 1 | C14 |
+| 未確認 | 2 | C02（Markdown 表。下記注記参照）、C18 |
+
+**代表的な裁定**（台帳の記載どおり）：
+
+- **C14 — 撤回（旧パイプライン）。** プログラム蒸留サンプル 158/164 件が学習銘柄コードを埋め込んでいた（G1 再確認 159/164：code 158、date 72、return_const 61）。欠陥 D11、D16。学習行で実行できることは「その行で正解が計算できる」ことを示すだけで、汎化は示しません。コードを埋め込んだプログラムでもこの検査は通ります。
+- **C11 — 測定系の交絡、不引用。** 台帳には「ファクターのハードゲート通過 0/61、LLM 選股 ≈ ランダム」、欠陥 D14（自作ファクターライブラリ、ユーザーが否決）、レベル E2 と記録されています。土台の 61 ファクター調査は**予備スクリーニング**であって 10 ゲートの判定ではありません：弱い/未決 44、逆方向 6、測定不能 6、10 ゲートとブラインド holdout 待ちの候補 5 を報告しています（T=61、月次判断日 34、2024-01〜2026-11）。
+- **C28 — 保持（探索的）。** 6 アームの銘柄選択比較（50 問）では alpha は検出されませんでした：base −0.907（49）、v8r −1.401（50）、p2f1 −0.789（49）、DeepSeek −0.816 CI [−2.71, 1.05]、i問財 +0.474 CI [−1.67, 2.47]、RankIC ≈ 0 で CI は 0 を含みます。数値は台帳の記載どおりで、台帳に単位の記載はありません。括弧内は n。欠陥 D13。台帳は n=10 日付・検出力不足と注記し、C28 を探索的へ格下げしています。
+- **C02 — Markdown 表の作成後に再検証。** Markdown 行は「未確認（有意でない）」（v1 0.774 対 0.677）。JSONL の監査ブロックが b=5、c=2、p=0.4531 を補い、「已复测(F1)」（F1 で再検証済み）として F1 0.935 対 0.677、b=8、c=0、p=0.0078、n=31 を記録し、リスクカバレッジの後退（0.839 対 0.968）も注記しています。新しい記録は JSONL です。論文が参照する照合メモ `docs/ledger_reconciliation.md` は本リリースに含まれません。
+
+注記：Markdown 表は後の監査ブロックの後に再生成されていないため、`.md` と `.jsonl` は一部の行で食い違います（C01、C02、C07、C10、C16、C27）。両方を読んでください。
 
 ## アーキテクチャ
 
+```mermaid
+flowchart TD
+    DS[データ源:Sina、Baostock、Tencent、AKShare、iWenCai（i問財）、妙想、Mootdx など] --> ST[(SQLite ストレージ:market_data、minute_bars、agent_memory、replay)]
+    ST --> AN[分析:レジーム、テクニカル、業種ローテーション、センチメント、追高フィルターなど]
+    AN --> AG[エージェントとファクター:Orchestrator 7 段階、TradingDaemon、SignalEngine、Strategist、RiskManager、ファクターライブラリ/バックテスター]
+    AG --> SIM[ペーパー模擬:PaperBroker、DualPortfolioManager、ExecutionLedger。FAST_TRACK_READ_ONLY ガード]
+    SIM --> MEM[記憶・反省・学習・ブリーフィング]
+    MEM --> IF[CLI + ローカル HTTP API / ダッシュボード]
 ```
-データ源                     ストレージ                  分析                    意思決定・エージェント
-Sina、Baostock、Tencent  ->  SQLite（市場、分足、   ->  regime、テクニカル、  ->  Orchestrator（7 段階）
-AKShare、i問財、妙想、       agent メモリ、replay）    セクター、センチメント、   TradingDaemon（日中）
-Mootdx など                   |                       追撃フィルター…            SignalEngine、Strategist、
-        |                    SQLAlchemy モデル              |                    RiskManager、ファクター群
-        v                                                   v                           |
-  source_chain フォールバック                                                    模擬売買
-                                                                                 PaperBroker / Portfolio
-                                                                                 DualPortfolioManager
-                                                                                 ExecutionLedger（カレンダー）
-                                                                                        |
-                                                                                        v
-                                                                                 記憶・反省・学習
-                                                                                 CLI + ローカル HTTP API
-```
+
+判断ループ（`AgentOrchestrator.run_daily_cycle`）は `observe → analyze → think → decide → act → reflect → brief` の順に実行し、取引時間外は `act` を飛ばします。`TradingDaemon` が場中のスキャンを担当します。
 
 ## 中身
 
-### データ層 `src/data/`
-- `sources/`：Sina、Baostock、Tencent、AKShare、i問財、妙想、Mootdx、iTick、TH Finance、ZZShare のクライアントと、`source_chain.py` のフォールバック。
-- `market/`：株式、指数、投資信託、ETF スキャナー、龍虎榜、信用取引、北向資金、ブロック取引、ファンド保有、ストップ高プール、先物の日次・分足補助、開示情報。
+### データ層 `src/data/`（Python 62 本）
+- `sources/`：Sina、Baostock、Tencent、AKShare、iWenCai（i問財）、妙想、Mootdx、iTick、TH Finance、ZZShare のクライアントとフォールバック用の `source_chain.py`。
+- `market/`：株式、指数、投資信託、ETF スキャナー、龍虎榜、信用取引、北向資金、大口取引、ファンド保有、ストップ高プール、先物の日次/分足補助、公告など。
 - `news/`：スクレイパー、jieba による NLP パイプライン、ルールベースのセンチメント、政策抽出。
-- `storage/`：SQLAlchemy エンジン、28 の ORM モデル、13 のリポジトリ。
-- データはリポジトリ外にあります。`config/default.yaml` の `system.data_root` でパスを解決します（ここでは `<EXCLUDED_DATA_ROOT>` に伏せています）。想定 DB は `market_data.db`、`minute_bars.db`、`agent_memory.db`、`replay.db`。
+- `storage/`：SQLAlchemy エンジン、ORM モデル 28、具体的なリポジトリ 12（+ `BaseRepository`）。
+- データはリポジトリ外に置きます。`config/default.yaml` が `system.data_root` からパスを解決し（ここでは `<EXCLUDED_DATA_ROOT>` に伏せ字）、想定する DB は `market_data.db`、`minute_bars.db`、`agent_memory.db` です。リプレイ DB（`replay.db`）は `src/replay/replay_db.py` で別に設定します。
 
-### 分析層 `src/analysis/`
-市場レジーム、テクニカル指標と ATR ストップ、セクターローテーション、ファンダメンタル、市場の広がり、市場構造、センチメントと短期センチメント、スクリーニング、チャート計算、北向分析、追撃フィルター、ストップ高ルール、パニック極値、リターン帰属。
+### 分析層 `src/analysis/`（Python 20 本）
+市場レジーム検出、テクニカル指標と ATR ストップ、業種ローテーション、ファンダメンタル、市場の広がり、市場構造、センチメントと短期センチメント、スクリーニング、チャート計算、北向分析、追高フィルター、ストップ高ルール、恐慌極値、リターン帰属。
 
-### エージェントとファクター研究 `src/agent/`
-- **意思決定ループ**：`AgentOrchestrator.run_daily_cycle` が `observe → analyze → think → decide → act → reflect → brief` を回します。`TradingDaemon` が日中のスキャンを担当。周囲に `SignalEngine`、`Strategist`、`RiskManager`、`paper_risk`、`risk_budget`、`goal_ledger`。
-- **ファクター群**：`factor_library`、`factor_backtester`、`factor_researcher`、`factor_graveyard`、`factor_registry`、`factor_units`、`finance_pit_factors`。ファクター研究は [factor-falsification リポジトリ](https://github.com/ON9z/factor-falsification-release) に別途まとめています。
+### エージェントとファクター研究 `src/agent/`（Python 141 本）
+- **判断ループ**：`AgentOrchestrator.run_daily_cycle` が上記 7 段階を実行。`TradingDaemon` が場中スキャン。周辺に `SignalEngine`、`Strategist`、`RiskManager`、`paper_risk`、`risk_budget`、`goal_ledger`。
+- **ファクタースタック**：`factor_library`、`factor_backtester`、`factor_researcher`、`factor_graveyard`、`factor_registry`、`factor_units`、`finance_pit_factors`。ファクター研究ラインは [factor-falsification リポジトリ](https://github.com/ON9z/factor-falsification-release) で別に公開しています。
 - **記憶と学習**：`memory.py`（SQLite ベクトル記憶）、`reflector.py`、`learning_officer.py`、`memory_auditor.py`、`attribution.py`、`outcome_attribution.py`、`review_system`、`briefing.py`。
+- **リプレイ**：`src/replay/`（Python 8 本）は独立した `replay.db` を使います。`replay_*` 口座はこのリプレイエンジン内だけ約定し、`FAST_TRACK_READ_ONLY` のガード対象外です。
 
-### ペーパートレーディングと執行トラック `src/simulation/`、`src/agent/execution_pipeline.py`
-- `PaperBroker`、`PaperPortfolio`、`DualPortfolioManager`、`constraints`、`fee_calculator`、`matching`、`metrics`、`backtester` が A 株の紙上ルール（T+1、値幅制限、印紙税と手数料、スリッページ、ポジション制約）を実装します。
-- 研究用の模擬口座は二つ：
-  - Hunter（`main_paper`、5 万元）— 日中の高速取引経路；
-  - Validator（`portfolio_2`、50 万元）— 引後の分析経路。
-- `FAST_TRACK_READ_ONLY = True` が `main_paper`/`portfolio_2` の発注を止めます。`replay_*` はシミュレーション用の再生口座で、実注文の経路ではありません。
-- 別に、カレンダー駆動の**執行トラック**があります（`src/agent/execution_pipeline.py`、`src/simulation/execution_ledger.py`）。寄り付き前の新規上場リマインド、引けの余剰現金の逆回购（GC001/R-001）、引後の決済、高配当低ボラのリバランス、パニック逆張り、新規上場の売却処理を行い、執行台帳（`exec_*` テーブル）に記録します。決定的なルールで動き、証券会社には接続しません。実取引の経路ではありません。
+### ペーパートレーディングと執行トラック `src/simulation/`（Python 16 本）、`src/agent/execution_pipeline.py`
+- `PaperBroker`、`PaperPortfolio`、`DualPortfolioManager`、`constraints`、`fee_calculator`、`matching`、`metrics`、`backtester` が A 株のペーパールール（T+1、値幅制限、印紙税と手数料、スリッページ、ポジション制約）を実装します。手数料モデル：委託手数料 0.025%（最低 5 人民元）、印紙税は売り 0.05%、名義変更料 0.001%（2022-04-29 以降、上海・深圳両市場の 0/3/6 で始まる株式。ETF/ファンドは対象外）。
+- 研究用の模擬口座 2 つ：
+  - Hunter（`main_paper`、5 万人民元＝CNY 50,000）——場中の高速取引経路；
+  - Validator（`portfolio_2`、50 万人民元＝CNY 500,000）——場後の分析経路。
+- `FAST_TRACK_READ_ONLY = True` が `main_paper`/`portfolio_2` の発注を禁止します（発注はステータス `SKIPPED` で返ります）。
+- 並行して、**カレンダー駆動**の執行トラックが `src/agent/execution_pipeline.py` と `src/simulation/execution_ledger.py` にあります。場前の新規公開リマインド、大引けの余剰資金の逆レポ（GC001/R-001）、場後決済、高配当低ボラのリバランス、恐慌時の逆張りリバランス、IPO 当選分の売却処理を行い、執行台帳（`exec_*` テーブル 8 枚）に書き込みます。決定的なルールで動き、証券会社接続でも実売買経路でもありません。
+- `src/agent/live_track.py` は**手入力の実約定記録帳**（「Track B」、口座 `live_track`、約定は `exec_fills` に保存）です。人が証券会社の端末で発注し、実際の約定を記録して、ペーパーのコストモデルが捉えないスリッページや実費用と比べます。証券会社 SDK、自動発注 API、このトラックの実データは本リリースに含まれません。
 
 ### インターフェース
-- CLI（Typer）：`data`、`news`、`sim`、`analyze`、`agent`、`db`、`schedule`、`benchmark`。例：`finagent data fetch`、`finagent analyze regime`、`finagent agent briefing`、`finagent sim portfolio`、`finagent db status`、`finagent schedule run-daily`、`finagent benchmark run`。
-- ローカルダッシュボード：`python -m src.web_server` が画面と `/api/` の JSON（dashboard、market、portfolio、trading_day、run_daily、memories、briefing、search、quote、scheduler、memory_audit、cashflow、compare、goals、pnl など）を提供します。`docs/ARCHITECTURE.md` にプロセス構成（web server とその中の TradingDaemon、スケジューラ、ヘルス監視）が書かれています。
+- CLI（Typer）：8 グループ・28 コマンド——`data`、`news`、`sim`、`analyze`、`agent`、`db`、`schedule`、`benchmark`。例：`finagent data fetch`、`finagent analyze regime`、`finagent agent briefing`、`finagent sim portfolio`、`finagent db status`、`finagent schedule run-daily`、`finagent benchmark run`。
+- ローカルダッシュボード：`python -m src.web_server` が画面と `/api/` の JSON エンドポイント（dashboard、market、portfolio、trading_day、run_daily、memories、briefing、search、quote、scheduler、memory_audit、cashflow、compare、goals、pnl、trades、health など）を提供します。`docs/ARCHITECTURE.md` にプロセス構成（web server + 同一プロセス内の TradingDaemon + スケジューラ + ヘルスモニタ）が書かれています。注意：サーバーは `0.0.0.0:8888` にバインドし認証がないので、信頼できるネットワーク内でのみ使ってください。
 
-### 評価・台帳・文書
-- `docs/mc4-conclusion-ledger-20261214.md` / `.jsonl`：欠陥コード、証拠レベル、状態を持つ 28 件の裁定済み主張（C01–C28）。状態は、範囲付きで保留（一部は探索的と明記）、測定系の交絡（モデルではなく評価の仕組み側の問題）、撤回、未検証です。
-- 主な事実：C14 は撤回（158/164 件のプログラム蒸留サンプルが訓練用の銘柄コードを直書き。訓練行が動くことは汎化の証明ではない）。C11 は測定系の交絡・不引用（台帳には「ファクターのハードゲート通過 0/61」とあるが、元のサーベイは事前スクリーニングで、弱い/未決 44、逆方向 6、測定不能 6、ゲート待ち候補 5）。C28 は探索的（6 アームの銘柄選択比較で alpha は検出されず）。
-- `evals/` は評価コードと生成器。A 株の価格、開示、銘柄マッピングを含む凍結タスクセットは除外しています。
-- `docs/` は 6,000 ファイル超（ほとんど Markdown）の大きな研究アーカイブで、MC4、LLM ライフサイクル監査、ファクター研究、過去の futures-cup ノートを含みます。統一された最新マニュアルではないので、`docs/ARCHITECTURE.md`（2026-09-26 時点のスナップショット）、`docs/mc4-conclusion-ledger-20261214.md`、`docs/mc4-definitions-v2-20261216.md`、`docs/llm-lifecycle-paper-20261029/`、`docs/PRE_RELEASE-SECURITY.md` から読んでください。古いノートには置き換え済みの主張も含まれます。
-- `tests/` に 465 のテストモジュール、`scripts/` に研究・運用スクリプト（元のルートスクリプトは `scripts/root_scripts/`）があります。
+### 評価・台帳・ドキュメント
+- `docs/mc4-conclusion-ledger-20261214.md` / `.jsonl`：上述の 28 件の主張台帳。
+- `research/` に小さな vibe-coding pilot があります（`research/vibe_coding/`：README、`eval_vibe.py`、`run_api_baseline.py`、`specs.jsonl`、フィクスチャ）。
+- `evals/`（63 ファイル）：L0 の決定論的評価セット（`evals/README.md`、`evals/run.py`、`evals/tasks.jsonl`、32 タスク：tool_call 10、extract 8、classify 8、format 6）、MC4 exam v3/v4/v5 のコード、コントラクト・ルーラーとコントラクト形状評価、および生成スクリプト（61 ファクター予備調査スクリプトは `scripts/_mc4_factor_sweep.py`）。凍結リプレイフィクスチャ（`evals/replays/`）と A 株の価格・公告・銘柄対応を含む凍結タスクセットは除外されているため、`evals/README.md` の `--replay evals/replays/known_good.jsonl` の例は公開版では動きません。`--live` には自分の API キーが必要です。
+- `docs/` は大きな研究アーカイブ（6,104 ファイル、大半 Markdown、サブディレクトリ 102・トップレベル 46）で、MC4、LLM ライフサイクル監査、ファクター研究、過去の futures-cup メモを含みます。統一された最新マニュアルではないので、`docs/ARCHITECTURE.md`（2026-09-26 時点のスナップショット）、`docs/mc4-conclusion-ledger-20261214.md`、`docs/mc4-definitions-v2-20261216.md`、`docs/llm-lifecycle-paper-20261029/`、`docs/PRE_RELEASE-SECURITY.md` から入ってください。古いメモには置き換え済みの主張が含まれます。
+- `tests/` は Python ファイル 465 本（`test_*.py` 458、`conftest.py`、`__init__.py` 6）。`scripts/` は Python ファイル 1,788 本（元のトップレベルスクリプトを置いた `scripts/root_scripts/` を含む）。
 
 ## クイックスタートと検証
 
-パッケージの整合性確認（このリポジトリだけで実行可能）：
+パッケージ整合性（このリポジトリ単体で動作。Python 3.10+、標準ライブラリのみ。CI は 3.12）：
 
 ```bash
 python -X utf8 verify.py
 ```
 
-JSON（`ok`、ファイル数、バイト数、errors）を出力し、manifest のハッシュ、禁止されたファイル種別・パス、認証情報・PII パターンを検査します。アプリ、テスト、評価は実行しません。
+期待される出力（実測）：
 
-アプリを動かす場合（Python >=3.11 と、ここには含まれないデータが必要）：
+```json
+{
+  "ok": true,
+  "package": "finagent",
+  "files": 8900,
+  "bytes": 148736703,
+  "errors": [],
+  "error_count": 0
+}
+```
+
+検査する内容：manifest ハッシュ、禁止ファイル種別・パス、認証情報・PII パターン。アプリケーション・テスト・評価は実行**しません**。合格はパッケージが無傷であることを意味するだけで、科学的主張が再現されたことではありません。
+
+アプリケーションを動かすには（Python >=3.11 と、ここに含まれないデータが必要）：
 
 ```bash
-pip install -e .                  # または：pip install -e ".[dev]"
-cp .env.example .env              # 自分の API キーを記入。.env はコミットしない
-# config/default.yaml の system.data_root をローカルのデータディレクトリへ
+pip install -e .                  # または pip install -e ".[dev]"
+cp .env.example .env              # 自分の API キーを入力。.env はコミットしない
+# config/default.yaml の system.data_root を手元のデータディレクトリへ
 finagent --help
 python -m src.web_server          # ローカルダッシュボード http://localhost:8888
 ```
 
-市場データベース、分足、モデルファイル、judge/LLM の認証情報は含みません。これらがないと、フルパイプライン、Web ダッシュボード、数値評価は再現できません。証券会社への実接続はありません。
+相場 DB、分足、リプレイフィクスチャ、モデルファイル、判定/LLM の認証情報は含まれていません。これらがなければパイプライン全体、Web ダッシュボード、数値評価は再現できません。証券会社への接続はありません。
 
-## 除外物とセキュリティ
+## 除外したもの・セキュリティ
 
-- **市場データ**：A 株・先物のデータベース、分足、生成ファクター、キャッシュ、凍結評価タスク、銘柄別ダンプ、イベントリターン CSV、ファクターの生系列。
-- **認証情報と履歴**：`.env*`（プレースホルダの `.env.example` のみ）、beta API キー/招待ファイル、`*.secret`、旧 `.git` 履歴。`docs/PRE_RELEASE-SECURITY.md` に旧 git 履歴が API キーを含んでいた記録があります。ここはその履歴のないクリーンなツリーです。旧認証情報がローテーション済みかはここから確認できず、失効したとも主張しません。
-- **個人・実行データ**：ログ、セッション記録、履歴書、ローカルユーザーパス、ホスト名、メール、プラットフォーム ID、GitHub ハンドルは除外または伏せています。`verify.py` が報告するのは manifest・形式・認証情報・PII の検査だけです。
+- **相場データ**：A 株・先物の DB 全部、分足、生成ファクター、キャッシュ、凍結評価タスク、銘柄別ダンプ、イベントリターン CSV、ファクター生系列。
+- **認証情報と履歴**：`.env*`（プレースホルダの `.env.example` のみ）、beta API キー/招待ファイル、`*.secret`、旧 `.git` 履歴。`docs/PRE_RELEASE-SECURITY.md` に旧 git 履歴が API キーを含んでいたと記録されていますが、本リポジトリはその履歴のないクリーンなツリーです。旧認証情報がローテーションされたかはここでは検証できず、失効したとも主張しません。
+- **個人・実行時データ**：ログ、セッション記録、履歴書、ローカルパス、ホスト名、メール、プラットフォーム ID、GitHub ハンドルは除外または伏せ字。`verify.py` が報告するのは manifest/形式/認証情報/PII の検査だけです。
 - **第三者コンテンツ**：モデル重みや第三者の論文・リポジトリは再配布しません。
+- **運用上の注意**：ローカルダッシュボードは全インターフェース（`0.0.0.0:8888`）にバインドし、認証がなく、日次実行を起動できるエンドポイントも含みます。信頼できないネットワークに公開しないでください。
 
 ## 範囲と非主張
 
-FinAgent は模擬口座だけを使う研究試作です。投資助言でも、実取引システムでも、alpha の主張でもありません。台帳は、一部を限定範囲で保留、一部を測定系の交絡、一つを撤回、一部を未検証としており、その状態自体が結果の一部です。コードは MIT、文書は CC BY 4.0 です。
+- FinAgent は模擬口座だけを使う研究用プロトタイプです。**実売買システムでも、証券会社接続でも、自動の実売買発注経路でもなく、ここにあるものは投資助言ではありません**。
+- **alpha は主張しません。** C28 は探索的（alpha は検出されず、CI は 0 を含む）。C11 は測定系の交絡で不引用。「検出されない」は存在しないことの証明ではありません。
+- **教師や製品に対する優越性は主張しません。** C03 は n=40 の記述的比較、C27 は「勝利なし・ライン閉鎖」であり、失敗の証明とは書きません。
+- **汎用的な金融能力は主張しません。** 各面のスコアはプロトコル・プロンプト・スキーマに依存し、単一の総合スコアはありません。
+- **台帳は完全な監査ではありません。** 正式裁定 28 件に対し、候補カードの監査ユニバースは 4,373 枚です（2026-12-14 監査時点の台帳登録は 26 件、C27/C28 は後から追加）。台帳に入っていない文書は歴史的メモであり、結果ではありません。
+- **元のマシン以外では再現できません**。数値の再現には除外したデータと外部のモデル/API アクセスが必要です。
+- コードは MIT、文書は CC BY 4.0。
 
-関連リポジトリ：[RAG 評価](https://github.com/ON9z/rag-evaluation-release) · [factor-falsification](https://github.com/ON9z/factor-falsification-release) · [PandaAI](https://github.com/ON9z/pandaai-mining-release)。
+## よくある質問
+
+<details>
+<summary><b>実売買のボットですか？</b></summary>
+
+いいえ。証券会社 SDK も発注 API もありません。`FAST_TRACK_READ_ONLY = True` により `main_paper` と `portfolio_2` の発注は `SKIPPED` を返します。`src/agent/live_track.py` は人が手入力した約定を記録するだけです。
+</details>
+
+<details>
+<summary><b>儲かりますか？alpha はありますか？</b></summary>
+
+alpha は主張しません。C28（6 アームの銘柄選択）は alpha が検出されず CI が 0 を含むと報告し、C11（61 ファクター予備調査）は測定系の交絡で不引用です。「検出されない」は能力が存在しないことの証明ではありません。
+</details>
+
+<details>
+<summary><b>台帳とは何で、なぜ 28 件なのですか？</b></summary>
+
+CLEL（2026-12-14）：正式に裁定された主張だけに ID が付きます。各主張に欠陥コード（D1–D18、D24）、証拠レベル（E1–E3）、ステータス（保持・測定系交絡・撤回・未確認）があります。ルール：ID がなければ台帳に載らない。
+</details>
+
+<details>
+<summary><b>C14 はなぜ撤回されたのですか？</b></summary>
+
+プログラム蒸留サンプル 158/164 件が学習銘柄コードを埋め込んでいました（G1 再確認 159/164）。学習行で通ることは、その行で正解を計算できることの証明で、汎化の証明ではありません。
+</details>
+
+<details>
+<summary><b>C11 は何を記録していますか？</b></summary>
+
+「ファクターのハードゲート通過 0/61、LLM 選股 ≈ ランダム」で、測定系の交絡（D14）として不引用です。土台の 61 ファクター調査は予備スクリーニングで、弱い/未決 44、逆方向 6、測定不能 6、10 ゲートとブラインド holdout 待ちの候補 5 です。
+</details>
+
+<details>
+<summary><b>Markdown 表と JSONL が一部の主張で食い違うのはなぜ？</b></summary>
+
+Markdown 表が後の監査ブロックの後に再生成されていないからです。例えば C02 は、Markdown が「未確認（有意でない）」、JSONL が F1 の再検証（0.935 対 0.677、b=8、c=0、p=0.0078、n=31）を記録し、リスクカバレッジ 0.839 対 0.968 の限定も注記しています。新しい記録は JSONL とし、両方を読んでください。
+</details>
+
+<details>
+<summary><b>数値を再現できますか？</b></summary>
+
+このリポジトリだけではできません。相場データ、凍結タスクセット、リプレイフィクスチャ、モデル重み、認証情報は除外されています。ここにあるのはコードと集計結果で、すぐ動くのは `verify.py` だけです。
+</details>
+
+<details>
+<summary><b>自分のデータで動かせますか？</b></summary>
+
+はい（Python >=3.11）：`pip install -e ".[dev]"` の後、`.env.example` を `.env` にコピーし、`config/default.yaml` の `system.data_root` を自分のデータディレクトリに向けます。パイプラインとダッシュボードには自分の DB が必要で、ユニットテストには dev 依存が必要です。
+</details>
+
+<details>
+<summary><b>API キーの件はどうなっていますか？</b></summary>
+
+旧 git 履歴にキーが含まれていました（`docs/PRE_RELEASE-SECURITY.md`）。本リリースはその履歴のないクリーンなツリーで、認証情報も含みません。ローテーションの有無は検証できず、主張もしません。リリース所有者は旧キーをローテーションすべきです。
+</details>
+
+<details>
+<summary><b>2 つの模擬口座は何ですか？</b></summary>
+
+Hunter（`main_paper`、5 万人民元＝CNY 50,000）が場中の高速取引経路、Validator（`portfolio_2`、50 万人民元＝CNY 500,000）が場後の分析経路です。どちらもペーパー口座で、`FAST_TRACK_READ_ONLY` により発注を禁止されています。別にカレンダー駆動の執行台帳がありますが、ペーパーのワークフローであり証券会社接続ではありません。
+</details>
+
+## 引用
+
+```bibtex
+@software{lin_finagent_2026,
+  author  = {Lin, Jiadong},
+  title   = {FinAgent: A Paper-Trading Research Prototype for Chinese Financial Markets},
+  year    = {2026},
+  version = {0.2.0},
+  url     = {https://github.com/ON9z/finagent-paper-release},
+  note    = {Paper-trading research prototype; C01-C28 claims ledger; no alpha claim}
+}
+```
+
+論文タイトルは *FinAgent: A Paper-Trading Prototype for Chinese Financial Markets and What Its Claims Ledger Could Establish*（著者 Jiadong Lin、林嘉栋）。arXiv 投稿は保留中（endorser が必要）で、arXiv 番号はまだありません。機械可読な引用メタデータは `CITATION.cff` にあります。
+
+## ライセンス
+
+コードは MIT License、文書は CC BY 4.0 です。詳細は `LICENSE` を参照してください。
+
+## 関連リリース
+
+この 4 つのリポジトリは 1 つの研究プログラムからの独立したリリースです。数値はリポジトリ間で合算しません。
+
+| リポジトリ | 内容 | 領域 |
+|---|---|---|
+| **FinAgent**（本リポジトリ） | 中国金融市場のペーパートレーディング研究用プロトタイプ + 28 件の主張台帳 | LLM エージェントと評価ガバナンス |
+| [RAG 評価](https://github.com/ON9z/rag-evaluation-release) | 検索カバレッジは回答の正しさではない：小規模 RAG 評価 | LLM 評価と測定 |
+| [Factor Falsification](https://github.com/ON9z/factor-falsification-release) | A 株ファクター 42 事前指定セルの 10 ゲート検証：生存 0 | ファクター研究 |
+| [PandaAI Mining](https://github.com/ON9z/pandaai-mining-release) | PandaAI ファクター探索：5 ファクターのプール、alpha は主張しない | ファクター研究 |

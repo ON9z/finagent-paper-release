@@ -2,87 +2,130 @@
 
 **English** | [中文](README.zh.md) | [日本語](README.ja.md)
 
-![License](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue) ![verify](https://img.shields.io/badge/verify.py-passing-brightgreen) ![status](https://img.shields.io/badge/status-paper--trading%20prototype-orange)
+[![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#license)
+[![Verify](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml)
+![Release](https://img.shields.io/badge/release-v0.2.0-blue)
+![Status](https://img.shields.io/badge/status-paper--trading%20prototype-orange)
 
-FinAgent is a research prototype for analysing Chinese financial markets and running paper-trading experiments. It covers A-share stocks, funds, bonds, indices, and convertible bonds. It uses simulated accounts only: there is no broker connection and no live order path. This repository publishes the sanitized application code, tests, scripts, evaluation code, documentation archive, and aggregate results, together with a 28-claim ledger that records what the programme could and could not establish.
+> **What is this?** FinAgent is a research prototype for analysing Chinese financial markets and running paper-trading experiments. It covers A-share stocks, funds, bonds, indices, and convertible bonds: market-data pipelines, technical/regime analysis, a factor-research loop, an LLM orchestration layer, a vector memory store, a dual-account paper-trading simulator, and a local web dashboard. The system trades only simulated accounts — there is **no broker connection and no automated live order path**; a separate manual record book (`src/agent/live_track.py`) logs fills a human entered at a broker.
+>
+> **Why is it interesting?** The more transferable part is the **28-claim conclusions ledger** (C01–C28). It records what the programme could and could not establish: some claims retained only in a narrow scope, two instrument-confounded, one retracted, two unverified. The record is deliberately negative.
 
-## At a glance
+## TL;DR
+
+- **What it is.** A sanitized public release of the FinAgent application code (351 Python files under `src/`), tests (465 Python files + 2 fixtures), evaluation code (`evals/`), scripts (1,788 Python files), a large documentation archive (`docs/`, 6,104 files), and aggregate results.
+- **What it is not.** Not a live trading system, not a broker integration, not investment advice, and not an alpha or superiority claim. The two research paper accounts are blocked from placing orders (`FAST_TRACK_READ_ONLY = True`); `replay_*` accounts are simulation-only replay accounts.
+- **The ledger.** 28 adjudicated claims: **23 retained** (within a stated scope; C28 is explicitly exploratory), **2 instrument-confounded** (the measuring instrument, not the model, explains the result; C01, C11), **1 retracted** (C14), **2 unverified** (C02 in the markdown table, C18). Headline cases: C14 retracted (158/164 program-distillation entries hard-coded training stock codes), C11 instrument-confounded (61-factor pre-screen: 44 weak/6 reverse/6 unmeasurable/5 pending; ledger's "0/61 hard-gate passes" is not cited), C28 exploratory (six-arm stock-selection comparison detected no alpha).
+- **What is excluded.** Market databases, minute bars, generated factors, frozen evaluation task sets, model weights, credentials, and the old `.git` history. Without them the full pipeline, dashboard, and numeric evaluations cannot be reproduced. Old credentials' rotation is not verified and not claimed.
+
+**Start here:** 5 minutes → read the [ledger](#the-28-claim-ledger-c01c28); to run things → [Quick start](#quick-start-and-verification); to audit the package → `python -X utf8 verify.py`.
+
+## Repository at a glance
 
 | Item | What is in this repository |
 |---|---|
 | Language / runtime | Python (package metadata requires >=3.11; `verify.py` works on 3.10+ with the standard library) |
-| Interfaces | Typer CLI (`finagent ...`) and a local HTTP dashboard (`python -m src.web_server`, default `localhost:8888`) |
-| Storage | SQLite databases for market data, minute bars, agent memory, and replay; **the databases are not included** |
+| Interfaces | Typer CLI (`finagent ...`, 8 command groups, 28 commands) and a local HTTP dashboard (`python -m src.web_server`, default port 8888) |
+| Storage | SQLAlchemy models (28 ORM models, 12 concrete repositories); SQLite databases for market data, minute bars, agent memory, and replay — **the databases are not included** |
 | LLM layer | OpenAI-compatible client configured through environment variables (DeepSeek is the primary provider in the code); **no keys are included** |
-| Trading mode | Paper trading only. Two research paper accounts are blocked from placing orders by a read-only guard; a separate calendar-driven execution ledger is a paper workflow |
+| Trading mode | Paper trading only. Two research paper accounts (`main_paper`, `portfolio_2`) are blocked from placing orders by a read-only guard; `replay_*` accounts are simulation-only; a calendar-driven execution ledger is a paper workflow |
 | Evidence | `docs/mc4-conclusion-ledger-20261214.md` and `.jsonl` (C01–C28), plus evaluation code and aggregate results |
-| Package check | `python -X utf8 verify.py` (manifest, file types, credentials, PII only—not a scientific rerun) |
+| Package check | `python -X utf8 verify.py` (manifest hashes, file types, credentials, PII only — not a scientific rerun) |
+
+## The 28-claim ledger (C01–C28)
+
+The ledger (`docs/mc4-conclusion-ledger-20261214.md` / `.jsonl`, dated 2026-12-14) adjudicates each claim with a defect code (D1–D18, D24), an evidence level (E1–E3), and a status. Status counts in the markdown table:
+
+| Status | Count | IDs |
+|---|---:|---|
+| Retained (within a stated scope) | 23 | C03–C10, C12, C13 (per-item), C15–C17, C19–C27, C28 (exploratory) |
+| Instrument-confounded (the measurement instrument, not the model, confounds the result) | 2 | C01, C11 |
+| Retracted | 1 | C14 |
+| Unverified | 2 | C02 (markdown table; see note), C18 |
+
+**Headline cases** (exact ledger text):
+
+- **C14 — retracted (old pipeline).** 158/164 program-distillation entries hard-coded training stock codes (G1 recheck 159/164: code 158, date 72, return_const 61). Defects D11, D16. Execution on a training row proves "the gold can be computed on that row", not generalization; a hard-coded program still passes that check.
+- **C11 — instrument-confounded, not cited.** The ledger records "0/61 factor hard-gate passes; LLM stock selection ≈ random", with defect D14 (self-built factor library rejected by the user), level E2. The underlying 61-factor sweep is a **pre-screen**, not the ten-gate verdict: it reports 44 weak/undecided, 6 reverse, 6 unmeasurable, 5 candidates pending the ten gates and a blind holdout (T=61; 34 monthly decision dates, 2024-01 to 2026-11).
+- **C28 — retained (exploratory).** A six-arm stock-selection comparison (50 questions) detected no alpha: e.g. base −0.907 (49), v8r −1.401 (50), p2f1 −0.789 (49); DeepSeek −0.816 CI [−2.71, 1.05]; iWenCai +0.474 CI [−1.67, 2.47]; RankIC ≈ 0 with CIs including 0. The figures are quoted verbatim from the ledger, which records no unit; the number in brackets is n. Defect D13; the ledger notes n=10 dates, underpowered, and downgrades C28 to exploratory.
+- **C02 — reconciled after the markdown table was written.** The markdown row says "unverified (not significant)" (v1 0.774 vs 0.677); the JSONL audit block adds b=5, c=2, p=0.4531 and records "已复测(F1)" (already retested, F1): F1 0.935 vs 0.677, b=8, c=0, p=0.0078, n=31, with a risk-coverage regression noted (0.839 vs 0.968). The JSONL is the later record; the reconciliation note cited by the paper (`docs/ledger_reconciliation.md`) is not part of this release.
+
+Note: the markdown table was not regenerated after later audit blocks, so a few rows differ between `.md` and `.jsonl` (C01, C02, C07, C10, C16, C27). Read both.
 
 ## Architecture
 
+```mermaid
+flowchart TD
+    DS[Data sources: Sina, Baostock, Tencent, AKShare, iWenCai, Miaoxiang, Mootdx, ...] --> ST[(SQLite storage: market_data, minute_bars, agent_memory, replay)]
+    ST --> AN[Analysis: regime, technical, sector rotation, sentiment, chase filters, ...]
+    AN --> AG[Agents & factor stack: Orchestrator 7 stages, TradingDaemon, SignalEngine, Strategist, RiskManager, factor library/backtester]
+    AG --> SIM[Paper simulation: PaperBroker, DualPortfolioManager, ExecutionLedger; FAST_TRACK_READ_ONLY guard]
+    SIM --> MEM[Memory, reflection, learning, briefing]
+    MEM --> IF[CLI + local HTTP API / dashboard]
 ```
-data sources                  storage                    analysis                 decision / agents
-Sina, Baostock, Tencent  ->  SQLite (market_data,   ->  regime, technical,   ->  Orchestrator (7 stages)
-AKShare, iWenCai,             minute_bars,               sector, sentiment,       TradingDaemon (intraday)
-Miaoxiang, Mootdx, ...        agent_memory, replay)      chase filters, ...       SignalEngine, Strategist,
-        |                            |                                               RiskManager, factor stack
-        v                            v                                                        |
-  source_chain fallback        SQLAlchemy models                                                  v
-                                                                                       paper simulation
-                                                                                       PaperBroker / Portfolio
-                                                                                       DualPortfolioManager
-                                                                                       ExecutionLedger (calendar)
-                                                                                              |
-                                                                                              v
-                                                                                       memory / reflection
-                                                                                       CLI + local HTTP API
-```
+
+The decision loop (`AgentOrchestrator.run_daily_cycle`) runs `observe → analyze → think → decide → act → reflect → brief`; `act` is dropped outside trading hours. `TradingDaemon` handles intraday scanning.
 
 ## What is inside
 
-### Data layer — `src/data/`
+### Data layer — `src/data/` (62 Python files)
 - `sources/`: clients for Sina, Baostock, Tencent, AKShare, iWenCai, Miaoxiang, Mootdx, iTick, TH Finance, and ZZShare, plus `source_chain.py` for fallback.
 - `market/`: stocks, indices, funds, ETF scanner, dragon-tiger list, margin trading, northbound flows, block trades, fund holdings, limit-up pools, futures daily/minute helpers, announcements.
 - `news/`: scrapers, jieba NLP pipeline, rule-based sentiment, policy extraction.
-- `storage/`: SQLAlchemy engine, 28 ORM models, 13 repositories.
-- Data lives outside the repository. `config/default.yaml` resolves paths from `system.data_root` (redacted to `<EXCLUDED_DATA_ROOT>` here); the expected databases are `market_data.db`, `minute_bars.db`, `agent_memory.db`, and `replay.db`.
+- `storage/`: SQLAlchemy engine, 28 ORM models, 12 concrete repositories (+ `BaseRepository`).
+- Data lives outside the repository. `config/default.yaml` resolves paths from `system.data_root` (redacted to `<EXCLUDED_DATA_ROOT>` here); the expected databases are `market_data.db`, `minute_bars.db`, and `agent_memory.db`. The replay database (`replay.db`) is configured separately in `src/replay/replay_db.py`.
 
-### Analysis — `src/analysis/`
+### Analysis — `src/analysis/` (20 Python files)
 Market regime detection, technical indicators and ATR stops, sector rotation, fundamentals, market breadth, market structure, sentiment and short-term sentiment, screening, chart maths, northbound analysis, chase filters, limit-up rules, panic extremes, and return attribution.
 
-### Agents and factor research — `src/agent/`
-- **Decision loop**: `AgentOrchestrator.run_daily_cycle` runs `observe → analyze → think → decide → act → reflect → brief`. `TradingDaemon` handles intraday scanning. `SignalEngine`, `Strategist`, `RiskManager`, `paper_risk`, `risk_budget`, and `goal_ledger` sit around them.
+### Agents and factor research — `src/agent/` (141 Python files)
+- **Decision loop**: `AgentOrchestrator.run_daily_cycle` runs the seven stages above. `TradingDaemon` handles intraday scanning. `SignalEngine`, `Strategist`, `RiskManager`, `paper_risk`, `risk_budget`, and `goal_ledger` sit around them.
 - **Factor stack**: `factor_library`, `factor_backtester`, `factor_researcher`, `factor_graveyard`, `factor_registry`, `factor_units`, and `finance_pit_factors`. The factor research line is documented separately in the [factor-falsification release](https://github.com/ON9z/factor-falsification-release).
 - **Memory and learning**: `memory.py` (SQLite vector memory), `reflector.py`, `learning_officer.py`, `memory_auditor.py`, `attribution.py`, `outcome_attribution.py`, `review_system`, and `briefing.py`.
+- **Replay**: `src/replay/` (8 Python files) runs against an isolated replay database (`replay.db`); `replay_*` accounts fill only in this replay engine and are not gated by `FAST_TRACK_READ_ONLY`.
 
-### Paper trading and the execution track — `src/simulation/`, `src/agent/execution_pipeline.py`
-- `PaperBroker`, `PaperPortfolio`, `DualPortfolioManager`, `constraints`, `fee_calculator`, `matching`, `metrics`, and `backtester` implement A-share paper-trading rules: T+1, price limits, stamp duty and fees, slippage, and position constraints.
+### Paper trading and the execution track — `src/simulation/` (16 Python files), `src/agent/execution_pipeline.py`
+- `PaperBroker`, `PaperPortfolio`, `DualPortfolioManager`, `constraints`, `fee_calculator`, `matching`, `metrics`, and `backtester` implement A-share paper-trading rules: T+1, price limits, stamp duty and fees, slippage, and position constraints. Fee model: commission 0.025% (min CNY 5), stamp tax 0.05% on sells, transfer fee 0.001% (stocks with codes starting 0/3/6 on both SSE and SZSE since 2022-04-29; ETFs/funds exempt).
 - Research paper accounts:
   - Hunter (`main_paper`, CNY 50,000) — intraday fast-trading path;
   - Validator (`portfolio_2`, CNY 500,000) — post-market analysis path.
-- `FAST_TRACK_READ_ONLY = True` blocks order placement for `main_paper` and `portfolio_2`. `replay_*` accounts are simulation-only replay accounts, not a live path.
-- A parallel, calendar-driven **execution track** lives in `src/agent/execution_pipeline.py` and `src/simulation/execution_ledger.py`: pre-market IPO reminders, closing-time reverse repo for idle cash (GC001/R-001), post-market settlement, dividend low-volatility rebalancing, panic rebalancing, and IPO-exit handling. It writes an execution ledger (`exec_*` tables) and is deterministic; it is not a broker integration and not a live trading channel.
+- `FAST_TRACK_READ_ONLY = True` blocks order placement for `main_paper` and `portfolio_2` (orders are returned with status `SKIPPED`).
+- A parallel, calendar-driven **execution track** lives in `src/agent/execution_pipeline.py` and `src/simulation/execution_ledger.py`: pre-market IPO reminders, closing-time reverse repo for idle cash (GC001/R-001), post-market settlement, dividend low-volatility rebalancing, panic rebalancing, and IPO-exit handling. It writes an execution ledger (8 `exec_*` tables), is deterministic, and is not a broker integration or a live trading channel.
+- `src/agent/live_track.py` is a **manual real-fill record book** ("Track B", account `live_track`, fills stored in `exec_fills`): a human trades at the broker terminal and records actual fills so slippage and real fees can be compared with the paper cost model. No broker SDK, no automated order API, and no live data from that track are included in this release.
 
 ### Interfaces
-- CLI (Typer): `data`, `news`, `sim`, `analyze`, `agent`, `db`, `schedule`, `benchmark`. Examples: `finagent data fetch`, `finagent analyze regime`, `finagent agent briefing`, `finagent sim portfolio`, `finagent db status`, `finagent schedule run-daily`, `finagent benchmark run`.
-- Local dashboard: `python -m src.web_server` serves the UI and JSON endpoints under `/api/` (dashboard, market, portfolio, trading day, run daily, memories, briefing, search, quote, scheduler, memory audit, cashflow, compare, goals, PnL, …). `docs/ARCHITECTURE.md` describes the process roles: web server + in-process TradingDaemon + scheduler + health monitor.
+- CLI (Typer): 8 command groups, 28 commands — `data`, `news`, `sim`, `analyze`, `agent`, `db`, `schedule`, `benchmark`. Examples: `finagent data fetch`, `finagent analyze regime`, `finagent agent briefing`, `finagent sim portfolio`, `finagent db status`, `finagent schedule run-daily`, `finagent benchmark run`.
+- Local dashboard: `python -m src.web_server` serves the UI and JSON endpoints under `/api/` (dashboard, market, portfolio, trading day, run daily, memories, briefing, search, quote, scheduler, memory audit, cashflow, compare, goals, PnL, trades, health, …). `docs/ARCHITECTURE.md` describes the process roles: web server + in-process TradingDaemon + scheduler + health monitor. Note: the server binds `0.0.0.0:8888` with no authentication — use it only on a trusted network.
 
 ### Evaluation, ledgers, and documentation
-- `docs/mc4-conclusion-ledger-20261214.md` / `.jsonl`: 28 adjudicated claims (C01–C28) with defect codes, evidence levels, and statuses. Statuses include retained within a stated scope (some explicitly exploratory), instrument-confounded (the measurement instrument, not the model, confounds the result), retracted, and unverified.
-- Key ledger facts: C14 is retracted (158/164 program-distillation entries wrote hard-coded training stock codes; execution on a training row does not prove generalization); C11 is instrument-confounded and not cited (the ledger records 0/61 on a factor hard gate, while the underlying sweep is a pre-screen with 44 weak/undecided, 6 reverse, 6 unmeasurable, and 5 candidates pending); C28 is exploratory (no alpha detected in a six-arm stock-selection comparison).
-- `evals/` contains evaluation code and generators; frozen task datasets containing A-share prices, announcements, or stock mappings are excluded.
-- `docs/` is a large research archive (over 6,000 files, mostly Markdown) covering MC4, the LLM lifecycle audit, factor studies, and historical futures-cup notes. It is not one coherent current manual: start from `docs/ARCHITECTURE.md` (a 2026-09-26 snapshot), `docs/mc4-conclusion-ledger-20261214.md`, `docs/mc4-definitions-v2-20261216.md`, `docs/llm-lifecycle-paper-20261029/`, and `docs/PRE_RELEASE-SECURITY.md`. Some archived notes contain superseded claims.
-- `tests/` holds 465 test modules, `scripts/` holds the research and operator scripts (including `scripts/root_scripts/` for the original top-level scripts).
+- `docs/mc4-conclusion-ledger-20261214.md` / `.jsonl`: the 28-claim ledger described above.
+- `research/` holds a small vibe-coding pilot (`research/vibe_coding/`: README, `eval_vibe.py`, `run_api_baseline.py`, `specs.jsonl`, fixtures).
+- `evals/` (63 files): the L0 deterministic evaluation set (`evals/README.md`, `evals/run.py`, `evals/tasks.jsonl` — 32 tasks: tool_call 10, extract 8, classify 8, format 6), MC4 exam v3/v4/v5 code, the contract ruler and contract-shape evaluation, and generator scripts (the 61-factor pre-screen script is in `scripts/` as `_mc4_factor_sweep.py`). Frozen replay fixtures (`evals/replays/`) and frozen task datasets containing A-share prices, announcements, or stock mappings are excluded, so the `--replay evals/replays/known_good.jsonl` example in `evals/README.md` does not work as shipped; `--live` requires your own API keys.
+- `docs/` is a large research archive (6,104 files, mostly Markdown; 102 subdirectories, 46 at the top level) covering MC4, the LLM lifecycle audit, factor studies, and historical futures-cup notes. It is not one coherent current manual: start from `docs/ARCHITECTURE.md` (a 2026-09-26 snapshot), `docs/mc4-conclusion-ledger-20261214.md`, `docs/mc4-definitions-v2-20261216.md`, `docs/llm-lifecycle-paper-20261029/`, and `docs/PRE_RELEASE-SECURITY.md`. Some archived notes contain superseded claims.
+- `tests/` holds 465 Python files (458 `test_*.py`, `conftest.py`, 6 `__init__.py`); `scripts/` holds 1,788 Python files (including `scripts/root_scripts/` for the original top-level scripts).
 
 ## Quick start and verification
 
-Package integrity (works from this repository alone):
+Package integrity (works from this repository alone; Python 3.10+, standard library only; CI uses 3.12):
 
 ```bash
 python -X utf8 verify.py
 ```
 
-This prints JSON with `ok`, file count, byte count, and errors. It checks manifest hashes, forbidden file types/paths, and credential/PII patterns. It does not run the application, tests, or evaluation.
+Expected output:
+
+```json
+{
+  "ok": true,
+  "package": "finagent",
+  "files": 8900,
+  "bytes": 148736703,
+  "errors": [],
+  "error_count": 0
+}
+```
+
+This checks manifest hashes, forbidden file types/paths, and credential/PII patterns. It does **not** run the application, tests, or evaluation; a passing check means the package is intact, not that the science has been replicated.
 
 To run the application (requires Python >=3.11 and data not included here):
 
@@ -94,7 +137,7 @@ finagent --help
 python -m src.web_server          # local dashboard on http://localhost:8888
 ```
 
-The market databases, minute bars, model files, and judge/LLM credentials are excluded. Without them, the full pipeline, web dashboard, and numeric evaluations cannot be reproduced. No live brokerage connection exists.
+The market databases, minute bars, replay fixtures, model files, and judge/LLM credentials are excluded. Without them, the full pipeline, web dashboard, and numeric evaluations cannot be reproduced. No live brokerage connection exists.
 
 ## What is excluded, and security
 
@@ -102,9 +145,106 @@ The market databases, minute bars, model files, and judge/LLM credentials are ex
 - **Credentials and history**: `.env*` (only placeholder `.env.example` is present), beta API key/invite files, `*.secret`, and any old `.git` history. `docs/PRE_RELEASE-SECURITY.md` records that the old git history contained API keys; this repository is a clean tree without that history. Whether those old credentials were rotated cannot be verified here, and this repository does not claim they were revoked.
 - **Personal and runtime data**: logs, session transcripts, resumes, local user paths, hostnames, emails, platform IDs, and GitHub handles are excluded or redacted. `verify.py` reports only manifest/format/secret/PII checks.
 - **Third-party content**: model weights and third-party papers/repositories are not redistributed.
+- **Operational note**: the local dashboard binds all interfaces (`0.0.0.0:8888`) with no authentication and includes endpoints that can trigger a daily run; do not expose it on untrusted networks.
 
 ## Scope and non-claims
 
-FinAgent is a research prototype using paper accounts only. Nothing here is investment advice, a live trading system, or an alpha claim. The ledger records some claims as retained only within a narrow scope, some as instrument-confounded, one as retracted, and some as unverified; those statuses are part of the result. Code is MIT; documentation is CC BY 4.0.
+- FinAgent is a research prototype using paper accounts only: **no live trading system, no brokerage connection, no automated live order path, and nothing here is investment advice**.
+- **No alpha claim.** C28 is exploratory (no alpha detected; CIs include 0); C11 is instrument-confounded and not cited. "Not detected" is not proof of absence.
+- **No superiority claim over teachers or products.** C03 is descriptive with n=40; C27 reports "not won" and closes the line without claiming failure.
+- **No general financial-capability claim.** Face scores are protocol-, prompt-, and schema-specific; there is no single aggregate score.
+- **The ledger is not a complete audit.** 28 adjudicated claims vs the 4,373-card audit universe (26 claims had been entered at the 2026-12-14 audit; C27/C28 came later); unledgered docs are historical notes, not results.
+- **No reproduction outside the original machine**; numeric reproduction requires the excluded data and external model/API access.
+- Code is MIT; documentation is CC BY 4.0.
 
-Related releases: [RAG evaluation](https://github.com/ON9z/rag-evaluation-release) · [factor-falsification](https://github.com/ON9z/factor-falsification-release) · [PandaAI](https://github.com/ON9z/pandaai-mining-release).
+## FAQ
+
+<details>
+<summary><b>Is this a live trading bot?</b></summary>
+
+No. There is no broker SDK or order API. `FAST_TRACK_READ_ONLY = True` makes `main_paper` and `portfolio_2` return `SKIPPED` on order placement. `src/agent/live_track.py` only records fills that a human entered manually.
+</details>
+
+<details>
+<summary><b>Does it make money / have alpha?</b></summary>
+
+There is no alpha claim. C28 (six-arm stock selection) reports no alpha detected with CIs including 0; C11 (61-factor pre-screen) is instrument-confounded and not cited. "Not detected" is not proof that no capability exists.
+</details>
+
+<details>
+<summary><b>What is the ledger and why 28 claims?</b></summary>
+
+CLEL (2026-12-14): only formally adjudicated claims receive IDs. Each claim carries defect codes (D1–D18, D24), an evidence level (E1–E3), and a status (retained, instrument-confounded, retracted, unverified). Rule: no claim ID, no entry.
+</details>
+
+<details>
+<summary><b>Why is C14 retracted?</b></summary>
+
+158/164 program-distillation entries hard-coded training stock codes (G1 recheck: 159/164). Passing on a training row proves the program can compute the gold there, not that it generalizes.
+</details>
+
+<details>
+<summary><b>What does C11 record?</b></summary>
+
+"Factor 0/61 hard-gate passes; LLM stock selection ≈ random", marked instrument-confounded (D14) and not cited. The underlying 61-factor sweep is a pre-screen: 44 weak/undecided, 6 reverse, 6 unmeasurable, 5 candidates pending the ten gates and a blind holdout.
+</details>
+
+<details>
+<summary><b>Why do the markdown table and JSONL disagree on some claims?</b></summary>
+
+The markdown table was not regenerated after later audit blocks. For C02, for example, the markdown says "unverified (not significant)" while the JSONL records the F1 retest (0.935 vs 0.677, b=8, c=0, p=0.0078, n=31) with scope limits (risk coverage 0.839 vs 0.968). Treat the JSONL as the later record and read both files.
+</details>
+
+<details>
+<summary><b>Can I reproduce the numbers?</b></summary>
+
+Not from this repository alone. Market data, frozen task sets, replay fixtures, model weights, and credentials are excluded. The code and aggregate results are here; only `verify.py` runs out of the box.
+</details>
+
+<details>
+<summary><b>Can I run it on my own data?</b></summary>
+
+Yes, with Python >=3.11: `pip install -e ".[dev]"`, copy `.env.example` to `.env`, set `system.data_root` in `config/default.yaml` to your data directory. The pipeline and dashboard need your own databases; unit tests also need the dev dependencies.
+</details>
+
+<details>
+<summary><b>What happened with the API keys?</b></summary>
+
+The old git history contained keys (documented in `docs/PRE_RELEASE-SECURITY.md`). This release is a clean tree without that history and contains no credentials. Rotation was not verified and is not claimed; the release owner should rotate any old keys.
+</details>
+
+<details>
+<summary><b>What are the two paper accounts?</b></summary>
+
+Hunter (`main_paper`, CNY 50,000) is the intraday fast-trading path; Validator (`portfolio_2`, CNY 500,000) is the post-market analysis path. Both are paper accounts blocked from order placement by `FAST_TRACK_READ_ONLY`. A separate calendar-driven execution ledger is a paper workflow, not a broker integration.
+</details>
+
+## Citation
+
+```bibtex
+@software{lin_finagent_2026,
+  author  = {Lin, Jiadong},
+  title   = {FinAgent: A Paper-Trading Research Prototype for Chinese Financial Markets},
+  year    = {2026},
+  version = {0.2.0},
+  url     = {https://github.com/ON9z/finagent-paper-release},
+  note    = {Paper-trading research prototype; C01-C28 claims ledger; no alpha claim}
+}
+```
+
+The manuscript is titled *FinAgent: A Paper-Trading Prototype for Chinese Financial Markets and What Its Claims Ledger Could Establish* (Jiadong Lin, 林嘉栋). arXiv submission is pending (needs an endorser); no arXiv ID exists yet. Machine-readable citation metadata is in `CITATION.cff`.
+
+## License
+
+Code is released under the MIT License; documentation is released under CC BY 4.0. See `LICENSE`.
+
+## Related releases
+
+These four repositories are independent releases from one research programme. Counts are not pooled across them.
+
+| Repository | What it is | Area |
+|---|---|---|
+| **FinAgent** (this repo) | Paper-trading research prototype for Chinese markets + 28-claim ledger | LLM agents & evaluation governance |
+| [RAG Evaluation](https://github.com/ON9z/rag-evaluation-release) | Coverage is not answer correctness: a small RAG evaluation | LLM evaluation & measurement |
+| [Factor Falsification](https://github.com/ON9z/factor-falsification-release) | Ten-gate validation of 42 prespecified A-share factor cells: 0 survivors | Factor research |
+| [PandaAI Mining](https://github.com/ON9z/pandaai-mining-release) | PandaAI factor-mining exploration: five-factor pool, no alpha claim | Factor research |
