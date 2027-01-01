@@ -127,7 +127,7 @@ python -X utf8 verify.py
   "ok": true,
   "package": "finagent",
   "files": 8906,
-  "bytes": 148853249,
+  "bytes": 148853209,
   "errors": [],
   "error_count": 0
 }

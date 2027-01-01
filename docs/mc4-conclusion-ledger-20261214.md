@@ -1,7 +1,7 @@
 # 结论台账（CLEL）2026-12-14
 
 > 本文件由 `scripts/build_ledger_md.py` 从 `docs/mc4-conclusion-ledger-20261214.jsonl` 生成；请改 JSONL 后重跑。
-> 状态计数可用 `python -X utf8 scripts/count_ledger.py` 复核（JSONL 29 行 = 28 条主张 + 1 条缺陷登记 + 1 条缺陷登记 D24）。
+> 状态计数可用 `python -X utf8 scripts/count_ledger.py` 复核（JSONL 29 行 = 28 条主张 + 1 条缺陷登记 D24）。
 
 ## 状态汇总
 

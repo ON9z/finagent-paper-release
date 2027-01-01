@@ -36,17 +36,17 @@
     {
       "path": "README.ja.md",
       "bytes": 34457,
-      "sha256": "a0452a6741e075fcbbb8067f5f047f3e6441dfab637697ae5cc6a096e49d83f1"
+      "sha256": "0370800b8d46fb0fbffe968843b041ceb7e1ea8566beb98ad846daf734beb980"
     },
     {
       "path": "README.md",
       "bytes": 28416,
-      "sha256": "e045c7c584e4261fa9d4ba97f98851813b54fb351634cc927727b451ff5a69da"
+      "sha256": "326d3af967dc92d4622790d8629a2fba5bce9747cb5baeb4409884ff2b538c27"
     },
     {
       "path": "README.zh.md",
       "bytes": 26577,
-      "sha256": "5a3be4df809959072c6bb790698b17659bc184d8220dd8966d0eadac8f50a792"
+      "sha256": "1fa69eb9bffa5497c8577d6cbdc9d4b1ad09303d79076285903400937e0f78da"
     },
     {
       "path": "pyproject.toml",
@@ -4300,8 +4300,8 @@
     },
     {
       "path": "docs/mc4-conclusion-ledger-20261214.md",
-      "bytes": 13898,
-      "sha256": "473156098f28294ec7dbf4052c74caa3376ca4f4bd8d293aa1a0d53da40c92a7"
+      "bytes": 13878,
+      "sha256": "3e4a8f9725fd0f6644b7d9ab91ac5aaced81e96e7256b79831baf3b3f8abba3e"
     },
     {
       "path": "docs/mc4-contamination-audit-20261216.md",
@@ -35865,8 +35865,8 @@
     },
     {
       "path": "scripts/build_ledger_md.py",
-      "bytes": 4700,
-      "sha256": "4259fc44c97dbd99195b589ce8fe47b0caef1ff5893fc3851a2a6473749bcac1"
+      "bytes": 4680,
+      "sha256": "2b267f22abc048f2f53902340297fa9a52c8c2bb7f39d69630cecb831e92ddf9"
     },
     {
       "path": "scripts/build_research_catalog.py",
@@ -44535,5 +44535,5 @@
     }
   ],
   "total_files": 8906,
-  "total_bytes": 148853249
+  "total_bytes": 148853209
 }
