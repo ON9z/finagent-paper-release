@@ -1,28 +1,28 @@
 # FinAgent：中国金融市场的纸面交易研究原型
 
-[English](README.md) | **中文** | [日本語](README.ja.md)
+[English](README.md) | 中文 | [日本語](README.ja.md)
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#许可)
 [![Verify](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.1-blue)
+![Release](https://img.shields.io/badge/release-v0.2.2-blue)
 ![Status](https://img.shields.io/badge/status-paper--trading%20prototype-orange)
 
-**生命周期：** 研究发布 v0.2.1（2027-01-01；日期口径 UTC+8）—— 已冻结；除勘误外不再计划更新。**作者：** Jiadong Lin（林嘉栋），独立研究者 —— 勘误请走 GitHub issues。
+生命周期： 研究发布 v0.2.2（2027-01-01；日期口径 UTC+8）。已冻结，仅接受勘误。作者： Jiadong Lin（林嘉栋），独立研究者；勘误请走 GitHub issues。
 
-**v0.2.1 说明：** 本补丁版包含 2027-01-01 的数据库修复（`src/data/storage/database.py` 中的 `init_db` / `drop_db` / `backup_db`，以及默认数据库路径走 `get_data_dir()`）。下文记录的 `finagent db init` / `db status` / `db backup` 命令自 v0.2.1 起可用，不在 v0.2.0 tag 中。
+v0.2.1 说明： 本补丁版包含 2027-01-01 的数据库修复（`src/data/storage/database.py` 中的 `init_db` / `drop_db` / `backup_db`，以及默认数据库路径走 `get_data_dir()`）。下文记录的 `finagent db init` / `db status` / `db backup` 命令自 v0.2.1 起可用，不在 v0.2.0 tag 中。
 
-> **这是什么？** FinAgent 是一个面向中国金融市场的分析与纸面交易研究原型，覆盖 A 股、基金、债券、指数和可转债。它包含行情数据管线、技术/市场状态分析、因子研究循环、LLM 编排层、向量记忆库、双账户纸面交易模拟器和本地网页仪表盘。系统只用模拟账户——**不接券商，也没有自动实盘下单路径**；另有一本手工实盘记录簿（`src/agent/live_track.py`），只记录人在券商终端录入的真实成交。
+> 这是什么？ FinAgent 是一个面向中国金融市场的分析与纸面交易研究原型，覆盖 A 股、基金、债券、指数和可转债。它包含行情数据管线、技术/市场状态分析、因子研究循环、LLM 编排层、向量记忆库、双账户纸面交易模拟器和本地网页仪表盘。系统只用模拟账户——不接券商，也没有自动实盘下单路径；另有一本手工实盘记录簿（`src/agent/live_track.py`），只记录人在券商终端录入的真实成交。
 >
-> **重点是什么？** 更有参考价值的是那份 **28 条主张台账**（C01–C28）：它记录了这个项目能证明什么、不能证明什么——部分主张只在限定范围内保留，两条仪器混淆（问题出在测量工具，而不是模型），一条撤回，两条未核。整份记录以负结果为主。
+> 重点是什么？ 更有参考价值的是那份 28 条主张台账（C01–C28）：它记录了这个项目能证明什么、不能证明什么——部分主张只在限定范围内保留，两条仪器混淆（问题出在测量工具，而不是模型），一条撤回，两条未核。整份记录以负结果为主。
 
 ## 先看结论
 
 - **是什么。** FinAgent 应用代码的脱敏公开版：`src/` 下 351 个 Python 文件、`tests/` 465 个 Python 文件 + 2 个 fixture、`evals/` 评测代码、`scripts/` 1,788 个 Python 文件、`docs/` 6,104 个文件的研究档案，以及聚合结果。
 - **不是什么。** 不是实盘交易系统，不接券商，不是投资建议，也不声称 alpha 或优越性。两个研究用模拟账户被只读守卫禁止下单（`FAST_TRACK_READ_ONLY = True`）；`replay_*` 账户只用于模拟回放。
-- **台账。** 28 条裁决过的主张：**23 条保留**（限定范围内；C28 明确标为探索性）、**2 条仪器混淆**（C01、C11）、**1 条撤回**（C14）、**2 条未核**（Markdown 表里的 C02、C18）。关键案例：C14 撤回（158/164 条程序蒸馏样本硬编码训练股票代码）；C11 仪器混淆（61 因子预筛：44 弱/6 反向/6 不可测/5 待过闸；台账的“硬性闸门 0/61”不引用）；C28 探索性（六臂选股对比未检出 alpha）。
+- **台账。** 28 条裁决过的主张：23 条保留（限定范围内；C28 明确标为探索性）、2 条仪器混淆（C01、C11）、1 条撤回（C14）、2 条未核（Markdown 表里的 C02、C18）。关键案例：C14 撤回（158/164 条程序蒸馏样本硬编码训练股票代码）；C11 仪器混淆（61 因子预筛：44 弱/6 反向/6 不可测/5 待过闸；台账的“硬性闸门 0/61”不引用）；C28 探索性（六臂选股对比未检出 alpha）。
 - **排除了什么。** 行情数据库、分钟线、生成因子、冻结评测任务集、模型权重、凭据和旧 `.git` 历史。没有它们，完整流水线、网页仪表盘和数值评测都无法复现。旧凭据是否已轮换无法验证，也不声称已吊销。
 
-**从这里开始：** 5 分钟 → 读[主张台账](#28-条主张台账c01c28)；想运行 → [快速开始](#快速开始与验证)；想审计这个包 → `python -X utf8 verify.py`。
+从这里开始： 5 分钟 → 读[主张台账](#28-条主张台账c01c28)；想运行 → [快速开始](#快速开始与验证)；想审计这个包 → `python -X utf8 verify.py`。
 
 ## 仓库全貌
 
@@ -30,8 +30,8 @@
 |---|---|
 | 语言/运行环境 | Python（`pyproject.toml` 要求 >=3.11；`verify.py` 只用标准库，3.10+ 可跑） |
 | 入口 | Typer 命令行（`finagent ...`，8 个命令组、28 条命令）和本地 HTTP 仪表盘（`python -m src.web_server`，默认端口 8888） |
-| 存储 | SQLAlchemy（28 个 ORM 模型、12 个具体 repository + `BaseRepository`）；SQLite 存行情、分钟线、agent 记忆、replay——**数据库不在仓库里** |
-| LLM 层 | OpenAI 兼容客户端，通过环境变量配置（代码里主用 DeepSeek）；**不含任何 key** |
+| 存储 | SQLAlchemy（28 个 ORM 模型、12 个具体 repository + `BaseRepository`）；SQLite 存行情、分钟线、agent 记忆、replay——数据库不在仓库里 |
+| LLM 层 | OpenAI 兼容客户端，通过环境变量配置（代码里主用 DeepSeek）；不含任何 key |
 | 交易模式 | 只有纸面交易。两个研究用模拟账户（`main_paper`、`portfolio_2`）被只读守卫禁止下单；`replay_*` 只用于模拟回放；日历驱动的执行台账是纸面工作流 |
 | 证据 | `docs/mc4-conclusion-ledger-20261214.md` 和 `.jsonl`（C01–C28），以及评测代码和聚合结果 |
 | 包检查 | `python -X utf8 verify.py`（只查 manifest 哈希、文件类型、凭据、PII；不重跑科学实验） |
@@ -47,10 +47,10 @@
 | 撤回 | 1 | C14 |
 | 未核 | 2 | C02（Markdown 表；见下方说明）、C18 |
 
-**关键案例**（台账原文要点）：
+关键案例（台账原文要点）：
 
 - **C14——撤回（旧管线）。** 158/164 条程序蒸馏样本硬编码了训练股票代码（G1 复测 159/164：code 158、date 72、return_const 61）。缺陷 D11、D16。在训练行上跑得通只证明“这一行算得出金标”，不证明泛化；硬编码的程序照样能通过。
-- **C11——仪器混淆，不引用。** 台账记“因子硬性闸门 0/61 通过；LLM 选股≈随机”，缺陷 D14（自建因子库，用户否决），等级 E2。底层 61 因子普查只是**预筛**，不是十道闸门的判决：它报的是 44 个弱/未决、6 个反向、6 个不可测、5 个候选待过十道闸门和盲 holdout（T=61；34 个月度决策日，2024-01 至 2026-11）。
+- **C11——仪器混淆，不引用。** 台账记“因子硬性闸门 0/61 通过；LLM 选股≈随机”，缺陷 D14（自建因子库，用户否决），等级 E2。底层 61 因子普查只是预筛，不是十道闸门的判决：它报的是 44 个弱/未决、6 个反向、6 个不可测、5 个候选待过十道闸门和盲 holdout（T=61；34 个月度决策日，2024-01 至 2026-11）。
 - **C28——保留（探索性）。** 六臂选股对比（50 题）未检出 alpha：base −0.907（49）、v8r −1.401（50）、p2f1 −0.789（49）；DeepSeek −0.816，CI [−2.71, 1.05]；i问财 +0.474，CI [−1.67, 2.47]；RankIC 全≈0 且 CI 含 0。数字照录台账，台账未记单位；括号内为 n。缺陷 D13；台账注明 n=10 个日期、功效不足，并把 C28 降为探索性。
 - **C02——Markdown 表写成之后又复核过。** Markdown 行写“未核（不显著）”（v1 0.774 对 0.677）；JSONL 审计块补上 b=5、c=2、p=0.4531，并记录“已复测(F1)”：F1 0.935 对 0.677，b=8，c=0，p=0.0078，n=31，并注明风险提示覆盖回归（0.839 对 0.968）。以 JSONL 为较新的记录；论文引用的对账说明 `docs/ledger_reconciliation.md` 不在本次发布里。
 
@@ -94,8 +94,8 @@ flowchart TD
   - Hunter（`main_paper`，5 万元）——盘中快速交易路径；
   - Validator（`portfolio_2`，50 万元）——盘后分析路径。
 - `FAST_TRACK_READ_ONLY = True` 禁止 `main_paper`/`portfolio_2` 下单（下单返回状态 `SKIPPED`）。
-- 另有一条并行的、**日历驱动**的执行轨：`src/agent/execution_pipeline.py` 和 `src/simulation/execution_ledger.py`。它做盘前打新提醒、尾盘闲置现金逆回购（GC001/R-001）、盘后结算、红利低波调仓、恐慌逆向调仓、中签卖出处理；写入执行账本（8 张 `exec_*` 表）。它按确定性规则运行，不接券商，不是实盘通道。
-- `src/agent/live_track.py` 是一本**手工实盘成交记录簿**（“Track B”，账户 `live_track`，成交存在 `exec_fills`）：人在券商终端下单，再把真实成交录入，用来对比纸面成本模型没有覆盖的滑点和真实费用。仓库不含券商 SDK、自动下单接口，也不含这条轨道的任何实盘数据。
+- 另有一条并行的、日历驱动的执行轨：`src/agent/execution_pipeline.py` 和 `src/simulation/execution_ledger.py`。它做盘前打新提醒、尾盘闲置现金逆回购（GC001/R-001）、盘后结算、红利低波调仓、恐慌逆向调仓、中签卖出处理；写入执行账本（8 张 `exec_*` 表）。它按确定性规则运行，不接券商，不是实盘通道。
+- `src/agent/live_track.py` 是一本手工实盘成交记录簿（“Track B”，账户 `live_track`，成交存在 `exec_fills`）：人在券商终端下单，再把真实成交录入，用来对比纸面成本模型没有覆盖的滑点和真实费用。仓库不含券商 SDK、自动下单接口，也不含这条轨道的任何实盘数据。
 
 ### 接口
 - 命令行（Typer）：8 个命令组、28 条命令——`data`、`news`、`sim`、`analyze`、`agent`、`db`、`schedule`、`benchmark`。例如 `finagent data fetch`、`finagent analyze regime`、`finagent agent briefing`、`finagent sim portfolio`、`finagent db status`、`finagent schedule run-daily`、`finagent benchmark run`。
@@ -123,13 +123,13 @@ python -X utf8 verify.py
   "ok": true,
   "package": "finagent",
   "files": 8900,
-  "bytes": 148754173,
+  "bytes": 148753726,
   "errors": [],
   "error_count": 0
 }
 ```
 
-它检查 manifest 哈希、禁止的文件类型/路径、凭据与 PII 模式。它**不**运行应用、测试或评测；检查通过只表示这个包完整，不代表科学结论被复现。
+它检查 manifest 哈希、禁止的文件类型/路径、凭据与 PII 模式。它不运行应用、测试或评测；检查通过只表示这个包完整，不代表科学结论被复现。
 
 要运行应用（需要 Python >=3.11 和仓库里没有的数据）：
 
@@ -146,7 +146,7 @@ python -m src.web_server          # 本地仪表盘 http://localhost:8888
 
 行情数据库、分钟线、回放样本、模型文件和 judge/LLM 凭据都不在仓库里。没有它们，完整流水线、网页仪表盘和数值评测无法复现。仓库没有任何实盘券商连接。
 
-**数据库与记忆向量库。** `finagent db init` 在 `<system.data_root>/database/market_data.db` 建立空表结构（28 张表）；`finagent data fetch` 等命令从数据源填充。`agent_memory.db` 由 `src/agent/memory.py` 首次使用时创建 —— SQLite 向量记忆，嵌入来自 `sentence-transformers` 的 `paraphrase-multilingual-MiniLM-L12-v2`（384 维）；没有 sentence-transformers 时退化为确定性的 384 维 hash 向量（`_simple_embed`）；向量以 `.npy` BLOB 存储。`minute_bars.db` 与 `replay.db` 同样是本地运行期数据库（四个库都不随仓库发布）。
+数据库与记忆向量库。 `finagent db init` 在 `<system.data_root>/database/market_data.db` 建立空表结构（28 张表）；`finagent data fetch` 等命令从数据源填充。`agent_memory.db` 由 `src/agent/memory.py` 首次使用时创建 —— SQLite 向量记忆，嵌入来自 `sentence-transformers` 的 `paraphrase-multilingual-MiniLM-L12-v2`（384 维）；没有 sentence-transformers 时退化为确定性的 384 维 hash 向量（`_simple_embed`）；向量以 `.npy` BLOB 存储。`minute_bars.db` 与 `replay.db` 同样是本地运行期数据库（四个库都不随仓库发布）。
 
 ## 排除了什么，以及安全说明
 
@@ -156,9 +156,9 @@ python -m src.web_server          # 本地仪表盘 http://localhost:8888
 - **第三方内容**：模型权重和第三方论文/仓库不再分发。
 - **运维提示**：本地仪表盘绑定所有网卡（`0.0.0.0:8888`）且没有鉴权，还包含可以触发每日运行的接口；不要把它暴露在不可信网络上。
 
-## 范围与非主张
+## 范围与局限
 
-- FinAgent 是只用模拟账户的研究原型：**不是实盘交易系统，不接券商，没有自动实盘下单路径，这里没有任何投资建议**。
+- FinAgent 是只用模拟账户的研究原型：不是实盘交易系统，不接券商，没有自动实盘下单路径，这里没有任何投资建议。
 - **不声称 alpha。** C28 是探索性的（未检出 alpha，CI 含 0）；C11 仪器混淆、不引用。“未检出”不等于证明不存在。
 - **不声称超越老师或产品。** C03 是 n=40 的描述性对比；C27 记为“未胜、线关闭”，不写“证明失败”。
 - **不声称通用金融能力。** 各面得分取决于协议、提示词和 schema；不存在单一总分。
@@ -247,7 +247,7 @@ Hunter（`main_paper`，5 万元）是盘中快速交易路径；Validator（`po
   author  = {Lin, Jiadong},
   title   = {FinAgent: A Paper-Trading Research Prototype for Chinese Financial Markets},
   year    = {2026},
-  version = {0.2.1},
+  version = {0.2.2},
   url     = {https://github.com/ON9z/finagent-paper-release},
   note    = {Paper-trading research prototype; C01-C28 claims ledger; no alpha claim}
 }
@@ -259,7 +259,7 @@ Hunter（`main_paper`，5 万元）是盘中快速交易路径；Validator（`po
 
 代码采用 MIT License；文档采用 CC BY 4.0。详见 `LICENSE`。
 
-GitHub 侧栏把这个仓库的许可证显示为 **Other**，因为它是双许可：代码 MIT、文档 CC BY 4.0（单一许可证检测器无法归类这个组合）。
+GitHub 侧栏把这个仓库的许可证显示为 Other，因为它是双许可：代码 MIT、文档 CC BY 4.0（单一许可证检测器无法归类这个组合）。
 
 ## 相关发布
 
@@ -267,7 +267,7 @@ GitHub 侧栏把这个仓库的许可证显示为 **Other**，因为它是双许
 
 | 仓库 | 是什么 | 方向 |
 |---|---|---|
-| **FinAgent**（本仓库） | 中国金融市场的纸面交易研究原型 + 28 条主张台账 | LLM 智能体与评测治理 |
+| FinAgent（本仓库） | 中国金融市场的纸面交易研究原型 + 28 条主张台账 | LLM 智能体与评测治理 |
 | [RAG 评测](https://github.com/ON9z/rag-evaluation-release) | 检索覆盖不等于答案正确：一次小型 RAG 评测 | LLM 评测与测量 |
 | [Factor Falsification](https://github.com/ON9z/factor-falsification-release) | 42 个预设 A 股因子单元的十道闸门验证：0 个存活 | 因子研究 |
 | [PandaAI Mining](https://github.com/ON9z/pandaai-mining-release) | PandaAI 因子挖掘探索：五因子池，不声称 alpha | 因子研究 |
