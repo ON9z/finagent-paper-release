@@ -4,12 +4,12 @@
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#许可)
 [![Verify](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.2-blue)
+![Release](https://img.shields.io/badge/release-v0.2.3-blue)
 ![Status](https://img.shields.io/badge/status-paper--trading%20prototype-orange)
 
-生命周期： 研究发布 v0.2.2（2027-01-01；日期口径 UTC+8）。已冻结，仅接受勘误。作者： Jiadong Lin（林嘉栋），独立研究者；勘误请走 GitHub issues。
+生命周期： 研究发布 v0.2.3（2027-01-01；日期口径 UTC+8）。已冻结，仅接受勘误。作者： Jiadong Lin（林嘉栋），独立研究者；勘误请走 GitHub issues。
 
-v0.2.1 说明： 本补丁版包含 2027-01-01 的数据库修复（`src/data/storage/database.py` 中的 `init_db` / `drop_db` / `backup_db`，以及默认数据库路径走 `get_data_dir()`）。下文记录的 `finagent db init` / `db status` / `db backup` 命令自 v0.2.1 起可用，不在 v0.2.0 tag 中。
+v0.2.1 说明： 数据库修复（`src/data/storage/database.py` 中的 `init_db` / `drop_db` / `backup_db`，以及默认数据库路径走 `get_data_dir()`）自 v0.2.1 引入，后续补丁保留。下文记录的 `finagent db init` / `db status` / `db backup` 命令自 v0.2.1 起可用，不在 v0.2.0 tag 中。
 
 > 这是什么？ FinAgent 是一个面向中国金融市场的分析与纸面交易研究原型，覆盖 A 股、基金、债券、指数和可转债。它包含行情数据管线、技术/市场状态分析、因子研究循环、LLM 编排层、向量记忆库、双账户纸面交易模拟器和本地网页仪表盘。系统只用模拟账户——不接券商，也没有自动实盘下单路径；另有一本手工实盘记录簿（`src/agent/live_track.py`），只记录人在券商终端录入的真实成交。
 >
@@ -123,7 +123,7 @@ python -X utf8 verify.py
   "ok": true,
   "package": "finagent",
   "files": 8900,
-  "bytes": 148753726,
+  "bytes": 148753765,
   "errors": [],
   "error_count": 0
 }
@@ -247,7 +247,7 @@ Hunter（`main_paper`，5 万元）是盘中快速交易路径；Validator（`po
   author  = {Lin, Jiadong},
   title   = {FinAgent: A Paper-Trading Research Prototype for Chinese Financial Markets},
   year    = {2026},
-  version = {0.2.2},
+  version = {0.2.3},
   url     = {https://github.com/ON9z/finagent-paper-release},
   note    = {Paper-trading research prototype; C01-C28 claims ledger; no alpha claim}
 }

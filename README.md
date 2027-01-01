@@ -4,12 +4,12 @@ English | [中文](README.zh.md) | [日本語](README.ja.md)
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#license)
 [![Verify](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.2-blue)
+![Release](https://img.shields.io/badge/release-v0.2.3-blue)
 ![Status](https://img.shields.io/badge/status-paper--trading%20prototype-orange)
 
-Lifecycle: research release v0.2.2 (2027-01-01; dates in UTC+8). Frozen, errata only. Author: Jiadong Lin (林嘉栋), independent researcher; please use GitHub issues for corrections.
+Lifecycle: research release v0.2.3 (2027-01-01; dates in UTC+8). Frozen, errata only. Author: Jiadong Lin (林嘉栋), independent researcher; please use GitHub issues for corrections.
 
-v0.2.1 note: this patch release includes the 2027-01-01 database fix (`init_db` / `drop_db` / `backup_db` in `src/data/storage/database.py`, and the default database path via `get_data_dir()`). The `finagent db init` / `db status` / `db backup` commands documented below work from v0.2.1 onward; they were not in the v0.2.0 tag.
+v0.2.1 note: the v0.2.1 patch introduced the 2027-01-01 database fix (`init_db` / `drop_db` / `backup_db` in `src/data/storage/database.py`, and the default database path via `get_data_dir()`); later patches keep it. The `finagent db init` / `db status` / `db backup` commands documented below work from v0.2.1 onward; they were not in the v0.2.0 tag.
 
 > What is this? FinAgent is a research prototype for analysing Chinese financial markets and running paper-trading experiments. It covers A-share stocks, funds, bonds, indices, and convertible bonds: market-data pipelines, technical/regime analysis, a factor-research loop, an LLM orchestration layer, a vector memory store, a dual-account paper-trading simulator, and a local web dashboard. The system trades only simulated accounts — there is no broker connection and no automated live order path; a separate manual record book (`src/agent/live_track.py`) logs fills a human entered at a broker.
 >
@@ -123,7 +123,7 @@ Expected output:
   "ok": true,
   "package": "finagent",
   "files": 8900,
-  "bytes": 148753726,
+  "bytes": 148753765,
   "errors": [],
   "error_count": 0
 }
@@ -247,7 +247,7 @@ Hunter (`main_paper`, CNY 50,000) is the intraday fast-trading path; Validator (
   author  = {Lin, Jiadong},
   title   = {FinAgent: A Paper-Trading Research Prototype for Chinese Financial Markets},
   year    = {2026},
-  version = {0.2.2},
+  version = {0.2.3},
   url     = {https://github.com/ON9z/finagent-paper-release},
   note    = {Paper-trading research prototype; C01-C28 claims ledger; no alpha claim}
 }
