@@ -4,16 +4,18 @@
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#ライセンス)
 [![Verify](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.3-blue)
+![Release](https://img.shields.io/badge/release-v0.2.4-blue)
 ![Status](https://img.shields.io/badge/status-paper--trading%20prototype-orange)
 
-ライフサイクル： 研究リリース v0.2.3（2027-01-01、日付は UTC+8）。状態：凍結済み（正誤表のみ）。著者： Jiadong Lin（林嘉栋）、独立研究者。ご指摘は GitHub issues へ。
+ライフサイクル： 研究リリース v0.2.4（2027-01-01、日付は UTC+8）。状態：凍結済み（正誤表のみ）。著者： Jiadong Lin（林嘉栋）、独立研究者。ご指摘は GitHub issues へ。
 
 v0.2.1 の注記： データベース修正（`src/data/storage/database.py` の `init_db` / `drop_db` / `backup_db`、および `get_data_dir()` 経由の既定 DB パス）は v0.2.1 で導入され、以降のパッチでも維持されています。以下に記載する `finagent db init` / `db status` / `db backup` コマンドは v0.2.1 以降で利用可能で、v0.2.0 タグには含まれていません。
 
 > これは何か。 FinAgent は中国金融市場の分析とペーパートレーディング実験のための研究用プロトタイプです。A 株、投資信託、債券、指数、転換社債を対象に、相場データのパイプライン、テクニカル・レジーム分析、ファクター研究ループ、LLM オーケストレーション層、ベクトル記憶、2 口座のペーパートレーディング・シミュレーター、ローカルの Web ダッシュボードを備えています。取引するのは模擬口座だけで、証券会社への接続も自動の実売買発注経路もありません。人が証券会社の端末で入力した約定を記録する手入力の記録帳（`src/agent/live_track.py`）が別にあります。
 >
 > 何が面白いか。 より持ち出しやすい成果は 28 件の主張台帳（C01–C28）です。何を立証でき、何を立証できなかったか、範囲を限定して残した主張、測定系の交絡 2 件、撤回 1 件、未確認 2 件、を記録しています。記録は負の結果が中心です。
+
+対象読者：ペーパートレーディング研究用プロトタイプの LLM エージェント・オーケストレーションと監査型の主張台帳に関心のある読者。実取引システムではなく、データと API キーを自前で用意しないと動く製品にはなりません。リポジトリサイズは展開後約 149 MB（8,900 ファイル、圧縮時約 57 MB）。
 
 ## 要点
 
@@ -99,7 +101,7 @@ flowchart TD
 
 ### インターフェース
 - CLI（Typer）：8 グループ・28 コマンド——`data`、`news`、`sim`、`analyze`、`agent`、`db`、`schedule`、`benchmark`。例：`finagent data fetch`、`finagent analyze regime`、`finagent agent briefing`、`finagent sim portfolio`、`finagent db status`、`finagent schedule run-daily`、`finagent benchmark run`。
-- ローカルダッシュボード：`python -m src.web_server` が画面と `/api/` の JSON エンドポイント（dashboard、market、portfolio、trading_day、run_daily、memories、briefing、search、quote、scheduler、memory_audit、cashflow、compare、goals、pnl、trades、health など）を提供します。`docs/ARCHITECTURE.md` にプロセス構成（web server + 同一プロセス内の TradingDaemon + スケジューラ + ヘルスモニタ）が書かれています。注意：サーバーは `0.0.0.0:8888` にバインドし認証がないので、信頼できるネットワーク内でのみ使ってください。
+- ローカルダッシュボード：`python -m src.web_server` が画面と `/api/` の JSON エンドポイント（dashboard、market、portfolio、trading_day、run_daily、memories、briefing、search、quote、scheduler、memory_audit、cashflow、compare、goals、pnl、trades、health など）を提供します。`docs/ARCHITECTURE.md` にプロセス構成（web server + 同一プロセス内の TradingDaemon + スケジューラ + ヘルスモニタ）が書かれています。既定では `127.0.0.1:8888` にのみバインドし認証はありません。`FINAGENT_WEB_HOST=0.0.0.0` を明示したときだけ全インターフェースに公開されます（信頼できるネットワーク内でのみ）。
 
 ### 評価・台帳・ドキュメント
 - `docs/mc4-conclusion-ledger-20261214.md` / `.jsonl`：上述の 28 件の主張台帳。
@@ -122,8 +124,8 @@ python -X utf8 verify.py
 {
   "ok": true,
   "package": "finagent",
-  "files": 8900,
-  "bytes": 148753765,
+  "files": 8902,
+  "bytes": 148776825,
   "errors": [],
   "error_count": 0
 }
@@ -148,13 +150,25 @@ python -m src.web_server          # ローカルダッシュボード http://loc
 
 データベースとメモリのベクトルストア。 `finagent db init` が `<system.data_root>/database/market_data.db` に空のスキーマ（28 テーブル）を作り、`finagent data fetch` などがデータ源から埋めます。`agent_memory.db` は `src/agent/memory.py` が初回利用時に作成 — SQLite ベースのベクトル記憶で、埋め込みは `sentence-transformers` の `paraphrase-multilingual-MiniLM-L12-v2`（384 次元）。sentence-transformers が無い場合は決定的な 384 次元ハッシュベクトル（`_simple_embed`）に退避します。ベクトルは `.npy` BLOB として保存されます。`minute_bars.db` と `replay.db` もローカル実行時の DB です（4 つとも同梱されていません）。
 
+### コールドスタートのチェックリスト
+
+`pip install -e .` の直後、データも API キーもない状態でできること：
+- 28 件の主張台帳とこの README を読む（インストール不要）；
+- `finagent db init` が 28 テーブルの空スキーマを作る。`finagent db status` は空テーブルを表示；
+- `finagent --help` が 8 コマンドグループ・28 コマンドを一覧する。
+
+自前で用意が必要なもの（同梱されません）：
+- `DEEPSEEK_API_KEY` を書いた `.env`（LLM 機能）；
+- 相場データ：`finagent data fetch`、または `config/default.yaml` の `system.data_root` を既存 DB に向ける；
+- ダッシュボードは空 DB でも起動しますが、ページはデータ取得まで空です。`evals/` のリプレイは自前のフィクスチャか `--live` が必要です。
+
 ## 除外したもの・セキュリティ
 
 - **相場データ**：A 株・先物の DB 全部、分足、生成ファクター、キャッシュ、凍結評価タスク、銘柄別ダンプ、イベントリターン CSV、ファクター生系列。
 - **認証情報と履歴**：`.env*`（プレースホルダの `.env.example` のみ）、beta API キー/招待ファイル、`*.secret`、旧 `.git` 履歴。`docs/PRE_RELEASE-SECURITY.md` に旧 git 履歴が API キーを含んでいたと記録されていますが、本リポジトリはその履歴のないクリーンなツリーです。旧認証情報がローテーションされたかはここでは検証できず、失効したとも主張しません。
 - **個人・実行時データ**：ログ、セッション記録、履歴書、ローカルパス、ホスト名、メール、プラットフォーム ID、GitHub ハンドルは除外または伏せ字。`verify.py` が報告するのは manifest/形式/認証情報/PII の検査だけです。
 - **第三者コンテンツ**：モデル重みや第三者の論文・リポジトリは再配布しません。
-- **運用上の注意**：ローカルダッシュボードは全インターフェース（`0.0.0.0:8888`）にバインドし、認証がなく、日次実行を起動できるエンドポイントも含みます。信頼できないネットワークに公開しないでください。
+- **運用上の注意**：ローカルダッシュボードは既定で `127.0.0.1:8888` にのみバインドし、認証がなく、日次実行を起動できるエンドポイントも含みます。`FINAGENT_WEB_HOST=0.0.0.0` を設定すると全インターフェースに公開されます。信頼できるネットワーク内でのみ使ってください。
 
 ## 範囲と限界
 
@@ -247,7 +261,7 @@ Hunter（`main_paper`、5 万人民元＝CNY 50,000）が場中の高速取引�
   author  = {Lin, Jiadong},
   title   = {FinAgent: A Paper-Trading Research Prototype for Chinese Financial Markets},
   year    = {2026},
-  version = {0.2.3},
+  version = {0.2.4},
   url     = {https://github.com/ON9z/finagent-paper-release},
   note    = {Paper-trading research prototype; C01-C28 claims ledger; no alpha claim}
 }
@@ -257,9 +271,7 @@ Hunter（`main_paper`、5 万人民元＝CNY 50,000）が場中の高速取引�
 
 ## ライセンス
 
-コードは MIT License、文書は CC BY 4.0 です。詳細は `LICENSE` を参照してください。
-
-GitHub のサイドバーでライセンスが Other と表示されるのは、コード MIT・文書 CC BY 4.0 の二重ライセンスで、単一ライセンス検出器がこの組み合わせを分類できないためです。
+コードは MIT License（`LICENSE`）、文書は CC BY 4.0（`LICENSE-CC-BY-4.0`）です。適用範囲・除外物・免責事項は `LICENSING.md` を参照。GitHub はルートの `LICENSE` を MIT として認識します。
 
 ## 関連リリース
 

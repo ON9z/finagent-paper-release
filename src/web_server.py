@@ -23,6 +23,8 @@ from typing import Optional
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 PORT = 8888
+# 2027-01-01: bind loopback by default; set FINAGENT_WEB_HOST=0.0.0.0 explicitly to expose on a network.
+HOST = os.environ.get("FINAGENT_WEB_HOST", "127.0.0.1")
 WEB_DIR = Path(__file__).parent / "web" / "static"
 _daemon_instance = None  # Global daemon reference
 # ── 守护实例生命周期（2026-09-19 修 A7 余项 #74/#72；见 docs/backlog-master-20260917.md）──
@@ -3977,13 +3979,15 @@ def run_server():
     _server_log = _logging.getLogger("finagent.server")
     server = None
     print(f"\n  Dashboard: http://localhost:{PORT}")
-    print(f"  Press Ctrl+C to stop\n")
+    if HOST == "0.0.0.0":
+        print("  WARNING: FINAGENT_WEB_HOST=0.0.0.0 -- the dashboard has no authentication and exposes endpoints that can trigger a daily run.")
+    print(f"  Bind address: {HOST}:{PORT}\n  Press Ctrl+C to stop\n")
 
     # Auto-restart on unexpected crashes (含 bind 失败等启动期异常, 全部落盘 web_server.log)
     while True:
         try:
             if server is None:
-                server = ThreadedHTTPServer(("0.0.0.0", PORT), APIHandler)
+                server = ThreadedHTTPServer((HOST, PORT), APIHandler)
             server.serve_forever()
         except KeyboardInterrupt:
             print("\n  Shutting down...")

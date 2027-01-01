@@ -16,37 +16,47 @@
     {
       "path": "CITATION.cff",
       "bytes": 367,
-      "sha256": "f946aaaee15ff79e517a4b41fa0cb50dcfac8a124b5469a692c6770ad4620991"
+      "sha256": "e966fe68840f32b19d6294fe3e882c810e9d2479f7533d88cd5cf8cea3346bf9"
     },
     {
       "path": "LICENSE",
-      "bytes": 1854,
-      "sha256": "cfb6325cc3a60fd4e8ca1f20ae2b6089efc6f9688316024652a80d5903faaf2f"
+      "bytes": 1080,
+      "sha256": "389416152057074ae05692ba67b8b3004d26a7dee77f4d94fbb2a321bb6db90d"
+    },
+    {
+      "path": "LICENSE-CC-BY-4.0",
+      "bytes": 18657,
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "path": "LICENSING.md",
+      "bytes": 904,
+      "sha256": "7a306614d9a467c58a04162beec3e22516ff34e6e6e5ce5decd74a9099f6dcac"
     },
     {
       "path": "README.ja.md",
-      "bytes": 30924,
-      "sha256": "1fac50bc31c433b330a1a4a0423a22423c767434ab901b1ab49e71856c9cd9e3"
+      "bytes": 32274,
+      "sha256": "07083dfabd63255771d8c4ff054575877797148c724dfc6e579bf4d31b969c0c"
     },
     {
       "path": "README.md",
-      "bytes": 25591,
-      "sha256": "75a1acac2f2d5fc49cbbe9854af79de65b3849116f6dcb3cb53e6d5d83045df2"
+      "bytes": 26624,
+      "sha256": "c2b4dd6c733979a55def231b70fa4808cb281938760120b947e982b3ea4b9692"
     },
     {
       "path": "README.zh.md",
-      "bytes": 23974,
-      "sha256": "314eb206346d352225da1b3e40223c2e29e7ec32276b7ea821fb971d68340eec"
+      "bytes": 24962,
+      "sha256": "427c18f72dbd2b90c242bc9d19ad62b3a478328d7d9d9cf7cd8d9d0a6e967669"
     },
     {
       "path": "pyproject.toml",
       "bytes": 1509,
-      "sha256": "6ea4f5e889438b70cc488445d8383c2466263a92bcdeab3d639f9835bb73d812"
+      "sha256": "b13dbdfd5f91026fcf4e174d51617f5e9a9c1bdff865d5c6d6844f67dc00a774"
     },
     {
       "path": "verify.py",
-      "bytes": 4229,
-      "sha256": "2d92fb860c5fc3cc67248dfeb425b89d7bbdb7402bd86dc431735dcb800bdb64"
+      "bytes": 4773,
+      "sha256": "0b2ec5eb49edb0e0bbd5c9f44f6bbf061f898b824ee78709cb09c473c125981f"
     },
     {
       "path": ".github/workflows/verify.yml",
@@ -40410,8 +40420,8 @@
     },
     {
       "path": "src/web_server.py",
-      "bytes": 247793,
-      "sha256": "7029f621ef4d50e013ca4e7c0d1e29a3c66e657d22a1ac2b54728897524232b4"
+      "bytes": 248151,
+      "sha256": "4ea0324bb9a8f5da2bdba44fda5b9d34d267f4dd6d376659222430be2612f3c0"
     },
     {
       "path": "src/agent/__init__.py",
@@ -44504,6 +44514,6 @@
       "sha256": "1893132dfdd24f1af984cf89b0fc0b15a9dd1edb52b638dd10664f506d4113ad"
     }
   ],
-  "total_files": 8900,
-  "total_bytes": 148753765
+  "total_files": 8902,
+  "total_bytes": 148776825
 }

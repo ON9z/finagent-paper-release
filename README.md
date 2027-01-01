@@ -4,16 +4,18 @@ English | [中文](README.zh.md) | [日本語](README.ja.md)
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#license)
 [![Verify](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.3-blue)
+![Release](https://img.shields.io/badge/release-v0.2.4-blue)
 ![Status](https://img.shields.io/badge/status-paper--trading%20prototype-orange)
 
-Lifecycle: research release v0.2.3 (2027-01-01; dates in UTC+8). Frozen, errata only. Author: Jiadong Lin (林嘉栋), independent researcher; please use GitHub issues for corrections.
+Lifecycle: research release v0.2.4 (2027-01-01; dates in UTC+8). Frozen, errata only. Author: Jiadong Lin (林嘉栋), independent researcher; please use GitHub issues for corrections.
 
 v0.2.1 note: the v0.2.1 patch introduced the 2027-01-01 database fix (`init_db` / `drop_db` / `backup_db` in `src/data/storage/database.py`, and the default database path via `get_data_dir()`); later patches keep it. The `finagent db init` / `db status` / `db backup` commands documented below work from v0.2.1 onward; they were not in the v0.2.0 tag.
 
 > What is this? FinAgent is a research prototype for analysing Chinese financial markets and running paper-trading experiments. It covers A-share stocks, funds, bonds, indices, and convertible bonds: market-data pipelines, technical/regime analysis, a factor-research loop, an LLM orchestration layer, a vector memory store, a dual-account paper-trading simulator, and a local web dashboard. The system trades only simulated accounts — there is no broker connection and no automated live order path; a separate manual record book (`src/agent/live_track.py`) logs fills a human entered at a broker.
 >
 > Why is it interesting? The more transferable part is the 28-claim conclusions ledger (C01–C28). It records what the programme could and could not establish: some claims retained only in a narrow scope, two instrument-confounded, one retracted, two unverified. The record is mostly negative.
+
+Who this is for: readers interested in LLM-agent orchestration and an audit-style claims ledger for a paper-trading research prototype. It is not a live trading system, and it is not a ready-to-run product without your own data and API keys. Repository size: about 149 MB unpacked (8,900 files; about 57 MB compressed).
 
 ## TL;DR
 
@@ -99,7 +101,7 @@ Market regime detection, technical indicators and ATR stops, sector rotation, fu
 
 ### Interfaces
 - CLI (Typer): 8 command groups, 28 commands — `data`, `news`, `sim`, `analyze`, `agent`, `db`, `schedule`, `benchmark`. Examples: `finagent data fetch`, `finagent analyze regime`, `finagent agent briefing`, `finagent sim portfolio`, `finagent db status`, `finagent schedule run-daily`, `finagent benchmark run`.
-- Local dashboard: `python -m src.web_server` serves the UI and JSON endpoints under `/api/` (dashboard, market, portfolio, trading day, run daily, memories, briefing, search, quote, scheduler, memory audit, cashflow, compare, goals, PnL, trades, health, …). `docs/ARCHITECTURE.md` describes the process roles: web server + in-process TradingDaemon + scheduler + health monitor. Note: the server binds `0.0.0.0:8888` with no authentication — use it only on a trusted network.
+- Local dashboard: `python -m src.web_server` serves the UI and JSON endpoints under `/api/` (dashboard, market, portfolio, trading day, run daily, memories, briefing, search, quote, scheduler, memory audit, cashflow, compare, goals, PnL, trades, health, …). `docs/ARCHITECTURE.md` describes the process roles: web server + in-process TradingDaemon + scheduler + health monitor. It binds `127.0.0.1:8888` by default with no authentication; set `FINAGENT_WEB_HOST=0.0.0.0` explicitly to expose it (only on a trusted network).
 
 ### Evaluation, ledgers, and documentation
 - `docs/mc4-conclusion-ledger-20261214.md` / `.jsonl`: the 28-claim ledger described above.
@@ -122,8 +124,8 @@ Expected output:
 {
   "ok": true,
   "package": "finagent",
-  "files": 8900,
-  "bytes": 148753765,
+  "files": 8902,
+  "bytes": 148776825,
   "errors": [],
   "error_count": 0
 }
@@ -148,13 +150,25 @@ The market databases, minute bars, replay fixtures, model files, and judge/LLM c
 
 Databases and the memory vector store. `finagent db init` creates the empty schema (28 tables) at `<system.data_root>/database/market_data.db`; data-fetch commands fill it from the configured sources. `agent_memory.db` is created on first use by `src/agent/memory.py` — SQLite vector memory whose embeddings come from `sentence-transformers` `paraphrase-multilingual-MiniLM-L12-v2` (384-d), with a deterministic 384-d hash-vector fallback (`_simple_embed`) when sentence-transformers is unavailable; vectors are stored as `.npy` BLOBs. `minute_bars.db` and `replay.db` are local runtime databases as well (none of the four is shipped).
 
+### Cold-start checklist
+
+What works after `pip install -e .` with no data and no API key:
+- read the 28-claim ledger and this README (no installation needed);
+- `finagent db init` creates the 28-table schema; `finagent db status` shows empty tables;
+- `finagent --help` lists the 8 command groups and 28 commands.
+
+What needs your own inputs (not shipped):
+- `.env` with `DEEPSEEK_API_KEY` for the LLM features;
+- market data: `finagent data fetch`, or point `system.data_root` in `config/default.yaml` at an existing database;
+- the dashboard starts on an empty database, but pages stay empty until data is fetched; `evals/` replays need your own fixtures or `--live`.
+
 ## What is excluded, and security
 
 - **Market data**: all A-share/futures databases, minute bars, generated factors, caches, frozen evaluation task sets, per-stock dumps, event-return CSVs, and raw factor series.
 - **Credentials and history**: `.env*` (only placeholder `.env.example` is present), beta API key/invite files, `*.secret`, and any old `.git` history. `docs/PRE_RELEASE-SECURITY.md` records that the old git history contained API keys; this repository is a clean tree without that history. Whether those old credentials were rotated cannot be verified here, and this repository does not claim they were revoked.
 - **Personal and runtime data**: logs, session transcripts, resumes, local user paths, hostnames, emails, platform IDs, and GitHub handles are excluded or redacted. `verify.py` reports only manifest/format/secret/PII checks.
 - **Third-party content**: model weights and third-party papers/repositories are not redistributed.
-- **Operational note**: the local dashboard binds all interfaces (`0.0.0.0:8888`) with no authentication and includes endpoints that can trigger a daily run; do not expose it on untrusted networks.
+- **Operational note**: the local dashboard binds `127.0.0.1:8888` by default with no authentication and includes endpoints that can trigger a daily run. Setting `FINAGENT_WEB_HOST=0.0.0.0` exposes it on all interfaces; do that only on a trusted network.
 
 ## Scope and limitations
 
@@ -247,7 +261,7 @@ Hunter (`main_paper`, CNY 50,000) is the intraday fast-trading path; Validator (
   author  = {Lin, Jiadong},
   title   = {FinAgent: A Paper-Trading Research Prototype for Chinese Financial Markets},
   year    = {2026},
-  version = {0.2.3},
+  version = {0.2.4},
   url     = {https://github.com/ON9z/finagent-paper-release},
   note    = {Paper-trading research prototype; C01-C28 claims ledger; no alpha claim}
 }
@@ -257,9 +271,7 @@ The manuscript is titled *FinAgent: A Paper-Trading Prototype for Chinese Financ
 
 ## License
 
-Code is released under the MIT License; documentation is released under CC BY 4.0. See `LICENSE`.
-
-GitHub's sidebar shows Other for this repository because it is a dual license: MIT for code, CC BY 4.0 for documentation (single-license detectors cannot classify the combination).
+Code is released under the MIT License (`LICENSE`); documentation is released under CC BY 4.0 (`LICENSE-CC-BY-4.0`). Scope, exclusions and disclaimers are in `LICENSING.md`. GitHub detects the root `LICENSE` as MIT.
 
 ## Related releases
 

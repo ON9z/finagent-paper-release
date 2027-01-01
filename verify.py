@@ -49,11 +49,19 @@ def main():
             pii_txt=re.sub(r'https?://github\.com/ON9z','',txt,flags=re.I)
             for rx in PII_RX:
                 if rx.search(pii_txt): errs.append('PII '+rel); break
+    # 2027-01-01: package metadata versions must agree (read with stdlib only)
+    try:
+        _pv=re.search(r'^version\s*=\s*"([^"]+)"',(ROOT/'pyproject.toml').read_text(encoding='utf-8'),re.M)
+        _cv=re.search(r'^version:\s*"([^"]+)"',(ROOT/'CITATION.cff').read_text(encoding='utf-8'),re.M)
+        if _pv and _cv and _pv.group(1)!=_cv.group(1):
+            errs.append(f'version mismatch pyproject={_pv.group(1)} citation={_cv.group(1)}')
+    except Exception as e:
+        errs.append(f'version check failed {e}')
     mf={x['path']:x for x in m['files']}; af={x[0]:x for x in actual}
     if set(mf)!=set(af): errs.append(f'set mismatch missing={len(set(mf)-set(af))} extra={len(set(af)-set(mf))}')
     for k,a in af.items():
         b=mf.get(k)
         if b and (b['bytes']!=a[1] or b['sha256']!=a[2]): errs.append('hash mismatch '+k)
-    print(json.dumps({'ok':not errs,'package':ROOT.name,'files':len(actual),'bytes':sum(x[1] for x in actual),'errors':errs[:30],'error_count':len(errs)},ensure_ascii=False,indent=2))
+    print(json.dumps({'ok':not errs,'package':m.get('package') or ROOT.name,'files':len(actual),'bytes':sum(x[1] for x in actual),'errors':errs[:30],'error_count':len(errs)},ensure_ascii=False,indent=2))
     return 0 if not errs else 1
 if __name__=='__main__': sys.exit(main())

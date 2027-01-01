@@ -4,16 +4,18 @@
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#许可)
 [![Verify](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.3-blue)
+![Release](https://img.shields.io/badge/release-v0.2.4-blue)
 ![Status](https://img.shields.io/badge/status-paper--trading%20prototype-orange)
 
-生命周期： 研究发布 v0.2.3（2027-01-01；日期口径 UTC+8）。已冻结，仅接受勘误。作者： Jiadong Lin（林嘉栋），独立研究者；勘误请走 GitHub issues。
+生命周期： 研究发布 v0.2.4（2027-01-01；日期口径 UTC+8）。已冻结，仅接受勘误。作者： Jiadong Lin（林嘉栋），独立研究者；勘误请走 GitHub issues。
 
 v0.2.1 说明： 数据库修复（`src/data/storage/database.py` 中的 `init_db` / `drop_db` / `backup_db`，以及默认数据库路径走 `get_data_dir()`）自 v0.2.1 引入，后续补丁保留。下文记录的 `finagent db init` / `db status` / `db backup` 命令自 v0.2.1 起可用，不在 v0.2.0 tag 中。
 
 > 这是什么？ FinAgent 是一个面向中国金融市场的分析与纸面交易研究原型，覆盖 A 股、基金、债券、指数和可转债。它包含行情数据管线、技术/市场状态分析、因子研究循环、LLM 编排层、向量记忆库、双账户纸面交易模拟器和本地网页仪表盘。系统只用模拟账户——不接券商，也没有自动实盘下单路径；另有一本手工实盘记录簿（`src/agent/live_track.py`），只记录人在券商终端录入的真实成交。
 >
 > 重点是什么？ 更有参考价值的是那份 28 条主张台账（C01–C28）：它记录了这个项目能证明什么、不能证明什么——部分主张只在限定范围内保留，两条仪器混淆（问题出在测量工具，而不是模型），一条撤回，两条未核。整份记录以负结果为主。
+
+适合谁：对 LLM 智能体编排、以及纸面交易研究原型的审计式主张台账感兴趣的读者。它不是实盘交易系统，没有自备数据和 API key 也跑不成完整产品。仓库体积约 149 MB（解压后 8,900 个文件；压缩约 57 MB）。
 
 ## 先看结论
 
@@ -99,7 +101,7 @@ flowchart TD
 
 ### 接口
 - 命令行（Typer）：8 个命令组、28 条命令——`data`、`news`、`sim`、`analyze`、`agent`、`db`、`schedule`、`benchmark`。例如 `finagent data fetch`、`finagent analyze regime`、`finagent agent briefing`、`finagent sim portfolio`、`finagent db status`、`finagent schedule run-daily`、`finagent benchmark run`。
-- 本地仪表盘：`python -m src.web_server` 提供页面和 `/api/` JSON 接口（dashboard、market、portfolio、trading_day、run_daily、memories、briefing、search、quote、scheduler、memory_audit、cashflow、compare、goals、pnl、trades、health 等）。`docs/ARCHITECTURE.md` 说明进程角色：web server + 进程内 TradingDaemon + 调度器 + 健康监控。注意：服务器绑定 `0.0.0.0:8888` 且没有鉴权——只在可信网络里使用。
+- 本地仪表盘：`python -m src.web_server` 提供页面和 `/api/` JSON 接口（dashboard、market、portfolio、trading_day、run_daily、memories、briefing、search、quote、scheduler、memory_audit、cashflow、compare、goals、pnl、trades、health 等）。`docs/ARCHITECTURE.md` 说明进程角色：web server + 进程内 TradingDaemon + 调度器 + 健康监控。默认只绑定 `127.0.0.1:8888` 且没有鉴权；要用 `FINAGENT_WEB_HOST=0.0.0.0` 显式暴露（仅限可信网络）。
 
 ### 评测、台账与文档
 - `docs/mc4-conclusion-ledger-20261214.md` / `.jsonl`：上面描述的 28 条主张台账。
@@ -122,8 +124,8 @@ python -X utf8 verify.py
 {
   "ok": true,
   "package": "finagent",
-  "files": 8900,
-  "bytes": 148753765,
+  "files": 8902,
+  "bytes": 148776825,
   "errors": [],
   "error_count": 0
 }
@@ -148,13 +150,25 @@ python -m src.web_server          # 本地仪表盘 http://localhost:8888
 
 数据库与记忆向量库。 `finagent db init` 在 `<system.data_root>/database/market_data.db` 建立空表结构（28 张表）；`finagent data fetch` 等命令从数据源填充。`agent_memory.db` 由 `src/agent/memory.py` 首次使用时创建 —— SQLite 向量记忆，嵌入来自 `sentence-transformers` 的 `paraphrase-multilingual-MiniLM-L12-v2`（384 维）；没有 sentence-transformers 时退化为确定性的 384 维 hash 向量（`_simple_embed`）；向量以 `.npy` BLOB 存储。`minute_bars.db` 与 `replay.db` 同样是本地运行期数据库（四个库都不随仓库发布）。
 
+### 冷启动清单
+
+`pip install -e .` 之后，没有任何数据和 API key 时能做什么：
+- 读 28 条主张台账与本 README（无需安装）；
+- `finagent db init` 建立 28 张表的空结构；`finagent db status` 显示空表；
+- `finagent --help` 列出 8 个命令组、28 条命令。
+
+需要你自备的输入（不随仓库发布）：
+- 含 `DEEPSEEK_API_KEY` 的 `.env`（LLM 功能需要）；
+- 行情数据：`finagent data fetch`，或把 `config/default.yaml` 的 `system.data_root` 指向已有数据库；
+- 仪表盘在空库上能启动，但页面要等数据拉取后才有内容；`evals/` 回放需要自备 fixture 或 `--live`。
+
 ## 排除了什么，以及安全说明
 
 - **市场数据**：所有 A 股/期货数据库、分钟线、生成因子、缓存、冻结评测任务集、逐股 dump、事件收益 CSV、因子原始序列。
 - **凭据与历史**：`.env*`（只保留占位 `.env.example`）、beta API key/invite 文件、`*.secret`、任何旧 `.git` 历史。`docs/PRE_RELEASE-SECURITY.md` 记录了旧 git 历史含 API key；这里是干净树，没有那段历史。旧凭据是否已轮换无法从这里验证，本仓库也不声称它们已吊销。
 - **个人与运行数据**：日志、会话记录、简历、本地用户路径、主机名、邮箱、平台 ID、GitHub handle 已排除或脱敏。`verify.py` 只报告 manifest/格式/凭据/PII 检查。
 - **第三方内容**：模型权重和第三方论文/仓库不再分发。
-- **运维提示**：本地仪表盘绑定所有网卡（`0.0.0.0:8888`）且没有鉴权，还包含可以触发每日运行的接口；不要把它暴露在不可信网络上。
+- **运维提示**：本地仪表盘默认只绑定 `127.0.0.1:8888`、没有鉴权，还包含可以触发每日运行的接口。设置 `FINAGENT_WEB_HOST=0.0.0.0` 会暴露到所有网卡；只在可信网络上这样做。
 
 ## 范围与局限
 
@@ -247,7 +261,7 @@ Hunter（`main_paper`，5 万元）是盘中快速交易路径；Validator（`po
   author  = {Lin, Jiadong},
   title   = {FinAgent: A Paper-Trading Research Prototype for Chinese Financial Markets},
   year    = {2026},
-  version = {0.2.3},
+  version = {0.2.4},
   url     = {https://github.com/ON9z/finagent-paper-release},
   note    = {Paper-trading research prototype; C01-C28 claims ledger; no alpha claim}
 }
@@ -257,9 +271,7 @@ Hunter（`main_paper`，5 万元）是盘中快速交易路径；Validator（`po
 
 ## 许可
 
-代码采用 MIT License；文档采用 CC BY 4.0。详见 `LICENSE`。
-
-GitHub 侧栏把这个仓库的许可证显示为 Other，因为它是双许可：代码 MIT、文档 CC BY 4.0（单一许可证检测器无法归类这个组合）。
+代码采用 MIT License（`LICENSE`）；文档采用 CC BY 4.0（`LICENSE-CC-BY-4.0`）。适用范围、排除项与免责声明见 `LICENSING.md`。GitHub 会把根目录 `LICENSE` 识别为 MIT。
 
 ## 相关发布
 
