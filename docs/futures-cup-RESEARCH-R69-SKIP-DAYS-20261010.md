@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 69（真实时间 2026-10-10 04:3x）：⭐⭐ **"跳过事件日"是唯一三条全过的执行规则** + ⚠️ 一个标签错误 + ⭐⭐ 成本是分数的最大威胁
 
 > ⚠ 触发者 = goal 轮 60 ·⛔ 未下单 / ⛔ 未改脚本（⭐ 本器只测算）· ⭐ 复用面板缓存（零取数）

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐ 研究轮 3（2026-10-09 21:3x）：E3「分钟级日内/夜盘分段」—— ⛔ 两假设皆未过预注册闸
 
 > ⚠ 触发者 = goal 轮 3 · ⭐ 维度来源：旧维度图 **#13/#14 标"没测"**、`MINUTE-DB-FOUND` 标"可解"，且 `grep 日内动量|半小时|尾盘` 全库**零命中** ⇒ ⭐ **从未做过**

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 夜盘发现 + 外盘驱动的时间结构（2026-10-08）
 
 > ⚠ 触发者 = 用户「**分钟级数据补**」

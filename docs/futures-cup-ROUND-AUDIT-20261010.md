@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究侧【跨窗口审计】报告（真实时间 2026-10-10 13:0x）
 
 > ⚠ **触发者** = 用户逐字：「把上一个对话窗口的所有研究约 280 轮，检查是否反批评教训纪律问题（还记得吗）；还要检查是否没有考虑的之前提到的维度和新的维度，对于逐个品种，逐段时间等等，外部因素，内部因素。」
@@ -145,7 +147,7 @@
 
 ---
 
-**产物**：[本报告](C:/Users/<USER>/finagent/docs/futures-cup-ROUND-AUDIT-20261010.md) · 只读设施 **25**（自审总账）· **26**（维度覆盖）· **27**（形态抽查）· **28**（全形态抽取）· **29**（反复犯家族当前状态）
+**产物**：本报告 <!-- link target not shipped --> · 只读设施 **25**（自审总账）· **26**（维度覆盖）· **27**（形态抽查）· **28**（全形态抽取）· **29**（反复犯家族当前状态）
 ⛔ **本窗口零交易 · 零生产库写入 · 零 R\*.md 改动** ✓
 
 ---
@@ -238,7 +240,7 @@
    ⭐ ㈠ ⭐ **候选 ≠ 错**：⭐ 词表只定位（⭐ 依 #5）；⭐ 清单里的 **80.0** 可能是**完全不同类**的检验（⭐ 未核）
    ⭐ ㈡ ⭐ **事件研究的池化是正当的**（⭐ 时间维比较）⇒ ⭐ 须逐条看【是否同一天有多个品种进同一个观测】✓
    ⭐ ㈢ ⭐ **本线仍不部署**（⭐ 93 倍不对称）⇒ ⭐ 即便复算后仍显著 ⇒ ⭐ **产出仍只算知识** ✓
-⭐ **复算工具已备**：⭐ [设施 44 `_fcup_cluster_se.py`](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_cluster_se.py) 的 `ols_cluster()`
+⭐ **复算工具已备**：⭐ 设施 44 `_fcup_cluster_se.py` (link target not shipped) 的 `ols_cluster()`
    ⇒ ⭐ **用法**：⭐ 取【品种 × 日】原始行 ⇒ ⭐ 回归 ⇒ ⭐ **同时报朴素 se 与按日 cluster se** ✓✓
 ```
 
@@ -246,7 +248,7 @@
 ⭐ **把 M4 从"一条规矩"变成了"一份可执行的清单 ＋ 一个已核实的样本（R60）"** ✓
 ⭐ 且 ⭐ **发现 R60 把未校正的 t 当成了"阳性对照"** —— ⭐ 这是**独立于 cluster 问题的第二个缺陷** ✗
 
-**产物**：[设施 45](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_pool_scan.py) ＋ [设施 44](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_cluster_se.py) · ⛔ 本节只定位 ＋ ⛔ 未重算
+**产物**：设施 45 <!-- link target not shipped --> ＋ 设施 44 <!-- link target not shipped --> · ⛔ 本节只定位 ＋ ⛔ 未重算
 ⛔ 零下单 · ⛔ 零生产库写入 ✓
 
 ---
@@ -284,14 +286,14 @@
    ⇒ ⭐ 且 ⭐ 本条的**主判据只用【cluster】**（⭐ 它是正确的 ✓）⇒ **结论不受此错影响** ✓
 ```
 
-**产物**：[设施 47](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_r60_light.py)（⭐ 轻量 · ⭐ 用日线代理避开重查询 ✓）
+**产物**：设施 47 <!-- link target not shipped -->（⭐ 轻量 · ⭐ 用日线代理避开重查询 ✓）
 ⛔ 零下单 · ⛔ 零生产库写入 · ⭐ **R60 结论：不必降级** ✓
 
 ---
 
 ## 十三、✅ **【面板 NW 修正 ⇒ 两个口径互相印证】**（⭐ 2026-10-10 16:3x ✓✓）
 
-⭐ 修正 = [设施 48 `_fcup_panel_nw.py`](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_panel_nw.py)
+⭐ 修正 = 设施 48 `_fcup_panel_nw.py` <!-- link target not shipped -->
 ⭐ 修法 = ⭐ **先在【每个品种内】按时间排序** ⇒ ⭐ 各品种**分别算** long-run 方差 ⇒ ⭐ 再按品种求和（⭐ ⛔ 不再按日期全局排序 ✗）
 
 | ⭐ se 口径 | ⭐ se | ⭐ t |
@@ -313,5 +315,5 @@
    ⭐ ⛔ **关闭成立**：⭐ E1 OI · E3 日内动量 · E24 lead-lag · E34 流动性（⭐ t ≤ 1.32 ✓）
 ```
 
-**产物**：[设施 48](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_panel_nw.py) · ⭐ 设施 47 的错版数**已作废**
+**产物**：设施 48 <!-- link target not shipped --> · ⭐ 设施 47 的错版数**已作废**
 ⛔ 零下单 · ⛔ 零生产库写入 ✓

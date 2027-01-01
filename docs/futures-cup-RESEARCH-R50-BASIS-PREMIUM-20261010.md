@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 50（真实时间 2026-10-10 01:1x）：⭐⭐⭐ **基差溢价过闸**（首个通过全判据的方向线索）+ ⚠️ 成本/换手是生死线
 
 > ⚠ 触发者 = goal 轮 40（新资产 `futures_basis` 重测）·⛔ 未下单 / ⛔ 未写生产库

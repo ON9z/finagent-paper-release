@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐ 研究轮 6（2026-10-09 21:1x）：① 订正顾问一条**错误前提** · ② E6「美国钻机数 → 能源化工」按预注册关闭
 
 > ⚠ 触发者 = goal 轮 6 · ⛔ 未下单 / ⛔ 未改执行脚本 / ⛔ 未写生产库（SQL 全 `mode=ro`）

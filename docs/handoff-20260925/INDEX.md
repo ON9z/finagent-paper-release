@@ -9,28 +9,28 @@
 
 | 队 | 分片 | 字数 | 描述 | 文件 |
 |---|---|---|---|---|
-| _no-team | ? | 2458 | Verify trading/execution defects | [agent-a0bc7378f11ed5a9b](_no-team/agent-a0bc7378f11ed5a9b.md) |
-| _no-team | ? | 1931 | Recon C-line gate authority | [agent-a279263c04a0d9f46](_no-team/agent-a279263c04a0d9f46.md) |
-| _no-team | ? | 1425 | Verify guardian/scheduler defects | [agent-a31d0f19c98f3904f](_no-team/agent-a31d0f19c98f3904f.md) |
-| _no-team | ? | 2937 | Verify scheduler/hook defects | [agent-a3a6412cdef7ad2b1](_no-team/agent-a3a6412cdef7ad2b1.md) |
-| _no-team | ? | 2599 | Trace disk-full behavior in writers | [agent-a533e697dbd297dd1](_no-team/agent-a533e697dbd297dd1.md) |
-| _no-team | sweep-conversation | 2744 | Sweep conversation for unregistered items | [agent-a6776bfc0cfc299b8](_no-team/agent-a6776bfc0cfc299b8.md) |
-| _no-team | ? | 6614 | OSS readiness secret scan | [agent-a7a1fcde2a9ad0a90](_no-team/agent-a7a1fcde2a9ad0a90.md) |
-| _no-team | ? | 13645 | Find all self-check guard scripts | [agent-a7aefde38ecf922ee](_no-team/agent-a7aefde38ecf922ee.md) |
-| _no-team | ? | 3597 | Inventory discipline rule carriers | [agent-a85c9a4dfa78171f2](_no-team/agent-a85c9a4dfa78171f2.md) |
-| _no-team | ? | 1804 | Inventory existing gates in finagent | [agent-a901a117a10b4b93b](_no-team/agent-a901a117a10b4b93b.md) |
-| _no-team | ? | 4596 | Recon LLM knowledge line | [agent-a92e3a2560f8f81b6](_no-team/agent-a92e3a2560f8f81b6.md) |
-| _no-team | ? | 1876 | Audit execution quality | [agent-a97e980755f988be4](_no-team/agent-a97e980755f988be4.md) |
-| _no-team | ? | 2452 | Audit scheduler wiring | [agent-a98bc09518948c323](_no-team/agent-a98bc09518948c323.md) |
-| _no-team | ? | 1464 | Verify backup/disk defects | [agent-aa04e41db5659b1d6](_no-team/agent-aa04e41db5659b1d6.md) |
+| _no-team | ? | 2458 | Verify trading/execution defects | agent-a0bc7378f11ed5a9b <!-- link target not shipped --> |
+| _no-team | ? | 1931 | Recon C-line gate authority | agent-a279263c04a0d9f46 <!-- link target not shipped --> |
+| _no-team | ? | 1425 | Verify guardian/scheduler defects | agent-a31d0f19c98f3904f <!-- link target not shipped --> |
+| _no-team | ? | 2937 | Verify scheduler/hook defects | agent-a3a6412cdef7ad2b1 <!-- link target not shipped --> |
+| _no-team | ? | 2599 | Trace disk-full behavior in writers | agent-a533e697dbd297dd1 <!-- link target not shipped --> |
+| _no-team | sweep-conversation | 2744 | Sweep conversation for unregistered items | agent-a6776bfc0cfc299b8 <!-- link target not shipped --> |
+| _no-team | ? | 6614 | OSS readiness secret scan | agent-a7a1fcde2a9ad0a90 <!-- link target not shipped --> |
+| _no-team | ? | 13645 | Find all self-check guard scripts | agent-a7aefde38ecf922ee <!-- link target not shipped --> |
+| _no-team | ? | 3597 | Inventory discipline rule carriers | agent-a85c9a4dfa78171f2 <!-- link target not shipped --> |
+| _no-team | ? | 1804 | Inventory existing gates in finagent | agent-a901a117a10b4b93b <!-- link target not shipped --> |
+| _no-team | ? | 4596 | Recon LLM knowledge line | agent-a92e3a2560f8f81b6 <!-- link target not shipped --> |
+| _no-team | ? | 1876 | Audit execution quality | agent-a97e980755f988be4 <!-- link target not shipped --> |
+| _no-team | ? | 2452 | Audit scheduler wiring | agent-a98bc09518948c323 <!-- link target not shipped --> |
+| _no-team | ? | 1464 | Verify backup/disk defects | agent-aa04e41db5659b1d6 <!-- link target not shipped --> |
 | session-36378bd5 | a29-listdate | 1719 | Measure list_date type mixing (A29) | [agent-aa29-listdate-1dc5a0b176791363](session-36378bd5/agent-aa29-listdate-1dc5a0b176791363.md) |
 | session-36378bd5 | a30-bat | 1237 | Verify bat cmd parse-ability (A30) | [agent-aa30-bat-f966023724658849](session-36378bd5/agent-aa30-bat-f966023724658849.md) |
-| _no-team | ? | 2075 | Memory library read-only census | [agent-aa718a0629d28a96b](_no-team/agent-aa718a0629d28a96b.md) |
-| _no-team | ? | 1121 | Verify data-layer defects | [agent-aa9b15857ca25a962](_no-team/agent-aa9b15857ca25a962.md) |
+| _no-team | ? | 2075 | Memory library read-only census | agent-aa718a0629d28a96b <!-- link target not shipped --> |
+| _no-team | ? | 1121 | Verify data-layer defects | agent-aa9b15857ca25a962 <!-- link target not shipped --> |
 | session-36378bd5 | accrual-factor | 7955 | Backtest accrual factor honestly | [agent-aaccrual-factor-48985b809a0b1cb2](session-36378bd5/agent-aaccrual-factor-48985b809a0b1cb2.md) |
 | session-36378bd5 | accrual-orthogonality | 9268 | Measure accrual factor orthogonality | [agent-aaccrual-orthogonality-21559195b8a16eb9](session-36378bd5/agent-aaccrual-orthogonality-21559195b8a16eb9.md) |
 | session-36378bd5 | agent-audit | 5457 | Audit Agent domain status | [agent-aagent-audit-d79fe2fcc5864272](session-36378bd5/agent-aagent-audit-d79fe2fcc5864272.md) |
-| _no-team | ? | 2077 | Audit dual account order path | [agent-ac9229b5401da39d0](_no-team/agent-ac9229b5401da39d0.md) |
+| _no-team | ? | 2077 | Audit dual account order path | agent-ac9229b5401da39d0 <!-- link target not shipped --> |
 | session-36378bd5 | capability-gap | 853 | Audit reflection learning improvisation and propose innovations | [agent-acapability-gap-55529aba3adc48d9](session-36378bd5/agent-acapability-gap-55529aba3adc48d9.md) |
 | session-bdd4595b | capmap | 2530 | Build capability map what exists and what does not | [agent-acapmap-31e1f19ce276be53](session-bdd4595b/agent-acapmap-31e1f19ce276be53.md) |
 | session-bdd4595b | capped-sources | 2790 | Backfill unused endpoints from mairui and tqsdk | [agent-acapped-sources-ff2436d92af366d8](session-bdd4595b/agent-acapped-sources-ff2436d92af366d8.md) |
@@ -38,7 +38,7 @@
 | session-36378bd5 | dead-map | 27232 | Build falsified-territory map | [agent-adead-map-fc89d31c415a277a](session-36378bd5/agent-adead-map-fc89d31c415a277a.md) |
 | session-bdd4595b | deadmap | 643 | Build falsified registry from memory | [agent-adeadmap-27447f604eb164ff](session-bdd4595b/agent-adeadmap-27447f604eb164ff.md) |
 | session-bdd4595b | defect-census | 2492 | FinAgent defect census and classification | [agent-adefect-census-aa594b3c93ebe17f](session-bdd4595b/agent-adefect-census-aa594b3c93ebe17f.md) |
-| _no-team | ? | 1393 | Verify 5 真待办 items | [agent-adfcdd0aa2179a415](_no-team/agent-adfcdd0aa2179a415.md) |
+| _no-team | ? | 1393 | Verify 5 真待办 items | agent-adfcdd0aa2179a415 <!-- link target not shipped --> |
 | session-36378bd5 | dig-a5e1 | 3643 | Digest transcripts a5e1752e and 35a72903 | [agent-adig-a5e1-44694cdd86076901](session-36378bd5/agent-adig-a5e1-44694cdd86076901.md) |
 | session-36378bd5 | dig-e2ab | 1555 | Digest transcript e2aba827 | [agent-adig-e2ab-f19be739b32c5e79](session-36378bd5/agent-adig-e2ab-f19be739b32c5e79.md) |
 | session-36378bd5 | dig-small | 3381 | Digest the seven small transcripts | [agent-adig-small-5eaab48ec4fc1aaa](session-36378bd5/agent-adig-small-5eaab48ec4fc1aaa.md) |
@@ -46,8 +46,8 @@
 | session-bdd4595b | docs-en-translate | 2077 | Translate the two docs to English | [agent-adocs-en-translate-c8f4c94504e90cb6](session-bdd4595b/agent-adocs-en-translate-c8f4c94504e90cb6.md) |
 | session-bdd4595b | etf-chain | 2559 | ETF source chain and anti-ban | [agent-aetf-chain-346b4ce9a4fd3fb8](session-bdd4595b/agent-aetf-chain-346b4ce9a4fd3fb8.md) |
 | session-36378bd5 | eval-honesty | 17845 | Audit backtest honesty gates | [agent-aeval-honesty-ac843d63c61cfcbd](session-36378bd5/agent-aeval-honesty-ac843d63c61cfcbd.md) |
-| _no-team | ? | 2868 | Audit risk and position sizing | [agent-af5a6b7756ee21702](_no-team/agent-af5a6b7756ee21702.md) |
-| _no-team | ? | 1129 | Verify A16 ghost item | [agent-af5f0ece79a110f4d](_no-team/agent-af5f0ece79a110f4d.md) |
+| _no-team | ? | 2868 | Audit risk and position sizing | agent-af5a6b7756ee21702 <!-- link target not shipped --> |
+| _no-team | ? | 1129 | Verify A16 ghost item | agent-af5f0ece79a110f4d <!-- link target not shipped --> |
 | session-36378bd5 | factor-audit | 13519 | Audit factor domain status | [agent-afactor-audit-48ff0ef227785f4a](session-36378bd5/agent-afactor-audit-48ff0ef227785f4a.md) |
 | session-bdd4595b | factor-audit-l01 | 3395 | Factor pipeline layers 0-1 deep audit | [agent-afactor-audit-l01-f571e7f8fd51b4a6](session-bdd4595b/agent-afactor-audit-l01-f571e7f8fd51b4a6.md) |
 | session-bdd4595b | factor-audit-l24 | 3519 | Factor pipeline layers 2-4 deep audit | [agent-afactor-audit-l24-eaf5e6c1083391a6](session-bdd4595b/agent-afactor-audit-l24-eaf5e6c1083391a6.md) |

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 19（2026-10-09 23:1x）：**10:00 数据日 ⇒ 能源系当日剩余时段下跌 −14.6bps** —— 过了三道混淆检验，但**不值得部署**
 
 > ⚠ 触发者 = goal 轮 8 · ⛔ 未下单 / ⛔ 未写生产库 / ⛔ 未改执行脚本

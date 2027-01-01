@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐ `open` 数据体检：基本可信，⚠ 但按我自己的判据有一项**判失败**
 
 > ⚠ 触发者 = 用户「**穷尽所有方向直至成功**」

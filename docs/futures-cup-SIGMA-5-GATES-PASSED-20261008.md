@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # 🎯🎯🎯🎯🎯🎯 σ 归一信号：**5 项严格检验全部通过**（2026-10-08 22:3x）
 
 > ⚠ 触发者 = 「继续研究」

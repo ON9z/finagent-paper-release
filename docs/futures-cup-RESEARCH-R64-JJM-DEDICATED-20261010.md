@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 64（真实时间 2026-10-10 03:3x）：⭐⭐ **`j-jm` 专属检验** —— 稳健面 **27/27 全正**（本线最强稳健性）+ ⚠️ 成本订正
 
 > ⚠ 触发者 = goal 轮 54 ·⛔ 未下单 / ⛔ 未写生产库 · ⭐ 单假设（⛔ 无多重性）· 共同交易日 2,610

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 83（真实时间 2026-10-10 07:2x）：🚨 **现状风险 = 设计的 7~8 倍**（破缓冲频率 **169.5 倍**）
 
 > ⚠ 触发者 = goal 轮 74 ·⛔ **我未下单 / 未平仓 / 未改脚本** · ⭐ 账户快照（例行检查 · #100）**与上轮一致** ⇒ ⭐ **无新下单** ✓

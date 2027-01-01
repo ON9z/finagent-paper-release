@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 119（真实时间 2026-10-10 13:1x）：⭐⭐ **分层审计：单日极值超出涨跌停 ⇒ 再次证明序列是【指数】**（回测风险指标偏保守）
 
 > ⚠ 触发者 = goal 轮 108（⭐ 落实 #137）·⛔ **我未下单** · ⭐ 一手：88 品种分层审计 ✓

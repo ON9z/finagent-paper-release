@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⚠ 我的论断自审（2026-10-07）—— 用户质疑「M4/M5 是唯一还有正收益预期的地方」
 
 > ⚠ **为什么有这份**：用户原话「（那是现在唯一还有正收益预期的地方，**我对此存疑**，

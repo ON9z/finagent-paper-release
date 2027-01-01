@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 预注册 · H-FX【汇率（USDCNY）⇒ 商品方向】（⭐ 写死 · ⭐ 跑前）
 
 > ⚠️ **本件在任何汇率数据被读入模型之前写死** ⇒ ⛔ 事后不许改判据（本仓硬规矩）

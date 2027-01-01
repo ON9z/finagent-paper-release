@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔ F2 组合【滚动退化剔除】被否证 + 一处我自己的方法论失误（2026-10-07）
 
 > ⚠ 本文是 **F2 这条线的收口**。⚠ 也是我本轮**第二次自己抓到自己犯规** ✓

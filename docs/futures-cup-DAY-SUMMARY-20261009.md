@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 10-09 全天总结与策略定稿（⚠️ 交接用）
 
 > ⚠️ 2026-10-09 15:3x · ⭐ **本文件是当日最终交接** ⇒ ⭐ **先读这个再读 v10** ✓

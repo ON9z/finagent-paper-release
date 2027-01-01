@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 波动目标：⚠ 我今晚第一个"同时改善回撤与 IR"的算子（2026-10-08）
 
 > ⚠ 触发者 = 用户「**检查是否存在我之前提到的批评教训**」+「**一定有没考虑的因素**」

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 25（2026-10-10 00:1x）：⭐⭐ **逐品种波动图谱**（88 品种 × 5 事件窗）—— 顺带挖出**国债期货**这条新线
 
 > ⚠ 触发者 = goal 轮 14 · ⛔ 未下单 / ⛔ 未写生产库 / ⛔ 未改执行脚本
@@ -30,7 +32,7 @@
 | ⭐ 抓到它的机制 | ⭐⭐ **"对表防线"**（拿已知结论对照新输出）—— 本轮它**第二次**立功（第一次是 E33 的 FOMC 行）|
 | ⭐ 修复后 | `au` ×17.59（t=15.83）· `ag` ×17.83（t=15.92）⇒ ⭐ **与 E10 的 4.03²≈16.2、E33 的 ×17.63 三方吻合** ✓ |
 ⇒ ⭐⭐ **结论（本轮最重要的方法论）**：⭐ **散文处方【不跨脚本传递】** ⇒ 处方必须做成**机械设施**
-   ⇒ ⭐ 已落地 [`_fcup_align.py`](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_align.py)：`night_plus1()` / `same_day()` / **`assert_flag_hits()`**（⭐ 事件命中数不足就**抛错**）
+   ⇒ ⭐ 已落地 `_fcup_align.py` <!-- link target not shipped -->：`night_plus1()` / `same_day()` / **`assert_flag_hits()`**（⭐ 事件命中数不足就**抛错**）
    ⇒ ⭐ 规矩：**此后任何事件研究都必须 import 它并调 `assert_flag_hits`**（⛔ 不许再手写日期平移）
 
 ## 四、⚠️ 本轮自审（累计 37 条）

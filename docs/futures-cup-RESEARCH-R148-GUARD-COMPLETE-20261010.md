@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 148（真实时间 2026-10-10 18:3x）：✅✅ **单执行者守卫【6/6 全部铺开并验证】**（⭐ 你批准的第 1 项完成）
 
 > ⚠ 触发者 = goal 轮 130（⭐ 用户批准"其余脚本装守卫" ✓）·⛔ **未下真单**（⭐ 今日订单全程为空 ✓）

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 期货线 · 【急停卡】（⭐ 2026-10-14 09:1x 立 ✗）
 
 > ⭐ 用途 ✗：⭐ 真单时若 ⭐ **引擎挂住 ／ ⭐ 看门狗疑似误动 ／ ⭐ 仓位卡住** ✗ ⇒ ⭐ 照本卡**按顺序**做 ✓

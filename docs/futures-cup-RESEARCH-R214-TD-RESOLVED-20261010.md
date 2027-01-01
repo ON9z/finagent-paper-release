@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 214（真实时间 2026-10-10 07:2x）：🎯🎯🎯 **`tradingDays` 问题【彻底解决】—— 由演练的 C2 质疑 ＋ 设施 17 联手**
 
 > ⚠ 触发者 = 第二次外部演练（⭐ 40+ 条审查 ✓ · ⭐ 其中 C2 是"最省事的验证没排在最前" ✓✓）

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 184（真实时间 2026-10-11 06:2x）：⭐⭐⭐ **平台层风险边界：`mandate create` 可一次解决"单执行者 + 悬崖保护"**（⭐ 但须你运行 ✓）
 
 > ⚠ 触发者 = R183 的"选项 C"备料（⭐ 查 `mandate create --help` ✓）·⛔ **未改授权** · ⭐ 一手：⭐ CLI help ✓

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 81（真实时间 2026-10-10 06:5x）：🚨🚨 **交易安全警报** —— 账户实际持仓 ≠ 本线模型（多执行者已在下单）+ ⭐ 承重数字订正
 
 > ⚠ 触发者 = goal 轮 72（新维度：保证金/资金效率 ⇒ 顺手查了账户）·⛔ **我未下单** / ⛔ 未改脚本

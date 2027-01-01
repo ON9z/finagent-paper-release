@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 预注册 · H-BUDGET【真实执行约束下的可部署性】（2026-10-15 03:0x 写死 · 跑前）
 
 > ⚠️ **本件在跑之前写死** ⇒ ⛔ 事后不许改判据 ｜ ⭐ 本窗第 11 个预注册

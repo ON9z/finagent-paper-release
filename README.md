@@ -4,10 +4,10 @@ English | [中文](README.zh.md) | [日本語](README.ja.md)
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#license)
 [![Verify](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.4-blue)
+![Release](https://img.shields.io/badge/release-v0.2.5-blue)
 ![Status](https://img.shields.io/badge/status-paper--trading%20prototype-orange)
 
-Lifecycle: research release v0.2.4 (2027-01-01; dates in UTC+8). Frozen, errata only. Author: Jiadong Lin (林嘉栋), independent researcher; please use GitHub issues for corrections.
+Lifecycle: research release v0.2.5 (2027-01-01; dates in UTC+8). Frozen, errata only. Author: Jiadong Lin (林嘉栋), independent researcher; please use GitHub issues for corrections.
 
 v0.2.1 note: the v0.2.1 patch introduced the 2027-01-01 database fix (`init_db` / `drop_db` / `backup_db` in `src/data/storage/database.py`, and the default database path via `get_data_dir()`); later patches keep it. The `finagent db init` / `db status` / `db backup` commands documented below work from v0.2.1 onward; they were not in the v0.2.0 tag.
 
@@ -15,16 +15,18 @@ v0.2.1 note: the v0.2.1 patch introduced the 2027-01-01 database fix (`init_db` 
 >
 > Why is it interesting? The more transferable part is the 28-claim conclusions ledger (C01–C28). It records what the programme could and could not establish: some claims retained only in a narrow scope, two instrument-confounded, one retracted, two unverified. The record is mostly negative.
 
-Who this is for: readers interested in LLM-agent orchestration and an audit-style claims ledger for a paper-trading research prototype. It is not a live trading system, and it is not a ready-to-run product without your own data and API keys. Repository size: about 149 MB unpacked (8,900 files; about 57 MB compressed).
+Who this is for: readers interested in LLM-agent orchestration and an audit-style claims ledger for a paper-trading research prototype. It is not a live trading system, and it is not a ready-to-run product without your own data and API keys. Repository size: about 149 MB unpacked (8,904 files; about 57 MB compressed).
 
 ## TL;DR
 
-- **What it is.** A sanitized public release of the FinAgent application code (351 Python files under `src/`), tests (465 Python files + 2 fixtures), evaluation code (`evals/`), scripts (1,788 Python files), a large documentation archive (`docs/`, 6,104 files), and aggregate results.
+- **What it is.** A sanitized public release of the FinAgent application code (351 Python files under `src/`), tests (465 Python files + 2 fixtures), evaluation code (`evals/`), scripts (1,791 Python files), a large documentation archive (`docs/`, 6,104 files), and aggregate results.
 - **What it is not.** Not a live trading system, not a broker integration, not investment advice, and not an alpha or superiority claim. The two research paper accounts are blocked from placing orders (`FAST_TRACK_READ_ONLY = True`); `replay_*` accounts are simulation-only replay accounts.
 - **The ledger.** 28 adjudicated claims: 23 retained (within a stated scope; C28 is explicitly exploratory), 2 instrument-confounded (the measuring instrument, not the model, explains the result; C01, C11), 1 retracted (C14), 2 unverified (C02 in the markdown table, C18). Headline cases: C14 retracted (158/164 program-distillation entries hard-coded training stock codes), C11 instrument-confounded (61-factor pre-screen: 44 weak/6 reverse/6 unmeasurable/5 pending; ledger's "0/61 hard-gate passes" is not cited), C28 exploratory (six-arm stock-selection comparison detected no alpha).
 - **What is excluded.** Market databases, minute bars, generated factors, frozen evaluation task sets, model weights, credentials, and the old `.git` history. Without them the full pipeline, dashboard, and numeric evaluations cannot be reproduced. Old credentials' rotation is not verified and not claimed.
 
 Start here: 5 minutes → read the [ledger](#the-28-claim-ledger-c01c28); to run things → [Quick start](#quick-start-and-verification); to audit the package → `python -X utf8 verify.py`.
+
+![FinAgent ledger status overview](assets/overview.svg)
 
 ## Repository at a glance
 
@@ -40,7 +42,7 @@ Start here: 5 minutes → read the [ledger](#the-28-claim-ledger-c01c28); to run
 
 ## The 28-claim ledger (C01–C28)
 
-The ledger (`docs/mc4-conclusion-ledger-20261214.md` / `.jsonl`, dated 2026-12-14) adjudicates each claim with a defect code (D1–D18, D24), an evidence level (E1–E3), and a status. Status counts in the markdown table:
+The ledger (`docs/mc4-conclusion-ledger-20261214.md` / `.jsonl`, dated 2026-12-14) adjudicates each claim with a defect code (D1–D18, D24), an evidence level (E1–E3), and a status. Status counts (from `scripts/count_ledger.py`; the markdown ledger is generated from the JSONL by `scripts/build_ledger_md.py`):
 
 | Status | Count | IDs |
 |---|---:|---|
@@ -56,7 +58,7 @@ Headline cases (exact ledger text):
 - **C28 — retained (exploratory).** A six-arm stock-selection comparison (50 questions) detected no alpha: e.g. base −0.907 (49), v8r −1.401 (50), p2f1 −0.789 (49); DeepSeek −0.816 CI [−2.71, 1.05]; iWenCai +0.474 CI [−1.67, 2.47]; RankIC ≈ 0 with CIs including 0. The figures are quoted verbatim from the ledger, which records no unit; the number in brackets is n. Defect D13; the ledger notes n=10 dates, underpowered, and downgrades C28 to exploratory.
 - **C02 — reconciled after the markdown table was written.** The markdown row says "unverified (not significant)" (v1 0.774 vs 0.677); the JSONL audit block adds b=5, c=2, p=0.4531 and records "已复测(F1)" (already retested, F1): F1 0.935 vs 0.677, b=8, c=0, p=0.0078, n=31, with a risk-coverage regression noted (0.839 vs 0.968). The JSONL is the later record; the reconciliation note cited by the paper (`docs/ledger_reconciliation.md`) is not part of this release.
 
-Note: the markdown table was not regenerated after later audit blocks, so a few rows differ between `.md` and `.jsonl` (C01, C02, C07, C10, C16, C27). Read both.
+The markdown ledger is generated from the JSONL by `scripts/build_ledger_md.py`; `scripts/count_ledger.py` prints the normalized counts (28 claims: 23 retained, 2 instrument-confounded, 1 retracted, 2 unverified; the D24 row is a defect entry, not a claim). C02 is counted as unverified per the published status table even though the JSONL audit records the F1 retest.
 
 ## Architecture
 
@@ -108,7 +110,7 @@ Market regime detection, technical indicators and ATR stops, sector rotation, fu
 - `research/` holds a small vibe-coding pilot (`research/vibe_coding/`: README, `eval_vibe.py`, `run_api_baseline.py`, `specs.jsonl`, fixtures).
 - `evals/` (63 files): the L0 deterministic evaluation set (`evals/README.md`, `evals/run.py`, `evals/tasks.jsonl` — 32 tasks: tool_call 10, extract 8, classify 8, format 6), MC4 exam v3/v4/v5 code, the contract ruler and contract-shape evaluation, and generator scripts (the 61-factor pre-screen script is in `scripts/` as `_mc4_factor_sweep.py`). Frozen replay fixtures (`evals/replays/`) and frozen task datasets containing A-share prices, announcements, or stock mappings are excluded, so the `--replay evals/replays/known_good.jsonl` example in `evals/README.md` does not work as shipped; `--live` requires your own API keys.
 - `docs/` is a large research archive (6,104 files, mostly Markdown; 102 subdirectories, 46 at the top level) covering MC4, the LLM lifecycle audit, factor studies, and historical futures-cup notes. It is not one coherent current manual: start from `docs/ARCHITECTURE.md` (a 2026-09-26 snapshot), `docs/mc4-conclusion-ledger-20261214.md`, `docs/mc4-definitions-v2-20261216.md`, `docs/llm-lifecycle-paper-20261029/`, and `docs/PRE_RELEASE-SECURITY.md`. Some archived notes contain superseded claims.
-- `tests/` holds 465 Python files (458 `test_*.py`, `conftest.py`, 6 `__init__.py`); `scripts/` holds 1,788 Python files (including `scripts/root_scripts/` for the original top-level scripts).
+- `tests/` holds 465 Python files (458 `test_*.py`, `conftest.py`, 6 `__init__.py`); `scripts/` holds 1,791 Python files (including `scripts/root_scripts/` for the original top-level scripts).
 
 ## Quick start and verification
 
@@ -124,8 +126,8 @@ Expected output:
 {
   "ok": true,
   "package": "finagent",
-  "files": 8902,
-  "bytes": 148776825,
+  "files": 8906,
+  "bytes": 148853249,
   "errors": [],
   "error_count": 0
 }
@@ -133,10 +135,18 @@ Expected output:
 
 This checks manifest hashes, forbidden file types/paths, and credential/PII patterns. It does not run the application, tests, or evaluation; a passing check means the package is intact, not that the science has been replicated.
 
-To run the application (requires Python >=3.11 and data not included here):
+To run the application (requires Python >=3.11 and data not included here). Pick the install line for what you want to do:
+
+| Reader | Install | What you get |
+|---|---|---|
+| Read the ledger and docs only | nothing | no installation needed |
+| Run the CLI and create the schema | `pip install -e .` | core dependencies (typer, rich, pyyaml, python-dotenv, structlog, sqlalchemy, schedule) |
+| Fetch market data or use the dashboard | `pip install -e ".[data]"` | adds akshare, pandas, numpy, jieba, httpx |
+| Use the LLM layer | `pip install -e ".[llm]"` | adds openai, httpx, jinja2 |
+| Run tests / full development | `pip install -e ".[dev,data,llm]"` | adds pytest and the data/llm extras |
 
 ```bash
-pip install -e .                  # or: pip install -e ".[dev]"
+pip install -e .                  # base; add extras as in the table above
 cp .env.example .env              # fill in your own API keys; never commit .env
 # edit config/default.yaml: system.data_root -> your local data directory
 finagent db init                  # create the empty SQLite schema (28 tables) at <data_root>/database/market_data.db
@@ -147,6 +157,12 @@ python -m src.web_server          # local dashboard on http://localhost:8888
 ```
 
 The market databases, minute bars, replay fixtures, model files, and judge/LLM credentials are excluded. Without them, the full pipeline, web dashboard, and numeric evaluations cannot be reproduced. No live brokerage connection exists.
+
+Smoke test without market data or API keys: `python scripts/demo_coldstart.py` creates a 28-table schema with a few synthetic rows under `FINAGENT_DATA_DIR` (or `--data-dir`), then prints the dashboard command. The rows are synthetic and only show that the storage layer starts; they are not market data.
+
+Do not run `finagent schedule run-daily` casually: automatic scheduling was retired, but this manual entry still exists and re-runs the whole pipeline, which can duplicate the in-process scheduler in `web_server` (see the command docstring and ledger A65).
+
+Maintenance: any file change must be followed by recomputing `MANIFEST.json` and updating the expected `verify.py` output above, or CI fails at `verify.py` (see `scripts/` and the release finalisation notes).
 
 Databases and the memory vector store. `finagent db init` creates the empty schema (28 tables) at `<system.data_root>/database/market_data.db`; data-fetch commands fill it from the configured sources. `agent_memory.db` is created on first use by `src/agent/memory.py` — SQLite vector memory whose embeddings come from `sentence-transformers` `paraphrase-multilingual-MiniLM-L12-v2` (384-d), with a deterministic 384-d hash-vector fallback (`_simple_embed`) when sentence-transformers is unavailable; vectors are stored as `.npy` BLOBs. `minute_bars.db` and `replay.db` are local runtime databases as well (none of the four is shipped).
 
@@ -227,7 +243,7 @@ CLEL (2026-12-14): only formally adjudicated claims receive IDs. Each claim carr
 <details>
 <summary><b>Why do the markdown table and JSONL disagree on some claims?</b></summary>
 
-The markdown table was not regenerated after later audit blocks. For C02, for example, the markdown says "unverified (not significant)" while the JSONL records the F1 retest (0.935 vs 0.677, b=8, c=0, p=0.0078, n=31) with scope limits (risk coverage 0.839 vs 0.968). Treat the JSONL as the later record and read both files.
+The markdown ledger is generated from the JSONL (`scripts/build_ledger_md.py`), and `scripts/count_ledger.py` prints the normalized counts. For C02 the published status table keeps "unverified (not significant)" while the JSONL audit records the F1 retest (0.935 vs 0.677, b=8, c=0, p=0.0078, n=31) with scope limits (risk coverage 0.839 vs 0.968).
 </details>
 
 <details>
@@ -261,7 +277,7 @@ Hunter (`main_paper`, CNY 50,000) is the intraday fast-trading path; Validator (
   author  = {Lin, Jiadong},
   title   = {FinAgent: A Paper-Trading Research Prototype for Chinese Financial Markets},
   year    = {2026},
-  version = {0.2.4},
+  version = {0.2.5},
   url     = {https://github.com/ON9z/finagent-paper-release},
   note    = {Paper-trading research prototype; C01-C28 claims ledger; no alpha claim}
 }
@@ -284,4 +300,4 @@ These four repositories are independent releases from one research programme. Co
 | [Factor Falsification](https://github.com/ON9z/factor-falsification-release) | Ten-gate validation of 42 prespecified A-share factor cells: 0 survivors | Factor research |
 | [PandaAI Mining](https://github.com/ON9z/pandaai-mining-release) | PandaAI factor-mining exploration: five-factor pool, no alpha claim | Factor research |
 
-The `-release` suffix marks sanitized, versioned public releases of this research programme. An earlier 2026-09-05 snapshot of Factor Falsification is archived at [the legacy snapshot repository](https://github.com/ON9z/factor-falsification) and is superseded by the `-release` repository. Other work by the same author: [agent-lessons](https://github.com/ON9z/hoh-lun-ong-gow) — failure modes and engineering guidelines for long-horizon AI agent collaboration (active).
+The `-release` suffix marks sanitized, versioned public releases of this research programme. An earlier 2026-09-05 snapshot of Factor Falsification is archived at [the legacy snapshot repository](https://github.com/ON9z/factor-falsification-legacy) and is superseded by the `-release` repository. Other work by the same author: [agent-lessons](https://github.com/ON9z/hoh-lun-ong-gow) — failure modes and engineering guidelines for long-horizon AI agent collaboration (active).

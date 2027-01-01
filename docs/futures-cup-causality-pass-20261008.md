@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 外盘驱动：通过了【方向性因果检验】—— 这是今晚最强的正面结果（2026-10-08）
 
 > ⚠ 触发者 = 用户「**继续**」+「**肯定是还有什么你没有考虑的**」

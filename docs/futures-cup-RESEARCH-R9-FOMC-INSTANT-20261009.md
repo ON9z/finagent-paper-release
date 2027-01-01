@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 9（2026-10-09 22:0x）：**E10 全线第一个【两半都过闸】的结果** + E11 判死 + 维度稽查
 
 > ⚠ 触发者 = 新 goal 轮 1（用户点名：逐品种/逐时段/外部因素（美联储·战争·政策）/内部因素/数学物理金融局势/找"本应是对的却成伪证"）

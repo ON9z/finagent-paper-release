@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 253（真实时间 2026-10-11 02:2x）：🎯🎯🎯🎯 **联网抓到【当周真实事件链】⇒ 周四早平仓被【外部日历】独立证实**
 
 > ⚠ 触发者 = 目标点名的"外部因素（美联储、战争、政策）/ 局势"维度 ＋ ⭐ R252 的"尾部由宏观驱动"发现 ✓✓
@@ -89,5 +91,5 @@
 ⭐ ② ⭐ **把 USDA 结果 ＋ 事件表写进 STATE/块**（⭐ 三载体 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[R253 事件链](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R253-EVENT-CHAIN-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：R253 事件链 <!-- link target not shipped -->（⭐ 今日无真单 ✓）
 ⭐ **外部来源**：⭐ [USDA 10月月报 · 美国大豆](https://xnews.jin10.com/details/232062) · ⭐ [USDA 月报前瞻](https://xnews.jin10.com/details/231804) · ⭐ [下周事件前瞻](https://xnews.jin10.com/details/232048) · ⭐ [Soybeans Fading Lower](https://www.metatrader.com/zh/news/barchart/4377433-soybeans-fading-lower-as-usda-raises-production-and) ✓

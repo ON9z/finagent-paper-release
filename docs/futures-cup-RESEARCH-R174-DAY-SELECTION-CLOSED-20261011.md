@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 174（真实时间 2026-10-11 02:4x）：⭐⭐⭐ **终局裁定：选日无技巧 ⇒ 最优策略 = "随便做够天数 + 最便宜的腿"**
 
 > ⚠ 触发者 = R173 的 #199（⭐ "必须与随机少做同样多次对照" ✓✓）·⛔ **未下真单** · ⭐ 一手：⭐ E158 实跑（1,000 次随机 ✓）

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 交接复检轮 288（真实时间 2026-10-10 08:0x）：🔎 **再查一遍 ⇒ 又抓到 3 处对接风险（含 1 处会"进错线"）＋ ⭐ 补上"记忆"**
 
 > ⚠ 触发者 = ⭐ 用户「再检查一次，确保对接无误，**记忆、280 轮**等等」（⭐ 逐字 ✓）
@@ -72,7 +74,7 @@
 =====================================================================
 ```
 
-**产物**：[新窗口简报（14 节 · 含编号表与记忆位置）](C:/Users/<USER>/finagent/docs/futures-cup-NEWWINDOW-BRIEF-20261010.md) · [块 000677](C:/Users/<USER>/finagent/docs/anchor/handoff/000677.md) · ⭐ **新记忆** `…\memory\finagent-futures-cup-line-state-20261010.md` · ⭐ **索引备份** `…\memory-backups\MEMORY-bak-futures-handoff-20261010-075852.md` · ⛔ **本轮零交易** ✓
+**产物**：新窗口简报（14 节 · 含编号表与记忆位置） <!-- link target not shipped --> · 块 000677 <!-- link target not shipped --> · ⭐ **新记忆** `…\memory\finagent-futures-cup-line-state-20261010.md` · ⭐ **索引备份** `…\memory-backups\MEMORY-bak-futures-handoff-20261010-075852.md` · ⛔ **本轮零交易** ✓
 
 ---
 

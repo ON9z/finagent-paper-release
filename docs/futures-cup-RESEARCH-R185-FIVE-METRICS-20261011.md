@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 185（真实时间 2026-10-11 06:5x）：⭐⭐⭐ **计分是【五项】—— 但我的公式被逐位验证为对**（⭐ 第 5 项"利续比"未计分）
 
 > ⚠ 触发者 = 读平台 skill 时发现"**五项**指标得分"（⭐ L90 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ `ranking-me` 全字段 ✓

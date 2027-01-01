@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 123（真实时间 2026-10-10 13:5x）：⭐⭐ **制度性风险窗口：周一/长假后高危 · 周五/长假前平静**（⚠️ 但无收益效应）
 
 > ⚠ 触发者 = goal 轮 112（⭐ 新维度：星期/假期）·⛔ **我未下单** · ⭐ 一手：`c` 2,609 日 ✓

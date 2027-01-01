@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 再更正：换月成本实测只 −0.13 pp ⇒ **N=20 仍是首选**（2026-10-08 13:4x）
 
 > ⚠ 触发者 = 目标轮 17

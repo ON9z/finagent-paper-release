@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 247（真实时间 2026-10-10 23:2x）：✅ **七种过期形态入册 ＋ 13 条操作纪律 ＋ 规则冲突已对齐**
 
 > ⚠ 触发者 = R246 的待办（⭐ "扫指针句 ＋ 把七种过期形态写进 STATE" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 全仓扫描 ＋ ⭐ 逐处改 ✓✓
@@ -84,4 +86,4 @@
 ⭐ ② ⭐ **核对 STATE §八·补 的 13 条之间是否还有冲突**（⭐ 依 #277 ✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[STATE（391 行 · 13 条纪律 ＋ 七种过期形态）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [R247](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R247-SEVEN-STALE-FORMS-20261010.md)（⭐ 今日无真单 ✓）
+**产物**：STATE（391 行 · 13 条纪律 ＋ 七种过期形态） <!-- link target not shipped --> · R247 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

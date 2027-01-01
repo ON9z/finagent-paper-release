@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐ 研究轮 2（2026-10-09 21:1x）：E2「到期压力 × 会员拥挤」—— ⛔ 按预注册判据**关闭**
 
 > ⚠ 触发者 = 顾问推荐的**唯一**实验（`logs/tmp/_advisor_probe*.py` 作者）+ goal 轮 2

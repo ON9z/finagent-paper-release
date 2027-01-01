@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐ 研究轮 7（2026-10-09 21:2x）：① 会员**变化**（F1–F5）已有结论 · ② E7「沿海六大电 → 煤系」按预注册关闭
 
 > ⚠ 触发者 = goal 轮 7 · ⛔ 未下单 / ⛔ 未改执行脚本 / ⛔ 未写生产库

@@ -1,9 +1,11 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 30（2026-10-10 01:3x）：⭐ **回补清单收口**（E34 在"收盘→当夜"窗也判死）+ ⭐ **取数包装落地**
 
 > ⚠ 触发者 = goal 轮 20 ·⛔ 未下单 / ⛔ 未写生产库 / ⛔ 未改执行器
 > ⭐ 本轮干两件：① 把三族老 bug（#45 SQL 静默 0 行 · #46 构造过严致空 · #47 静默跳过 · #42 逐年覆盖）**做成机械设施** ② 用这个设施做完回补清单的最后一项
 
-## 一、⭐⭐ 取数包装 [`_fcup_fetch.py`](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_fetch.py)（⭐ 规矩只有做成设施才生效）
+## 一、⭐⭐ 取数包装 `_fcup_fetch.py` <!-- link target not shipped -->（⭐ 规矩只有做成设施才生效）
 | 函数 | 治哪个病 | 行为 |
 |---|---|---|
 | `qmarks(n)` + `sql_rows(con, sql, params, label)` | ⭐ **#45** | ⭐ **打印 SQL 模板与命中行数** · 命中 < 下限 **直接抛错** |
@@ -41,4 +43,4 @@
 | # | 教训 |
 |---|---|
 | **48** | ⭐ **噪音也是失败模式**：⭐ "打印一切"会淹没结果 ⇒ ⭐ 检查设施要**汇总**（skip 计数）而非逐条刷屏 |
-| ⭐ | 设施健康度：⭐ 现有 4 件套 [`_fcup_fetch`](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_fetch.py) / [`_fcup_align`](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_align.py) / [`_fcup_guard`](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_guard.py) / [`_doc_table_check`](file:///C:/Users/<USER>/finagent/logs/tmp/_doc_table_check.py) ⇒ ⭐ **新探针一律先 import 它们** |
+| ⭐ | 设施健康度：⭐ 现有 4 件套 `_fcup_fetch` <!-- link target not shipped --> / `_fcup_align` <!-- link target not shipped --> / `_fcup_guard` <!-- link target not shipped --> / `_doc_table_check` <!-- link target not shipped --> ⇒ ⭐ **新探针一律先 import 它们** |

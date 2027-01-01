@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔ 订正：「成本是杀手」**不成立**（2026-10-07，实测费率后）
 
 > ⚠ 本文**取代**我在多处写过的「成本把弱信号抹平」的判断 ✓

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 又一个阻塞点解除：`settlements` 恢复正常（2026-10-08 20:0x）
 
 > ⚠ 触发者 = 提醒轮（20:01 · 距首次结算 34 分钟）

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 113（真实时间 2026-10-10 12:1x）：⭐⭐ **入场时点是【真变量】**（14:00 入场 ⇒ ΔmaxDD +7,577 元）⚠️ 但只测了半程
 
 > ⚠ 触发者 = goal 轮 103（⭐ 落实 #131 的缺口）·⛔ **我未下单** · ⭐ 一手：真实分钟 + 日线 · 1 手 `c` · 扣成本

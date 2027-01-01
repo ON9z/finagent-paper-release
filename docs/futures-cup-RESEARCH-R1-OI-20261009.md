@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐ 研究轮 1（2026-10-09 20:5x）：OI / 资金流 → 日盘段 —— ⛔ 证伪 + 一条结构性约束
 
 > ⚠ 触发者 = 用户「① 检查是否没有考虑的维度（逐品种/逐时段/外部/内部）② 继续研究不要停 ③ 网络/文献→二次思考→顾问→终判 ④ 直到有新成果并更新策略」

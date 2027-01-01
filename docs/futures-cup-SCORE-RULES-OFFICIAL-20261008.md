@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐⭐ 官方评分规则【原文】拿到了（2026-10-08 17:4x）
 
 > ⚠ 触发者 = 你要求「不要忘了专一化/量化/LLM/Agent/算力/数学/物理/金融/市场/局势…肯定存在没考虑的」

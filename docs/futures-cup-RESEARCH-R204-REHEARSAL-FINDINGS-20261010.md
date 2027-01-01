@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 204（真实时间 2026-10-10 03:0x）：🚨🚨🚨 **独立演练审查抓出【7 类真问题】⇒ 已修 5 类**
 
 > ⚠ 触发者 = R203 派出的【全新上下文】子代理（⭐ 只读 STATE ＋ RUNBOOK ⇒ ⭐ 交回 **30 条审查** ✓✓）

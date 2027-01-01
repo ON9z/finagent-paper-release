@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔ 重要更正：账户**已经注册进比赛**（我此前判断错了）（2026-10-08 17:1x）
 
 > ⚠ 触发者 = 你贴的平台交易记录（⚠ 末列 = **AI辅助交易**）

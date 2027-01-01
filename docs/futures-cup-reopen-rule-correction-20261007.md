@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐ 收口：重开总闸的判据**订正**（2026-10-07 夜）
 
 > ⚠ 触发者 = 用户「**把之前未收口的收口**」

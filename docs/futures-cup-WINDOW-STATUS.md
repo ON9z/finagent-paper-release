@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 本窗口研究总纲（H-WINDOW-STATUS · 2026-10-15）
 
 > ⭐ **用途**：跨窗口接手时的**一页总纲** ⇒ ⛔ 不要从 90 节附录里逐节捞

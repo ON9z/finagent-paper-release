@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 179（真实时间 2026-10-11 04:2x）：✅ **设施 14：期限/义务登记表**（⭐ "什么时候必须做什么"一屏给全 ✓）
 
 > ⚠ 触发者 = R178 的"研究层已闭合 ⇒ 转向工程化" ✓ ·⛔ **未下真单** · ⭐ 首跑通过 ✓

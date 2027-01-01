@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 275（真实时间 2026-10-11 13:2x）：✅ **规则 ⑱ 解耦 ＋ §零·补四 补反向消息 ＋ 总表同步（⭐ 且验证了"改动清单"有效 ✓✓）**
 
 > ⚠ 触发者 = R274 的待办（⭐ "把解耦写进 §八·补 ＋ 反向消息写进 §零·补四" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 逐处改 ＋ ⭐ 实跑 ✓✓
@@ -68,4 +70,4 @@
 ⭐ ② ⭐ **核对 RUNBOOK 是否需含规则 ⑱**（⭐ 依改动清单的"载体 5 处" ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[STATE（518 行 · 规则 18 条 · §零·补四 五段）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [R275](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R275-RULE-18-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：STATE（518 行 · 规则 18 条 · §零·补四 五段） <!-- link target not shipped --> · R275 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

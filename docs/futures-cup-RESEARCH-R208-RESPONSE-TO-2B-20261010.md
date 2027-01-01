@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 208（真实时间 2026-10-10 04:4x）：✅ **回应 §2b 的顾问反意见（⭐ 用一手数据逐条回答）＋ 第二次演练已发起**
 
 > ⚠ 触发者 = R204 采纳的演练意见 #24（⭐ "RUNBOOK §2b 的顾问反意见从未被回应" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ `positions` 原始 JSON ＋ ⭐ 保证金核算 ✓

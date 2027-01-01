@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 73（真实时间 2026-10-10 05:2x）：⭐ **R5 十日实测方案**（⭐ 一页 · 可直接拍板 · ⛔ 未执行）
 
 > ⚠ 触发者 = goal 轮 64 ·⛔ 未下单 / ⛔ 未改脚本 / ⛔ 未开实测（⭐ 本页 = 方案，等你点头）

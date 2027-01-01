@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 181（真实时间 2026-10-11 05:1x）：⭐⭐⭐ **实证："不交易"确实排在前面**（⭐ 零交易组名次中位 = 1）
 
 > ⚠ 触发者 = R180 的推论（⭐ 空仓最优 ✓）⇒ ⭐ **本轮去找【经验证据】** ✓✓ ·⛔ **未下真单** · ⭐ 一手：⭐ 榜单多口径取样 ✓

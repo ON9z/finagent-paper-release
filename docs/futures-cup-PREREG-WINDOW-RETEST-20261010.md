@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 预注册：**"窗选错"回补重测**（⭐ 2026-10-10 13:2x · ⛔ 未跑 ⛔ 未看数 ✓✓）
 
 > ⚠ **触发者** = ⭐ 本线自认的**最大遗留**：`NEGATION-EXTRAPOLATION-AUDIT-20261009.md` §四-缺口 1 逐字 ——
@@ -165,7 +167,7 @@
    （⭐ 与 §八·补 ⑱"幅度预估与是否行动解耦"同族：⭐ **先问"这个结论依赖什么"** ✓）
 ```
 
-**产物**：[本预注册（含顾问裁定）](C:/Users/<USER>/finagent/docs/futures-cup-PREREG-WINDOW-RETEST-20261010.md) · ⭐ 顾问复核 = ⭐ 独立只读子代理（⭐ 8 条硬伤 ＋ ⭐ 1 条可能推翻动机 ＋ ⭐ 9 条漏项）
+**产物**：本预注册（含顾问裁定） <!-- link target not shipped --> · ⭐ 顾问复核 = ⭐ 独立只读子代理（⭐ 8 条硬伤 ＋ ⭐ 1 条可能推翻动机 ＋ ⭐ 9 条漏项）
 ⛔ **本件零数据读取 · 零下单 · 零生产库写入** ✓ · ⛔ **20 格【未跑】** ✓
 
 ---
@@ -242,5 +244,5 @@
    ⚠️ **但它仍是波动（|r|）⛔ 不是方向** ⇒ ⭐ **可用价值 = 风控/仓位**（⭐ ⛔ 不产生收益 ✓）
 ```
 
-**产物**：[设施 33/34/35 · `_fcup_e10_season.py` / `_fcup_e10_contrast.py`](file:///C:/Users/<USER>/finagent/logs/tmp/)（⭐ 只读 ✓）
+**产物**：设施 33/34/35 · `_fcup_e10_season.py` / `_fcup_e10_contrast.py` <!-- link target not shipped -->（⭐ 只读 ✓）
 ⛔ **本节零下单 · 零生产库写入 · ⛔ 20 格仍未跑** ✓

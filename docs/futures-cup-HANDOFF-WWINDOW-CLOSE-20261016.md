@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 期货线 · 窗口交接书（W-WINDOW → 下一窗）· 2026-10-16 07:0x
 
 > ⭐ **本件用途** ✗：⭐ 本对话窗口即将**归档** ✗ ⇒ ⭐ 本件是**新窗口的唯一入口** ✗ ⇒

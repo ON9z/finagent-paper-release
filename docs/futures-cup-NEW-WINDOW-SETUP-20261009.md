@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 新窗口要建的【自动化任务】（⚠️ 旧会话的提醒不会带过来）
 
 > ⭐ **补（22:24）**：⭐ **完整交接缺口清单 = docs/futures-cup-COMPLETE-HANDOFF-AUDIT-20261009.md**（⚠️ 必读 · 含仍缺什么与别读哪两份）

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # 期货线简报（⭐ 接手先读这一页 ⇒ 再读 `docs/futures-cup-STATE.md`）
 > ⭐ 生成于 `2026-10-12 07:0x`（周一）｜ ⭐ 对应交接块 **`000719`** ｜ ⭐ 权威 = `docs/futures-cup-STATE.md` ＋ `docs/evidence-20260919-futures-cup.md`
 

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 制度分层与衰减检验（⚠️ 2026-10-09 收盘后）
 
 > ⚠️ **本报告修正了策略的表现口径** ⇒ ⭐ **必须与 v10 一起看** ✓

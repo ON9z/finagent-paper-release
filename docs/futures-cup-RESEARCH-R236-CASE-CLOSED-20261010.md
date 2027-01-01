@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 236（真实时间 2026-10-10 17:5x）：✅ **悬案入册：⭐ §四·补二 从"待你确认"改为【已定论】**
 
 > ⚠ 触发者 = R235 的待办（⭐ "把仓外执行者 ＋ 安全审计写进 STATE" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 逐节改 ＋ ⭐ 实跑校验 ✓✓
@@ -53,4 +55,4 @@
 ⭐ ② ⭐ **复查 STATE 全篇是否还有"请你回答/待确认"类遗留**（⭐ 依 #266：⭐ grep 所有提问点 ✓✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[STATE（364 行 · §四·补二 已定论）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [R236](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R236-CASE-CLOSED-20261010.md)（⭐ 今日无真单 ✓）
+**产物**：STATE（364 行 · §四·补二 已定论） <!-- link target not shipped --> · R236 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

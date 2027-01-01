@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐ 期货线 · 本窗附录（2026-10-15 00:3x · ⭐ 人读版 ✗）
 
 > ⚠️ 权威仍是 `docs/anchor/NOW.md` → `LATEST` → 那份 handoff 块。**本件是细节补充**，块里放不下的都在这。

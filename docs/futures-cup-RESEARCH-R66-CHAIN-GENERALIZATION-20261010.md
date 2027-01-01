@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 66（真实时间 2026-10-10 04:0x）：⭐⭐ **加工链没泛化** ⇒ ⚠️ **判别标准被否 + `j-jm` 必须降级**
 
 > ⚠ 触发者 = goal 轮 57 ·⛔ 未下单 / ⛔ 未写生产库 · ⭐ 配比**声明在先**（⭐ 大豆压榨配比**外网核实**）

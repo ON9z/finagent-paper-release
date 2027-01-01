@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 最终证据表（⚠️ 每个因子 × 每把尺子 · 2026-10-09 03:1x）
 
 > ⚠ 本文是**唯一的因子判决权威表**（⚠️ v3/v4/v5 是过程文档）

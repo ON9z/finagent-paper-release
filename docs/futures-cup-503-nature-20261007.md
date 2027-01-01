@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 后端 503 的性质：一个**新的可能解释**（2026-10-07 夜，一手）
 
 > ⚠ 触发者 = 定时检查（⚠ 用户不在线时也按判据跑）

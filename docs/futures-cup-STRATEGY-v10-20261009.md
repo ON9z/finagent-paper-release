@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 策略 v10（⚠️ 两品种终版 · 2026-10-09 13:2x）
 
 > ⚠ 替代 v9。⭐ **v10 的核心变化 = 层3 从【4 品种】改为【2 品种 `lu`+`fu`】**

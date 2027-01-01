@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 101（真实时间 2026-10-10 10:1x）：⭐ **峰值假设被否** + ⭐⭐ 一个**新的、更重要的观察**（全榜"冲高回吐" + dd 口径疑为"跌破本金"）
 
 > ⚠ 触发者 = goal 轮 91 ·⛔ **我未下单** · ⭐ 一手：榜单 JSON 的 `trend.series`（⭐ 各选手权益序列 ✓）

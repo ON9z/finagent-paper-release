@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 281（真实时间 2026-10-11 16:2x）：✅✅ **最终验证（1/3）：⭐ 逐件设施全跑 ⇒ ⭐ 六件全绿**
 
 > ⚠ 触发者 = R280 的收尾规划（⭐ "R281~R283 最终验证" ✓）
@@ -66,4 +68,4 @@
 ⭐ ② ⭐ **核对资产总表的每一项**（⭐ 方案/命令/载体/规则/口径/设施/风险/待裁决 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[R281 最终验证 1/3](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R281-FINAL-VERIFY-1-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：R281 最终验证 1/3 (link target not shipped)（⭐ 今日无真单 ✓）

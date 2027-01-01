@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 170（真实时间 2026-10-11 01:0x）：🚨🚨🚨 **无前视复核把条件化结论【完全反转】：效应在【回归组】而非趋势组**
 
 > ⚠ 触发者 = R169 的"分组是否也有全样本性"自查（⭐ 依 #194 四条清单 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ E154 实跑 ✓

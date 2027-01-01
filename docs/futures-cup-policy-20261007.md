@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐ 期货模拟赛 —— 风险与执行政策（2026-10-07 定，赛前）
 
 > ⚠ 本文件是**决定**，不是待办。凡带「⭐ 决定」的行 = 已定；凡带「⚠ 待测」的行 = 还没量。

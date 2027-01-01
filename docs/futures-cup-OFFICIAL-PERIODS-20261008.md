@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 官方周期表 + 一个我必须处理的风险（2026-10-08 17:3x）
 
 > ⚠ 触发者 = 你要求「继续研究、检查漏掉的因素」

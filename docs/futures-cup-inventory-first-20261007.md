@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 库存族：第一个过「非重叠」闸的族（⚠ 但脆弱）+ 检验器通过随机化验证
 
 > ⚠ 触发者 = 「继续研究直至成功」

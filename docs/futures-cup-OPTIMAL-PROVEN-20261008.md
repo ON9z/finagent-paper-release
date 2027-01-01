@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 数学定论：微仓是**风险调整后最优**（2026-10-08 21:2x）
 
 > ⚠ 触发者 = 你要求「数学/量化/市场…肯定存在没考虑的」

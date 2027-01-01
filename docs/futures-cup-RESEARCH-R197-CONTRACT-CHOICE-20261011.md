@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 197（真实时间 2026-10-11 11:4x）：✅ **方案改进：⭐ 直接开 `c2701`（⛔ 不开 `c2611`）⇒ 省一次滚仓 ≈350 元**
 
 > ⚠ 触发者 = R196 决策收口后的"再检查一遍合约选择"（⭐ 顺手验 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 四合约盘口实测 ✓

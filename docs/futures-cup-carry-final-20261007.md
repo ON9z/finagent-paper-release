@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ carry 族的定稿结论（2026-10-07）—— 真·新族，但**不显著且成本敏感**
 
 > ⚠ 本文**订正** `futures-cup-basis-result-20261007.md` 里的一个数（⚠ 见 §三）✓

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ PandaAI 期货大赛 —— **最终交付**（2026-10-08 · 39 轮工作汇总）
 
 > ⚠ **本文是【唯一权威汇总】** ⇒ 其它 60+ 份文档是过程留痕（⚠ 含多次自我纠正）

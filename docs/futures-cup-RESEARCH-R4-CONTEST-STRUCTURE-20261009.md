@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 4（2026-10-09 21:4x）：E4「赛制结构」—— ⭐ 公式**实测验证** + 一条**反驳旧推断**的读数
 
 > ⚠ 触发者 = goal 轮 4（⛔ 不再找方向 alpha —— 前三维度已证：毛 edge 0~3bps/日 vs 成本 5.4bps/腿日）

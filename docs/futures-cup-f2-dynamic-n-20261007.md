@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐ F2 组合【动态 N】结果 + F2 这条线的收口（2026-10-07 夜）
 
 > ⚠ 本文是 **F2 线的终点**。⚠ 严格遵守我上一轮立的纪律：**判据与参数写死，⛔ 不扫参** ✓

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 研究轮 5（2026-10-09 22:0x）：E4·补 —— ① 层1「开哪一手」的最小波动排序 · ② `maxDrawdown` 口径的一手证据
 
 > ⚠ 触发者 = goal 轮 5 · ⛔ 目标不再是"找 alpha"，而是**把 v14 纪律②（宁可少赚不可加深回撤）变成可执行选择**

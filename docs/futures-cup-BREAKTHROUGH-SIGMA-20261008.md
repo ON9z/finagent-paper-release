@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # 🎯🎯🎯🎯🎯 真正的突破：⭐ 我的诊断对了 —— **换 σ 归一 ⇒ 信号变显著且近期有效**（2026-10-08 22:2x）
 
 > ⚠ 触发者 = 「继续研究」+ 我自己的诊断（⚠ "固定 0.5% 阈值太粗糙"）

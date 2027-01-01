@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 赛程日历压力测试：**安全边际很厚**（2026-10-08 13:2x）
 
 > ⚠ 触发者 = 目标轮 21（⚠ 整个排期结论都压在 "T=122" 上 ⇒ ⭐ 必须压力测试）

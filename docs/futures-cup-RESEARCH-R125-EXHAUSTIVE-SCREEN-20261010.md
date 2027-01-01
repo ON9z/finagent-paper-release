@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 125（真实时间 2026-10-10 14:1x）：⭐⭐⭐ **强否定：8 个候选信号【无一过门槛】** ⇒ 时间维已被穷尽
 
 > ⚠ 触发者 = goal 轮 114（⭐ 修订版 #141：直接算增量 R²）·⛔ **我未下单** · ⭐ 一手：`c` 2,604 日 + 面板 ✓

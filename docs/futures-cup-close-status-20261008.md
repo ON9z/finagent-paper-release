@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 日盘收盘后状态：后台全绿 + 持仓仍留（浮盈 +360）（2026-10-08 15:0x）
 
 > ⚠ 触发者 = 目标轮 42（⚠ 15:01 提醒）

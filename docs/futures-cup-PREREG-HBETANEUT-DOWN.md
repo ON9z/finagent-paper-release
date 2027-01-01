@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐ 预注册 ✗：⭐ H-BETANEUT-DOWN —— ⭐ 下行 β（⭐ 文献驱动 ✗ · ⭐ 新轴 ✗）
 
 > ⭐ 立件 ✗：⭐ 2026-10-17 02:0x（⭐ 谷时 ✗）✗ ｜ ⭐ 状态 ✗：⭐ **未跑** ✗ ｜ ⭐ 依据 ✗：⭐ handoff §175~§178 ✗

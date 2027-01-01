@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 238（真实时间 2026-10-10 18:5x）：🎯🎯🎯 **平台自己的数据支持"平光"：⭐ 零交易账户综合分 88.74 ≫ 我们 71.86**
 
 > ⚠ 触发者 = R237 的"转向验证覆盖"（⭐ 查月榜资格残余风险 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ `ranking --keyword` ＋ ⭐ `ranking-me` ✓✓
@@ -84,4 +86,4 @@
 ⭐ ② ⭐ **修 STATE/交接块里"rank 1"的误读**（⭐ 依 #268 ✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[R238 平台评分证实平光](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R238-PLATFORM-SCORE-CONFIRMS-FLAT-20261010.md)（⭐ 今日无真单 ✓）
+**产物**：R238 平台评分证实平光 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

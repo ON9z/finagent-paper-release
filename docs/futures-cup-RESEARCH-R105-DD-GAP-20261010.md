@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 105（真实时间 2026-10-10 10:5x）：⭐⭐ **回撤项 = 我们最大的单项损失（17.15 分）**（硬数字 · 无需分布假设）
 
 > ⚠ 触发者 = goal 轮 95 ·⛔ **我未下单** · ⭐ 基础：R104 已证实的 dd 口径（⭐ 日结算权益相对【本金】的跌幅 ✓）

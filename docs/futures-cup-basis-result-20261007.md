@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐ E1 结果：基差 / 期限结构（2026-10-07）—— 唯一有"结构性理由"的族
 
 > ⚠ 触发者 = 用户「**学习决策，多个方面入手，目前有的和没有的，没考虑到的**」后，

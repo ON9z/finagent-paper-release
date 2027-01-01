@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 67（真实时间 2026-10-10 04:1x）：✅ 三件套同步（块 000649 · NOW 净减 · 索引）+ ⭐ **#82 回扫：一处"池化关闭"必须按逐项重述**
 
 > ⚠ 触发者 = goal 轮 58 ·⛔ 未下单 / ⛔ 未写生产库 · ⚠️ 未提交 git

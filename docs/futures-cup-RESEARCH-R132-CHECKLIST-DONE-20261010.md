@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 132（真实时间 2026-10-10 15:2x）：⭐ **#145 清单完成 5/5** —— 只有换月成本是实质性的
 
 > ⚠ 触发者 = goal 轮 121 ·⛔ **我未下单** · ⭐ 一手：`panda contract-spec c2701` ✓

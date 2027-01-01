@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 180（真实时间 2026-10-11 04:5x）：⭐⭐⭐ **"3 腿持有 vs 平掉"已量化 ⇒ 压倒性结论：平掉**
 
 > ⚠ 触发者 = R179 的"3 腿风险是【每日暴露】"定性 ⇒ ⭐ **本轮把它量化** ✓✓ ·⛔ **未下真单** · ⭐ 一手：⭐ E159 实跑 ✓

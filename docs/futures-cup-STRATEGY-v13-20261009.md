@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 策略 v13（⚠️ 最简版 · 2026-10-09 20:0x）
 
 > ⛔⛔⛔ **暂停部署（2026-10-09 20:2x · 新窗口实跑核对单后发现【前视】）**：⭐ v13 的进场 `(D−1) 21:00` 比它的信号（CL 的 `(D−1)` 收盘 = **北京 `D 05:00`**）**早 8 小时** ⇒ 前视。⭐ 一手证据 + 2×2 表见 `docs/futures-cup-LOOKAHEAD-FALSIFIED-20261009.md`（§二/§三）：⭐ 全段 **91%** 的收益落在【信号条尚未收盘】的夜盘段；⛔ 换成进场时真能拿到的信号后，三段持有全部 **≤ 0**。

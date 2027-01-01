@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 回答「②③ 是最优吗」+ ① 已就绪（2026-10-08 17:1x）
 
 > ⚠ 触发者 = 你选 **①** 并追问「②③ 是最优吗」

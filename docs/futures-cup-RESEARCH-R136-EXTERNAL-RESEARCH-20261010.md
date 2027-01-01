@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 136（真实时间 2026-10-10 16:1x）：⭐⭐⭐ **外部研究修正换月期限（提前 1~2 周）+ 学术先例支持 C**
 
 > ⚠ 触发者 = 用户指令（⭐ "待裁决清单走完整流程：⭐ 思考 → 外部研究 → 二次思考 → 顾问 → 最终思考" ✓）

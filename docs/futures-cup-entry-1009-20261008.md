@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 10-09 建仓清单【已固化】（2026-10-08 16:0x）
 
 > ⚠ 触发者 = 目标轮 45（⚠ 16:01 提醒）

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 110（真实时间 2026-10-10 11:4x）：⭐⭐ **最小交易量方案（可行且有余量）** —— 每月 11 天 × 6 = 66 ≥ 60
 
 > ⚠ 触发者 = goal 轮 100 ·⛔ **我未下单** · ⭐ 规则依据：R108 已确认 `requiredTradingDays = 10/月 · 60/总`（⭐ 一手 ✓）

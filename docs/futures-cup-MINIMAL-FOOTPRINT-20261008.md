@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐⭐ 【真正可落地的方案】：**最小足迹攒天数**（2026-10-08 17:0x）
 
 > ⚠ 触发者 = 用户指示「**一定要成功实现可落地的**」+「检查是否有因素没考虑」

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 206（真实时间 2026-10-10 03:5x）：✅ **执行时点与委托类型定案（⭐ 演练 #25/#26 的回应）**
 
 > ⚠ 触发者 = R204 采纳的演练意见 #25（⭐ "无委托类型 ⇒ 滑点失控" ✓）＋ #26（⭐ "无跳空分支" ✓）

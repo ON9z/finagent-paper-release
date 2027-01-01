@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔ 展期收益的「22.44%」否证 —— ⚠ 又一个 `H=10` 的产物
 
 > ⚠ 触发者 = 用户「**继续研究可部署的收益策略**」

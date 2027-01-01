@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔ 算子化失败：「波动目标」不是通用改善算子（2026-10-08）
 
 > ⚠ 触发者 = 用户「**继续**」

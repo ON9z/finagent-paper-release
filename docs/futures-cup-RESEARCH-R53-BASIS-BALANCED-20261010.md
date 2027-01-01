@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 53（真实时间 2026-10-10 01:4x）：⭐⭐ **板块平衡把 σ 降 6.5 倍、回撤降 9.1 倍** —— 但裁定**不翻转** ⇒ ⭐ 一个结构性结论
 
 > ⚠ 触发者 = goal 轮 43 ·⛔ 未下单 / ⛔ 未写生产库 · ⭐ 与 R52 唯一区别：⭐ **板块内选腿**（每板块各自排序）⇒ 暴露受控

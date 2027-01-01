@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 103（真实时间 2026-10-10 10:3x）：⭐⭐⭐ **dd 口径：两假设皆否 ⇒ 证据强力指向"按【日结算】算"**（盘中回撤不计分）
 
 > ⚠ 触发者 = goal 轮 93 ·⛔ **我未下单** · ⭐ 一手：**设施 8**（`_fcup_rank.py` · ⭐ 落实 #121 ✓）解析榜单 JSON 全序列

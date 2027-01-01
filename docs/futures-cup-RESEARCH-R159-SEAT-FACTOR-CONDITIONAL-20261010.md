@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 159（真实时间 2026-10-10 21:3x）：⭐⭐⭐ **外部研究救活了席位因子维度**（⭐ 阴性 ⇒ 条件化后阳性）
 
 > ⚠ 触发者 = R158 的第二代筛查（⭐ 先做外部研究 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ E143 实跑 ＋ ⭐ 华泰期货量化专题 ✓

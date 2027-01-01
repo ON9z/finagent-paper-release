@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 晨间交付：可部署策略 + 17 项检验全过 + 可执行信号（2026-10-08 02:0x）
 
 > ## ⛔⛔⛔ **本节头条数字【已于 02:1x 被推翻】—— 请看订正**

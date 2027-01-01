@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔⛔⛔ 重大撤回：**所有性能数字都不可信**（2026-10-08 12:3x）
 
 > ⚠ 触发者 = 目标轮 11（⚠ 我在核对两套脚本时发现数字不一致，于是做了**语义判别**）

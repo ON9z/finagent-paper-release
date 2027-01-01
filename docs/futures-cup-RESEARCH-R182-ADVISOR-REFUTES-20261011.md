@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 182（真实时间 2026-10-11 05:3x）：🚨🚨🚨 **顾问击穿两条新结论 ⇒ 撤回"空仓最优" ＋ ⛔ 暂停"平腿"**
 
 > ⚠ 触发者 = 独立顾问攻击稿（⭐ 200+ 轮里最有力的一次 ✓）·⛔ **未下真单** · ⭐ **本轮是【撤回】** ✓✗

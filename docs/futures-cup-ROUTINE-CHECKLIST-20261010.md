@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 期货大赛线 —— **例行清单**（⭐ 接手即用 · 真实时间 2026-10-10 建）
 
 > ⚠ **用法**：⭐ 照抄命令逐条跑 · ⛔ 别凭记忆 · ⭐ 每条都要**看数字**（⭐ 数一律跑命令 · ⭐ 量与写同一次调用 ✓）

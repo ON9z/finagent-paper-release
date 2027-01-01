@@ -16,7 +16,7 @@
     {
       "path": "CITATION.cff",
       "bytes": 367,
-      "sha256": "e966fe68840f32b19d6294fe3e882c810e9d2479f7533d88cd5cf8cea3346bf9"
+      "sha256": "fdd36c738c0232bf34fd01a6080d065f6d56e32db7ed769424d93d862f4b2dcc"
     },
     {
       "path": "LICENSE",
@@ -35,23 +35,23 @@
     },
     {
       "path": "README.ja.md",
-      "bytes": 32274,
-      "sha256": "07083dfabd63255771d8c4ff054575877797148c724dfc6e579bf4d31b969c0c"
+      "bytes": 34457,
+      "sha256": "a0452a6741e075fcbbb8067f5f047f3e6441dfab637697ae5cc6a096e49d83f1"
     },
     {
       "path": "README.md",
-      "bytes": 26624,
-      "sha256": "c2b4dd6c733979a55def231b70fa4808cb281938760120b947e982b3ea4b9692"
+      "bytes": 28416,
+      "sha256": "e045c7c584e4261fa9d4ba97f98851813b54fb351634cc927727b451ff5a69da"
     },
     {
       "path": "README.zh.md",
-      "bytes": 24962,
-      "sha256": "427c18f72dbd2b90c242bc9d19ad62b3a478328d7d9d9cf7cd8d9d0a6e967669"
+      "bytes": 26577,
+      "sha256": "5a3be4df809959072c6bb790698b17659bc184d8220dd8966d0eadac8f50a792"
     },
     {
       "path": "pyproject.toml",
-      "bytes": 1509,
-      "sha256": "b13dbdfd5f91026fcf4e174d51617f5e9a9c1bdff865d5c6d6844f67dc00a774"
+      "bytes": 1623,
+      "sha256": "968063faf1a90c462ae24311f2702341c6e2a27729409db5ed586145956a50a2"
     },
     {
       "path": "verify.py",
@@ -62,6 +62,11 @@
       "path": ".github/workflows/verify.yml",
       "bytes": 241,
       "sha256": "58d61ec3176a28dc6145d179ded7a2e0f36e619abafa32730de94b48ffe80062"
+    },
+    {
+      "path": "assets/overview.svg",
+      "bytes": 2374,
+      "sha256": "ce8d0c226f9fa00bc3016a4b3a0a2a4a06b09fd8c1e08f267f4a3579d1f46277"
     },
     {
       "path": "config/ask_metrics.yaml",
@@ -1080,2883 +1085,2883 @@
     },
     {
       "path": "docs/futures-cup-1009-DECISION-20261009.md",
-      "bytes": 2843,
-      "sha256": "16de7b67b2ba044479b29ed25a1a9001e6a2dab1fa36dcc7e349b4dfadcb8626"
+      "bytes": 2942,
+      "sha256": "14d7583b3e1f17c81baa374ea1551ccaff762584e85211b8c07930493d32d4af"
     },
     {
       "path": "docs/futures-cup-15-DIMENSIONS-FALSIFIED-20261008.md",
-      "bytes": 10019,
-      "sha256": "00a2d82c2cd9e1bea66b2556db667f91ee2769f6c0c514ba326731eec8afcc91"
+      "bytes": 10118,
+      "sha256": "f5a8560aff4bb24f1010cb0264f8e2de7d6a5dbf7ee0218aa2e5318a8556428f"
     },
     {
       "path": "docs/futures-cup-2031-STATUS-20261008.md",
-      "bytes": 3522,
-      "sha256": "f269bda4f32dd1dddd62a7dea1729d7cb25a834782ec2fed3cd0e68f5de5da75"
+      "bytes": 3621,
+      "sha256": "9944f2e8cd138c80221bc588c3c8cea9d8f27db0e62031b5a0f8111bb44c54b0"
     },
     {
       "path": "docs/futures-cup-503-nature-20261007.md",
-      "bytes": 4770,
-      "sha256": "26a148f56c1078719671569634fae4a8d6dbfac915af82d8f4d42928b9017b00"
+      "bytes": 4869,
+      "sha256": "86d44eb38f8f8f6b265e964911de1763e5a2033671ba9c2f6b039835aecb7314"
     },
     {
       "path": "docs/futures-cup-60day-slack-20261008.md",
-      "bytes": 4533,
-      "sha256": "a9d483e1d1ac26227dd5154b433b5c126d5fd1a910a0c5475df949d5fa4e1292"
+      "bytes": 4632,
+      "sha256": "85fce46da73293b60e6c9f5443f4439924cb1d6f65964aae8b7cc5f831b02add"
     },
     {
       "path": "docs/futures-cup-ABORT-CARD.md",
-      "bytes": 3351,
-      "sha256": "d572bd7db25eec0c8f72aa5fe5a34f7ee7df3b9a416787ba0254f648b8d4bfb3"
+      "bytes": 3450,
+      "sha256": "2b3a872bd0231e08adcb8fff2b5caf67879d8f0265a8ece46f38aec3e2193697"
     },
     {
       "path": "docs/futures-cup-ADJUSTMENT-INVALIDATES-RETURNS-20261008.md",
-      "bytes": 4890,
-      "sha256": "d880777ff1b110fb3616dd122bf5f1f69c9c24e731736b20e4c58dc2d1c6e401"
+      "bytes": 4989,
+      "sha256": "f2342b407c359d7b531d03848442f0b49b3b2cba9de89876f226017bef80564d"
     },
     {
       "path": "docs/futures-cup-ADVISOR-REVIEW-2-20261009.md",
-      "bytes": 6430,
-      "sha256": "f562bddfb90028b506924c42baf810621a18df753d1945892c0edde0c8a30526"
+      "bytes": 6529,
+      "sha256": "627658116ce740534f6b752dbf27d41ad1c65c73bc672f18d2bb12390d9f801e"
     },
     {
       "path": "docs/futures-cup-ADVISOR-REVIEW-20261010.md",
-      "bytes": 6301,
-      "sha256": "7c79ea8bdf577d02b1baa75e40925a0178b2f35de36612eeae50fc05290f77d5"
+      "bytes": 6400,
+      "sha256": "8193cbb64030af3123dc1862a7df71159b677321a27c0ede67ea18d802af69c6"
     },
     {
       "path": "docs/futures-cup-ANSWER-1-vs-23-20261008.md",
-      "bytes": 4918,
-      "sha256": "aaec0e4c6085cf66c549757f07daa56939fb8f1ea47ce133e222773b336e14a7"
+      "bytes": 5017,
+      "sha256": "0a3ab0b827152f87e0c1de0fec0b41eebcf53ade2c4e38ddff0888fb07e23647"
     },
     {
       "path": "docs/futures-cup-APPENDIX-HWINDOW-20261016.md",
-      "bytes": 4175,
-      "sha256": "8b96cb4bd6296aa69636430756c21a030c019e51274422507f74b7ecb9768804"
+      "bytes": 4274,
+      "sha256": "b70d38c4822c678df6c39795afb817e93826a3db1433418478a3127f6b4da63e"
     },
     {
       "path": "docs/futures-cup-APPENDIX-W2HE-20261015.md",
-      "bytes": 978590,
-      "sha256": "7e5e3ce1c602543eb46d9e793312f8ade391691b8553aa4799099affa8e36df6"
+      "bytes": 978689,
+      "sha256": "ab14deb0dcb7c0b8bd943cf9268666801e24b637d8cd71421c98ee9f53a7385b"
     },
     {
       "path": "docs/futures-cup-AUDIT-COVERAGE-20261015.md",
-      "bytes": 31537,
-      "sha256": "9f31fe2b50b406efc41c4c03b4ce5f1efe95ce28734105a043701861e00735a4"
+      "bytes": 31636,
+      "sha256": "f5e491c63e1a7441b79ad956a00b33ed1de494ed4ec0ecdd85476c3f8b2ed1f1"
     },
     {
       "path": "docs/futures-cup-AUDIT-ROLLJUMP-20261016.md",
-      "bytes": 38932,
-      "sha256": "b568d70123c03f117a7ffd282db54b033f44734fecf52451a638af8df2a44b58"
+      "bytes": 39031,
+      "sha256": "a5ef0909e9778611d4f12073f0c7c81792e6186f10e5ebb2beab0470c9c842d5"
     },
     {
       "path": "docs/futures-cup-AUTHORITATIVE-v7-20261009.md",
-      "bytes": 4691,
-      "sha256": "f9062168d1179d95227b762b06e4455e0b55faf6e28effd0705bd53d7e874ea4"
+      "bytes": 4790,
+      "sha256": "a5cb8b3d923a07e8b5ce507cb76f98dbc41545789ac9e87598c4fabd0d32131f"
     },
     {
       "path": "docs/futures-cup-AUTOMATION-TAKEOVER-20261009.md",
-      "bytes": 7195,
-      "sha256": "b075ed57571a4b2b3f8c9a182843fdcc1dcdbc7ff26cfd5e8556a990946b0409"
+      "bytes": 7294,
+      "sha256": "71d92b21fb686930eb997161a89fa96122576bbc4d2f4aa3e82b7f7c39acf534"
     },
     {
       "path": "docs/futures-cup-Aroute-margins-20261008.md",
-      "bytes": 4373,
-      "sha256": "5cb621c0304b591404063d4f6c89fe1f73d079151c78865f316925d3427b5979"
+      "bytes": 4472,
+      "sha256": "c09afa8d9dd40b82b163a7c92b4889a6c31ee9f0adb776c29e537d38a88514f6"
     },
     {
       "path": "docs/futures-cup-Aroute-ready-20261008.md",
-      "bytes": 4182,
-      "sha256": "06ba9e4b72a7213359b6bbeb0bfc5afb454ad36d88d0778246928dc6835815ed"
+      "bytes": 4281,
+      "sha256": "b67a5547bd64f1ff99e800caaf78410540216c5f3311943a3a418663dd69aef5"
     },
     {
       "path": "docs/futures-cup-Aroute-schedule-20261008.md",
-      "bytes": 2857,
-      "sha256": "e6968b0e60c8139c4da73c4f1bb6545dd8738e80d550deb75e43d8d1eef32283"
+      "bytes": 2956,
+      "sha256": "8e96dc805f04b63408aa3c991cfcf747ea995aa702feb664b34af191f3e3aa6c"
     },
     {
       "path": "docs/futures-cup-BACKFILL-PLAN-20261009.md",
-      "bytes": 5115,
-      "sha256": "72672feeec6af7995295e670c3b73c074a4db02ac55ac97b4be3e63753a4a179"
+      "bytes": 5214,
+      "sha256": "d91d60d4c437cd0149d04aae148a990386de08d14fe1ecab5d4204a319a3c193"
     },
     {
       "path": "docs/futures-cup-BACKTEST-CHECKLIST.md",
-      "bytes": 9120,
-      "sha256": "d6fe691b6b4c3afd35978d093a90848890b798ad8fbbfcfd95f08dd6226ab7c6"
+      "bytes": 9219,
+      "sha256": "00e1aa95d41480c06ab1343d59dc9ad746d5f748c8f93e11b312dc2522c8264b"
     },
     {
       "path": "docs/futures-cup-BREAKTHROUGH-20261008.md",
-      "bytes": 5490,
-      "sha256": "4442e8dd1ccac877e39d24351b7eec6138188be0945a6c6e359b91952501965b"
+      "bytes": 5589,
+      "sha256": "79bbcb906a35ec2a7d27c539044923c5d325ada88260c917d9dfc0220f672083"
     },
     {
       "path": "docs/futures-cup-BREAKTHROUGH-SIGMA-20261008.md",
-      "bytes": 4973,
-      "sha256": "e3c31b8b9a9d466e8d5fb2aa437916fc2a940d90f1c7c20a99344ee5eb5bc63f"
+      "bytes": 5072,
+      "sha256": "b35b6f04e4f138bd55f2cc36dc9bf3a5e6e49f3264e3c83d2c7e35ecfb9b0f95"
     },
     {
       "path": "docs/futures-cup-CALIBER-REGISTRY.md",
-      "bytes": 43763,
-      "sha256": "95ef50ffadf3b67784bbb243c2ca066db23caacf56240d21c5aa3748148dcbd6"
+      "bytes": 43862,
+      "sha256": "b52e01e9f9005a1907ef1e9ddf58d7a5aecf8688d66b978f5994f07df92a0528"
     },
     {
       "path": "docs/futures-cup-CARRY-FALSIFIED-20261008.md",
-      "bytes": 4152,
-      "sha256": "341744eb69c3a33a37b0c77ed9ad114d1b3ca6d5ea8ea81b1f8fa5e7684426d2"
+      "bytes": 4251,
+      "sha256": "23996f841544d8af1ff5917b8eafd6990aea9e66eae91fd6351b65f6b9318150"
     },
     {
       "path": "docs/futures-cup-CLEANUP-20261008.md",
-      "bytes": 1163,
-      "sha256": "0daa8b67faf8a98dac6febb9d29f5d2416cc84509947852373c98eefea1488cd"
+      "bytes": 1262,
+      "sha256": "7066d239254f94f3b1e0eb00f1bf881245f765091efb05b787bc6a7918183667"
     },
     {
       "path": "docs/futures-cup-CLI-INSTALL-REPORT-20261008.md",
-      "bytes": 8028,
-      "sha256": "12b15b2b488ed878395ca9c997f0725159c01407322d998a10f1ea946b69135e"
+      "bytes": 8127,
+      "sha256": "3d3cefd12f327df1f5f8cc7b99fd2438fbad73b990ce3f57fcc621d9b3face63"
     },
     {
       "path": "docs/futures-cup-CLOSE-TODAY-RISK-20261008.md",
-      "bytes": 4464,
-      "sha256": "bcd24476f63cd365199c1093421f4ad48bcbe73b44e24a0a15bf91651eab168f"
+      "bytes": 4563,
+      "sha256": "497f0548775d410cc7cd20cbc7a48e31003b0c4f3b4aec2e2dce4bd3cf4e55e2"
     },
     {
       "path": "docs/futures-cup-COMPLETE-HANDOFF-AUDIT-20261009.md",
-      "bytes": 6428,
-      "sha256": "657f25175880f0a4ed5b667497e85a58199145d12fed2da6eece129237efaff4"
+      "bytes": 6527,
+      "sha256": "5f94a77d0ed4ecd01e3dc071ea363b18cfb6a36dbbd5290f765f802e6355493f"
     },
     {
       "path": "docs/futures-cup-CONDITIONAL-CORRECTION-20261008.md",
-      "bytes": 5916,
-      "sha256": "f2447134ce1bb451c0848aaee54ba55c4058872bb8c5ebbd926e33109c5e5015"
+      "bytes": 6015,
+      "sha256": "1c94463494c4a582a143d1b2d3b2d005bfd7d9f9608bc17be9606dab86c7186f"
     },
     {
       "path": "docs/futures-cup-CONFLICT-ADJUDICATION-20261009.md",
-      "bytes": 5283,
-      "sha256": "85f817df176eb0db47feea15c6ee69f3febf35ad5965646f029cace32f3c793c"
+      "bytes": 5382,
+      "sha256": "846f18a43d11a47f9afb586ddbb2f254e10272c18792d65ac42aea58989fba45"
     },
     {
       "path": "docs/futures-cup-COST-RECALC-20261008.md",
-      "bytes": 4213,
-      "sha256": "def76b5ffc9577d4629098f135cd4fe38f32645ea2d92ce1bad26edab982cea7"
+      "bytes": 4312,
+      "sha256": "8145d8a1e6429b6f610cd80947416e6c3c9f189e20b2dec7efa994c1af154b1b"
     },
     {
       "path": "docs/futures-cup-CTP-reached-20261008.md",
-      "bytes": 5557,
-      "sha256": "c2ac4275ddde9cfdff1a1ba7750219028e86673fd845b2b11dc3286883b5fd17"
+      "bytes": 5656,
+      "sha256": "ec0e7b209c981f7f06ecfd6ce5c8a10a161e4332d748db1f4b656fe188736b58"
     },
     {
       "path": "docs/futures-cup-DAILY-REARM.md",
-      "bytes": 11404,
-      "sha256": "ba1bce6fffce15535104ac9293610840e4cd00f01871251158e496af621cfd66"
+      "bytes": 11503,
+      "sha256": "860c39d99cda87a0e58478a6221c5c2daaa5c9283677f21ca89383e06159feb8"
     },
     {
       "path": "docs/futures-cup-DATA-SOURCE-INVENTORY-20261009.md",
-      "bytes": 6262,
-      "sha256": "ff8cd5361877dc18a320b3c2b55a4c4b1d2412b9186eaab01122ca52d256ee3f"
+      "bytes": 6361,
+      "sha256": "3e5178ab832cec616a47291aa92c95c1d0b155890c3ca32a45fc48f6c1007f7b"
     },
     {
       "path": "docs/futures-cup-DAY-SUMMARY-20261009.md",
-      "bytes": 5857,
-      "sha256": "a58d804535a145c4ee4491934fc49e0a4f3ad2e5ded211c32f59b99cae7775e9"
+      "bytes": 5956,
+      "sha256": "80e02848afa87099525011b9cf02e6588a187b903950d72674e763dde2815554"
     },
     {
       "path": "docs/futures-cup-DEFINITIVE-20261008.md",
-      "bytes": 4772,
-      "sha256": "bab1b217e01cf355b6c47e183cade5868012b077bf124ca11355535a414e3a42"
+      "bytes": 4871,
+      "sha256": "db1c9b54882666688094669b2fbbfa5385ee2af7448accada25045c20c0ecc95"
     },
     {
       "path": "docs/futures-cup-DIMENSION-MAP-20261008.md",
-      "bytes": 8662,
-      "sha256": "0d69073e638f67dbf6ba6c93dc799bed98b2223a4e445bb3e942682324d535a0"
+      "bytes": 8761,
+      "sha256": "e4a1e3006026ab09169b390a659727a6a812f1de6987cfabe8f45fd61b7c120e"
     },
     {
       "path": "docs/futures-cup-DIMENSION-MAP-20261009.md",
-      "bytes": 27821,
-      "sha256": "af6935ae063a3cafc942a61aab4c8e328175fe0240909e7f87df6c71d7b509b6"
+      "bytes": 27767,
+      "sha256": "e4d4fad05e6388d30f13814042fe4db049de072a561b366fdf502117c2f66c49"
     },
     {
       "path": "docs/futures-cup-DIMENSION-STATUS-3TIER-20261010.md",
-      "bytes": 102522,
-      "sha256": "67120671e9c3b1c0ae99dbf880b4634592364956ddfeaffac6487421d2a5cdbf"
+      "bytes": 102294,
+      "sha256": "8a2d699fc8241f918c520c73dc6911ffaa2aee485b26b49e7e3beff7be40b96f"
     },
     {
       "path": "docs/futures-cup-DISCIPLINE-AUDIT-20261009.md",
-      "bytes": 12430,
-      "sha256": "0cb41e1f66d90bf91fd85710c34de869ebb6e8648f825fde5705ba8b8b8cb197"
+      "bytes": 12529,
+      "sha256": "a7e9ddc6e5e50c0f71bc696d943afcb0179c28ee4ea80a53bf62e754a74597ff"
     },
     {
       "path": "docs/futures-cup-E10-APPLICABILITY-MAP-20261013.md",
-      "bytes": 5447,
-      "sha256": "ca269412f71f4f5f122eadf181519791ee80f076a8a4ea384f1d0ceed07a4748"
+      "bytes": 5546,
+      "sha256": "cebf7020c8e57ed85b63e18daeb66082ed2c1fb5a30b92a10ef6fe922141160f"
     },
     {
       "path": "docs/futures-cup-EVIDENCE-TABLE-20261009.md",
-      "bytes": 4788,
-      "sha256": "7a69fd045a228336b6577857f326c82a604b2d87073f6106829b8f047b7c7af3"
+      "bytes": 4887,
+      "sha256": "499addbecbb8c009b9126d4bf14df870339d09ce262cbb6da5226344be73e868"
     },
     {
       "path": "docs/futures-cup-FINAL-30-20261008.md",
-      "bytes": 4562,
-      "sha256": "46c22c0f58ede456cb9a51d57dcaadb372d9e9658f73ab618c18bd39a8e6640f"
+      "bytes": 4661,
+      "sha256": "59c6d00b2c93a2f4a2222f149ef5bc050cd9181c0527f502a999acfc63f5f589"
     },
     {
       "path": "docs/futures-cup-FINAL-DELIVERY-20261008.md",
-      "bytes": 9151,
-      "sha256": "2646ad8257edd965e3ec8fbaace9f6395d9b7b652914b9eaf40188d37f516cc1"
+      "bytes": 9250,
+      "sha256": "9fa917272354e455554e78699dce923facf84ff928291bf4dd075b8a8d11ae8b"
     },
     {
       "path": "docs/futures-cup-FINAL-SPEC-20261008.md",
-      "bytes": 5320,
-      "sha256": "29728c3e1ce9fe02302242c5730c5b42c21a454c446d9ddb0db912952b2e2348"
+      "bytes": 5419,
+      "sha256": "2fa12ad5645b971c5841b8a19233131bdb93c418480d8128f49aeab48636f4d9"
     },
     {
       "path": "docs/futures-cup-FINAL-SPEC-v2-20261008.md",
-      "bytes": 4728,
-      "sha256": "8a001ba40b97c89d4ae43034728522420dc3897c3666277cb893cb44af9e5dc1"
+      "bytes": 4827,
+      "sha256": "43bce07535cd1a1f44c19a2d183b694811ae85a1ef1aaddef8a4bf4ff5960a65"
     },
     {
       "path": "docs/futures-cup-FINAL-SUCCESS-20261008.md",
-      "bytes": 5347,
-      "sha256": "de88f477829f94d2e2d565bd21d01d19ad6e1bc9a62894948f60baa438609629"
+      "bytes": 5446,
+      "sha256": "3df2fccb2f66cac7caa6c62a419fe282e7c2a85828dcd4d05d9d492c0c554a55"
     },
     {
       "path": "docs/futures-cup-FINAL-VERDICT-20261008.md",
-      "bytes": 4767,
-      "sha256": "b363af1eeacc31c11f3d8f13f0e164a537ac818003d39189e21874742dbfd3ee"
+      "bytes": 4866,
+      "sha256": "0e7096d7b93a21982c8b9833fdfd2f84d0b1820d3e65336bb0c067fdea88b830"
     },
     {
       "path": "docs/futures-cup-FUYAO-SPECS-20261009.md",
-      "bytes": 4092,
-      "sha256": "5857f68e30dbde5a80f05dfeeeabc58187f577bd132f839958ac1ff81b7f75f8"
+      "bytes": 4191,
+      "sha256": "b6711d3b0babc917b3506a36431cb670187fb3c1d647e31ad64cebafb5336a3e"
     },
     {
       "path": "docs/futures-cup-FX-TIMING-20261008.md",
-      "bytes": 4535,
-      "sha256": "f32a3504f9a2f2a36d3e1cb6401931fd93ea34ae1d2f801a5edf84c9b2ce858f"
+      "bytes": 4634,
+      "sha256": "9da7fbec845b582fa730b9749b762f3316cc3f70a255014b489a61168204ca72"
     },
     {
       "path": "docs/futures-cup-GAP-VALIDATED-20261008.md",
-      "bytes": 4975,
-      "sha256": "e9643a2c8b45625351c5a84a3d7bb8dc1e9e5dd8fcf3ff5d6a9d261c62f3d388"
+      "bytes": 5074,
+      "sha256": "feddb0abbe716678a0acb31f28c80814778548670a291b5484310043259bc8c8"
     },
     {
       "path": "docs/futures-cup-HANDOFF-CHECKLIST-20261009.md",
-      "bytes": 9340,
-      "sha256": "7608a7d2360f80d77364da9980c00b041320da5421d6b7f3c1efdbf3fa98d2a8"
+      "bytes": 9439,
+      "sha256": "bb819673611f2289df5f67350b57739296049983a47c2e18fb3b1d25ff709410"
     },
     {
       "path": "docs/futures-cup-HANDOFF-NEWWINDOW-20261012.md",
-      "bytes": 13783,
-      "sha256": "e0cfc8dbeaa88c886bd0f59fa4c538c97c7b16b3bc8af61691426f3e935439c8"
+      "bytes": 13882,
+      "sha256": "302f87f36733afee2c8c94031d89cb46c3e68ba1d10d2a62fb647ac3d42ec6fd"
     },
     {
       "path": "docs/futures-cup-HANDOFF-NEWWINDOW-20261013.md",
-      "bytes": 81093,
-      "sha256": "d6c1f362e3731b0b35f7458d60e92d9bfa38901e8c58a80886c32153e782886b"
+      "bytes": 81192,
+      "sha256": "0a0480aef50a26e7070342b5dd38bd2c6ec0b0ba5c6efe2168414abc18f236bb"
     },
     {
       "path": "docs/futures-cup-HANDOFF-NEWWINDOW-20261014.md",
-      "bytes": 23611,
-      "sha256": "a9f2ec18b7e78c5d8ca96e2646cfeacba8ac9c34f53542adfd5c916cc5f7578a"
+      "bytes": 23710,
+      "sha256": "af8b36dd5ca1ade07d74ad18e0b7c10cff60b57a369a8255d67c07c3a91dec01"
     },
     {
       "path": "docs/futures-cup-HANDOFF-W2-20261014.md",
-      "bytes": 22506,
-      "sha256": "4ac96ac2b81ae8fbb6aeefb0e79ad73457938780124afea16b7f899aab8c6035"
+      "bytes": 22605,
+      "sha256": "1d38bbdb13f7ab3bc5b1fe4ea54a0b0591de8b21723d90409e71c3f26abc315b"
     },
     {
       "path": "docs/futures-cup-HANDOFF-WWINDOW-CLOSE-20261016.md",
-      "bytes": 18358,
-      "sha256": "a7628d38a560b1a8bf48d11c7d32823cfdb79b858f6d93a4ece8f4ce257ebd70"
+      "bytes": 18457,
+      "sha256": "39aa37db1961fd4b6c92d461d501d2021771a3d1bc3a8f43bc809351908521fb"
     },
     {
       "path": "docs/futures-cup-HEATMAP-20261008.md",
-      "bytes": 4725,
-      "sha256": "54071a4a8dfab2dd7643b3c58c9f1ef49ddd8c71049c20b11c47acf0542e9388"
+      "bytes": 4824,
+      "sha256": "51829c2ea243b8d2682fce7ba3bd1ddc1915ae2c4cf8376f8adaeb07dd0186f7"
     },
     {
       "path": "docs/futures-cup-HIKEY-FUYAO-INSTALL-20261009.md",
-      "bytes": 5325,
-      "sha256": "c4a5ce7f7568e1aabd0f7454d9781ca3934a0181d6d964fdb111fb7aca0a53fa"
+      "bytes": 5424,
+      "sha256": "8eabb84cee43500d5bd55664251235c78ca30b7d7d53e4860f5c2901c2844992"
     },
     {
       "path": "docs/futures-cup-LAYER-AUDIT-20261009.md",
-      "bytes": 3917,
-      "sha256": "8f9c524398a3f5c02e715e3ed43352cfae4912d0efae07580e57ed08e51c4a83"
+      "bytes": 4016,
+      "sha256": "23c593f93d1fba5a5c5210a294fc212be8aadb7e71e375ea2749cc6ea361b1c2"
     },
     {
       "path": "docs/futures-cup-LAYER3-FINAL-EVIDENCE-20261009.md",
-      "bytes": 3843,
-      "sha256": "f90b5f2c7df2babaddbe8582c849561dea0a314df8ec2db2b559d4867a3f754d"
+      "bytes": 3942,
+      "sha256": "330a078adcd29f7f3fe5a39fc55e5229c93220eabd0cb4f7629f88c9c59d62d1"
     },
     {
       "path": "docs/futures-cup-LESSONS.md",
-      "bytes": 314250,
-      "sha256": "3fe784d658abf8253db9416e61a61f453b5f28cdf31cf8111feb4d7f7cfc8666"
+      "bytes": 314349,
+      "sha256": "569742120814df20363b6933fd1dee1ebe10e43016d1e0470a1c25a61bb5d2f0"
     },
     {
       "path": "docs/futures-cup-LIVE-TRADE-PREREG-20261014.md",
-      "bytes": 60864,
-      "sha256": "7c04b13d880ee01025a67b6c6631cd19ba0ac3bb657ba7842ca0d387616acd6d"
+      "bytes": 60963,
+      "sha256": "b60ffe4f233a6dbf6dbac3ab924ff853b9f4d91f9ba32a6380dcdd19334226ee"
     },
     {
       "path": "docs/futures-cup-LLM-SIX-ANSWERS-20261009.md",
-      "bytes": 6031,
-      "sha256": "f17376c42d1568a87ec13bb1268aef5ac6297263265ac5a791014f8abc400290"
+      "bytes": 6130,
+      "sha256": "8267a621563c38b8fb3fe1df68034ef7b5df6e74371e832b6e9681332e5e6ab1"
     },
     {
       "path": "docs/futures-cup-LOOKAHEAD-FALSIFIED-20261009.md",
-      "bytes": 16322,
-      "sha256": "cc0fb647307324540e94ad1da78db25c2ee8fb1faff859c621564bcb6e754959"
+      "bytes": 16421,
+      "sha256": "4555a223bd9640784b8299508938399c9f1b96b64fec386011f063d0d992b86e"
     },
     {
       "path": "docs/futures-cup-MCP-OAuth-FIXED-20261008.md",
-      "bytes": 5072,
-      "sha256": "d3c2cd898aa5e1d0f7c9673cd57b5c1671435d319815caf7c4a653a05ccae2c6"
+      "bytes": 5171,
+      "sha256": "9a4abd6dfe6401100f60e18fecbf9a06197a5e76351e02d4757ec605630812f3"
     },
     {
       "path": "docs/futures-cup-MCP-authorize-path-20261008.md",
-      "bytes": 4636,
-      "sha256": "ea728cff779f787ae29aa74d9a0f6d7db67052cb073e4b941949d8fb2698de34"
+      "bytes": 4735,
+      "sha256": "3125fed078369cb1439b195b35a65de773532002e01b54fd24ddd938dd55e371"
     },
     {
       "path": "docs/futures-cup-MINIMAL-FOOTPRINT-20261008.md",
-      "bytes": 5709,
-      "sha256": "a83276de880654291d63e3e4d0afae2ef0365259fbcef8a909e04792d3d44fd2"
+      "bytes": 5808,
+      "sha256": "a095a9b23d2ebc709c8720a0b7da7890d1bd97634e771e2b1ba001d3be2acd63"
     },
     {
       "path": "docs/futures-cup-MINUTE-DB-FOUND-20261008.md",
-      "bytes": 3939,
-      "sha256": "c49b109d3c5de5a9532a16911352bdacef07714a4b7dbbbf532a1a26104f75cc"
+      "bytes": 4038,
+      "sha256": "3a2f6919fb49088679ffb7a22f8f50dd9b4f64597e2fe7fd7324d855a8deb8b4"
     },
     {
       "path": "docs/futures-cup-NEGATION-EXTRAPOLATION-AUDIT-20261009.md",
-      "bytes": 9316,
-      "sha256": "fd919114cbfd9f44c36ebecc7eb02fc6c0919529840d53bffbed2f7f495e244a"
+      "bytes": 9415,
+      "sha256": "4594c1e52f9a96048690ff2c90e4a3a7ffa32d8a0bbb94c787a3d6b985d557bc"
     },
     {
       "path": "docs/futures-cup-NEW-FACTOR-XSEC-20261009.md",
-      "bytes": 4405,
-      "sha256": "669937b29f85af7b57a418fe1f567672d881501f9ba3c4c4ea22fd4c5cc7d17a"
+      "bytes": 4504,
+      "sha256": "f2288b3f52a6519c708b3ecebf8c21695066aa620bb687066c91cd5c370f8c71"
     },
     {
       "path": "docs/futures-cup-NEW-SIGNAL-20261008.md",
-      "bytes": 6002,
-      "sha256": "327e8886198f5a122329413eb6b41b388955001856a2e4c0ab9d305ba48420f1"
+      "bytes": 6101,
+      "sha256": "0462fd0c255d278c4b5773bc2547141add866948474c2da9b05a026337bb9d4f"
     },
     {
       "path": "docs/futures-cup-NEW-WINDOW-PASTE-20261016.md",
-      "bytes": 7866,
-      "sha256": "dff0495667c0def273cd42c2e24d03edc23975b8e5763b03acae775e9d84b31e"
+      "bytes": 7965,
+      "sha256": "81d6450c3c421b90b4bbdc53607dc3ffbb52640b5d58f218200d2c0692c00566"
     },
     {
       "path": "docs/futures-cup-NEW-WINDOW-SETUP-20261009.md",
-      "bytes": 7103,
-      "sha256": "dd8a314a913ed32527770d8b794f0a689b9f313059c783916b0fa0c3d9dcaa8b"
+      "bytes": 7202,
+      "sha256": "f4c19a391ccd5632cb77e8f2b5ce114f300467e73f973ee1cd510d3e6191e723"
     },
     {
       "path": "docs/futures-cup-NEWWINDOW-BOOTSTRAP.md",
-      "bytes": 7563,
-      "sha256": "92581a9587ee6715f74dc20e68016d4ba634bca583ba1bcbcd051acf6463872e"
+      "bytes": 7662,
+      "sha256": "8f71167118025fdea14df9b68faf7b7233de56ff26b13ecece0ba6a41e0c3b05"
     },
     {
       "path": "docs/futures-cup-NEWWINDOW-BRIEF-20261010.md",
-      "bytes": 35651,
-      "sha256": "00d1c36bf1c7b83236abe2b89282fa464f5417ee96daa11c26f9fb771187b3d8"
+      "bytes": 35750,
+      "sha256": "a5177e87b7feb5a81b25abdfda73ee37cf296d1c227852cdfd57b94036ca453c"
     },
     {
       "path": "docs/futures-cup-NEXT-STEP-20261008.md",
-      "bytes": 5654,
-      "sha256": "49712c01aa3473cddf271f671ccc76402c92d212d333c268d6487db3ec549cf2"
+      "bytes": 5753,
+      "sha256": "08b5fbd8898b36f24f6fffcd0ec1f6dc926c211d2af4663839b1ba8953231115"
     },
     {
       "path": "docs/futures-cup-NEXT-WINDOW-ENTRY-20261014.md",
-      "bytes": 10715,
-      "sha256": "37582199925c3afde4622844f9b75a664b7d599e6b5fc6db52b0fcc7541a57c9"
+      "bytes": 10814,
+      "sha256": "c42703e143c88a00a63a90a1edd88b8a930685118a7f6a89cdaea458ac1a3a1e"
     },
     {
       "path": "docs/futures-cup-NEXT-WINDOW-ENTRY-20261016.md",
-      "bytes": 33455,
-      "sha256": "bc13eb6263d1c1285ca0515546d824902e15a6953596fdc75ad6d5eb63990daf"
+      "bytes": 33554,
+      "sha256": "678ed3d8fa6559766d121f049ea8134e5b750f7ba0ab91cd8e991c0b380274b4"
     },
     {
       "path": "docs/futures-cup-OFFICIAL-INTEL-20261008.md",
-      "bytes": 6545,
-      "sha256": "a3d56d5c109e6fee3ef75b9cbb1fe4a7009f5b0d734456a5cbba8efb4d17a7de"
+      "bytes": 6644,
+      "sha256": "bdebe34a7b78830eea2cb93c2a8b2a93ca963424d24b63e3eaad822ea3b5a320"
     },
     {
       "path": "docs/futures-cup-OFFICIAL-PERIODS-20261008.md",
-      "bytes": 5368,
-      "sha256": "03a92a1e4a125fbbab2546fe17d6025687c2308ff8c0449cb5acd54cc48932d7"
+      "bytes": 5467,
+      "sha256": "7caea76e5160ae1b7d1100d88a26108bb3a12a5c0f980378645b7d0116d32e83"
     },
     {
       "path": "docs/futures-cup-OPTIMAL-PROVEN-20261008.md",
-      "bytes": 5160,
-      "sha256": "d29ae4f9e441d0b078bb8525dc4beb4824eb5d7c789906af97ca3cba4169f762"
+      "bytes": 5259,
+      "sha256": "557979ddd4a0af837a748ae511c71cdbfb707c6d4fe5a31a91f6fc51497e81ea"
     },
     {
       "path": "docs/futures-cup-PASTE-FOR-NEW-WINDOW-20261014.md",
-      "bytes": 9653,
-      "sha256": "41ddd696bbb7695b5f0498a2a1e5cd842eb2e082c74ab67b0535d86edf2de588"
+      "bytes": 9752,
+      "sha256": "a42f732c7f052ddc5ced1c33c8555a1324602a86eb2776d224f41a92e7eaeb09"
     },
     {
       "path": "docs/futures-cup-PLATFORM-SPECS-20261009.md",
-      "bytes": 4483,
-      "sha256": "ae7910d92380e0c158ff464eddc397d0ea8fc7f3824d660bfe28ee50d733318c"
+      "bytes": 4582,
+      "sha256": "bed7f683b1547c775f963e065fed85bf93801e34d54901df8c5044b6d0e071b4"
     },
     {
       "path": "docs/futures-cup-POSITION-RULES-20261009.md",
-      "bytes": 3141,
-      "sha256": "32db2962223f4f29ca681b24381f974de0d4b06f33f9b49186e9da511bcce6c9"
+      "bytes": 3240,
+      "sha256": "3f9b877517cae398ab7307d601023b36f32975d1bb3c3f46df4aa5e75940728d"
     },
     {
       "path": "docs/futures-cup-PRE-EXEC-RISK-20261008.md",
-      "bytes": 3748,
-      "sha256": "7678ecc07ebc6e8c0af260c1bd357de053e3c1ad58cc9f3c91faa67d1f45d649"
+      "bytes": 3847,
+      "sha256": "8284dc59b8f5b76c78e9c9d7a2536be8222553a5e95f1bcf178ca067f1fdc2c0"
     },
     {
       "path": "docs/futures-cup-PREOPEN-CHECKLIST-20261009.md",
-      "bytes": 4347,
-      "sha256": "1c8560d76635ea42a43ee52817723cab54134b8f56e0e88eede67b9840d50ea8"
+      "bytes": 4446,
+      "sha256": "79737fc39d5df3310d72c1db173bbaae75da3857821637ba0df406aa77949d60"
     },
     {
       "path": "docs/futures-cup-PREREG-H1MO.md",
-      "bytes": 7378,
-      "sha256": "3e1291ad0490356aa304075942f29c28a860ae20bf526949ef7771d7cbe686ed"
+      "bytes": 7477,
+      "sha256": "bb339dc45370339c245e2843dcef333eed055b16670a51a4d804c4e4bef97a53"
     },
     {
       "path": "docs/futures-cup-PREREG-H1ST.md",
-      "bytes": 6630,
-      "sha256": "51fa0c2cad35884f8c1c700e698661b6bacef276c44135999f6e454539d84c7c"
+      "bytes": 6729,
+      "sha256": "50e91a36caf552ff97b9f717187dcc97f1ac8df1629d3ed8d32430ae2dfbe883"
     },
     {
       "path": "docs/futures-cup-PREREG-HBACKEXT.md",
-      "bytes": 6162,
-      "sha256": "5a5a84bf3052a772781d517be494c970c5f8efeef8b148a6f417a918c731f75a"
+      "bytes": 6261,
+      "sha256": "60a796f39adb5e40e873e1cbc86682829b41993eee3b04fc94f5a112a94e85fc"
     },
     {
       "path": "docs/futures-cup-PREREG-HBETANEUT-DOWN.md",
-      "bytes": 4451,
-      "sha256": "1eb1b5b8fd97c516dec8dc5874eca448eae6e9548d726f7e62ae2d65d62d22d1"
+      "bytes": 4550,
+      "sha256": "adb97902578a680823f6e14b52bbc329e4df3413e2a9679f993c873ba241209d"
     },
     {
       "path": "docs/futures-cup-PREREG-HBETANEUT.md",
-      "bytes": 5478,
-      "sha256": "9f20470df3800106262b48a9969010f546559b71a988c19e5fc41c388bcbcf33"
+      "bytes": 5577,
+      "sha256": "8868ce911f6297783d8b2af8265b894c070e027f8a20db801b148bb1fe890f5b"
     },
     {
       "path": "docs/futures-cup-PREREG-HBUDGET.md",
-      "bytes": 4469,
-      "sha256": "fdd06ed4a93bf70bd38f79705de2e7081f5e4a80f6ef3b63bcf2a9388b03c359"
+      "bytes": 4568,
+      "sha256": "6eeb43513bc5a3b77aec4537116878bdb830313a0cf1b2b9673ec58fc936a949"
     },
     {
       "path": "docs/futures-cup-PREREG-HC-sector.md",
-      "bytes": 4736,
-      "sha256": "2f3da41c797c1694b3c78635c5ced65523795998246b94b9432bf921b40aac0c"
+      "bytes": 4835,
+      "sha256": "a5552cf988d38b0715d635e5c1cc5f155232ac203e74220bef71f449cd91dc85"
     },
     {
       "path": "docs/futures-cup-PREREG-HCARRY-COND.md",
-      "bytes": 5260,
-      "sha256": "d0086fafb076f2b365f90473695e06cd713200b14cb614e179ca42e7bbb43ad4"
+      "bytes": 5359,
+      "sha256": "2fbf8d66b7af96618a90bb8326244635efeca90cda44891e0fd765b408a4e15c"
     },
     {
       "path": "docs/futures-cup-PREREG-HCARRYW.md",
-      "bytes": 14753,
-      "sha256": "77a24f925cac1d9654785798c20ae3f40a09fb05418176bcdb961f8211782046"
+      "bytes": 14852,
+      "sha256": "5e062fef9f732e6d0437b63908e22247cd63d3afc55671a931d86233bfbc6bca"
     },
     {
       "path": "docs/futures-cup-PREREG-HD-oi.md",
-      "bytes": 7223,
-      "sha256": "0d3e53dbab544b489a6f4d9e8b9dc9f418e7dd5af2b8c94362b8026b3ee695b4"
+      "bytes": 7322,
+      "sha256": "66d71fbdf40550d457184ced5e2ab324f1a238877a5ca38a48152aa0f7ce03d9"
     },
     {
       "path": "docs/futures-cup-PREREG-HDEPLOY.md",
-      "bytes": 4427,
-      "sha256": "881796b9d7ecc3a0fdc679c67de7fe180638ad1650d233f0a8d224da920da928"
+      "bytes": 4526,
+      "sha256": "d65022179b1592df3f8f2b5b2f2a165ff234a1513735eb3c782563fc3cedc135"
     },
     {
       "path": "docs/futures-cup-PREREG-HE-inventory.md",
-      "bytes": 4625,
-      "sha256": "55bd61321e1fb6dbb7a9bf24d1d8697acad0f8241dca80b23b7f43fca387335f"
+      "bytes": 4724,
+      "sha256": "3552b0ef3951562c0d3bd0ddb423d89ea3bcd3a2a3da4eeb31ca3c5554cfb1bb"
     },
     {
       "path": "docs/futures-cup-PREREG-HE2-daily.md",
-      "bytes": 6834,
-      "sha256": "3ae31c270e196881134641dfe149db73c4b512b2417d115de1752a2feb603d46"
+      "bytes": 6933,
+      "sha256": "4611fa8b7b5763ecd40dff7296f016acddfbe98ce33e6fed399a6c28660943be"
     },
     {
       "path": "docs/futures-cup-PREREG-HFMOM.md",
-      "bytes": 8821,
-      "sha256": "4f3d16619b506331b1f4cd92b9fb946859d136d2fc67ec7fa478f27705423115"
+      "bytes": 8920,
+      "sha256": "b830cb53735ade86ec8e42b3a9f40fbe2de0e78436d547ecb9432ae46f6e0746"
     },
     {
       "path": "docs/futures-cup-PREREG-HFX.md",
-      "bytes": 10368,
-      "sha256": "9c3c7ae4603f70c59dd847bfdd1fc23b8b20d4c1a5c201ba02fccbdefb82118c"
+      "bytes": 10467,
+      "sha256": "672480ce69ce5531c0ec5aad847e1ed4e3aa7d7bb11ac07787f5d553cba2fdd2"
     },
     {
       "path": "docs/futures-cup-PREREG-HGAP.md",
-      "bytes": 10983,
-      "sha256": "4e6d996178d717e73c5c473946f12d489930a25a28d8ea5b2b022978b5e4747e"
+      "bytes": 11082,
+      "sha256": "bd01158391549581d5853a98c033621bf35c888fca4176483653f7ff93f2afd2"
     },
     {
       "path": "docs/futures-cup-PREREG-HHOMOGSELECT.md",
-      "bytes": 4578,
-      "sha256": "c6fcf7c6001e5c279aa9b02723c48af211bf7f4b4f4c16b9e0f918020732cbc1"
+      "bytes": 4677,
+      "sha256": "0a648ff353d73db5502a7562440c9800c632da961cc6c2c7276dc6f8a6631bca"
     },
     {
       "path": "docs/futures-cup-PREREG-HLO-longonly.md",
-      "bytes": 4462,
-      "sha256": "06b0de7cbbd740cf43ff6b7471f80d8f980925927f93147be1331d4e2d45767e"
+      "bytes": 4561,
+      "sha256": "b6ecb1f5fc86fef0513bdac089f47aeba6bd0aac477e653dfd0f22eba16fcb26"
     },
     {
       "path": "docs/futures-cup-PREREG-HMF-multifactor.md",
-      "bytes": 5580,
-      "sha256": "b082e7d118938ab80c70f88a2720448b8484689ac80ee4b1db7c95bc9c89f698"
+      "bytes": 5679,
+      "sha256": "22903ccbff3bb81eff10b85f204dd942b4b54c011dffc9d62290c00e829be031"
     },
     {
       "path": "docs/futures-cup-PREREG-HMOM-longonly.md",
-      "bytes": 5461,
-      "sha256": "e0c762af3ac95acdeb52a8b72a78c00dfa8d951a693b18da84a28a12df3d2666"
+      "bytes": 5560,
+      "sha256": "57313708939373ac01edc4e341f1bd693d862511ec163f4a0656cae54717ee9b"
     },
     {
       "path": "docs/futures-cup-PREREG-HMOM120.md",
-      "bytes": 8148,
-      "sha256": "3d09ecccd133830bf38bbce89dc0144dd74931ce572775fa4cd9efdb4ece984d"
+      "bytes": 8247,
+      "sha256": "e4493bd99044ffd9484c06ebab8b97a17566687ea11700dd53b9869ec9823c9b"
     },
     {
       "path": "docs/futures-cup-PREREG-HMOM250.md",
-      "bytes": 8841,
-      "sha256": "33f464490d1484f6ae3ac0dd87c9c6dc12cda0391e4943111b41e37a3f565e0d"
+      "bytes": 8940,
+      "sha256": "7e8002a25bcc6f2897cc5780be49c374bfee85046b187d6ce8f81b957a15b5db"
     },
     {
       "path": "docs/futures-cup-PREREG-HNOTIONAL.md",
-      "bytes": 5142,
-      "sha256": "af3630502793348d4666e097e59262351cb5b11c36f7ad830a87ef8f9f5466bc"
+      "bytes": 5241,
+      "sha256": "819c53619af2fddb6447136bbd780c16bc924d13cdb2918ee29602890c7ed6ac"
     },
     {
       "path": "docs/futures-cup-PREREG-HOI.md",
-      "bytes": 8669,
-      "sha256": "9b7a9fe875a4f4486d56873bd57ade3c18fbc0a3777d0bf34622afe278d13322"
+      "bytes": 8768,
+      "sha256": "d34eac54052876f8c43600f50396baf72c0918a38c8144fc325e13243f499b42"
     },
     {
       "path": "docs/futures-cup-PREREG-HONS.md",
-      "bytes": 12553,
-      "sha256": "4363b8a401400c5995fd1af3ad8e94e8f794dc612169d48942344c7647b63519"
+      "bytes": 12652,
+      "sha256": "579f877ed5ff7ddb838d00e04e3fe417a2073aeb9e78efebf42db301f9ef6efd"
     },
     {
       "path": "docs/futures-cup-PREREG-HRCROBUST.md",
-      "bytes": 3847,
-      "sha256": "75a1b48374a4b577cf3e171a5942f9a76b9aea17ea40ff134cbcd9bcd5cf671a"
+      "bytes": 3946,
+      "sha256": "b379335d9050ce908233c89eb7afa46ee0f38e853dc1acca878bd3ae044f7e3b"
     },
     {
       "path": "docs/futures-cup-PREREG-HRECEIPT.md",
-      "bytes": 9172,
-      "sha256": "397ddb3eae39cffe8ac874c317413e1c11100a3ab3cd50dcb3d2497eb87d3e1f"
+      "bytes": 9271,
+      "sha256": "a2671ca357bca1685ea9becba9f3ee407757e58fb3716e61bbf045c468ce0bfd"
     },
     {
       "path": "docs/futures-cup-PREREG-HRISKCTL.md",
-      "bytes": 4497,
-      "sha256": "487354fe642f93b59104e773375dee9c4c60fc4856d5ae07082da04397a1e958"
+      "bytes": 4596,
+      "sha256": "219b0019de5a68b6825b89815d918760e3db885d4377ad9449768f610426bf88"
     },
     {
       "path": "docs/futures-cup-PREREG-HROLL-rolling.md",
-      "bytes": 5328,
-      "sha256": "508f56abd0b4f5e8b49b7dcb8c56cb020ae95f9b0dc665c7bb3d3b6eafa68315"
+      "bytes": 5427,
+      "sha256": "686a3fbda281ac7149c0303ef447b342d38485deaa1388eaf3653598e19a764b"
     },
     {
       "path": "docs/futures-cup-PREREG-HROLL2-forward.md",
-      "bytes": 5052,
-      "sha256": "43f8a788834cf80f05b584aef347400d2a9a67288e79955a4684fa14d440870b"
+      "bytes": 5151,
+      "sha256": "a5db21183e23411c74961bcdae1ffc60f67e89b63aa4ebfa2527cde0dc443c53"
     },
     {
       "path": "docs/futures-cup-PREREG-HSEAT2.md",
-      "bytes": 11736,
-      "sha256": "3ae79586cfd1aef3206800d12e1e971416da7e1c09dc346c684339c3f359c9ea"
+      "bytes": 11835,
+      "sha256": "779088e0d435b8f80b1b11008400105874eab8699c459a25c5b970223b1d00a0"
     },
     {
       "path": "docs/futures-cup-PREREG-HSEG2015.md",
-      "bytes": 9198,
-      "sha256": "008ee7273d60c41bd84106d351916f3601993fdc9a695e2fdabbf20a38f8bf47"
+      "bytes": 9297,
+      "sha256": "b8aa94b4976ec1604d8ceeb41b199277b22b51e1d46fbca92987fe09bf211f18"
     },
     {
       "path": "docs/futures-cup-PREREG-HSKEW-ROBUST.md",
-      "bytes": 35820,
-      "sha256": "9b1eb6c98c1fd746ac6eed47e8505e9d9a5dd6ef457433568774614496cea9d2"
+      "bytes": 35919,
+      "sha256": "298b6f8cbf79e10795ae59a4313fcf60a7c08d85808c4cb8432907cba0d13d12"
     },
     {
       "path": "docs/futures-cup-PREREG-HSKEW.md",
-      "bytes": 8248,
-      "sha256": "f107d960292b905328bf09ce5741c1b8e6326dc714c14437f23e6866178d536f"
+      "bytes": 8347,
+      "sha256": "bf3142ff8adb231bbe8a9deabce2c1014c4e33c53df86d7bb2bbad373e6efa81"
     },
     {
       "path": "docs/futures-cup-PREREG-HSLOWBAND.md",
-      "bytes": 7987,
-      "sha256": "81d968a12cedb28b6d5c12f7a5e1a7a72d4f6dea06faeb63d27dbf2c0634bb5b"
+      "bytes": 8086,
+      "sha256": "5c0389958fcccbb97ccd1be7104ebf9a271e647dced0d575c6779096d441fa56"
     },
     {
       "path": "docs/futures-cup-PREREG-HVOLNORM.md",
-      "bytes": 4793,
-      "sha256": "224f3e3835ac305715120755d0f0d91ea95695adad30a16bd2d58c0e994a79c1"
+      "bytes": 4892,
+      "sha256": "cd40e7d8c45c77ba20d837a97881b15410035b86419f7e53ad8a639b6240b2ac"
     },
     {
       "path": "docs/futures-cup-PREREG-HWIDE.md",
-      "bytes": 4407,
-      "sha256": "f729f99d4d56de048dd77b02536c8d9c7fe12069eda2c75a17e213d97daca664"
+      "bytes": 4506,
+      "sha256": "fffb2f936d156c46832eec79b9778c8a3d2252427bee3b5b44869a331827b3c2"
     },
     {
       "path": "docs/futures-cup-PREREG-RANKTABLE.md",
-      "bytes": 16198,
-      "sha256": "1a4ed1d7b64dc93c70764915ec45c494a8e4ce51c87b9c87dd53842daaf21cc8"
+      "bytes": 16297,
+      "sha256": "3f340514ba6295ebd20fea0c0cbb86ba03b899646260cd9079f544693c87349c"
     },
     {
       "path": "docs/futures-cup-PREREG-TEMPLATE.md",
-      "bytes": 12470,
-      "sha256": "93265ecc4b06dceea32410725ce7c1a53509c61a11e6a5df45e4a92c931405db"
+      "bytes": 12569,
+      "sha256": "54e7a85481e0e2bee0c480ead718ee804ff2c8342b82f7a0e5848e8e3a515e4d"
     },
     {
       "path": "docs/futures-cup-PREREG-WINDOW-RETEST-20261010.md",
-      "bytes": 22703,
-      "sha256": "1ffdac969a0f44a5825dd601dd0ba53c02f798827043f1731c2a9e71629061c8"
+      "bytes": 22744,
+      "sha256": "afe32ab0ec8994a34e144e30a18ceb085991dbd2976d2b4431504a4261d2fe4d"
     },
     {
       "path": "docs/futures-cup-PREREG-WINDOW-RETEST-V2-20261010.md",
-      "bytes": 32329,
-      "sha256": "1e9f5ad6a9d90648c75d233e8fd7726e597c0b4cd3d77d37156fc82da8c68a87"
+      "bytes": 32051,
+      "sha256": "8c770f165f1869183ce8076ab40ed38933ac0b1eac453bfc8cfbc37b7d5997b5"
     },
     {
       "path": "docs/futures-cup-RANK-TRADEOFF-20261008.md",
-      "bytes": 4689,
-      "sha256": "28d8dab74616f72ea97ea69f1e0f420d621277ce11b5846de1efe124f5277c0e"
+      "bytes": 4788,
+      "sha256": "d904bbff0893769baffb348e2130b2654ca107bf1a07b8477b5419426bc8ede2"
     },
     {
       "path": "docs/futures-cup-RANKLINE-IMPL.md",
-      "bytes": 13573,
-      "sha256": "c1842007ecb6fd7a2a40d765c1d6c0efebcaa5a801ee86372b93d4d4940a7217"
+      "bytes": 13672,
+      "sha256": "0695f05458b94793ef0429b213c04a32c3ca361cece999535f5bc51943d9618a"
     },
     {
       "path": "docs/futures-cup-READY-and-16-DIMENSIONS-20261008.md",
-      "bytes": 5416,
-      "sha256": "a3810932aa678fe734ff531258ade574ff11711c7089941e3fe6612567aad6ab"
+      "bytes": 5515,
+      "sha256": "cd6f57d6a6df2eef7149cd0fc1a2e59ec5ca4033f4addd9c6d5050700eadb081"
     },
     {
       "path": "docs/futures-cup-REGIME-20261009.md",
-      "bytes": 3704,
-      "sha256": "a52ad956ba289ba963c01fea91ada09796ccde15c1642d1283be11ce3919ea13"
+      "bytes": 3803,
+      "sha256": "0b3b8610d590953fb2020ffd56847a76e3cabce201d110b9be3b73e679a3af5a"
     },
     {
       "path": "docs/futures-cup-REGISTERED-CORRECTION-20261008.md",
-      "bytes": 4959,
-      "sha256": "954261e6fbc7d1275cbcd0bc1d7523da9830aaaca8698a185a674968d3d48d2d"
+      "bytes": 5058,
+      "sha256": "abd9cdd12b4d7564199210108b2f524e96d1e3919fb30bda9ff8bcbaead16ab5"
     },
     {
       "path": "docs/futures-cup-REMAINING-TODO-DONE-20261009.md",
-      "bytes": 2001,
-      "sha256": "09564c17ac3b8dfbf021df675d068fd2b4e327112ba99761fa2bdb6657fd6bac"
+      "bytes": 2100,
+      "sha256": "f661239bb7201b794300f7cf6305544303d8aa63772966b685e9c9a0e4e29bf3"
     },
     {
       "path": "docs/futures-cup-RESEARCH-CLOSEOUT-20261009.md",
-      "bytes": 6825,
-      "sha256": "ccb8aecb3472224859ca25e0b7a44e2f1f37652f704c8bb00c6e3d5c9d9df0bd"
+      "bytes": 6924,
+      "sha256": "e35578ea9103b41de19a58f65e8b98d96df757364c1e467717cd72b02c44c2fd"
     },
     {
       "path": "docs/futures-cup-RESEARCH-ESSENCE-20261014.md",
-      "bytes": 32369,
-      "sha256": "8919c62ef7b79738d0f82cdd6b66517f1038446bf63bac8029573443946e06e6"
+      "bytes": 32468,
+      "sha256": "b27dac348a2810c079854858b9f59e514d8b37e5f083adddecbdccb51791ea54"
     },
     {
       "path": "docs/futures-cup-RESEARCH-PLAN-W2.md",
-      "bytes": 4966,
-      "sha256": "a62bae1e17a3d993689853826242a265b7941dfbb29965bb6400de98881adb6e"
+      "bytes": 5065,
+      "sha256": "2ea8341e483b3e1337929f24044ab6203da80d6ee59dc837170b6ed15949f5a6"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R1-OI-20261009.md",
-      "bytes": 17295,
-      "sha256": "5c904f8e32f354bc1a1af63119050e4bc58b184da66a8c2f527ee919204e428b"
+      "bytes": 17394,
+      "sha256": "c0c74a79704ce5352fab71fff90639d417dac5f11151bdf7fd73cf3d558f8274"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R10-NIGHTVOL-20261009.md",
-      "bytes": 3935,
-      "sha256": "066f71c3e3fc99faed7dddb229f621e63a9fd7504827b6cc3a103a565e36f839"
+      "bytes": 4034,
+      "sha256": "ffd655d20ffd80c320734947b625925ed8519798d46c420b1e292d1886ae8213"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R100-RETRACT-R99-20261010.md",
-      "bytes": 5023,
-      "sha256": "02d18438d91f343e5e9b25cd6e71673ae54135652b771ba3adfedf452d1eb0df"
+      "bytes": 5122,
+      "sha256": "3c6b3f967e2d2b8003b0caa778389a73037c4d928e3467c9a7452cf317361be3"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R101-DD-CALIBER-HYPOTHESIS-20261010.md",
-      "bytes": 4842,
-      "sha256": "5142f6c83f230d1ef0793f2c76218be494f538de8dc2991b28c73e851e405900"
+      "bytes": 4941,
+      "sha256": "2f0fc1321abefe461ac705351cc56c58c10b3d2a3237ef67df5b7f6e8d34c8bd"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R102-DD-GRADED-20261010.md",
-      "bytes": 4075,
-      "sha256": "1bab775b501d268a62f9a18efe1a5a25c04727627c5d24fddd3326832f412e6a"
+      "bytes": 4174,
+      "sha256": "906cf5faf7e33c57a86b2e8f85e7f8df247778d57550da2ccb97ea345c2f2d1b"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R103-DD-SETTLEMENT-CALIBER-20261010.md",
-      "bytes": 4856,
-      "sha256": "b55401f01a65604e10f2077674e34cd3855cc37a126fe2eca98661c063bd34ed"
+      "bytes": 4955,
+      "sha256": "a378ff8f71a9b175ddfd93819d8754970331a668c1c5cbc04b30bb54ad5ef1e7"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R104-DD-CONFIRMED-20261010.md",
-      "bytes": 4366,
-      "sha256": "c7b732e28db6de9b1fde1f2ef969a6e68de540a76b2516e345f8fef5edd488b4"
+      "bytes": 4465,
+      "sha256": "41e86b775e816a16e7cf63cd10139969ba305a7642feed9e8b127b5be7d15f16"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R105-DD-GAP-20261010.md",
-      "bytes": 3805,
-      "sha256": "6adda6fbd2d795053ea01a9d1a482d3aaa67788e50ec100a20c29e459e7b15f8"
+      "bytes": 3904,
+      "sha256": "b738c858b70618b2aa409be3df124f2644d8af9c29116f12b52057d9ee7d8e69"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R106-INTRADAY-REJECTED-20261010.md",
-      "bytes": 4561,
-      "sha256": "8b98eec2c5090f08700e74ad52fbf3db105c9085190f037ef276d5160bcde4f7"
+      "bytes": 4660,
+      "sha256": "40a4ad98175c7e41eab0b6049de36fc2a525e6c5aadbb5f98e2638ae9ff49995"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R107-NO-TRADE-DOMINATES-20261010.md",
-      "bytes": 5509,
-      "sha256": "22783393bc0b9b828c72cb40b21b2d9742f85edbdf21a03cde7fedb331c18884"
+      "bytes": 5608,
+      "sha256": "036cde7054c925c31ef32969af4170fdf0ffac908482f998f4365496efec3b08"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R108-RULE-CONFIRMED-20261010.md",
-      "bytes": 5311,
-      "sha256": "febb87a79e9e557d5e38bf2fe275da1d1648dd7dfd4dce8c07bb73c3227e0756"
+      "bytes": 5410,
+      "sha256": "a07ddec48530b09d3de500fe04606162a4c24f7ee408bb21847136bd9cc5cbd7"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R109-CONTEST-CALIBER-20261010.md",
-      "bytes": 4124,
-      "sha256": "be2690864531e805b1b60bbaf492ea509ba0570d742ec1d10a573fcf78074d0d"
+      "bytes": 4223,
+      "sha256": "633525ee2eb9640e8b5085d4b76200146484ec4b4332e2e9276208dddd5419fe"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R11-NFP-FDR-20261009.md",
-      "bytes": 8383,
-      "sha256": "fa771fdcb0837461b39d3554c1894fb13ec2a7e9e1228f406a069b4024d891bd"
+      "bytes": 8482,
+      "sha256": "469b0df3508cf79e9d12e22d0806f0bbe964b1b72ddcfd094037675d17ad2b32"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R110-MIN-TRADE-PLAN-20261010.md",
-      "bytes": 3658,
-      "sha256": "20ea8aa53c9be1ab1b76aec6dbd72b3aac4f3b5049b1b01f44bf9a99bb17b314"
+      "bytes": 3757,
+      "sha256": "bff9f938358d51612d8f8fcf873d952be82f3af4ff4819cb28d0d6c765eb31f8"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R111-MARGIN-TABLE-20261010.md",
-      "bytes": 3574,
-      "sha256": "a180c69e2b8ecb6dc62717ae1f484b68c159968516f844c0524051c12828b170"
+      "bytes": 3673,
+      "sha256": "bdcf1c554805d3e5a2abdd5b116bee857544dc1d15904df7f0833e7570462db1"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R112-NECESSITY-20261010.md",
-      "bytes": 4347,
-      "sha256": "9cae990b2f0bc29fa259ba7274a8433b3994113cfe1513d5975e99a7dbc2ede4"
+      "bytes": 4446,
+      "sha256": "77acf3b7ea5c1d7cc69f201b73395316da0e1dd30e83943c14ea3d0a4e545c2b"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R113-ENTRY-TIME-20261010.md",
-      "bytes": 4252,
-      "sha256": "fceea0511f02de5c7a01668245fbc16ac32fda41984a5d9f4a4a4062f0f08eea"
+      "bytes": 4351,
+      "sha256": "46a627bc3122044fab4dd5b42c0587c2e1a13a6c3287c98ce63eaf3be0de5ac4"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R114-ENTRY-TIME-VOID-20261010.md",
-      "bytes": 4232,
-      "sha256": "b6346b6d28ace300bb75cacdddabba1be85243dcb8c23a0fabd43c6884ee4151"
+      "bytes": 4331,
+      "sha256": "97f9cfe617b87e9f09e259283e73a25394f366747af517856db9a89b9e1b3926"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R115-ENTRY-DIM-CLOSED-20261010.md",
-      "bytes": 3310,
-      "sha256": "0306a53b08f885713f0cb9d109d87aa9f5cf43221db7e7b357a130242b35eae4"
+      "bytes": 3409,
+      "sha256": "aa457b9799f03cea08acac9bb3f1bd3035c721f58fab010dabc6bb2a996bf48a"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R116-ROLL-GAP-CHECK-20261010.md",
-      "bytes": 4120,
-      "sha256": "eccbbb3cddefae9d20af2bd40673773f494092abd395f9f3ffe6e61dcddac359"
+      "bytes": 4219,
+      "sha256": "2cfff4e293ee6eac4c9d0c3c29be4a28958df6e87ee995a7d4f99d8cf1717f15"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R117-DATA-AUDIT-20261010.md",
-      "bytes": 4010,
-      "sha256": "c2223ab47011906b079a340fdc98ce5e99740bc5a8564eff03396258df46c4c3"
+      "bytes": 4109,
+      "sha256": "5a7980a39742049ef3e8e602cfe96bb8e48c8f02605cbc2544b18b267237a41b"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R118-FLEET-AUDIT-20261010.md",
-      "bytes": 3805,
-      "sha256": "bc213bdf5ea88d15982d83cd737d6e031cb704acff37b0c5d90c947bf083b9c9"
+      "bytes": 3904,
+      "sha256": "01495831e8f2dbd1fa3a694c375f126bd48e922d352507034fc59065bc8d6524"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R119-LIMIT-VIOLATION-20261010.md",
-      "bytes": 4578,
-      "sha256": "d72061fbd10aae5dc26401f16dd127d978af506bcd1549c975b61ac5f51421e9"
+      "bytes": 4677,
+      "sha256": "ced53a0435919321870555bd65d3aa3232621c2a5ab625a2d9b9c72c5c0d98e3"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R12-DOSE-NFPSKIP-20261009.md",
-      "bytes": 5430,
-      "sha256": "163adf86dbae5e5d160b94aa7586abcf5e1adb12b332c2af4d3b79de79f1e93e"
+      "bytes": 5529,
+      "sha256": "bb02098e940c2e4bd2337f42d46127d25c33ff2dc346b69a8461e315485cf60c"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R120-BIGMOVE-NEXTDAY-20261010.md",
-      "bytes": 5040,
-      "sha256": "c1bd7d0be9ffdde7edd51cac2bb054d744008d1902ff31934c54a94778dbf6bd"
+      "bytes": 5139,
+      "sha256": "64366d296a676a29824d4ed2865cb259c4c792c0836fa17680e2ad035cfb9ae8"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R121-BIGMOVE-REJECTED-20261010.md",
-      "bytes": 4350,
-      "sha256": "f617b96faabcb991697c64527caf770c2dfa34243440d00e5d7eb09428ea14ae"
+      "bytes": 4449,
+      "sha256": "802d60d7a7175e22e82d1fcc5078e96c561a7f93eb2f7bc65c9a7b9ce58f9d95"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R122-UNIT-METRIC-AUDIT-20261010.md",
-      "bytes": 4635,
-      "sha256": "980d95c4099956625a93bc9f00b0b9159c71e358341a835bd2af4b6ab84e8b2a"
+      "bytes": 4734,
+      "sha256": "865e84b35240ce40540dba570dc3aca687cc73f256d3ed93c5386184459733e9"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R123-CALENDAR-RISK-20261010.md",
-      "bytes": 4260,
-      "sha256": "663c138242b8b37c353411502bb1e2146e69ea95f102123a7ba419915ee1429d"
+      "bytes": 4359,
+      "sha256": "19767604d1ae613828e6b5a93a80c9073a172d3425077cbbd5510d6a50ea03fd"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R124-CALENDAR-CLOSED-20261010.md",
-      "bytes": 3953,
-      "sha256": "72933e93a88bcafd84eb2468a0dbdbd014785cc5e977ab8d6fd38c0f81b9c0f2"
+      "bytes": 4052,
+      "sha256": "0129a93616e0219e7544f3f6e7699df0babefc95b1441b68f4302b61d502f304"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R125-EXHAUSTIVE-SCREEN-20261010.md",
-      "bytes": 4210,
-      "sha256": "3945cb424a60f6a1a905c273ee3c5160e4c2fb0eaa87aa838fb3d814afe3b85c"
+      "bytes": 4309,
+      "sha256": "e75583613da7d22db5aa4a12281a73b859c58e3d6c203cdb9ab996769745011a"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R126-LOCAL-DATA-INVENTORY-20261010.md",
-      "bytes": 4858,
-      "sha256": "e90bbad2a658ff0e44455abb8c7d1b5149c96cf5db788d171a3f157514cd30c7"
+      "bytes": 4957,
+      "sha256": "2e775ef2681061310f7d734c0f87bb9cbdc4165670933112d86eb90a0623d360"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R127-ENV-CLOSED-20261010.md",
-      "bytes": 4463,
-      "sha256": "ff3e5d3a09fbc78a5051ddb872f39101be0d6ef2a4d1098748f44146997376f1"
+      "bytes": 4562,
+      "sha256": "03eaf71996295571195c48320c1133f7570fb7af358d8fdab72aa4bdf011d8a9"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R128-CONTRACT-EXPIRY-20261010.md",
-      "bytes": 4942,
-      "sha256": "568309a5ddf260d52ee0432d1d4f1131a20cde1a123caee280923a0ecc27eab4"
+      "bytes": 5041,
+      "sha256": "f88ba44ca5e223a2421779ae1401037eb326e73d59c11a45f41a11f98b8c4bd9"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R129-SETTLEMENT-CALIBER-20261010.md",
-      "bytes": 4616,
-      "sha256": "6f16a6d7f7c1c96218dcea5ceebea1346fa6441e40e135b95b474037e64e55d6"
+      "bytes": 4715,
+      "sha256": "507af9b3d71c55efca0771798cea9ffd1a0471c9b05c8d8db2fcbb0f44a4a649"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R13-AG-OPEN15-20261009.md",
-      "bytes": 5263,
-      "sha256": "b7d83a1285f1a3975c215442e40335dddf65f3a9bb205cd336a18bb588e8af5a"
+      "bytes": 5362,
+      "sha256": "482f72a0aba8f2515ffd269f7b340b0ab2f0a14641f3e02aa0d640136025f3e5"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R130-LIMIT-RISK-ZERO-20261010.md",
-      "bytes": 3532,
-      "sha256": "2815127f12f7c13a538a84bd4f0c2f1c76006ce792e23184894392f6f5eb34d8"
+      "bytes": 3631,
+      "sha256": "3e2292212799ae9fec575637e725a236f33c55f110e6e3c2c9b9d0a09b1ea772"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R131-EXECUTOR-SAFETY-20261010.md",
-      "bytes": 4387,
-      "sha256": "882bb2c48a6032c7ae62d72925e62c7cf1b80306c8410187ecfa6645472ebeec"
+      "bytes": 4486,
+      "sha256": "f68179192005ff1f435839dddd0bec4e2b26dbc3f9c148d385910a24744f5082"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R132-CHECKLIST-DONE-20261010.md",
-      "bytes": 3691,
-      "sha256": "d392a6622ab68dfc82490364bb17378ad4bb5e8d8c0747361d29a56bdca0a84e"
+      "bytes": 3790,
+      "sha256": "868169afdbe35517e548eb56dc5df13c54a38d8786f4d3222309c73b8636e471"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R133-INCIDENT-NOW-MD-20261010.md",
-      "bytes": 4395,
-      "sha256": "43874716e1f2e7ff63bcc2286f93d2c9788522d5cb17504ab611a3cf80410488"
+      "bytes": 4494,
+      "sha256": "61a61fb319c8d2ca8f85bb441ceba21fbca9b2cc824df4a8f06eb8641d1bc90f"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R134-FILEGUARD-20261010.md",
-      "bytes": 3196,
-      "sha256": "55baf841a96f07e860c8b040194254a28eb697f2f97198353d2a8508ce36e567"
+      "bytes": 3295,
+      "sha256": "bdde89b4e6f47b49337e17988a2b5b6299c5bed15591512b42716f172251036f"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R135-ROUTINE-CHECKLIST-20261010.md",
-      "bytes": 3532,
-      "sha256": "e681287cce55392b6142bc13fd0f8e87b491fbb7efdce32902f95187d6929e49"
+      "bytes": 3631,
+      "sha256": "48dc1d1019ee417b713ef122f3f0a4272697f43cda423101c74c2439afd83612"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R136-EXTERNAL-RESEARCH-20261010.md",
-      "bytes": 7809,
-      "sha256": "757eb294cc4ad251d6de61fdcc3a134837bfb1680a5c54191306d95fb3d69b6e"
+      "bytes": 7908,
+      "sha256": "7c483326df6088449c80fc5d1370285a66129c099c0f58ed6bd945f5b704310f"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R137-FINAL-THINKING-20261010.md",
-      "bytes": 6200,
-      "sha256": "4e53ec926f058e0d0f3657501ae252c98dce254517df9e23f678e7afc99d5047"
+      "bytes": 6299,
+      "sha256": "97ceef3fb7e08cd5a1dd7d9d779bba64e94ef1f6e883783abb9f93ad3f929eb9"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R138-MISDIAGNOSIS-CORRECTED-20261010.md",
-      "bytes": 9401,
-      "sha256": "716244ce2bcc3075716b2b9c498a505bf2c0ed9a9730a44e6843058e1d85e816"
+      "bytes": 9500,
+      "sha256": "8583dcb8a8945a8b21ebbd74cf45683c27911c66f2779cdbb3b901d32f62af26"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R139-RECONCILIATION-20261010.md",
-      "bytes": 5740,
-      "sha256": "b52532252b14ed07d55526922dfa24d5eaa6ec583cbe49b887f7a07fe2492fcb"
+      "bytes": 5839,
+      "sha256": "4587492bf86f3c25e9f038fcecd780b26b274554e5d48d618f25c675647cb96b"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R14-NARROWWIN-20261009.md",
-      "bytes": 3632,
-      "sha256": "ea6c5fb1c8f47f6e636454ce998b93bcabb885fdfc5a60217585f23e20c04117"
+      "bytes": 3731,
+      "sha256": "b24baf4f442bfd3600fb5f81f120776ee587a6ff242e06f4c782279783ec54c3"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R140-WHO-RUNS-IT-20261010.md",
-      "bytes": 4032,
-      "sha256": "42e7c6250084ad250a62c583f07ede88275583e1acc13a172c4c7277bb89c98d"
+      "bytes": 4131,
+      "sha256": "46c8f1dfdfd40967dadcfba3a18db4473d6c2d974270778ca02e848eb3b7c63a"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R141-THREE-AUDITS-20261010.md",
-      "bytes": 9363,
-      "sha256": "40b16cb6157afeb65fe2b62fbc6f56599add92fe4d8093a1c4721f69950a7059"
+      "bytes": 9462,
+      "sha256": "8feb046d6670d69e606ae5f5d291ddf608db9f3afd221262255c9fb8357952c5"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R142-EXECUTION-FIX-20261010.md",
-      "bytes": 6772,
-      "sha256": "f2407782120e3ff12938f1a3ffc8698fd3168659464d5b097275dd3c09184ed5"
+      "bytes": 6871,
+      "sha256": "74a364df1632bc605328c190ce77bf586a3e12b9148cdf5a5b02ebd3014fff8f"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R143-TRADINGDAY-CALIBER-20261010.md",
-      "bytes": 3896,
-      "sha256": "b9faa63bf5e7879565686369a061f461aa74c45256299634032686707fd80e50"
+      "bytes": 3995,
+      "sha256": "99961388b32d6bc1d1d772cd13ce56ebc0579981482bb0b48ba8b600ec22c879"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R144-EXECUTOR-GUARD-20261010.md",
-      "bytes": 4742,
-      "sha256": "df3ba75c4bfa78d0797691c67e635f35b7789c7f7cf0a555fe552b43b8e51e92"
+      "bytes": 4841,
+      "sha256": "c60648e0b893e1affcb979b3dc0126a4e924d3b3c7cc8aab98bb89a62e84c377"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R145-ORDERING-SCRIPTS-20261010.md",
-      "bytes": 4793,
-      "sha256": "4abcba2d0f99d1d6a194ab588d312546cde693f8cd14f5ed8d4c2ef5e866f274"
+      "bytes": 4892,
+      "sha256": "a2bc66740fd88957b1466cbe875f3cc8306e263363a16fb0ae8f9b76ca95156b"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R146-DANGEROUS-SCRIPTS-6-20261010.md",
-      "bytes": 2512,
-      "sha256": "c9c1598175edf23971c9e37f0bd29dd01893eab4f4f64a60e1c40b10c4a58982"
+      "bytes": 2611,
+      "sha256": "04804f7fe186708e36ad4778dafe80f3aa1a2d09aefa87acecc0af5ff0e8ee23"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R147-GUARD-ROLLOUT-20261010.md",
-      "bytes": 3327,
-      "sha256": "92c7489adf3d87e927b7cad55cc7f1ba459fee6fd6cff42932f0782b193839c2"
+      "bytes": 3426,
+      "sha256": "cbfe71ddbf6abb88e3ea0509a482531b0c288589025a84a5524beef990fb57de"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R148-GUARD-COMPLETE-20261010.md",
-      "bytes": 3360,
-      "sha256": "5fea59635f14ce5642b1a12f86b5a8543c5d07af3c2e695012f7041c8c4415fe"
+      "bytes": 3459,
+      "sha256": "e9f1a13b386092a650707bdbd8a90b7061ef2584346b3385dc924b479fa370cd"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R149-HANDOFF-EXECUTABILITY-20261010.md",
-      "bytes": 7983,
-      "sha256": "b61ac618edab8411a82ac03943f169c77963cadc7221b7b804a0f8d08b965529"
+      "bytes": 8082,
+      "sha256": "4cfb28b38ff9d51aa09341e38502ea4e3cb31d61420d72eefe4cbbb773b04324"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R15-CHAIN-20261009.md",
-      "bytes": 3664,
-      "sha256": "e8ce8fd4a5e558098a43f71d6b3402d047a7bd8ba050c325e055ba29b3b09493"
+      "bytes": 3742,
+      "sha256": "ef217f163a5e29ce89c130b7d043f37a23ede033da425f4c41a115205732cfa3"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R150-CALIBER-REGISTRY-20261010.md",
-      "bytes": 5619,
-      "sha256": "c5ac01c6a924a39a094603c679406b61cafcad52d213a725b6ff07e08119b4bf"
+      "bytes": 5718,
+      "sha256": "7c879e38063c7da90f050eedd25f0045c9b4ae6e0f2a60f1cecf04402d3a31a4"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R151-ROLL-COST-MEASURED-20261010.md",
-      "bytes": 5652,
-      "sha256": "78582253097f0276252c51908d00d6a6f22bae671888c065d7cb4078e1a9f529"
+      "bytes": 5751,
+      "sha256": "7afb68bf1fe1e595e523617b7e6e026a56a5cf13418c7fc74e5ab753fd589df2"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R152-ROLL-COUNT-RERANK-20261010.md",
-      "bytes": 5238,
-      "sha256": "4d98c1a9899da9d7736a9b0f5483fcb0f19bc7fbeb9f04551e2613a91284b777"
+      "bytes": 5337,
+      "sha256": "e7797d570d7cef00a3932549d6dd505f4f89f50b01c0a4de29de017d270db7bd"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R153-ROLL-PATH-INVARIANT-20261010.md",
-      "bytes": 5815,
-      "sha256": "107121582971d582d06189e6f956e9340df227fa8aaf3527f59b9bf7e59014e9"
+      "bytes": 5914,
+      "sha256": "4f4f4b9243383fe128346e92d7f21feb9706ee70ed60052142125c9520beb2e9"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R154-INTRADAY-REOPEN-20261010.md",
-      "bytes": 4343,
-      "sha256": "b52f85dcc3b6b7f2604fc52da74114e24c6af0abf83d4ee5a6fb4d5ce16b7a51"
+      "bytes": 4442,
+      "sha256": "6cea49622f9d327e211633b24c0dbca9b0293a38e948ecd254deca541377212e"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R155-DATA-PATH-20261010.md",
-      "bytes": 4193,
-      "sha256": "5163a9f45198271f492edd2063b958f3e534b4ea15934b807895068839b3817b"
+      "bytes": 4292,
+      "sha256": "5e855e021d77febd23b1df58c516f1dc44d302dab31192bf3672404cf92e5b63"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R156-REAL-NAMES-UNLOCK-20261010.md",
-      "bytes": 4660,
-      "sha256": "f6e392804c18ccd1eeb8ba9962f180b753ffa3d8fb11d4363ef806a614b9c052"
+      "bytes": 4759,
+      "sha256": "a16cf94a675d9eebe02f2fac5508ce2e03efdbd06b0e2e0d7a38d9478b59638f"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R157-MEMBER-DIMENSION-20261010.md",
-      "bytes": 4932,
-      "sha256": "42cc4cfa74f79562864e26179c538f6515f4fa07286520919ce7511d5e8f05ed"
+      "bytes": 5031,
+      "sha256": "87752ecb044be630ea5f3e4d708a35002118d0123a8e39d4b1242646eaed5938"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R158-MEMBER-SCREEN-NEGATIVE-20261010.md",
-      "bytes": 4623,
-      "sha256": "3a43a5a6670ddb801ef91b913466e289d741b731494f927780fcc879e3ed1c2a"
+      "bytes": 4722,
+      "sha256": "15937d62f7d218362d5551ff69f7f64a81d64944a174c4bfcf020e910a03a943"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R159-SEAT-FACTOR-CONDITIONAL-20261010.md",
-      "bytes": 5260,
-      "sha256": "449b58ab51532f0cd3313316923f2cc6f56780a071055d4566ed2950c277b731"
+      "bytes": 5359,
+      "sha256": "1fd860884ea89ab6e46b0bc75341b577a9f67abda4a54f21c76093a70ec06da0"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R16-MONTHSTART-20261009.md",
-      "bytes": 5293,
-      "sha256": "7d28f97abc5105c72cdd5027cf29f8c7b21c16f415c996f9c75864f1a1e102ca"
+      "bytes": 5392,
+      "sha256": "5cce34c08bc025add0204cd95450e649fd9a4a869b8e717f3affcb81466027a0"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R160-SEAT-ROBUSTNESS-20261010.md",
-      "bytes": 4843,
-      "sha256": "f8ad14b61e267bbcf4610cdccccd3af92a7e71a70779790e77c7b0693257d791"
+      "bytes": 4942,
+      "sha256": "a1090bbdf783e4af0c2be4c6608b7f32f2a6d04f0a5debd4b5920b6a7d6d20d5"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R161-SA-STRUCTURE-20261010.md",
-      "bytes": 5076,
-      "sha256": "c68aa2be6b6f140152764563732e127991151af42d734dae184fae3b9ab80bf8"
+      "bytes": 5175,
+      "sha256": "e77e2a2121f83497221bc43f6a8d9a1a679ab5369358e27471623bb48f9f2d03"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R162-MULTIPLIER-CORRECTION-20261010.md",
-      "bytes": 4709,
-      "sha256": "81de6e0335fa7d905ec7600a8b7bdfaf8755c9e9c65ec2d8c592ba6bb4b6b340"
+      "bytes": 4808,
+      "sha256": "5d52fa810dd32719be7ec7ec2f9cb5803bc9c8348dd66d3508a4e1ac4da8b082"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R163-MULTIPLIER-AUDIT-20261010.md",
-      "bytes": 5231,
-      "sha256": "91d31da4ce00d602f0ab7f71145cffc89edbbf27c30eaddc4aca6dc586afa202"
+      "bytes": 5330,
+      "sha256": "2209eecbccb5667ba2463ab497334805e901f6d2e35966d96fc7703f8ec93677"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R164-SEAT-LEG-BREAKTHROUGH-20261010.md",
-      "bytes": 5825,
-      "sha256": "08747054cdc3d19a97cdfe8a23bbdf1b8af7d09e04aaa26be22b48355f04a0fa"
+      "bytes": 5924,
+      "sha256": "42df01444f03f3518ceb5302bc5f0fe8b610785ae98b89d3fd326004d7c37504"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R165-SELF-DISCOVERY-20261010.md",
-      "bytes": 3892,
-      "sha256": "4a4072044ee4c4884fc510eec75b5ad8b37a4d1478c330858f8310a6f75133e1"
+      "bytes": 3991,
+      "sha256": "a1cbdeceae9bcc7a813093876d9836d4c8b65fd37fa5f9b973ffe201c6dca766"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R166-ARTIFACT-INDEX-20261010.md",
-      "bytes": 5998,
-      "sha256": "c2c6d1ccf0c6f11334dc75a8c28fa73fc3af7802f50939a6f4514ef3c7d5cc79"
+      "bytes": 6097,
+      "sha256": "acf1d5a665363c17f8f6fd05dea86c2592180898b980b1f89409da3cb1e80504"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R167-SM-BOBJECT-VERIFIED-20261011.md",
-      "bytes": 5428,
-      "sha256": "de8cc641d189e57ad983ab240c4397a1e2693beac3c55ca6936af4d58494ae7c"
+      "bytes": 5527,
+      "sha256": "ab51d7fd233248ac055ca6ed37612aea52ad37e974ef9ed1da54699a5706cd2a"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R168-HAC-RECALIBRATION-20261011.md",
-      "bytes": 5404,
-      "sha256": "98dac9889858d7f4276ca4a22f43ac4a6c1090eac166c40aa6835cfbcb2bcb33"
+      "bytes": 5503,
+      "sha256": "18c4864ab06e5fe55bdf5fd940916badd9d7ea04497a2999eba7bcaa9415e4d6"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R169-LOOKAHEAD-FALSIFIES-SM-20261011.md",
-      "bytes": 5063,
-      "sha256": "d27d7913d9f26215dd737d2aad5367052eb762b556209ae648422ff34395760a"
+      "bytes": 5162,
+      "sha256": "817e541c6791187278a465a93a729b393ebd0bb2d6725ed34ed220a9cff5cfb8"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R17-ROLLJUMP-AUDIT-20261009.md",
-      "bytes": 3804,
-      "sha256": "d462d4d905645f37b1dbe244e230b6b0ab2361bd3cc52e40efcc8f0eebfc7bbc"
+      "bytes": 3903,
+      "sha256": "3df54e6b1445c7cb4c160fb54098adb9de0de36c8a0f43873fbc0f4efee5daff"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R170-CONDITIONAL-REVERSED-20261011.md",
-      "bytes": 5136,
-      "sha256": "cc399630d95758ae2742e54ee1cef62eae151c861150806959a1c01f7e1503f2"
+      "bytes": 5235,
+      "sha256": "f3b40e2c14e2cafc48b181eb819301d580b1c034c2ddc0eda02c9a9745c6284b"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R171-SEAT-CLOSED-20261011.md",
-      "bytes": 5556,
-      "sha256": "37fc761ed4ed0fe630e956c2e810131ef03374ecdd28750bbc22130f1e8f43ef"
+      "bytes": 5655,
+      "sha256": "f0a9de6bf5dfe088fdf6821aa1eba816766ebcd7d73338fede52a2bbeeaacd6b"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R172-C-RULE-CONFLICT-20261011.md",
-      "bytes": 5730,
-      "sha256": "e216617384caebec4b2df6331de7c7a34d76b66c860d52aebdfe4ceeec994b0c"
+      "bytes": 5829,
+      "sha256": "29790bd3723d36c1f3383dd04d0066d7e130ee4eb822faa2147291ff4b23a2b4"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R173-FIXED-DAYS-TEST-20261011.md",
-      "bytes": 5283,
-      "sha256": "393dae49ae8aaa6bb26068a26d0fec946544ad5cfaace2e7d279a18af977f51e"
+      "bytes": 5382,
+      "sha256": "f37a6be07a9a9e3872484dfb824a3553f6124019d662faec8fe00ab4c1caa9e2"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R174-DAY-SELECTION-CLOSED-20261011.md",
-      "bytes": 5080,
-      "sha256": "0dc999ad5168c46c5e8b0ea0f9ef24966ce775477407f9d956b38afcf341b222"
+      "bytes": 5179,
+      "sha256": "408906483f7db8369a5b08773e3f4f39f522244ea5811144c8e585e0a34065d9"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R175-FINAL-PLAN-LANDED-20261011.md",
-      "bytes": 4375,
-      "sha256": "6b72f2f6bc90ce75f49078d9d255b9f9c936051dfffdf1af796d2800eaa00d35"
+      "bytes": 4474,
+      "sha256": "d65a586660a715bc031803e2d497619d2da5814a9cdd14161600577cbe87fe45"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R176-DAY-GATE-LANDED-20261011.md",
-      "bytes": 4204,
-      "sha256": "4a302c84c0bfb976af96eb601daa0d94fd24cb41dda9100bc2d9e151394adb65"
+      "bytes": 4303,
+      "sha256": "b49bb48f988dd8e6160a7eda205de12196acdc7d81e0e11608213c4b5f76e518"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R177-TRADINGDAYS-GLOBAL-20261011.md",
-      "bytes": 5909,
-      "sha256": "8a48ee6905a3612eb1c9b55d7bdf093d5cefca4b1463acc721382cc5f2a3308b"
+      "bytes": 6008,
+      "sha256": "33854c0598abd31bdeaa9692c62d18d4f523421493cae32d588e1b93f59c85dd"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R178-SECOND-OBSERVATION-GATE-20261011.md",
-      "bytes": 3771,
-      "sha256": "c0e0534bf42b6db662f20d360af8d79b3821b6d231b0ac86c09ead8e85bf8d98"
+      "bytes": 3870,
+      "sha256": "3c5648b17d0a2c8e57a959daf8f77249f2d6afae88869030f672ca9ed5745c41"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R179-DEADLINE-REGISTER-20261011.md",
-      "bytes": 4276,
-      "sha256": "e0958cdf619b8f12af21eee2d12e3927d26cd88f11d452c93c3fa647116830fb"
+      "bytes": 4375,
+      "sha256": "19c44db079f43e345c6902a11695d0b2c7aa65f7d480b122fc186c2bc11c51fc"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R18-CN10AM-VOL-20261009.md",
-      "bytes": 4737,
-      "sha256": "7de0a527a2fd436eadfad514fa45c6ebad03f75f379b2912a3c10f9764f7071b"
+      "bytes": 4836,
+      "sha256": "bd5d2aa370a46227ee1ff88719d1e1e2634734b4c0d5aac9574bce6d049ad4c9"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R180-LEGS-QUANTIFIED-20261011.md",
-      "bytes": 4327,
-      "sha256": "d97b9e7d125da5bc096e9c46d95fb3a24ad4c64e024a95c097968fa65bcaa8a2"
+      "bytes": 4426,
+      "sha256": "815e992c3932f43eb0c7703670259607e5c1b6328c835fa36522a18713fca5f2"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R181-NOTRADE-EMPIRICAL-20261011.md",
-      "bytes": 3660,
-      "sha256": "835f7f219932a66181c23726b5ef47fef22fe488b5d3102ac85a04a9e895b624"
+      "bytes": 3759,
+      "sha256": "39c560cc3fd8acc786f596b2dd7cb06d2dd042c60942aa4aebd48eefa90cfe6b"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R182-ADVISOR-REFUTES-20261011.md",
-      "bytes": 7056,
-      "sha256": "436ce330ed2d55887a45e207aac5e044521eb2d870de0acfab74622421c524cc"
+      "bytes": 7155,
+      "sha256": "a80b703a814486134c7d96ed33cccf70c4a250318f3dc8f669d73f11980a9343"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R183-MANDATE-WIDE-OPEN-20261011.md",
-      "bytes": 5604,
-      "sha256": "a92b606c1d50fdaa0f2a6b2bebf3d70437a4fc9c6fc6d5937e95b84b34284972"
+      "bytes": 5703,
+      "sha256": "bcbd173014539933741ab6a01a93cf42f597cf811d04a450c44187f990baaad9"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R184-MANDATE-BOUNDARY-20261011.md",
-      "bytes": 5883,
-      "sha256": "041d1d2a642e06357b3ac6b9d665bc91dbe1f93c497ce299218187a9f74cfd8f"
+      "bytes": 5982,
+      "sha256": "e570be1010baad2f537b7bf8d95b8f8203d502b0649715f3eb0b46a42dc310fe"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R185-FIVE-METRICS-20261011.md",
-      "bytes": 4915,
-      "sha256": "99cbd8fea459fcc32db8cfc88c4e6d0572ffa3ecb0f259fcf7d3fa519a4854c0"
+      "bytes": 5014,
+      "sha256": "0776668a04dd024ba94e233f47dff571f26793a40b398b90e1bf7d0d220aa821"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R186-PLATFORM-ORCHESTRATION-20261011.md",
-      "bytes": 4860,
-      "sha256": "928b182b6c2f4b0a5bf67337c0bea093d95fc779a75364eecdf77ddb6a93433c"
+      "bytes": 4959,
+      "sha256": "f34f07094952583d481b6561aa3d457bf441a2e98034e2fa7c2d2d9682c3f74a"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R187-PLATFORM-FACTS-REGISTERED-20261011.md",
-      "bytes": 4401,
-      "sha256": "c016e4023e760527d602bfa3aabc05cc10c15e1893c9616e400abdd2fc364a50"
+      "bytes": 4500,
+      "sha256": "0dc5b09914ad58f7b851ba84a2494fd99134d695adfa7b51b7336cc3e8e22fa3"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R188-DOC-HEALTH-20261011.md",
-      "bytes": 4401,
-      "sha256": "4888d1e57d844c9bba961199befb17758c5b026be029de0209bd8a0e267c8350"
+      "bytes": 4500,
+      "sha256": "cf6b6684cfc4a40d81769bbea700722b2852ef111e961d4cfec756f58cc36e0e"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R189-STATE-DOC-20261011.md",
-      "bytes": 4809,
-      "sha256": "1b23075fd0c58f57d3bf87b16b2b937c05239463ec033969dd0816ed20ac0679"
+      "bytes": 4908,
+      "sha256": "98df017e7e28e7620b3c7cc4c3f5a270983e0d1adbd75af403c8e0a414e44758"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R19-CN10AM-DIRECTION-20261009.md",
-      "bytes": 3930,
-      "sha256": "2e9b264008491369b4a35db0ea51a15f375b412ef27408668186e957b4c31a72"
+      "bytes": 4029,
+      "sha256": "9d040649c16bb5327a98b1d72670af3b646d8ed2980ecbc27083b69fdb638ce9"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R190-ENCODING-CHECK-20261011.md",
-      "bytes": 4075,
-      "sha256": "bbab86607c6f05522e8bca53eba6677fde502e015d89e69e8a0bbde88c2deb21"
+      "bytes": 4174,
+      "sha256": "dba13281e9a8a5fccec7c6903d72374a376657f2b35e28a0dbe5c053a43cb3f2"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R191-SCORE-ASYMMETRY-20261011.md",
-      "bytes": 3973,
-      "sha256": "bc91a409586dd179777ccf51d74572a83b3776c4b46189386a7e3a32548ba55f"
+      "bytes": 4072,
+      "sha256": "a59bff33fd27af5d1cf41daba9c6bfcff0055ff9f79c21abbb4df89a2c017b85"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R192-UNITS-AND-AGENTMODE-20261011.md",
-      "bytes": 4693,
-      "sha256": "434532c144d96267bef856bc843413a060090f1e6e9998e70ed85b7d3b027775"
+      "bytes": 4792,
+      "sha256": "f8c70895d23f438dc0f5496bd6af8d019729bf3932062ba6398aea4f9fc059c9"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R193-ASYMMETRY-CORRECTED-20261011.md",
-      "bytes": 5439,
-      "sha256": "7d952f6c7c6726eff9cc31ff7f8cd1b65d18cd5650a97db8161a9ecaa6dda907"
+      "bytes": 5538,
+      "sha256": "492b3dd16e29f552258d0dd751b7cb15ea2bd1cc1403f987ae12155f642f7815"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R194-DD-RATCHET-20261011.md",
-      "bytes": 5012,
-      "sha256": "ff9182593e09a8cd7dec83a37af0f7a7edc08e71e6982b1fd7e503f60c4e5516"
+      "bytes": 5111,
+      "sha256": "f674b275bcacff46010b18772c2985202c5dbf1954e1f6056ca0962e39302af4"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R195-NEWLOW-RISK-20261011.md",
-      "bytes": 5937,
-      "sha256": "be977bf1a4f10ec30aa67a1356d5641925b4bb2ec2716a3db56bbe0127afddb1"
+      "bytes": 6036,
+      "sha256": "8c6909aecc4bdceaef6d1a6ae9957a1a122aa4146aece1f486833066b889cafe"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R196-NORMALIZE-STRICTLY-BENEFICIAL-20261011.md",
-      "bytes": 5485,
-      "sha256": "ea328b37ba02f621afccc31b9668c5c603cdde24756ddfd9f5c7cf56ceae53ac"
+      "bytes": 5584,
+      "sha256": "f60e6571d6e3b746d4e6cd85dfe7ef0a244d6a6c2fc52b5cebefc8abd752d069"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R197-CONTRACT-CHOICE-20261011.md",
-      "bytes": 5479,
-      "sha256": "bf99824578749d6741c20a85e2bb784101ccc5a08a9f70f25c52f6c7c70b211f"
+      "bytes": 5578,
+      "sha256": "66a455c63e7f3fb7ef111882cf86004c08b40797c43456edc1a20d6b449ea3d9"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R198-PLAN-VERIFIED-20261011.md",
-      "bytes": 3967,
-      "sha256": "4c6fc9a9682584cecc7be9ef759ee12da56c8129127d2b065cf6a8927e4523c3"
+      "bytes": 4066,
+      "sha256": "93e3737047ab93b678767cc1072f21227aad54d360c5598546eff0a40bf2e85a"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R199-CONTRACT-CHAIN-20261011.md",
-      "bytes": 4760,
-      "sha256": "12bed19140e9ba5705bfeb5fd1cef9ab294ecb2fbe45df78201d536ae2cd8696"
+      "bytes": 4859,
+      "sha256": "085e79ff379516392deb7ee17d6ba2ec4628372c9a25106199ad4a99023e6865"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R2-EXPIRY-20261009.md",
-      "bytes": 5684,
-      "sha256": "64178dfc0537d734aef89c5935f6c0ccbde1393fb4f4a115d0d71eaf13458962"
+      "bytes": 5783,
+      "sha256": "af4b69e9e332394681a2179daedf2b4a4e62cab061aa34e96ce3a4b8443c87f1"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R20-INDEPENDENT-CHANNEL-20261009.md",
-      "bytes": 4074,
-      "sha256": "f7142474a904fbfe360cdf983f96ac5518470fbf49253809eb4f0904a1c22978"
+      "bytes": 4173,
+      "sha256": "0602703e75270ef6e386edaf9925c2faf1fd8dec8706ad1a2011f0c3f85079ed"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R200-FEE-CALIBER-AND-RATCHET-PROOF-20261011.md",
-      "bytes": 4983,
-      "sha256": "8796223d159732b689e74e07068bb5cf6d27bc739a944236673f19b3077b1553"
+      "bytes": 5082,
+      "sha256": "078208444bfb3223dd52a65cbd626996cad49ed3d14f1eb617298a93ddd8b4e6"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R201-SPEC-RECONCILED-20261011.md",
-      "bytes": 4216,
-      "sha256": "0155193a46c9fb893932538ffe86d4d326c4f8e41c20fbc2a21d7b5932aac3c8"
+      "bytes": 4315,
+      "sha256": "6e5cb421a19a67d06971b5b15448985c90050273581e84362e8b6d0caddb6108"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R202-EXECUTION-CHECKLIST-20261011.md",
-      "bytes": 5990,
-      "sha256": "0dc2914caffbf51acf04e597a076e852104969ca684d82fbd14d59fdd7c77dd0"
+      "bytes": 6089,
+      "sha256": "e77cbae913b4c273a61f534f36a281ab8eca1c33951304825a1f2dfeee09d44d"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R203-STALE-NUMBERS-20261011.md",
-      "bytes": 4693,
-      "sha256": "fa10b19f716cea7a7f5235f622155f27afac164769097042a5900144da0f7d44"
+      "bytes": 4792,
+      "sha256": "6ad3e65a6ec218edf72035eef59d051bf91356d777d0749f87810ce4cdea2d57"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R204-REHEARSAL-FINDINGS-20261010.md",
-      "bytes": 7301,
-      "sha256": "c488447809f6bce74681eb9a5b3280590662e1d7422df9487e3f89a66899d19e"
+      "bytes": 7400,
+      "sha256": "57d16f3431c51eb7bb6a0e83da1f1ffd7d4a04de4001d46352a978f4eac96ff1"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R205-TD-BRANCH-PLAN-20261010.md",
-      "bytes": 5175,
-      "sha256": "04854b510a0fd51a62b3b58ad3a178627a6bbbce15344bafc566c24a53ca62de"
+      "bytes": 5274,
+      "sha256": "1b36a39cc24faaa374f51e391aff3b2ae7a0d52e7239017806a67eaa8540c347"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R206-ORDER-TYPE-AND-TIMING-20261010.md",
-      "bytes": 4469,
-      "sha256": "548fc2aa1193a286cca771b45ca86dadf0bbb088d964908e1772dc205077d2b0"
+      "bytes": 4568,
+      "sha256": "61519445ebf36d3c84fd0081475b4146d1c566809b0a7c83e456d5f0b29149fa"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R207-CORRECTION-OF-CORRECTION-20261010.md",
-      "bytes": 3974,
-      "sha256": "7dfd0f20ab15af67d6e1d0f5ebf7056f91b89ba85f0538850f5cd14b7b22d6a8"
+      "bytes": 4073,
+      "sha256": "bc2af29282265c29f319783b5d52143b52d8b98c63131391a1f6bd1e1e58a1c6"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R208-RESPONSE-TO-2B-20261010.md",
-      "bytes": 4010,
-      "sha256": "0aa792fe569813f67177eef6966eb64e01a05c66ad427c9a82234889a845b975"
+      "bytes": 4109,
+      "sha256": "06b367be1c0b290b551e1bf0539647a78dd17ec12f02cc651d42782ad5660858"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R209-ASSUMPTION-AUDIT-20261010.md",
-      "bytes": 3943,
-      "sha256": "23882d33f797e6c0f3220753f891700d4df1a68af90802f6afee1a26d8b5a66b"
+      "bytes": 4042,
+      "sha256": "7c252e02956952c0f22ff64413888514e44351ab034f99d455b83be6c1186f7d"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R21-VOL-FOOTPRINT-20261009.md",
-      "bytes": 3863,
-      "sha256": "3b83e77bb8f77035555aa2af97f66f8ebacb29e0df202b2dbcb00ed423222d65"
+      "bytes": 3962,
+      "sha256": "6fcd750bce6972ee9c7c323d1f5c1eb8e4836e6e57ba1bc8d35ed09434cccc9f"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R211-HANDOFF-000675-20261010.md",
-      "bytes": 4558,
-      "sha256": "5a034d969d3fe224cf34f72740c49f6f741f9eeaeb54f04f648ff868c12f7c6b"
+      "bytes": 4576,
+      "sha256": "4188ba18c446cc3b86e9ae6c9d281adba0a1f7bd426f7576ab3e45b90863a7d2"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R212-RANKING-CONFIG-20261010.md",
-      "bytes": 4533,
-      "sha256": "a4f60ea323a0e644a0774f1cb455e9e805ff3b99174efdc231f9a60f72b0c7d8"
+      "bytes": 4632,
+      "sha256": "72edc78eeee4546df6b536ae28c054e869217cf611084544f6a8532a45259d58"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R213-DATA-FRESHNESS-20261010.md",
-      "bytes": 5276,
-      "sha256": "f4c79aa7a2b3cd68a0e3e5cc55296f776db93d12d738136265babc1eacdd371f"
+      "bytes": 5301,
+      "sha256": "f2195051acf5aee9393fa90624c35ff1a2f6f75875cd0f71a0f7e35288778b50"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R214-TD-RESOLVED-20261010.md",
-      "bytes": 7347,
-      "sha256": "aa72a40e4acd16cef19eb985fa6e8b1799da7e36284584ec35a6e8947dd8c786"
+      "bytes": 7446,
+      "sha256": "c81de9d84556bdb5eb6e235acab66352ffe149ca8782b3d046dc86be951f056a"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R215-FLAT-SUPERIOR-20261010.md",
-      "bytes": 5678,
-      "sha256": "8e9989fc22b730fe6e01aa1d8e25ca6ddf0764b762f0d4d5d98c7cabd0c5971d"
+      "bytes": 5777,
+      "sha256": "797a0998a9a47d09cfee69c48931859355f7a523765953ff115b21143b7ba3db"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R216-SIGMA-RECALCULATED-20261010.md",
-      "bytes": 4212,
-      "sha256": "d8be85cc1ef7426fe7362515f6bcf49e6385f00090177d79107633c7644d0e4f"
+      "bytes": 4311,
+      "sha256": "3fabb5e15e2e351455cc03bd2c6da71bbadbac50552341cfd2c6f0795f43b509"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R217-SIGMA-FULL-RECALC-20261010.md",
-      "bytes": 5726,
-      "sha256": "fc28243370f14ee3f674596cb4fa36131e25a4ab5f0c82bc523223f7acaa9046"
+      "bytes": 5714,
+      "sha256": "3c4ce09337adb64010cdca451e07d01a4401bb61d37f09ba0b8cbf91d17a4913"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R218-MARGIN-RATE-20261010.md",
-      "bytes": 4383,
-      "sha256": "a8f29acfb20bc0ea159a5d49127bdebfb2959b11524d2a981a3ed7d32b22d19b"
+      "bytes": 4370,
+      "sha256": "5a5b18e0b8069242e2696fdc0446a57324b358c1f36ab08fa34cae31022397bb"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R219-MAXDD-FORMULA-20261010.md",
-      "bytes": 4737,
-      "sha256": "ff37294cb5315b7f30e4a1c9ad5d93d1360f8c1ecd4de81f64a66bfe172e6a9c"
+      "bytes": 4758,
+      "sha256": "8f724a7fe271b59b2318221027e63d0a97df4ed4f5b61ac96cf65633e1698661"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R22-VOLATILITY-CALENDAR-20261009.md",
-      "bytes": 5523,
-      "sha256": "20227eb64e406b65b7021f0ca383fcbbc38dc0ff9556ecc2d2256200c6d467a7"
+      "bytes": 5622,
+      "sha256": "b9df00db4cd22076662ba5cbcffc350a2243e242a241d3f96953630896d6a5b6"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R220-FORMULA-REGISTERED-20261010.md",
-      "bytes": 3761,
-      "sha256": "7fb30b192b2b44f7e33b310d870d8a774f829117d665894db14f19acd721555b"
+      "bytes": 3860,
+      "sha256": "9afde712f38f19a7c8b8f4c7f6d3971d9c1b34f8ec651f1d3d84240883e76988"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R221-QUICK-CHECK-20261010.md",
-      "bytes": 4497,
-      "sha256": "42df39548dde90f1a960c361b430970c172ca71c14af8f1d255ca31672932a87"
+      "bytes": 4501,
+      "sha256": "43eadd825b8b3cfdf3e82f22bd44c8f108f1f6cf43a2550e7c73f9939a8ea02c"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R222-STALE-CLEANUP-20261010.md",
-      "bytes": 4070,
-      "sha256": "59d92a66fc7d0d3e8612d92d4cafb6c117f40bfca4086cdd271926625d893524"
+      "bytes": 4169,
+      "sha256": "51d2dd9468b8645b5d472d1eafe55df94289bf205a386d672192ad75d6104804"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R223-SCAN-CAUGHT-RESIDUE-20261010.md",
-      "bytes": 4893,
-      "sha256": "09ba0b0d5f1da686b12a7d300ee0a9402fca94ef79ee5f1a275124f596646470"
+      "bytes": 4868,
+      "sha256": "f6518ec6fc5c0bb1ff65a1aad1d0fc2da6c47243075ad3295e2741e23a10b56f"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R224-HANDOFF-SYNCED-20261010.md",
-      "bytes": 5999,
-      "sha256": "9e7d9bd05d9b6d5716d80aa79afd7b5effbbdb1c128b6100e298a10ebf4ef873"
+      "bytes": 5967,
+      "sha256": "bf3883a5ae19983039df3cafa73288ea3b171211503277f90c79c0e0e6dfb829"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R225-CARRIER-CONSISTENCY-20261010.md",
-      "bytes": 4605,
-      "sha256": "8fcbfe5f8553dd54e073df92d5cd541468fb273b4432f3420a02f7fce20c14af"
+      "bytes": 4625,
+      "sha256": "dc0af5b1d9ffce3edee6c973057b85c009a9c0066f98f9c2e547f7369f6ce044"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R226-PLAN-TAG-20261010.md",
-      "bytes": 5343,
-      "sha256": "a9bc99495d78ac96dbb30c57cb0331aa674751ea5447845aefec937af948a3aa"
+      "bytes": 5304,
+      "sha256": "f84d500e34e3eacb9a0af521e19f94e9952c23b2cf637f211bdf65fdcceccff7"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R227-RUNBOOK-CONFLICT-FIXED-20261010.md",
-      "bytes": 5436,
-      "sha256": "22799e1bb14fdf2d63dca73879fd0a5b5c37cfe295df18b496571181e69e480c"
+      "bytes": 5400,
+      "sha256": "0ebb1cdd921f33fec7d11e49ebc946d37e59ca2196c1563b891839fc6c8f15d5"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R228-ALL-CARRIERS-SYNCED-20261010.md",
-      "bytes": 5613,
-      "sha256": "0c44faf2e5157f89e561015e4b7426ac59e66bf76a06a0a71f9e045b1688678c"
+      "bytes": 5593,
+      "sha256": "adfca3b07d18418dc66025cdb4f145c3696f93df3255fa884edca3586a971b60"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R229-RULES-LEDGER-20261010.md",
-      "bytes": 6305,
-      "sha256": "24ea5ee036c329994745ef3101adaa017ab571246c53e7bf7ef3efa0dad239a2"
+      "bytes": 6308,
+      "sha256": "d77ed189ea5c72d5bcc1d6df1853e100e45dd35db04e7bb266367c0246228800"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R23-LIQUIDITY-CRON-AUDIT-20261009.md",
-      "bytes": 4658,
-      "sha256": "f7367477c83f494d6dad898b90730992426613afc980895eda01848fa64b55ff"
+      "bytes": 4757,
+      "sha256": "6a9864396cca30879b96b4538e99ce0b4317101c044a87c56d1ddb522638add9"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R230-FALSE-AUTHORITY-CLEARED-20261010.md",
-      "bytes": 5489,
-      "sha256": "bf1b33e5eba4669850eae10d46ec30b165b3a526fee2ec3c844d00e1799215c3"
+      "bytes": 5494,
+      "sha256": "321063c2098a0662e2551d891be1cc9639395b9953441d37162b4227b046006f"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R232-NEXT-STEP-REWRITTEN-20261010.md",
-      "bytes": 5341,
-      "sha256": "a2c625452bd26286c583f6f4c9238a702019941424fb1a928cc752125398a2e9"
+      "bytes": 5347,
+      "sha256": "f294c5df6c23ce380517fe19f5ff60994a73b11477bac1d671a3555a09f63e80"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R233-SHARED-NAMESPACE-20261010.md",
-      "bytes": 5834,
-      "sha256": "6e13d568ac95e6955eafec95d3ae38d192ffd5737e6851a07ae3383000045dee"
+      "bytes": 5793,
+      "sha256": "707ac9f6c49c092e26a825e12b6629aadc6f7d7cb9de4d87061d0d22e8803ffc"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R234-MULTI-EXECUTOR-CONFIRMED-20261010.md",
-      "bytes": 6472,
-      "sha256": "5579fd7cb41c042036f15fb8dbddc43c443ebcd199a49ecb51c000b07c966469"
+      "bytes": 6483,
+      "sha256": "b4064c60fc7a7e7b611c54955d74cbb931f491f9938a5d9dae04f5075b473dfa"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R235-CORRECTION-AND-SAFETY-AUDIT-20261010.md",
-      "bytes": 6948,
-      "sha256": "78a1d64161fa876527cdf31f1ba6ed785cf71cbe7b32a9fe52a54ac0d43da106"
+      "bytes": 6974,
+      "sha256": "9595d4283601415275f06ba4d8ad7e55277b6aafe134527505eb7b1ab3fd62bd"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R236-CASE-CLOSED-20261010.md",
-      "bytes": 5249,
-      "sha256": "9e3c7764f430b47799696d54174a2a01536b0aa8e20d211d3e25db8ec1858641"
+      "bytes": 5277,
+      "sha256": "b6ae046224fce420970ce312b6f335cf180ed3a049bf04550944b161a42c2dd5"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R237-BLOCKER-CLEARED-20261010.md",
-      "bytes": 6114,
-      "sha256": "0761d48526dee57bd850d527ee42fb81a63b036d8ac1d35c1a296963521026b0"
+      "bytes": 6138,
+      "sha256": "d975ee001bea69d869b722073a81f023f8a7fbc78741b01179468a50c7f079bc"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R238-PLATFORM-SCORE-CONFIRMS-FLAT-20261010.md",
-      "bytes": 7512,
-      "sha256": "60bb883d1911bbd9fbed608f7f9c2558833087755353fe5a14f643e2a15466c1"
+      "bytes": 7544,
+      "sha256": "acf303f503e99f2f69df742003609078f6e9f97a616dc6fcce7a1f057b80ce7d"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R239-CALIBER-TRAPS-REGISTERED-20261010.md",
-      "bytes": 6758,
-      "sha256": "598f64517549017f08109ca323ac3f67bce5313d745a2a01bcbc55e23785e970"
+      "bytes": 6741,
+      "sha256": "f970e2dbcc9d85ee0113c19d14e3badd26fee5b80ea86373e0c75d7e6702ae37"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R24-SEASONAL-DECOMP-20261010.md",
-      "bytes": 3451,
-      "sha256": "9a1abb39abbe8142a5a5f95f585d1ef435870c1d099b344553eef04b2282d93a"
+      "bytes": 3550,
+      "sha256": "9e7cc7f2513b0804a97f3e645f9ca33d4cb263e9aa818e9ae58e58719d5d36e9"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R240-RANK-IS-SORT-DEPENDENT-20261010.md",
-      "bytes": 6373,
-      "sha256": "6ba4ec3df835bbc43d7f74a5f23bdb75e0ef46c8499383eabc1e16d808e4c25f"
+      "bytes": 6325,
+      "sha256": "b4dba609d27d20330d31ad06fca4476915852689b9a15800f1cf53755755c0f2"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R241-CALIBER-PRECISION-20261010.md",
-      "bytes": 7813,
-      "sha256": "ffece2879d80b6be5f68cee408545b82a643fe7bd9d79b05aa733b9cb4f5a846"
+      "bytes": 7856,
+      "sha256": "5136426c37ad6b3a24102b9783c65819a0eaac5ac560c305a24047e639290499"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R242-POSITIONS-FIELDS-20261010.md",
-      "bytes": 6624,
-      "sha256": "c1eb07e99570be10f912ed67e66edcb46efcf54c55e586f057a3aa337e58e452"
+      "bytes": 6636,
+      "sha256": "ea8eca40b80a6c1f8f32b3cf1f3a84e3ea542fb4d594a82b8dfacedc88d84c3d"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R243-PREFLIGHT-AUTOMATED-20261010.md",
-      "bytes": 5820,
-      "sha256": "0fb267d0d764d2d3f368d43078988ba13bc1b20bc1b490f480ffefbeda257323"
+      "bytes": 5793,
+      "sha256": "256c6301c8a5227aacfe053c705c898098d93d8d9ea03af509a951ec1dfdae11"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R244-PREFLIGHT-CHAIN-COMPLETE-20261010.md",
-      "bytes": 6093,
-      "sha256": "9679c68038e056c4db17134e4eb80263c1b4004599ebd399d5e189118a9215b6"
+      "bytes": 6089,
+      "sha256": "d2758a6726bd900aba8258e9abec1a19d5073fb2d7bbb4090fe3de75bdecf256"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R245-HANDOFF-UPDATED-20261010.md",
-      "bytes": 5740,
-      "sha256": "c182cd25768604c31acf3f204e79251ea93fa3a5edaf2917137292460c04c4da"
+      "bytes": 5760,
+      "sha256": "56ad7f66b4d15470668a6a778c5f5cb646bed3ede4ed81fe61478b524ab96c44"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R246-RUNBOOK-TOP-AND-BLOCK-SINK-20261010.md",
-      "bytes": 5514,
-      "sha256": "1d800eb18057af1616c67a651b5f568309ecdd7d356fc726e739c26ff6a539be"
+      "bytes": 5491,
+      "sha256": "425b0062498367c24070d409ddf35c9056c416e62f7f4d6d002740dd4bb9f945"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R247-SEVEN-STALE-FORMS-20261010.md",
-      "bytes": 6527,
-      "sha256": "7b53ec928aae2b1b202ee0ac48431c682766cca47b3ca7a530b410d2c412bd6b"
+      "bytes": 6549,
+      "sha256": "c56398ee6000d1682450b91af29eb4b0a04d0a8d9db5125ba835c5c169f5ba2a"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R248-STALE-FORM-SCANNER-20261010.md",
-      "bytes": 5906,
-      "sha256": "bc7ce8cadc03b0ecf0116056cfd9d07b5a03d413f06137870b1131420306052a"
+      "bytes": 5924,
+      "sha256": "510a14b4b17746fbce8ef7bd1b7129a85007c6044a13172648decc8baa738912"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R249-INFRASTRUCTURE-COMPLETE-20261010.md",
-      "bytes": 6255,
-      "sha256": "6c8f09cfe80c82a73bb61e3959515459929a4168512630a7daa56ac9574fe992"
+      "bytes": 6271,
+      "sha256": "af141649a632b3a6d84505be1313fb9750a2445159d147538c1fd6159f53f645"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R25-VARIETY-ATLAS-20261010.md",
-      "bytes": 4169,
-      "sha256": "6289015a2bd0b5c01893f63465fdf8bf0005d0df3229eaf3cb3a1f95f7611a1b"
+      "bytes": 4241,
+      "sha256": "bc01c35a68d5c1aefa101ce7f5f4fdcd343f84dbdd127e6a34926db6d2531c2f"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R250-WEEKEND-GAP-RISK-20261010.md",
-      "bytes": 6869,
-      "sha256": "b87a7e75f8e8d809f4dde3faae2abe9933da83f72060fbbcf07c92604025729f"
+      "bytes": 6883,
+      "sha256": "088bd009efb76e0f78458bb81def0783c331551c7453a9bed27ae9d837617081"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R251-MONDAY-CLOSE-SYNCED-20261010.md",
-      "bytes": 5680,
-      "sha256": "502038920f540692310eb54c6501254e8954d9c1357700ff408c4c3a5f338e4a"
+      "bytes": 5675,
+      "sha256": "667068a1d1d1cfb00c08247c22b0229612ff09d9ab783d0f10f41a90f00cc8f3"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R252-LIMIT-LOCK-RISK-20261010.md",
-      "bytes": 7633,
-      "sha256": "fc0ea515420ba06af7fe950bd3887cd0f1bed8ac2cfd1d73f96ceec97776a9c7"
+      "bytes": 7649,
+      "sha256": "890d74f1fed4634e4b0caa1eecaf96ad883abf7f3514515473eed5ffec8ffee9"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R253-EVENT-CHAIN-20261011.md",
-      "bytes": 8718,
-      "sha256": "7c0fafda3ad4338e79fef31844296e1ef3082759bb6334ef0069788ef22f4b50"
+      "bytes": 8767,
+      "sha256": "23d5fdb823bb4f06d4750829bfe1830a56671fdc85b1163f8b57a552675f9387"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R254-GAP-ESTIMATE-20261011.md",
-      "bytes": 7057,
-      "sha256": "ff4f1385042d92395ce0a37c8e176a62ad7f84207d7d1c466264af76eb0d2f40"
+      "bytes": 7105,
+      "sha256": "9287d8f40c97baa7f42fbea415ac493d893f88bdad6f3dd32f8ecf1edd9decf7"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R255-EVENT-CHAIN-REGISTERED-20261011.md",
-      "bytes": 7146,
-      "sha256": "86ced7e11a0bbb28172f34bc112830037d9911837f46b5768006dac80818aac7"
+      "bytes": 7138,
+      "sha256": "2dab1391e3916dcadd2724fb2af65a20d387ce72a22ca930305c76cdbac5917d"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R256-ALL-LEGS-UNDER-PRESSURE-20261011.md",
-      "bytes": 7342,
-      "sha256": "57f560140b0d80e2c1a3079528030d36dc443a3edf050203c3070b9b251f9bb0"
+      "bytes": 7372,
+      "sha256": "a2acef49b7f10cdcbaf774aa561c9c01d3f9f1b367c22c7ca7a997eca161dde7"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R257-STATE-CORRECTED-20261011.md",
-      "bytes": 6348,
-      "sha256": "706f476b07e2e10eb2db29f058f759298af0789e23d58b1aad0bc5d710ba87e1"
+      "bytes": 6358,
+      "sha256": "b3d65573c59d8e668dd372ef794d69ac33b667991d3c67ec43f09f885b6eb9fd"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R258-DRIVER-MAP-20261011.md",
-      "bytes": 9831,
-      "sha256": "fba4044c991f9e58a6c94e6204063ae91fe12e2c58aa4a89250251d20fa485c8"
+      "bytes": 9881,
+      "sha256": "0271e29bcd66228925f2179c11c71f4e10863b9a370a72b5d33e30ffe01a4192"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R259-DRIVER-MAP-REGISTERED-20261011.md",
-      "bytes": 6008,
-      "sha256": "a82758fe1e65e5660eb3914194a4636f9b36aedf6ef3dd16d9167f736baf8d10"
+      "bytes": 5973,
+      "sha256": "87b4b16c838b6991c3ff25f42e4f84d8f10f79a94ceacd6bf6166f89b81ec290"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R26-COMPLEX-EVENT-MATRIX-20261010.md",
-      "bytes": 4166,
-      "sha256": "370c90363db5ca65ac9a050d85e46e5c6c825e4643ec1cdf576758b71a87fc98"
+      "bytes": 4265,
+      "sha256": "19d5484928f346d838896bed2c93c91004ae226a27d6d6dfaad227a4acf9dd66"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R260-EXECUTOR-CHECK-20261011.md",
-      "bytes": 7067,
-      "sha256": "6fdb0ffbb85126432bc6007c400446a4b883bd22b95c2333f70a20af8de24fc9"
+      "bytes": 7066,
+      "sha256": "345798f9ddb8f9c184c691008d686fcf1c0ef76f413de304df6b8dd0eb554cf4"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R261-RULE-WATCH-20261011.md",
-      "bytes": 6573,
-      "sha256": "3f2a0cde79886b03f91ff0f0a8b3fe1a0670edb74db5d9ec30cd54e49a387e35"
+      "bytes": 6546,
+      "sha256": "033c6b364eaa50bab7350efa0391e0451ec7e090684a1a9883353ef0df8fd762"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R262-MANDATE-MONITORED-20261011.md",
-      "bytes": 6319,
-      "sha256": "76886a0d17b35c7b146d30fdc30308174f23767761d0db951e2f717575a5e2ed"
+      "bytes": 6322,
+      "sha256": "1e877cd57a273a9a0c21d63bde76332b2a3e93861a8fd3561ccfe3e17b67ce05"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R263-ROUNDTRIP-DETECTOR-20261011.md",
-      "bytes": 6723,
-      "sha256": "2c4aebf5e30391e7def53c29f5c0306eb1dc255d9054e5aab2dffee45fcde668"
+      "bytes": 6725,
+      "sha256": "0c3565ac236e7c9127b1bb0aba0cc1153a922397e2f413872745fb53183c7a71"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R264-NO-SILENT-SKIP-20261011.md",
-      "bytes": 6179,
-      "sha256": "39b472069493bca6f937ed3bbbb5b70f5c75661c0698ec4664e422535620200c"
+      "bytes": 6185,
+      "sha256": "621d1455edcbff7b0adcd307ec91212b8268c9e6538cf465be95e1eb7754898d"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R265-VERSION-WATCH-20261011.md",
-      "bytes": 5856,
-      "sha256": "d46c2fa0d64957faf10f42a49c699ac44d07d91751ca68ee57066c7a685e5891"
+      "bytes": 5858,
+      "sha256": "754eb30d71ceb6f7bae67c8b0561fac47d539848df95e6f66cb2de9d9f3200f2"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R266-ASSET-INVENTORY-20261011.md",
-      "bytes": 6517,
-      "sha256": "53da047e1104f42904ca33045b518b8c3265d154afb04bb8db5f03b6baa3e94d"
+      "bytes": 6509,
+      "sha256": "7fd5635969a4a1a193c126fd80b7ee681c2bf2302f2702d1a368a92b3f931eb5"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R267-FACILITY-COUNT-CORRECTED-20261011.md",
-      "bytes": 6312,
-      "sha256": "b3b7defb0127f3182e4a68cd0b6b7e328f4f0f2a3761c730bc34358f1034f4d5"
+      "bytes": 6303,
+      "sha256": "380140778a0c11e2e61a422f1cda1c82491e8a352e218e558316fd03771e17df"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R268-NUMBERS-VERIFIED-20261011.md",
-      "bytes": 6311,
-      "sha256": "5d75dae07dd6ed45800d9b98f314d59ea1aad0499e4ac074056e2554376516f6"
+      "bytes": 6289,
+      "sha256": "684b6f949f290b4db59f61bc3e553c7f3a684019de9ab8fcd4e446ad218a0ea1"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R269-ALL-GREEN-20261011.md",
-      "bytes": 6523,
-      "sha256": "44a87a57e06e48f0c83056f6dadb68a78b78556ed40a9a7f52619951979e7c96"
+      "bytes": 6574,
+      "sha256": "b79ac20336f2362c809680e4dca61d558b9bdfa972cf4b4a0a84c0e24a24d62c"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R27-DELIVERY-CAUSAL-20261010.md",
-      "bytes": 3915,
-      "sha256": "9b48a64b17879c9207d19dbd76a3036da3841971874e62702cedafe9012ca774"
+      "bytes": 3987,
+      "sha256": "639acae4efefab46baaa1b3e2dc4a46d65d0599bcdc344887bea5edd0a558846"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R270-EXPECTATION-VS-ACTUAL-20261011.md",
-      "bytes": 8130,
-      "sha256": "6efce1db7fa42f29e85ef3714dddda032ad97411365f24ce6f6c147653133bf1"
+      "bytes": 8162,
+      "sha256": "3a8e1b331244e9b41bb31a48547ec9e6a3d311437bb319ca947b6de1dd06c8e1"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R271-RULE-17-20261011.md",
-      "bytes": 6205,
-      "sha256": "9b30e0c9ab465127b3edbda3ff4c617b6790c9bc85528024adb63af7a447248c"
+      "bytes": 6223,
+      "sha256": "797f15ea0fd8f39e23ae0a7eff140b04a259f41e7ccc23761c8596600c442099"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R272-CHANGE-CHECKLIST-20261011.md",
-      "bytes": 6285,
-      "sha256": "6dd229bed966ad3d5ee02dc4d79e7129d5b3a90869524d95ae4de3f8e509bd0c"
+      "bytes": 6294,
+      "sha256": "6e539ac9ba876c9581b2336e58e251a97692ccab9bcaa999b3d53fb81cd63950"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R273-HANDOFF-REFRESHED-20261011.md",
-      "bytes": 6148,
-      "sha256": "af4c8a92f07826b9739352720d8431630262d5519ce8b4ef2a407745b17086e0"
+      "bytes": 6152,
+      "sha256": "fe257027fc1676cf3d5e380ae50093662a4c62ad24feeca1ff3566fdb9ba109b"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R274-COUNTER-EVIDENCE-20261011.md",
-      "bytes": 8038,
-      "sha256": "66c2e93088b78c5c4727207822d320049ed6bf72022e56d78e9bfff6e2c926ef"
+      "bytes": 8082,
+      "sha256": "d676c09430764805c3ccf035b26e8b22e8ad036ca3606a33ecb1fe4113fbbeae"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R275-RULE-18-20261011.md",
-      "bytes": 6226,
-      "sha256": "edad301e8c73bbf0c61360f08d9ca79a119e63bb56b9696a50482d46c6f99179"
+      "bytes": 6258,
+      "sha256": "e436a1faf8c9f6acb9fbe93ef23eabcae9412d402fc13d5f1d9445dba29b9b6d"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R276-ALL-CARRIERS-SYNCED-20261011.md",
-      "bytes": 5670,
-      "sha256": "0ec42f55e767f130de5ef865eef365614bf71d2c9ce68e57af1a1e80d250a645"
+      "bytes": 5658,
+      "sha256": "3a6995210535c7416cc01fbb8776b6308774cc6024e708069646c7c368c7ab56"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R277-MONITOR-NOCHANGE-20261011.md",
-      "bytes": 5108,
-      "sha256": "6d0eee5e3311dbe8d14944544851156ea5e23a3a01cd845061729588e287d13e"
+      "bytes": 5145,
+      "sha256": "224d936c2b82f68fb7d67eb8e64082eedca033c3ed9d5b6e242ccfda98180e07"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R278-TD-DISTRIBUTION-20261011.md",
-      "bytes": 6480,
-      "sha256": "8435da57026f92f89435bfdaca53afd333d805fb46af7825806dea94ba8ed526"
+      "bytes": 6491,
+      "sha256": "951ef18817e91f1d3a69bbbff88dcdb2d6bbe27707886f4cfa319e88609be6bf"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R279-INCIDENT-AND-REPAIR-20261011.md",
-      "bytes": 6995,
-      "sha256": "d29a317a6a8ab3e6a773e3025495c136c9579d07f08bf97160634c7dbc192113"
+      "bytes": 6958,
+      "sha256": "9536b3494be38b1ab16d0b91329bde924284e12ed0a0cda2600d70a5a375d01f"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R28-CLOSE-TO-NIGHT-20261010.md",
-      "bytes": 3791,
-      "sha256": "a108d7981df0ade0259ba100c6e967398904c042143be07841b84aac32d36d48"
+      "bytes": 3890,
+      "sha256": "5d874d4d6ad9e687d05dbfe0a5886607796cb2500aedfff561770441844426bd"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R280-RULE-19-20261011.md",
-      "bytes": 6077,
-      "sha256": "a811b35e9784baebe855503eb903c906f4bda7c606571a169832e3e7ce9ffe1a"
+      "bytes": 6095,
+      "sha256": "f156216694e083f22bc24203be48416c4366dec641341cd52f35fd4bf45a0ba0"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R281-FINAL-VERIFY-1-20261011.md",
-      "bytes": 5311,
-      "sha256": "cb9be86d335ad0e1e78e508e11fdb98cfe833bd4e1abdf2c2d26393e745af8d2"
+      "bytes": 5350,
+      "sha256": "7b7ce981fbc8d8f3cc92be5e2ca0494163c2223432bcf8b349cf3477bc63fb0d"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R282-FINAL-VERIFY-2-20261011.md",
-      "bytes": 5913,
-      "sha256": "b3888dc7a892a6487f2d721717500a1be039eb17f822195559f6a33a6bf6e53c"
+      "bytes": 5924,
+      "sha256": "8f34595348c756f99198cbfc4950a19f98c57e2b2228695b0cde417660972f65"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R283-FINAL-VERIFY-3-20261011.md",
-      "bytes": 5864,
-      "sha256": "e218d085d8a0df4fa1acf99e83973c7a15c15aa12626eb2fd5da6d6f9d16acf2"
+      "bytes": 5910,
+      "sha256": "83c8abf40b0c3aafaa0120838a822e2b2097acda66aa339eeca66761e2fc1d28"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R284-FINAL-SUMMARY-20261011.md",
-      "bytes": 8033,
-      "sha256": "d1babcba1d584c0692b20a476833b28ced07bce21fc88b791e32ed82aef4c3ea"
+      "bytes": 8080,
+      "sha256": "c350d060a96193be0728801725720e8fbb757528c34729cb78dc9e3f7a3d6c04"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R285-FINAL-CHAIN-CHECK-20261011.md",
-      "bytes": 7137,
-      "sha256": "b95575aa267d48149d94cc014ec9ddea311e039748a435b518542ce65b6b313e"
+      "bytes": 7180,
+      "sha256": "b466a9e979a7dc2f180652226853cedeae8c856c7f8097153f70504ba1b9b975"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R286-FINAL-ARCHIVE-20261011.md",
-      "bytes": 6696,
-      "sha256": "67c605606a1354c19119e35d941ecb228d9ac2e8596a48a738972684b396799d"
+      "bytes": 6697,
+      "sha256": "534732aff3b6308ebd542ef5590667323197c6702c19efe3bc3904f101938eb4"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R287-HANDOFF-PREP-20261010.md",
-      "bytes": 8044,
-      "sha256": "ba9c400980fc16f6e3cfbb96d441ac5072070b7f34bcad819f984f629674c9d9"
+      "bytes": 8036,
+      "sha256": "eb4967eeefc06dd6214df375164682b9af3851bdf8a44810c847e3b1f7def527"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R288-HANDOFF-RECHECK-20261010.md",
-      "bytes": 10127,
-      "sha256": "8008602579427dbf79e31359697633be412e633bd28af151d0f574e30ee1ec0a"
+      "bytes": 10161,
+      "sha256": "b7884a1fc528e8fff4ba2afc399819507d44e38bbd5a1c9f2a63222643559d85"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R289-AUTOMATION-AUDIT-20261010.md",
-      "bytes": 11795,
-      "sha256": "817daa7917c82f2832e4a3a71352adaba0618f9b943cff45a55e11a7ed929bb0"
+      "bytes": 11819,
+      "sha256": "48659c24543f71849dc6d2665f0d6826172c2bedb15c655a06423878b03528fd"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R29-RATES-POLICY-20261010.md",
-      "bytes": 4927,
-      "sha256": "60da495b24608b4d315541d6563690fa8dd07eca55ba0b21b2d38cd8157b1fb7"
+      "bytes": 5026,
+      "sha256": "b6cc76104140a253151a6f7183178de73c3bf037df1610e731d1615ca9516bf1"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R3-INTRADAY-20261009.md",
-      "bytes": 4957,
-      "sha256": "c00fffb277f62436296668f0994f4a36031919f269307a45c15e5b2403ca0812"
+      "bytes": 5056,
+      "sha256": "03654fde84eb092d8b843128d00ed646c26d864ec911ad3aa6cbff25b8fc0683"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R30-BACKFILL-CLOSEOUT-20261010.md",
-      "bytes": 4265,
-      "sha256": "63a93f0ac3a0f950c708c4aa338618692c76a5d668924b384b7e3183d8386361"
+      "bytes": 4224,
+      "sha256": "89d1ce3e24ef65a43c610de0c405b58b639b69a17663d5b7c30724112121df95"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R31-VOL-MEMORY-20261010.md",
-      "bytes": 3211,
-      "sha256": "98ae4e23a21b973bae80520b7f8032587beb3977c6a3b9358fd4e45661df6a8e"
+      "bytes": 3283,
+      "sha256": "352eac537feea9473309179a0741c43c7683c91f942d345474a37c25741323d1"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R32-PAIRS-20261010.md",
-      "bytes": 3892,
-      "sha256": "511f57edf3856a352e03af9024ae1c83c1e3c4ac7617e915f17f687f6ebf4a6e"
+      "bytes": 3991,
+      "sha256": "bf425b0ee25865bf453c194a24976cee2201a9dc04e0c2178e9f2052be631e52"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R33-PAIRS-POOLED-20261010.md",
-      "bytes": 3238,
-      "sha256": "aa7fb2d8169fa3435a718047cebc0f532fc4576d1512559915fe068f1c94c805"
+      "bytes": 3337,
+      "sha256": "6a35a4a7160bb6601aa6300a415035725e94e76ee220726a578054cb47c31933"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R34-CHURN-20261010.md",
-      "bytes": 3457,
-      "sha256": "a479b1e14eadff1f29802e239aceacb19067614d3c7ba5c8a7decdbab2873cfb"
+      "bytes": 3556,
+      "sha256": "9a150c94e582ab396bb125799c0fa81cd46464e66e7df08068d206275ed6a747"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R35-INTERACTIONS-20261010.md",
-      "bytes": 4484,
-      "sha256": "7cacc991149ffd8a47758666ca8150e4f7bbb1415c87ff70a8976fa1f0a3793a"
+      "bytes": 4583,
+      "sha256": "2aaebd9d52da2e2037f237ebd44fe64d610e7e63c27dee608feeefa67d0252f1"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R36-STRESS-SELFFALSIFY-20261010.md",
-      "bytes": 4476,
-      "sha256": "2b9df0bf6f1c4dccd1da94692f39b401535dfa225f0e66dffb19ee6849e604e4"
+      "bytes": 4575,
+      "sha256": "8881facae26f3b2898545341b70d4ee25d928dfb86e81775687b988afc1b6770"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R37-LEGSIGMA-COST-20261009.md",
-      "bytes": 4575,
-      "sha256": "1a5fb5b523f6e0b156951bb4806547b84d1975768b9a8027083bcbe5f8fbef7d"
+      "bytes": 4674,
+      "sha256": "5c8e81b8f173ec6381225a59f51c7540a8c9ae0ab2870006f73fb4ba0912a86f"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R38-CLIFFS-UNMEASURABLE-20261009.md",
-      "bytes": 3592,
-      "sha256": "cbbd6297bd720fbdff720e618ba3778b19248038d3ca4281e93a245971393b38"
+      "bytes": 3691,
+      "sha256": "c923a7a80a701cdef8cbe7cbfeecbad7077943739e2f10b62c127c29612c125d"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R39-AUTHORITATIVE-ROLLS-20261009.md",
-      "bytes": 4705,
-      "sha256": "13fc5dc21965ff2896b9a65526b98bac871ca90677124dce6dee1ac2b54b10d7"
+      "bytes": 4804,
+      "sha256": "5ab5ecd6d82b098044f41013ba956f9047b0b62f3c91bc0242d746b206a2a2ab"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R4-CONTEST-STRUCTURE-20261009.md",
-      "bytes": 9715,
-      "sha256": "1baf78f2211a6d386c6e3e6cdaeb075e4010ced4a0c74d3dcd01113b7d8fcc0b"
+      "bytes": 9814,
+      "sha256": "7ce1658030eba414fd3d022486130a38726695eac024d70723c82a7285752512"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R40-CONTAMINATION-GATE-20261009.md",
-      "bytes": 3789,
-      "sha256": "697dd25c696142371ce99b15dd6cef920866f96450e26e0f1c3b91d34def4e5d"
+      "bytes": 3888,
+      "sha256": "f08ec99e90deeaa41e74f1fc4243b0329ead7c8b5952272091afbd3e3c1895dc"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R41-CONTAMINATION-PASS-20261009.md",
-      "bytes": 3621,
-      "sha256": "53d7071aab40f0cf1cafbd91a8821ffc92be1ec2547fbd4e42fdd0debd159b2e"
+      "bytes": 3720,
+      "sha256": "8c26450f4f412d63d342bc039a97c358e94fbb7999816ba30b594ac4cb5dcd0d"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R42-ROLL-EFFECT-AUTHORITATIVE-20261009.md",
-      "bytes": 4574,
-      "sha256": "805de873ec576430ffd59b2eab2afa59dfbd92fb8266d9771e11683894190ee2"
+      "bytes": 4673,
+      "sha256": "9dac009d9a5573a931797488f350de1024d5cd991132e88afd6eceb9d9cd3ed8"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R43-ROBUST-SIGMA-20261010.md",
-      "bytes": 3996,
-      "sha256": "6c08a7d9000a115b72beb208ddde1c71debc74f67fdcda015bbcdd34f9ad0aef"
+      "bytes": 4095,
+      "sha256": "103e648108c147357719826e84ea40690acc752dd45a4cb44d18fd3c9f4b94cc"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R44-LEG-DECISION-20261010.md",
-      "bytes": 3293,
-      "sha256": "09c484ed939b4636530d1e84da3c902d0e38f0f410e04b89521c65a5186222cb"
+      "bytes": 3392,
+      "sha256": "8c0bd09c40ae1d61c558a49a87e7a6fb7fc8e70582f43d40d7d6e6ab89b3877f"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R45-SLIPPAGE-CALIBRATION-20261010.md",
-      "bytes": 3854,
-      "sha256": "c4079ae9456dccce5237a5424d593c623ce9b279b1e700f44c36baa442b96968"
+      "bytes": 3953,
+      "sha256": "b67342bb3b476bab32d28cce677ab047e273bbd5cf391d8dd601a60580453794"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R46-POOLED-RV-20261010.md",
-      "bytes": 3851,
-      "sha256": "0e166f5d224813deae81e7d11b335a041f77961731031c2bcc982946771631ec"
+      "bytes": 3950,
+      "sha256": "df7922955c88494a53360c4846c9f2adbfacd0a4804fc9139682c0498ec42616"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R47-TSTAT-FIXED-20261010.md",
-      "bytes": 3290,
-      "sha256": "ef292f94a891c44a92de68f347ccb7e8ab4da98cf809a2309bff5177d94961f4"
+      "bytes": 3389,
+      "sha256": "5ab3d16b66f51f31298e67f8348b6910b6b1732d1acd471412584137129da544"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R48-RISK-BUDGET-20261010.md",
-      "bytes": 3308,
-      "sha256": "575989e1244ecec1d5bc4401a26f7b32c9dc1dcccadfff50fec72024eccd4561"
+      "bytes": 3407,
+      "sha256": "3b5b6c2f4b64cd83dd6bd4340a1837b51a19b659f9a292d8d826f90fe96a0018"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R49-NEW-ASSETS-20261010.md",
-      "bytes": 4206,
-      "sha256": "5bda4f63a392d64d9d60a60a6303eac0c9a407e840a43d3f670e1fffc493ca93"
+      "bytes": 4305,
+      "sha256": "5255fd6bfe9a811d27c24d5e2ba74bc7f8c8fb4c38aeb84cea1a57d9930c0c4d"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R5-LEGVOL-20261009.md",
-      "bytes": 5160,
-      "sha256": "eadb909ef896d0c290e4d804148d3819986b780398746dcf67b3eee932db07c0"
+      "bytes": 5259,
+      "sha256": "7af432f2ba6effbce2ef749abb27e01e5a16d07304f0cf2273c9e497e9d78959"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R50-BASIS-PREMIUM-20261010.md",
-      "bytes": 4702,
-      "sha256": "a1dd1ff652094806663de45cb32ed8575452539917e32f2566ceaa9e12ea8471"
+      "bytes": 4801,
+      "sha256": "c64c0bb94a98e7b6e7c4e2e336eb7146b2cf1e6e4010f6db846546b7add9cc5e"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R51-BASIS-NET-20261010.md",
-      "bytes": 4307,
-      "sha256": "94a033a0a64f83e61a2e728e69deffa2c1317b2639d4cc596792f39e120269df"
+      "bytes": 4406,
+      "sha256": "b2d010d2e45a3f5302cd99a770a659f2e7a26baec964fb5672fe4e76b9de3c11"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R52-BASIS-RISK-20261010.md",
-      "bytes": 4056,
-      "sha256": "b33ea7a2442a7b489e12d755a948a1ddd5080e363fc2600428e510d559fc3a7b"
+      "bytes": 4155,
+      "sha256": "993449254056fea93d00a12222764f3eecc3981c38f711b51b527592159b6948"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R53-BASIS-BALANCED-20261010.md",
-      "bytes": 3655,
-      "sha256": "12a47d60c159730084aa61a67dcbdfde0d52d9235e028dff96fb0d6ba66023bb"
+      "bytes": 3754,
+      "sha256": "1471dba36adb5e2b71bba64c3126aba59e93fba0c673e3ebd5880a36199e9eb4"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R54-CLOSURE-20261010.md",
-      "bytes": 3944,
-      "sha256": "bb84cba6f22e64fe8be487987125ce707ae81a02da3873ab2fc2ecdbfef6c7c4"
+      "bytes": 4043,
+      "sha256": "a765aaff2de19803e776d0678f2a1cfb4b0a5936a816233161dafebc87360165"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R55-FRESHNESS-20261010.md",
-      "bytes": 3584,
-      "sha256": "ff75bb37a32c800fcfbc1cba89fa83cde64e51c89cef373ed7bc6471390c563b"
+      "bytes": 3683,
+      "sha256": "305ad87a2dd0c706996eeeb2015d8e5ae4c43970c7cae349303209da94dc4117"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R56-HANDOFF-CLOSURE-20261010.md",
-      "bytes": 4202,
-      "sha256": "972199f4efc469d2ac25ba9b456f492d9d4cf6cc57927473fa3a0ee042afdd17"
+      "bytes": 4301,
+      "sha256": "a1b394d6cc1233eaf11476d1501c67c93ad22849c326cd05cf959c8ba601f0b9"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R57-EDB-STRATIFIED-20261010.md",
-      "bytes": 3358,
-      "sha256": "033eb26680bc72d539d08b9540addae5dbc7f93ce1cc60630c581e1261689382"
+      "bytes": 3457,
+      "sha256": "a4f302120798f4d8c27856acb9a09727618a83ad895e52ea678667bbc073cd8b"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R58-EDB-CLOSED-20261010.md",
-      "bytes": 4102,
-      "sha256": "e9545818f723b4de9bed26f0559f6a04f16a00096c0d5aedd8e04403237178ce"
+      "bytes": 4201,
+      "sha256": "f9489e43e2e763fc19421836268bd22db2363bc3c83484ac3deabe7cbf1a6936"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R6-RIG-20261009.md",
-      "bytes": 5317,
-      "sha256": "9ae4869c915e3f7ea261d6c7383d433ae16a24f1ef5a4a51b05682e0cdd31653"
+      "bytes": 5416,
+      "sha256": "67d9c87ded3a58c336f204042d30820a61af8ab1163db5c3fca42fab46e87cc3"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R60-NIGHT-RATIO-20261010.md",
-      "bytes": 4340,
-      "sha256": "d040e454145621cf02f03f045e588a6b4bf4aa59d3ce4ad84d9678050baf700d"
+      "bytes": 4439,
+      "sha256": "03e0d173995d244ff3e8e9b9a3e1461a5f0ae2c17728ba1ec19bc2788db2de56"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R61-RATIO-GATES-20261010.md",
-      "bytes": 3998,
-      "sha256": "a21ceffc907aeb9e3ea73a824fe601c3b996fd9b31d4237da3ab7d4ee73392ea"
+      "bytes": 4097,
+      "sha256": "0777d60803480c528087f960b6fba628611326429a9e2a1b89117abd177b06f1"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R62-TAIL-DRIFT-CLOSED-20261010.md",
-      "bytes": 3722,
-      "sha256": "dde975f69bffdf2b5e38b82260b4e4fe092c5cc39cf1ebf13d62ff81213e32ee"
+      "bytes": 3821,
+      "sha256": "ade2809de49d636f34cec762012bb3793484ab476f5bc9e7002b13ae42633d3c"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R63-PAIR-RV-20261010.md",
-      "bytes": 4469,
-      "sha256": "388598d388e3e3c6aa19cc8b0b2af0413c587de3e594ab5de7aee541df7434cb"
+      "bytes": 4568,
+      "sha256": "ce2be6ef9c145a5eb8ae6ca037c054d4b1f6af827f29c446353de1de192c867d"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R64-JJM-DEDICATED-20261010.md",
-      "bytes": 4065,
-      "sha256": "b84f410bf5ebcebb9f4c5087d2db5bf039980f30c4ebf6d9a254c52e780c53c4"
+      "bytes": 4164,
+      "sha256": "73eb63fba2a2611cab3014f62d4fc4e27052d3aa4c4fefee5f04405a784854a0"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R65-COST-AUDIT-20261010.md",
-      "bytes": 3963,
-      "sha256": "7ec3f39b9e58dae30d34070190294cda25a3236cc8b61914bb860c45f58d7e84"
+      "bytes": 4062,
+      "sha256": "1ea2cb04c98bc4b04e1a55f5ced104e1e17fe025b3a58a2f09bc4d89ee5540a5"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R66-CHAIN-GENERALIZATION-20261010.md",
-      "bytes": 4292,
-      "sha256": "89ec1ba03d32a3261f83f0b5ab203c471a4bf578bddd68861a83bf80e5266b7d"
+      "bytes": 4391,
+      "sha256": "fcd6f2b2d355a7477a073526a070fe775c33d0d7a348157fe615ff98d31e2528"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R67-BOOKKEEPING-RESCAN-20261010.md",
-      "bytes": 4098,
-      "sha256": "261ddce922b430b8334ee9c5d5a9f5e39d81207a5f735cbca59fc7d1a2e66a36"
+      "bytes": 4197,
+      "sha256": "8ef308c3e5fc4976c6a6e156ed756118b47d33720870b1fa96b4a5682fa9d61d"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R68-CALIBER-LABELS-20261010.md",
-      "bytes": 3400,
-      "sha256": "a9901226f7a059d1658f70167e9740bdf709a2f6758c0308b3131f14a2b64cee"
+      "bytes": 3499,
+      "sha256": "8b9f54ceb41b255aba5deee632515d4bd64f8ea4ff5ad0aa7e1d1fa079a805d2"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R69-SKIP-DAYS-20261010.md",
-      "bytes": 4533,
-      "sha256": "f8ebc696e82da3d00256efa013f9e122315c4fe48466d79a2fb642e6f705f006"
+      "bytes": 4632,
+      "sha256": "905dcf6eb88dd78b6bf1fc6f181adf229905da7de9acb800170df0b4501720c0"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R7-INSTFLOW-COAL-20261009.md",
-      "bytes": 4424,
-      "sha256": "399739dfe037f7067fe7137c920d57e6b9020b0afab2902adf9fc96c854f3b60"
+      "bytes": 4523,
+      "sha256": "f09fb0c7f956d2d4bfe173cada47edaf44ed5e1106f15f74890a64de87a4132b"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R70-LEG-TCO-20261010.md",
-      "bytes": 3179,
-      "sha256": "f4d7dcadf39de8d3c9a95f32707d8567d96ee20b6313fcba76149c2277d016d7"
+      "bytes": 3278,
+      "sha256": "fb71e1f967c2dbc9ffc299fb4caed09310fb0dd93f1097426135cd7ef7205dd3"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R71-LIMIT-ORDER-20261010.md",
-      "bytes": 4555,
-      "sha256": "97c8a1fcd4b8c9e251438ded443a048fd9ffa63c831d9e5ca081d00442671fd3"
+      "bytes": 4654,
+      "sha256": "8034c79a5ad7aedfa34b75fe5b0643be329dce4c3b4f647a85e1f8e72af6b4cb"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R72-R5-VERDICT-20261010.md",
-      "bytes": 4913,
-      "sha256": "7bcce614a91726d21a5eaa08c14ad2e73d7a9ede482ed0b57dc5146688a1efb0"
+      "bytes": 5012,
+      "sha256": "dde7d2b3242ddb56e79bc7ec4a809f081855ca0f96f99ddce3ec955131a7c6aa"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R73-R5-PILOT-PLAN-20261010.md",
-      "bytes": 4611,
-      "sha256": "f716c16ccdf0173c20673dc3acf34c7619b38629dad4ccb9a46a429bfe1f6766"
+      "bytes": 4710,
+      "sha256": "9a6e0346115ccd29edbacf2dbaa5f144cb890b08f7810a3cad1173b0ff510026"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R74-LIMIT-CORRECTION-20261010.md",
-      "bytes": 4335,
-      "sha256": "0fc12a4d39d62d91dc141f64974ccc6a9eb99d9c71557c2cce91083cd4f4986c"
+      "bytes": 4434,
+      "sha256": "810479e5a9306fcbf0c8e5a3045d383be79c076c753bf2020ca21fcedf24a03b"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R75-CONTROL-CAUGHT-20261010.md",
-      "bytes": 4287,
-      "sha256": "777c2ce3a67e0da080d4b015e363077b17254307d07fbb9add4879149999cb61"
+      "bytes": 4386,
+      "sha256": "5fba78ce17c45196c06188de3cb836de12aacbeb4573d4f327fb5cd500489df0"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R76-CLAIM-FACILITY-20261010.md",
-      "bytes": 2875,
-      "sha256": "a7cfc662f69cc6e83892bf163d118b7531349aa1612478f8443775cde55680d1"
+      "bytes": 2974,
+      "sha256": "1baa75d703e8355cccea992d9e83b2945eabdd25148fe216e2951dcacf021c90"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R77-EXEC-MODEL-20261010.md",
-      "bytes": 4730,
-      "sha256": "5ff8740669e91cf1104f97b6f9fe66e11af73d9b86d35dac9837267e4f2dc32d"
+      "bytes": 4829,
+      "sha256": "2000834b022dd9837a3ab39c998c8bf60e49585fdf712fcefca145f74a2ae1cb"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R78-SYNC-20261010.md",
-      "bytes": 3386,
-      "sha256": "c0c53467c957f521feecb9fd747b7d0073c6cac201c9bdb3ab0e7ad9250dc66d"
+      "bytes": 3485,
+      "sha256": "e7cdbcd06f329ff03b1a2a73166ed73199e351fc5095fea13da7e7731baf1f5a"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R79-RMT-AUDIT-20261010.md",
-      "bytes": 4844,
-      "sha256": "1e1544d1c0e9d0bd885abeabfd8cd81c9f44d42b3d0c359f357adffc30149575"
+      "bytes": 4943,
+      "sha256": "5762672ee8b8c346ab9f107d0d1ee1cbd2918cf818bc6e9a5861ebcfcab7d82a"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R8-EXTERNAL-20261009.md",
-      "bytes": 14305,
-      "sha256": "c707c6d300cc372b795bc1d6131bb2e69746bd3ee0ba9c9f734f51a7516c24cd"
+      "bytes": 14404,
+      "sha256": "b9869a042857696b3b97b8a64e96888af3dad527e9a898b924da1f3341271f06"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R80-JJM-FACTOR-20261010.md",
-      "bytes": 3391,
-      "sha256": "aa46d7be46d8df30c253fb98887e66cf0566249270a8ec09c3e210e9076a5e31"
+      "bytes": 3490,
+      "sha256": "4e5b488553deb0d04978c580837a4bd3944d0cf5880e9a65d665e6c7586e897d"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R81-ACCOUNT-ALERT-20261010.md",
-      "bytes": 6211,
-      "sha256": "c5b66176ba1f8065401afbd373ca9adc680104c45eaf419d55bf9ded295b0399"
+      "bytes": 6310,
+      "sha256": "a5f31c00d2c4075d67fd5475d7554e1e28a42dc0c6b70ce6b60cabb7bde6498f"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R82-REBUFFER-20261010.md",
-      "bytes": 3231,
-      "sha256": "aee3ca6b0781d04a6e063e97eac17dfe05be72a0d6d7b5ff008c5a9193cafdc3"
+      "bytes": 3330,
+      "sha256": "c367d02d839278c36588f151d6809875e5814b0061b19ef47373ead793c76d84"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R83-RISK-GAP-20261010.md",
-      "bytes": 3863,
-      "sha256": "5f5f29650e6022a061083da155fd1bf3793a492dad24bf201322ebfbf82dff22"
+      "bytes": 3962,
+      "sha256": "7ff4ae9f4ff213d9060df18c0769b535e2144ca235a7839247c9d620c799b1aa"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R84-FALSE-DIVERSIFICATION-20261010.md",
-      "bytes": 3484,
-      "sha256": "03a77d74721ad64997e7bb39c807f6f5b02a3b13d367b9d4f2dc7a4992edd7ab"
+      "bytes": 3583,
+      "sha256": "f0e080e1993b14d67e22ce925f22281d36aa6045b9f06b9d69b4c05b5e550953"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R85-MIN-PAIR-20261010.md",
-      "bytes": 3814,
-      "sha256": "8c4cbd4cea75f2e1fd64ace41ebd13a1bc5f9b31d069050d0ca12c348f1cfe0b"
+      "bytes": 3913,
+      "sha256": "9f74021fba94aa9cd14870be02c941bb67333b2281e6a7982197efadb49bd362"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R86-DD-RANKING-20261010.md",
-      "bytes": 3564,
-      "sha256": "7cdbd2c9aab2310b7f4c6871a05ef93f049fdb68b6d256bbf8aba938e0ffe0b9"
+      "bytes": 3663,
+      "sha256": "b4161b33a8fd67b919037b200b4a561a8920b95b7fbaaf7d560ea9e5897f3265"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R87-CRITERIA-ALIGNMENT-20261010.md",
-      "bytes": 6172,
-      "sha256": "82d80081cf4d2f63f5b1223c9820a4d999a46d5f63a299a80cb6bf4c1ab51ca8"
+      "bytes": 6271,
+      "sha256": "35e250a2d7a5088b41f53566dfedfb43a67800effac519e30b948125d1a59c6f"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R88-R5P-KILLED-20261010.md",
-      "bytes": 4842,
-      "sha256": "3b7ef680466d258a10373964d3e1e068ea65baebd7db998781b4431ab7e91735"
+      "bytes": 4941,
+      "sha256": "24630045f8b80248012c1a0d572f4d2fd22c389e46c57f58245efbb28ca54e49"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R89-R34-WINS-20261010.md",
-      "bytes": 5201,
-      "sha256": "4d2069076f6ffdddfe23f4c4cc7ea4b54dcb8b9fe89d6dca0c2656e06665f532"
+      "bytes": 5300,
+      "sha256": "fb833a73484d70af09627e4fc90903247ec85b6d5dce81614e2a110e0ab90c02"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R9-FOMC-INSTANT-20261009.md",
-      "bytes": 7459,
-      "sha256": "98be658f1b12059611e85955c8b3ab81887a3cdd7c6d639a6a1eb08ca073cc94"
+      "bytes": 7558,
+      "sha256": "515e78b3ed2bff83ee87bc774f5a6d942307999f2607b85b48d9f5e3f26d75a4"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R90-COMBO-WINS-20261010.md",
-      "bytes": 4659,
-      "sha256": "99235f67dc851dd3c45a9605f9686d750f310160d067166a66aa0fb3a06c29f4"
+      "bytes": 4758,
+      "sha256": "b39684b1745e943be78f4e00e1b91afc7bca5f6e87e21782e27442ca8729cc98"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R91-LOWVOL-DAYS-20261010.md",
-      "bytes": 4536,
-      "sha256": "133ea96714dcc4a1900cbcc03c10e349bba31c2188359daa7a5cf6f2f9d007a4"
+      "bytes": 4635,
+      "sha256": "209f313c5250cca6f3b272ba51abb3d4e47fe3769e8c38b5853ce2aadbbd880a"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R92-SEGVALIDATE-20261010.md",
-      "bytes": 3709,
-      "sha256": "108f0fd36ce13673db1545c2a9066c0bd72154d3cfc91ae20f23c61eee0ffbad"
+      "bytes": 3808,
+      "sha256": "9c1dd6db40c6137d2c93ee9c7abe20ec35224f9a4ecf7f7e1ae54908664baa24"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R93-RESCUE-MENU-20261010.md",
-      "bytes": 3647,
-      "sha256": "5d37eebb1202a198f5fb77b2ec25bd7226ce3a7139d3ede4c02db313618ce381"
+      "bytes": 3746,
+      "sha256": "5510f5634ea6091a1e414b2646612d23ed0d0593562a74f1eb9ec34d2ddf52d7"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R94-DYNAMIC-LEG-20261010.md",
-      "bytes": 4221,
-      "sha256": "361a3458d47b5693f99ab63432c9abd00b8ad463e50b838cfb2d3785ad536414"
+      "bytes": 4320,
+      "sha256": "3c224d8d700551317fd331266a2941c06d911477ae8faae8edd3400517970410"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R95-HANDOFF-CONSOLIDATION-20261010.md",
-      "bytes": 2956,
-      "sha256": "8d8889a1623d0179affce32e90bf78bf2f766c28f6504c1b7e56f4c022eeec5c"
+      "bytes": 3055,
+      "sha256": "8cea0d97f2a3281b6fefd12fefc93cb43a860963f51664401fb1710845d5ddcd"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R96-SLOW-SWITCH-20261010.md",
-      "bytes": 3820,
-      "sha256": "426228420c668d0feef6f616f9c99470de383afd5ab8d19a4bbe53f32773c830"
+      "bytes": 3919,
+      "sha256": "a2796626d874412d6f593e58e39f8ab875a4cd5ddcce095b9b5f98b7b1497c42"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R97-PARAM-GRID-20261010.md",
-      "bytes": 4495,
-      "sha256": "51bb246601d0d1aa2f3dc2cba1b13d3f8970038bc9f3e5065c42faf97630dc9f"
+      "bytes": 4594,
+      "sha256": "a6b2bd92cb36c2c94f8f0e2c4f02498a904487eb52036701f4139366316e66ce"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R98-SINGLE-SIGNAL-20261010.md",
-      "bytes": 3521,
-      "sha256": "5e1e36b237e8d418fe4f970e468a9ce63389547c99f74a850fbbf159eddf97af"
+      "bytes": 3620,
+      "sha256": "c44e037e5a3728e4a5cf4b55d6fb941e0e2902121fabb04842097a269039244a"
     },
     {
       "path": "docs/futures-cup-RESEARCH-R99-SCORE-FORMULA-20261010.md",
-      "bytes": 7054,
-      "sha256": "72ad0d5e63709c5016f8ad02894031e817b66708d6ad45539165d5c1e082a8c3"
+      "bytes": 7153,
+      "sha256": "181175fd98d78683fbd563f5f07a80a7d3e18fb2c842bfb9f1a3476867b01b31"
     },
     {
       "path": "docs/futures-cup-RESULT-SUMMARY-20261013.md",
-      "bytes": 12565,
-      "sha256": "a63ffe36fbb00e8c5a84c6cbcf30279954b5b28ac0cd425dee4535ce877ae210"
+      "bytes": 12664,
+      "sha256": "4aa9f1fa0f7bb42845b33056d100c9ada150540bcc82a97e894d398f53330a5e"
     },
     {
       "path": "docs/futures-cup-RESUME-20261012.md",
-      "bytes": 6759,
-      "sha256": "f99586a5e6c9f6686ae99726750e805c02cc44fdd39b09aa57e67a798773d6fc"
+      "bytes": 6858,
+      "sha256": "929dd2834049a614fd3242f9291b0114afe5e898fb9ac49b20c4ae76067ce715"
     },
     {
       "path": "docs/futures-cup-RESUME-20261013.md",
-      "bytes": 6617,
-      "sha256": "1a499b9d601107a8af53189b5f3bf64d5e0f572d23cc16db2dcb15373000b81a"
+      "bytes": 6716,
+      "sha256": "e0867d2ad7fd7f08a6e85a36840c31a0a78b382727eebd6cae1d7cac520d2a63"
     },
     {
       "path": "docs/futures-cup-RETRACTION-20261008.md",
-      "bytes": 4283,
-      "sha256": "cfda2a3ae411597cc7bb68c912c88a9c595ce022dfbc840f6a1232f2d649e54b"
+      "bytes": 4382,
+      "sha256": "143dcfa2f31d71ddba22dd1ac4213cb54abd58356f5c6f92308962ae3438ebd4"
     },
     {
       "path": "docs/futures-cup-ROUND-AUDIT-20261010.md",
-      "bytes": 28956,
-      "sha256": "9add161bb9ffcf8c6492bb263473bd046b472e52ea16ee8d88e0475d79f24888"
+      "bytes": 28826,
+      "sha256": "261eed9a2a4c9cf32719602d996b59431744732cac4421a5407d4319cb75c56f"
     },
     {
       "path": "docs/futures-cup-ROUNDTRIPS-20261014.md",
-      "bytes": 2703,
-      "sha256": "5813b6d3fe7f2dea99db8974de4127b88fadad16d88a01df414437ad3d6095d2"
+      "bytes": 2802,
+      "sha256": "c7370218ff17de0eccb8d3e984a94f9cfd34b8aaf6e43e330821231cf8d25727"
     },
     {
       "path": "docs/futures-cup-ROUTINE-CHECKLIST-20261010.md",
-      "bytes": 5766,
-      "sha256": "962502fd86e2a55e6e7ebc98f7b71239bba53a8877822fdb01e8aa90cc91beb3"
+      "bytes": 5865,
+      "sha256": "65eee3d10378a3244875bfd51676120386996e6d8b7f3eb0a13d9fa59a6d78f2"
     },
     {
       "path": "docs/futures-cup-RUNBOOK-20261010.md",
-      "bytes": 310741,
-      "sha256": "1f68a9f0aba71e420776b1185d434b0752a20aff5acbddd6e6805f706961644d"
+      "bytes": 310840,
+      "sha256": "cf6e67d21f212524ac1f951384b050f09751c62930f2f70408c1edd93f318c4e"
     },
     {
       "path": "docs/futures-cup-RUNBOOK-LOSS-20261014.md",
-      "bytes": 4645,
-      "sha256": "028858466d852d26219d357e905962342a54e93880f2760a11ee4f82cc0812aa"
+      "bytes": 4744,
+      "sha256": "90812745605dfbe063b98d7d7b0d4a6cdc483663c420ed7b4e45df7254c95214"
     },
     {
       "path": "docs/futures-cup-SCORE-CORRECTION-20261008.md",
-      "bytes": 6325,
-      "sha256": "c34a6c24d47da4215257e4a3a27a1e451877a3bbc45c64637a5387194f3f30df"
+      "bytes": 6424,
+      "sha256": "ade17c94787669c8b95e3f13817dd4e3e8bdb55540fde01ae4dfa57483294ce1"
     },
     {
       "path": "docs/futures-cup-SCORE-RULES-OFFICIAL-20261008.md",
-      "bytes": 6653,
-      "sha256": "3fb1bf807a3d7fa5bdfbc054956dfb18b3b15e1eae7ee6225386f0303c90346f"
+      "bytes": 6752,
+      "sha256": "d5c9ecb0a01e6d3b31e0cf53b72cabc02cd47115a8596105fb047bc30fc71ed5"
     },
     {
       "path": "docs/futures-cup-SETTLEMENTS-OK-20261008.md",
-      "bytes": 3508,
-      "sha256": "a78eeb017f2b373b694eb626ae7a7ccb8cf5abfedcc6bc1cd4f8a884d3c23cb8"
+      "bytes": 3607,
+      "sha256": "e416279548fca2c12ffdbd1994dfeb15e340f559a5b580f8c90b01a6074daee0"
     },
     {
       "path": "docs/futures-cup-SIGMA-5-GATES-PASSED-20261008.md",
-      "bytes": 5484,
-      "sha256": "8f5489c63a99676396d99b6d320b2767477657828b6a013211e4ce77ad9af443"
+      "bytes": 5583,
+      "sha256": "bd8b0a59fa45ea6c6fe1ecf7d355dd562c37823ee1a942f5213cdd56f384fdea"
     },
     {
       "path": "docs/futures-cup-SIGMA-NATURAL-OOS-20261008.md",
-      "bytes": 4797,
-      "sha256": "8b1642733a943f570a6b9f4db12f56698b6973bc31c3738f7b8fb6c55bd5aade"
+      "bytes": 4896,
+      "sha256": "f96ca3dc090de1ba35cfcc87eabf7c514e8859f465e69ea8f79c64b88773c740"
     },
     {
       "path": "docs/futures-cup-SIGN-SWITCH-FALSIFIED-20261008.md",
-      "bytes": 3756,
-      "sha256": "6e426483ac8e94185a61a92d2dd72b1f0ea037c4bb0e01246d3f705f23ee6bfa"
+      "bytes": 3855,
+      "sha256": "d9494dbc377d71ab43f1580077d637d5cc041742493282369eef92cef4cd8d91"
     },
     {
       "path": "docs/futures-cup-STATE-OF-LINE-20261016.md",
-      "bytes": 7728,
-      "sha256": "3c21a0a2ffd5c06365942e8f8d6d74aba53bb69fe5afca7e55b8d34a508d8115"
+      "bytes": 7827,
+      "sha256": "e1adbcfe426a386c9c2a01330d54b5724e45157067aa8cc8c01d95c2984cee2b"
     },
     {
       "path": "docs/futures-cup-STATE-OOS-20261008.md",
-      "bytes": 4184,
-      "sha256": "808081d2910802056bffa3a1ef0c0a826c71a6ea1287a595f1c8e7e2f711ac9f"
+      "bytes": 4283,
+      "sha256": "c0d77638ae0ea8319c3d0afe78b61c327233d945e3084c93e12dba583051daa2"
     },
     {
       "path": "docs/futures-cup-STATE.md",
-      "bytes": 793650,
-      "sha256": "e82d18bd104b08efa4e9662038a35cd8265f734d8dd944c24c4cce01bdbcca5a"
+      "bytes": 793749,
+      "sha256": "8e6bd1943f862514788c97824bacca9174dc1593caa447bf9bbea72ca1c3a9b4"
     },
     {
       "path": "docs/futures-cup-STRATEGY-20261014.md",
-      "bytes": 17238,
-      "sha256": "dc20c120fdf65670ba02fc5f915a63145807ca5251e2dd2c932de729c383615c"
+      "bytes": 17337,
+      "sha256": "ccca833af2256b03881e9ad352b0c5667815179dd341fbc8d9a440bbc721eb5f"
     },
     {
       "path": "docs/futures-cup-STRATEGY-BACKTEST-20261008.md",
-      "bytes": 4390,
-      "sha256": "f2e2986ab6457b58568206849c3bb35857962edcf6d7dd951046a1d29b3ab808"
+      "bytes": 4489,
+      "sha256": "aff14cd238095d99e2766f86ea6e7cbf94334e44bed024aa27f039ee10b115c6"
     },
     {
       "path": "docs/futures-cup-STRATEGY-v10-20261009.md",
-      "bytes": 4571,
-      "sha256": "037ed0b6b35af24b3d1d20bb3151f148dc0c359bde9a1b12ff6e3a9526faf303"
+      "bytes": 4670,
+      "sha256": "efb370bb4d49bfce850758f3fadf7ebc56ef5b638e79b11050a9830687fc69bd"
     },
     {
       "path": "docs/futures-cup-STRATEGY-v11-20261009.md",
-      "bytes": 4344,
-      "sha256": "a6b97075d249143d811fb67eb7f794a0d0ea0156722a32847fe21fc1f02536ec"
+      "bytes": 4443,
+      "sha256": "bf3e382cc00412854658fa3654356530a985f8fe2258472b64214b100e7a740a"
     },
     {
       "path": "docs/futures-cup-STRATEGY-v12-20261009.md",
-      "bytes": 5047,
-      "sha256": "a96cdc5b3a04c722e9a3942d561b9a8fb8d262dabcc143523b1ce677a0ec851d"
+      "bytes": 5146,
+      "sha256": "596b0131a69e95211f33258bd5bd2b5fea1c61a9927089c816c8d21a80e13a50"
     },
     {
       "path": "docs/futures-cup-STRATEGY-v13-20261009.md",
-      "bytes": 6254,
-      "sha256": "d70ea3971d1b8e3a227505e4bd2a0206b8b11c16a9d1b6f3b90341d848be6cbc"
+      "bytes": 6353,
+      "sha256": "dd480566221ec2f50e3bd92ad3628ce33eced67054e0389135cd6276150e2b67"
     },
     {
       "path": "docs/futures-cup-STRATEGY-v14-20261009.md",
-      "bytes": 1503877,
-      "sha256": "f34b04323def18d3698c1151b3430c04abc84331f6dbd805b507f2af001b0281"
+      "bytes": 1503890,
+      "sha256": "288fde49aa93f740841cd614840c99106d9fdd43e68714ce12fca266ab061d2b"
     },
     {
       "path": "docs/futures-cup-STRATEGY-v3-20261009.md",
-      "bytes": 4739,
-      "sha256": "b237636814f234d9946cb349df61f04317bf41638d864ee85340ac55d19a056c"
+      "bytes": 4838,
+      "sha256": "7c7d1dfe37fa7be442d536bcca763f8bc510a03cb65f600060174246e8d6420c"
     },
     {
       "path": "docs/futures-cup-STRATEGY-v4-20261009.md",
-      "bytes": 5033,
-      "sha256": "2acc123b6c2c9123fcca847d11d335b76669eefe0b42027f2795da1b0770b81b"
+      "bytes": 5132,
+      "sha256": "bab38841427673def6e597e22b202ac99b2c63de9003f96d42190682fbd48181"
     },
     {
       "path": "docs/futures-cup-STRATEGY-v5-20261009.md",
-      "bytes": 5370,
-      "sha256": "d5ab3a52f6fd924a1bebd99e4df91912e0630134dfb14799a136fdfbfe7d30ac"
+      "bytes": 5469,
+      "sha256": "e86403c3969475a455030aed56fbf9e2f6849946f0854b492db0d5e057ab66a4"
     },
     {
       "path": "docs/futures-cup-STRATEGY-v6-20261009.md",
-      "bytes": 4028,
-      "sha256": "32887e50ea71e1c2b077b0f6dd0c0f03d69d863b669df7dd30622f09216b1010"
+      "bytes": 4127,
+      "sha256": "fd8912a007fdf848c54943e35679a4e83b4407cac43f024d818b30a4d4c0cf51"
     },
     {
       "path": "docs/futures-cup-STRATEGY-v8-20261009.md",
-      "bytes": 4132,
-      "sha256": "6b1de84de67c9b292858d7021bc0ba127c93c39b09c29938074d79ff00b895c8"
+      "bytes": 4231,
+      "sha256": "76c1f7dd4042b5abc5c235f5f1f152a840eca2c376f525903aecebdf54b79e15"
     },
     {
       "path": "docs/futures-cup-STRATEGY-v9-20261009.md",
-      "bytes": 4628,
-      "sha256": "0dd40942acbcab361bbf72d0e9a35957799b82c0a889e3e36f8cc186a56a37bc"
+      "bytes": 4727,
+      "sha256": "19572473298b227e3c13ceb3a4b5f424fe16308bce51d696919aa45b1bf869c5"
     },
     {
       "path": "docs/futures-cup-SUCCESS-20261008.md",
-      "bytes": 4858,
-      "sha256": "2b3c1c30a1d83d854488bbb0c7d29770bad31956cbd08313cabed3e3cbe12fe2"
+      "bytes": 4957,
+      "sha256": "cc3c6b498b83c002701cd75961f1d060ae6eaa8ca22d3d93ed787a6c9f7f1d3a"
     },
     {
       "path": "docs/futures-cup-THREE-TIER-CLOSE-20261008.md",
-      "bytes": 4316,
-      "sha256": "a0cae00d5d04785301a850234836e1d68283e0b123db46fc190cfee53062a92a"
+      "bytes": 4415,
+      "sha256": "0f389b5c572c58d334540b49fc9fc7eef1018815c452840051430b7e9a929aad"
     },
     {
       "path": "docs/futures-cup-TONIGHT-RUNSHEET-20261014.md",
-      "bytes": 39966,
-      "sha256": "6fe8d1b812dbcbe1d23f912c6117bbb8965c0897fa639ed6a79b7ac87a112d3c"
+      "bytes": 40065,
+      "sha256": "995006d2179ee8844b629902118ed979581d31c4417ca9354fdd822d0bf7795d"
     },
     {
       "path": "docs/futures-cup-TRIAL-LEDGER-20261014.md",
-      "bytes": 34531,
-      "sha256": "b743977ed9a44f931b72a56177fe98ce3f2ce26d71ab0ab0b4d0fbe8b01ca85d"
+      "bytes": 34630,
+      "sha256": "d669797e931f0002a05851672e896eb0a79b3bfbb8b6f612f50d10729765096e"
     },
     {
       "path": "docs/futures-cup-TRUE-FINAL-20261008.md",
-      "bytes": 5276,
-      "sha256": "cb9fa8fe5383226da0eabe79d21fecf531788fc1156cd6b5aafe6388adcc514d"
+      "bytes": 5375,
+      "sha256": "02b086b958269bda99c634d093287d7b4544fd768a9aa16f6ae84da1dfb9868d"
     },
     {
       "path": "docs/futures-cup-TWO-DIMENSIONS-FALSIFIED-20261008.md",
-      "bytes": 4348,
-      "sha256": "c7fa9d23d069a38182a1313d5096e9deb2fa1669102f3de5687ec46e357c34a1"
+      "bytes": 4447,
+      "sha256": "409412fe13eb9bac3f04e783d94e359d34746846eee8de7f48e9b89bf2cee39c"
     },
     {
       "path": "docs/futures-cup-UNPLANNED-POSITION-20261008.md",
-      "bytes": 3899,
-      "sha256": "86c5d12d4d2b3a173e0fdc836263a69844e7356e4ec7fff2b8d04132935d1c74"
+      "bytes": 3998,
+      "sha256": "a5f1017ffcc87f456f76bffbbcd6d07a86985e8e4ab6c8af5ae79f00e75fb68a"
     },
     {
       "path": "docs/futures-cup-WINDOW-STATUS.md",
-      "bytes": 31159,
-      "sha256": "dec56a0f2981e4b4eee6ba34946c1483233689877fbd02e8a55d6f2bf6464462"
+      "bytes": 31258,
+      "sha256": "05d222b27cc63de26d687c755a7343d6311e3bce135cff7a26f3e33f5ff150c4"
     },
     {
       "path": "docs/futures-cup-account-level-dd-20261008.md",
-      "bytes": 2047,
-      "sha256": "4f856c905cb71b99e5eff00b6f1c7cf33f8d17a2d3b5305d01ff6f0811ac4036"
+      "bytes": 2146,
+      "sha256": "002525a3128bff9853654f10444762034ecf2b826685d0c86a67e7f35a30d9d2"
     },
     {
       "path": "docs/futures-cup-account-not-ready-20261008.md",
-      "bytes": 4853,
-      "sha256": "fd8a897875c81d967e490eef51b495e76f1c0efaff076f4064d0b6cf7fa416cb"
+      "bytes": 4952,
+      "sha256": "4436e217674b2dbeafa1c6fec6676b6ac64c6003b5077c0c8e885c1e54c9d707"
     },
     {
       "path": "docs/futures-cup-adjust-selfcheck-20261008.md",
-      "bytes": 4750,
-      "sha256": "8cb0e2ee0069090194214e874d57afc80aef0521e1f4b31a2dfe6b9edd02d83e"
+      "bytes": 4849,
+      "sha256": "52cbc0757c675548c21262db7ed0ea9490274e3a15866bf99364b1891e0b58c0"
     },
     {
       "path": "docs/futures-cup-advisor7-verdict-20261008.md",
-      "bytes": 5870,
-      "sha256": "9b7f06bfeb499097ca7b7c26c78d9d142e9a9d36e54885508139c53eeb98885b"
+      "bytes": 5969,
+      "sha256": "dd1ad6b5522078cad0eecfeed9d27a0572a300dc69d5d152b4974e21de8043e3"
     },
     {
       "path": "docs/futures-cup-audit-final-20261007.md",
-      "bytes": 5085,
-      "sha256": "65c3b7990453e822171a1ae145d91845f94fe7b786c8c51ba7d82e585d7ec0e3"
+      "bytes": 5184,
+      "sha256": "0f18449c4cafdd29de96f488800a86fe980bbfdc3d2b7a0dd808cb3f872fe592"
     },
     {
       "path": "docs/futures-cup-authoritative-caliber-20261008.md",
-      "bytes": 5108,
-      "sha256": "8e29718c63e776f3647e5d1840500dd8ef070891c62c42bbf8eb893dcae581f7"
+      "bytes": 5207,
+      "sha256": "7906bc971a677bcb7114ed1923318b00100d4613e41f8a142a1cf534fb4aae2a"
     },
     {
       "path": "docs/futures-cup-authoritative-table-20261008.md",
-      "bytes": 4192,
-      "sha256": "5e3b3d20aa1e494904a386cdc1f8add1515a0b0edb5576a467e44e137f1b9acf"
+      "bytes": 4291,
+      "sha256": "5e84e19180fa2d2948c45aaec49d19b10a000af8e077f5a866a6183da0924410"
     },
     {
       "path": "docs/futures-cup-basis-result-20261007.md",
-      "bytes": 3702,
-      "sha256": "999f4a6d17a1c9320d7b1c2a5ade96edd33d4f24ad3151ac56b38588a27e837c"
+      "bytes": 3801,
+      "sha256": "69d2334064c7af8b474da2fc2301b295f340ef2e7b27151e7d8c46f30ec30a04"
     },
     {
       "path": "docs/futures-cup-blocker-m4-20261008.md",
-      "bytes": 4382,
-      "sha256": "15eed4a588880b651099f5e1e23e57e616176618b5d87f2155ff5e8f33a979be"
+      "bytes": 4481,
+      "sha256": "c32b2266198fafdc90e1ce2a8a3ebeac9df9037663d013a79bf26f444cc3bad4"
     },
     {
       "path": "docs/futures-cup-both-candidates-20261008.md",
-      "bytes": 4430,
-      "sha256": "66f054a8f271f9ef90f07b0e64e97ca1bc1947899a4e4a02471291c0549a00db"
+      "bytes": 4529,
+      "sha256": "40eb20e94cf42576c86523274cb8f0e03083a641a6a1fce68f8b75c2dc7784e1"
     },
     {
       "path": "docs/futures-cup-breakeven-final-20261008.md",
-      "bytes": 4599,
-      "sha256": "0a66874058ef8edf4cdf65032b2e0dfbbfb37b9e8b7416c4dcdb3a6f1b4b3616"
+      "bytes": 4698,
+      "sha256": "47c16c2a10695fdc8d91e54d82309f7673351f6be2afb7234693ba213a9649f2"
     },
     {
       "path": "docs/futures-cup-calendar-stress-20261008.md",
-      "bytes": 3436,
-      "sha256": "622f8b17716eb570443d8d6082c26be78638a893b7ec7a5a80d03c717e6f5f0b"
+      "bytes": 3535,
+      "sha256": "0ad4190ed73ed26f5104c840a93a46beeaafc15e21764b72c3b742e54fd6ec63"
     },
     {
       "path": "docs/futures-cup-caliber-fix2-20261008.md",
-      "bytes": 4492,
-      "sha256": "7de9819c88ea968ae89adca1dd3349435e5d162757060dfaab3bed40cd071dc2"
+      "bytes": 4591,
+      "sha256": "15706a60195616776601ebefb041b11e145410e54114ed950f3e0fa8b9b08984"
     },
     {
       "path": "docs/futures-cup-candidate-pass-20261008.md",
-      "bytes": 4812,
-      "sha256": "ae59118495308861cf7f63264ec2a2988caf34b1f9fb18c8e823d6836fd3baa1"
+      "bytes": 4911,
+      "sha256": "7d998c943a1179a80a1e551065538631274d927b7594f852f2c0b21863e9ff2f"
     },
     {
       "path": "docs/futures-cup-carry-final-20261007.md",
-      "bytes": 4789,
-      "sha256": "98f723e0d032f944abf2ebc44f9ecb369924f445c1bc050e377bc27ed6e97684"
+      "bytes": 4888,
+      "sha256": "301a5200544ddaccc8cc295a69ebf78e102f912bb0a8fe19339a9526baddecf9"
     },
     {
       "path": "docs/futures-cup-carry-settle-20261007.md",
-      "bytes": 3485,
-      "sha256": "38411d3d8cfee3d38d977e88e27e4cda1c5fb085e4d311ea4499c61192340374"
+      "bytes": 3584,
+      "sha256": "559a22f8054c8ebc7ecc899132f94306b7fc888e929c856c9b06b5ecf3c0c21b"
     },
     {
       "path": "docs/futures-cup-causality-pass-20261008.md",
-      "bytes": 4219,
-      "sha256": "a3e3f74592e752ac064de6bea01b5d92481f02acb8ea4c211b4e6f5b4d8aa816"
+      "bytes": 4318,
+      "sha256": "19a954d9574e79333f1655b6102ac635793414764972c52234c1b84e4a672932"
     },
     {
       "path": "docs/futures-cup-chain-definitive-20261008.md",
-      "bytes": 5291,
-      "sha256": "3d85ca4c4f48955c44ad85f58f98b3ea4ecb6aff6d9c909c1029e1be6354c882"
+      "bytes": 5390,
+      "sha256": "a6cb758010c2c26c1ab0028c5e49b848cd2628727ec295d2bdb2742d6eec68b8"
     },
     {
       "path": "docs/futures-cup-chain-rebuild-20261008.md",
-      "bytes": 3655,
-      "sha256": "e2d95ad6971972b29332d69e37dfa2844e30c71fc64cbbdd9ca50d4a78ed948a"
+      "bytes": 3754,
+      "sha256": "472c8ba423f229cf5a55fd44e905fc4bc285b9598211646ca0e3d0c4327a9577"
     },
     {
       "path": "docs/futures-cup-chain-vs-main-20261008.md",
-      "bytes": 4430,
-      "sha256": "d5722f6e4fe6cf6c5ff0261f7446446cf32798a8cc54b4728746d24105f7a685"
+      "bytes": 4529,
+      "sha256": "02d541011f6c78c87440be1e648e6e4db67ebbe14e1528048e96b48f06a6d1e0"
     },
     {
       "path": "docs/futures-cup-channel-E2E-20261008.md",
-      "bytes": 4705,
-      "sha256": "19e0a5b4652ed17c6382d3abd72edade9875d83f477652701be776cc5a576833"
+      "bytes": 4804,
+      "sha256": "2db2d6f00e0c5e003cca80a8debb92506fd6bc8ae8d7a7638f14c9c03fa7cea7"
     },
     {
       "path": "docs/futures-cup-channel-OPENED-20261008.md",
-      "bytes": 4744,
-      "sha256": "7a19313518121a5607dd158e3e4d3a1567f6796b06aacb2d29f45e627e88ebfc"
+      "bytes": 4843,
+      "sha256": "69a5e72ab53905ec1d88c20f3a33f227b33f9725ebb912c9a7327edf2bb275ff"
     },
     {
       "path": "docs/futures-cup-claims-audit-20261007.md",
-      "bytes": 6899,
-      "sha256": "4fa37a93ae570774918a51b6319d8098ab30491832bd00e3a653e5582fd849c1"
+      "bytes": 6998,
+      "sha256": "dc5a9a69738504ae631b7e73c1c9ebc515947193a6f05d28f758589d3506435a"
     },
     {
       "path": "docs/futures-cup-close-status-20261008.md",
-      "bytes": 2820,
-      "sha256": "302330b4be3ccd9341197ca6bf5028db5d2bbba9a52cc5e58b036838ca798be2"
+      "bytes": 2919,
+      "sha256": "20071f5550776eb15d9b51244dfe82dd8a9709ef4d6ac1caa6dfa963549472b8"
     },
     {
       "path": "docs/futures-cup-combo-split-refuted-20261008.md",
-      "bytes": 4421,
-      "sha256": "5677a8d701e90bb3db0c72319de729f2db2288e1a70c088a5062134e0dd5fed9"
+      "bytes": 4520,
+      "sha256": "cf7992bf15fedfdcc2675f468e0ee0222639a46b268abb054ca596b8c176c394"
     },
     {
       "path": "docs/futures-cup-composite-operators-20261007.md",
-      "bytes": 5322,
-      "sha256": "8d5a23e5158098cee99865564b796cc1b0c6c7c6fff9b145bd4d2c5a7b2229c8"
+      "bytes": 5421,
+      "sha256": "612b351f3da41171e49e7726176960f70bc5f5a3338a3409202e69a25ac9780f"
     },
     {
       "path": "docs/futures-cup-concat-verified-20261008.md",
-      "bytes": 3743,
-      "sha256": "0f14fc4a643c16394832a9cc9e077a78e30648961eae5ca033745f48a099ab18"
+      "bytes": 3842,
+      "sha256": "dba29519e5d89a7a7d20419172001b25e52250f9a2502b2a0939f0795dc0ceca"
     },
     {
       "path": "docs/futures-cup-cost-amortize-20261008.md",
-      "bytes": 4583,
-      "sha256": "d1e79a3c0af851b03a73ac2e431afe3dfed0b4ae77b22f7c51d729c755b115ac"
+      "bytes": 4682,
+      "sha256": "fcdf202c0d9f9345c225b7338657bdaf8ba916b99731354763237be1a7032fac"
     },
     {
       "path": "docs/futures-cup-data-inventory-20261007.md",
-      "bytes": 6738,
-      "sha256": "0ec44e26ab2918f630b8d92f0d59e9f59bc8657c6c1c86983b93c7533eb5ffe4"
+      "bytes": 6837,
+      "sha256": "da19d9acf1085af56eae2969e8d530459c35878780543ee60254ad686a9673c9"
     },
     {
       "path": "docs/futures-cup-daysession-pass-20261008.md",
-      "bytes": 6144,
-      "sha256": "4acda4c29bdf05d99f0604474867801305f3a0b380c9c8db305d74a3515f21c6"
+      "bytes": 6243,
+      "sha256": "1dddabc70d3bf3928b1c7426c2c9c49100fe39b55d76b8ebb7aac3099c4708b4"
     },
     {
       "path": "docs/futures-cup-decay-mechanism-20261008.md",
-      "bytes": 3722,
-      "sha256": "db628de97ff47f02f980008d09c9e5e3333820cd9c49fec6f215622dcc1d05ab"
+      "bytes": 3821,
+      "sha256": "2e4ef4e102749e9ddbda91ffeed5e6ad1ecd0fdd562a208de42907866b237ee5"
     },
     {
       "path": "docs/futures-cup-denoise-verdict-20261008.md",
-      "bytes": 4558,
-      "sha256": "d857821b6c1c18e349c6f3517ff5cf8d3525d4b802775813673cb8543969d702"
+      "bytes": 4657,
+      "sha256": "ae4f676f9584ebf32f97d3a1cca0a76e7a54970f0cc82a84819e0af59cc86544"
     },
     {
       "path": "docs/futures-cup-deployable-final-20261007.md",
-      "bytes": 5260,
-      "sha256": "ede08f55a048609bc365a33c1447ac41f8bd7552987766a4c8b1ee4b242c9f78"
+      "bytes": 5359,
+      "sha256": "08d6e02fe282fccd1f0a16fd12fc14390d7703be9190f141de71a69e2d5bab8e"
     },
     {
       "path": "docs/futures-cup-deployable-final-20261008.md",
-      "bytes": 6153,
-      "sha256": "cbf22d3428ef77682ec31f08e6cd4bd49c0ab1b86b1acf9c693bb176154accae"
+      "bytes": 6252,
+      "sha256": "36e1a81bfd5451439203f9e2813b2d3d2829a0d857000d3364f065b594aa971b"
     },
     {
       "path": "docs/futures-cup-dynamic-correction-20261007.md",
-      "bytes": 4929,
-      "sha256": "fc2fbbca6a9fc57ff256ba04070f1afc0d1aad8b248c63bba4bd46418ba25c0b"
+      "bytes": 5028,
+      "sha256": "78f920058941008f4f558d5b7bccc810bffe8a1f8d53ec61d0d89f32255ae2ef"
     },
     {
       "path": "docs/futures-cup-edb-scan-20261007.md",
-      "bytes": 4491,
-      "sha256": "9ebdd7a2da6d6db57be1fe3b4cd92296b84f86b99a25490e940f736985ff5bfa"
+      "bytes": 4590,
+      "sha256": "ffd31e3a317f0d057992a2f18200352ec4d236b870b20c208770cba43b311d01"
     },
     {
       "path": "docs/futures-cup-entry-1009-20261008.md",
-      "bytes": 3702,
-      "sha256": "0a14f432532e87a34874a3629e0d113d3521621dad44dca9bb5415a0a4f30047"
+      "bytes": 3801,
+      "sha256": "13f00ef38a32bc26a411038d6fd930d852245e176258474675d04fd6cd23d154"
     },
     {
       "path": "docs/futures-cup-execute-ready-20261008.md",
-      "bytes": 3714,
-      "sha256": "fa2d9bf59628e8592463a7d1b04fe25c089abfb6fe8e7a11f33d5b2680d90dce"
+      "bytes": 3813,
+      "sha256": "9cc6ed3937621748fae71a31f790b8425a341bfb2e9466a843a4e8e59f336648"
     },
     {
       "path": "docs/futures-cup-f2-dynamic-n-20261007.md",
-      "bytes": 4218,
-      "sha256": "cf5499978f4ec4e814afe0e1271721055eeee1cb346d004fbb8dac4664013d93"
+      "bytes": 4317,
+      "sha256": "e188850fa4d5701d4e8c03f25122ca169af77f5af585a4103bfcda1bcb64b50a"
     },
     {
       "path": "docs/futures-cup-f2-veto-refuted-20261007.md",
-      "bytes": 4689,
-      "sha256": "74d6534ec64f9b1b9b9898e2a316a5e3c16071b615c771b6b4b235666c264a23"
+      "bytes": 4788,
+      "sha256": "d36bcfcee6e3131b39929be657ff2a4bb0c5326e4d6a1c140b0b4fab4f0eecb4"
     },
     {
       "path": "docs/futures-cup-fees-correction-20261007.md",
-      "bytes": 3859,
-      "sha256": "8da95eb505d06062dbb02c01c300080a7843941dff0dc64c9f3c316229feaec5"
+      "bytes": 3958,
+      "sha256": "592e54ba73d43c391912f75ab1666704436d41b7fdc867cb1222cd2c51fd1761"
     },
     {
       "path": "docs/futures-cup-final-verdict-round2-20261008.md",
-      "bytes": 4759,
-      "sha256": "a045e8a2a6f505415b531ecb9ce52f55a2c82a89ce904ccde4cb738d68d3a4d1"
+      "bytes": 4858,
+      "sha256": "f19b653e6c6a6c97a5464ab862301a265e448642a1e18961681a1de4756400b4"
     },
     {
       "path": "docs/futures-cup-foreign-defect-20261008.md",
-      "bytes": 4895,
-      "sha256": "33bac1d63deabb0d319ef2a59e5866d87fb54fecb6a202357b7704a293d46e4a"
+      "bytes": 4994,
+      "sha256": "da29ac787dc163e0c7d074625441bac9b2250dbcec10f0984635243ec154d854"
     },
     {
       "path": "docs/futures-cup-foreign-driver-20261008.md",
-      "bytes": 4566,
-      "sha256": "f71d84d1d8711862055347f5231fccc726d13eba56c2ca592345b30434e95169"
+      "bytes": 4665,
+      "sha256": "947a408d427f4c81d8b56e606693b36405e9ac6a50d45472f03b2c38a3c1f410"
     },
     {
       "path": "docs/futures-cup-foreign-void-20261008.md",
-      "bytes": 4232,
-      "sha256": "b10b37b752015e354acc89e2740625e4912959d5e554954fb65c3595a11fdac0"
+      "bytes": 4331,
+      "sha256": "49c108135efddf8a8d5909056acdb7abb1d659dd471c624d1e41ebfe42cd7501"
     },
     {
       "path": "docs/futures-cup-frontier-20261008.md",
-      "bytes": 4110,
-      "sha256": "3af0b32426bd2f5a41e344b0c40ff5391a52f5f9baef63ba0f8d0ec582a6dc5d"
+      "bytes": 4209,
+      "sha256": "14bc9a955e79896a3923c5b124396779c53ee393abb7fb7d521f50867ce45aad"
     },
     {
       "path": "docs/futures-cup-gate-defects-20261007.md",
-      "bytes": 5283,
-      "sha256": "bb561db9bfc32f823d32156171d10ea400529f9a54dd444634e1ea1c9e4577df"
+      "bytes": 5382,
+      "sha256": "6b716958eed1d8516852e76e5e3ee7b756ee9e9d8d7fa5b9ec110a33f3dbcbd5"
     },
     {
       "path": "docs/futures-cup-hold-breakthrough-20261008.md",
-      "bytes": 4383,
-      "sha256": "bc12d3d5ffe1ebe958a1de307d466f9fc0edb2acfef64d8af355d6c6a71b5408"
+      "bytes": 4482,
+      "sha256": "f91f8da776226a159baa9c0bec9b9612438e008e50d9218244dbc8d5c0fda070"
     },
     {
       "path": "docs/futures-cup-holiday-gap-20261008.md",
-      "bytes": 5114,
-      "sha256": "23c5fecfc7293eb09aa2c239a9f16120ab8d7d6463f236d09b49ca1897a2c28d"
+      "bytes": 5213,
+      "sha256": "8fa16f87ed1addfaa7164a8b2df09c88447c6d5b679cce5eb261112cad991466"
     },
     {
       "path": "docs/futures-cup-integer-lot-correction-20261008.md",
-      "bytes": 4966,
-      "sha256": "4f6ef76b7bd99cba33b1bf3eb9b474df1f13f17e434360dc981033104b278ac5"
+      "bytes": 5065,
+      "sha256": "cca7a331dd8a6b62e93a08a94312fba64250839d180252aee3a441e315b3f5ed"
     },
     {
       "path": "docs/futures-cup-integer-lot-verdict-20261008.md",
-      "bytes": 4538,
-      "sha256": "8f51907b6aeaeb54192ffd3ba1488059814f1ea7135dcfb3539630a1d3b3f738"
+      "bytes": 4637,
+      "sha256": "ca0daa9c1867e8a0e0f6c39ef323df6a83367bf7872871c9ecde8d4a591d832a"
     },
     {
       "path": "docs/futures-cup-intra-reconcile-20261008.md",
-      "bytes": 9025,
-      "sha256": "0dc4fd032088600fe08e720b6be9a3bf2c430050e133e4e8b9bf8675c3d6561d"
+      "bytes": 9124,
+      "sha256": "67b57c6a1ab6080626f9d78508c745ced8b623606fe9eb88ec06881f75f08531"
     },
     {
       "path": "docs/futures-cup-intraday-deep-20261007.md",
-      "bytes": 5206,
-      "sha256": "ed909ab77fe66c14ad249864b66547962bce58f08cc5af20bbd1adacbab9e3bd"
+      "bytes": 5305,
+      "sha256": "7a6d59b46453a2c24edca3cfb448c0200178fe2427ab8552e7d3466b52aea308"
     },
     {
       "path": "docs/futures-cup-intraday-split-20261007.md",
-      "bytes": 3540,
-      "sha256": "0fcb27cb032d7fc5d32b0ffbf37e418d7f2e336cd4bd912da61a819111686481"
+      "bytes": 3639,
+      "sha256": "c43280280e2f3df94880830316298198ea64330305848425702608b39d79d287"
     },
     {
       "path": "docs/futures-cup-inventory-first-20261007.md",
-      "bytes": 4963,
-      "sha256": "9f20908773a9fa89e36c04b4c5ca01da59bbdd4ec3ad1f973bc22ee26ddba6bc"
+      "bytes": 5062,
+      "sha256": "133abeaf72d46499a936564e5ed00275013f5a96e3624122990432753569dab5"
     },
     {
       "path": "docs/futures-cup-ir-breakthrough-20261008.md",
-      "bytes": 5311,
-      "sha256": "a2b33953361be46331654032e923ec512117a3ee5ac7a16758888e2791240577"
+      "bytes": 5410,
+      "sha256": "db1eba084f1c0b6875b18970dfcd49ef1fa6fb17045398815962ecd4c7cc2213"
     },
     {
       "path": "docs/futures-cup-ir-neighborhood-recheck-20261008.md",
-      "bytes": 4260,
-      "sha256": "b3a3272c333e75a91554293ab9bae83df9999dfa4dd6853ce62d19508d58e004"
+      "bytes": 4359,
+      "sha256": "1ba4ded156d68a10ab2a9404f532c4ab933992ec3fa85af83ce3141da2bbb848"
     },
     {
       "path": "docs/futures-cup-kill-verdict-audit-20261007.md",
-      "bytes": 6794,
-      "sha256": "9e3fd94a0b17bdb12004d0053be263e17ffa6f36cc82fbf5fee72a70500d0567"
+      "bytes": 6893,
+      "sha256": "3f381655111008036f67d32e75e806794bf734addea3e1e5d62dca817f67fa93"
     },
     {
       "path": "docs/futures-cup-liquidity-artifact-20261008.md",
-      "bytes": 4907,
-      "sha256": "f3600e417a410f38ee82a6966d7025b9431b944a435768b834567f8d8fe4636a"
+      "bytes": 5006,
+      "sha256": "9841d156043287a9951c3ad835dc800daf3adfa36094a469aaa0107f67b3f566"
     },
     {
       "path": "docs/futures-cup-liquidity-gate-20261007.md",
-      "bytes": 3611,
-      "sha256": "5aa17f013ed0e91003d6021f9d0375a52d1add6b4443a5d0784542ab8fc0d80c"
+      "bytes": 3710,
+      "sha256": "2277633860928ff62e36bf1bde1d0938ee8260602e7daed2fe1dd9f29f8f457c"
     },
     {
       "path": "docs/futures-cup-list-verified-20261008.md",
-      "bytes": 4253,
-      "sha256": "eecc9c67ac889623c175bd7f96b3abeb0fb89e29847c05de3437893f0c584ece"
+      "bytes": 4352,
+      "sha256": "356e4c881c71783b4fca04a024234257e9318982f5bdaf570cecb48585a9c920"
     },
     {
       "path": "docs/futures-cup-literature-20261007.md",
-      "bytes": 5414,
-      "sha256": "5ab8d88bc003f3cae7e5c173e42cd17e66ad2ad9bffc5276bb65b2ba4557d4c3"
+      "bytes": 5513,
+      "sha256": "22a091c446cd16231b641418b2ca96f84a62eb80fa5b53c9d876ca8c0884e8d3"
     },
     {
       "path": "docs/futures-cup-literature2-20261007.md",
-      "bytes": 7010,
-      "sha256": "0435e2a56cba0acbc72e7ec52645c1a5dd50a0c2e9fc65ed4974762cdb28c5f1"
+      "bytes": 7109,
+      "sha256": "ebe03faefe21d9ebe2b87d81c78f35681f04830b816add481e91e87625b5f36c"
     },
     {
       "path": "docs/futures-cup-live-signal-20261008.md",
-      "bytes": 4626,
-      "sha256": "057f8feccd7c8f96f067db8fd6d509c0270e34d138bb241d54951b328aab159b"
+      "bytes": 4725,
+      "sha256": "de5a1270432fd0fa44825b78b7670941131c06ef8a896b5b6ba46b6dad5049ac"
     },
     {
       "path": "docs/futures-cup-llm-design-20261007.md",
-      "bytes": 4824,
-      "sha256": "cf2b720187b4979f297db1ca84732168487e30cf4e705894c96eee819deba47e"
+      "bytes": 4923,
+      "sha256": "bb3fc44991d0518cb34dce011782b045f453e5a398bbd26442fb67ad1103b8e7"
     },
     {
       "path": "docs/futures-cup-llm-equaleffort-20261007.md",
-      "bytes": 3951,
-      "sha256": "0a1ec1d8946456cd19865062945f7bb973c24d86755aa83e3c83a31cd322efec"
+      "bytes": 4050,
+      "sha256": "d5b34715dfc63c7c53779ec6fca50265d9ce2be5dd69cc0deb3b788b0c6cbb3b"
     },
     {
       "path": "docs/futures-cup-llm-final-20261007.md",
-      "bytes": 4566,
-      "sha256": "2ff5d00e2a63c82b0bed90f87fb0bc0a7b2a1b53cad2ddc22256d2334d7fa37f"
+      "bytes": 4665,
+      "sha256": "587711cc09e98a380b419c6c2fa815ac1724192b9b01f9dcfe14e3f4f70be49d"
     },
     {
       "path": "docs/futures-cup-llm-matched-20261007.md",
-      "bytes": 4424,
-      "sha256": "2a7a105d55ad2dd67f364e1a5fef8d2aa96fad9987066c01d4922b3de4d2c821"
+      "bytes": 4523,
+      "sha256": "88fe4120c4f0b9c29ecbe086d1e0c5c588623406447ec54ed1f0fa430347df2c"
     },
     {
       "path": "docs/futures-cup-llm-result-20261007.md",
-      "bytes": 4684,
-      "sha256": "3c3451fb84af5f5f6e3ddfa29758344bc099e2f151ea28e0430c6c8123aaa2bb"
+      "bytes": 4783,
+      "sha256": "4240c639fdc3c42cb3b09db234d1d033c8d960b05ce2f420d131178c89382e9f"
     },
     {
       "path": "docs/futures-cup-margin-correction-20261008.md",
-      "bytes": 4115,
-      "sha256": "dad036a8f9b44d4bfc51603eef9cb6d5bd04deac62d80b908d6e26cccf0ed2f6"
+      "bytes": 4214,
+      "sha256": "b1f5602828b9b1d2edfc2c9f65712fcf25b3d6f6f9aa051046433407bd719ccb"
     },
     {
       "path": "docs/futures-cup-mcp-launcher-20261008.md",
-      "bytes": 4190,
-      "sha256": "e16a08f3474bb39607bfdd00987299d6c905b186a8c8504f912b71134213b980"
+      "bytes": 4289,
+      "sha256": "3382862e209b727f923d7e105897197f65970023f1534c14f61d19a47e35f208"
     },
     {
       "path": "docs/futures-cup-ml-compose-refuted-20261007.md",
-      "bytes": 5100,
-      "sha256": "4aee0c71a0fe346221c67e20e7113fe563773ea1e07589febb44c35f4c133fec"
+      "bytes": 5199,
+      "sha256": "65e95b4a0bbe303557ed4c6cd86f9f737a209c92b11bbb21eddce59c81870bbb"
     },
     {
       "path": "docs/futures-cup-morning-delivery-20261008.md",
-      "bytes": 8209,
-      "sha256": "182ef58df0779e4422e9044a46751e97d49472f714008251426610f60b2addc8"
+      "bytes": 8308,
+      "sha256": "279fe253b934fd3528eda2fb2424618811e78a8e6942e8b87817ae3d3dd75e18"
     },
     {
       "path": "docs/futures-cup-night-session-20261008.md",
-      "bytes": 4660,
-      "sha256": "ffe6eac8af126a61f33d39ac98dba6effd58fc2b574c93739ff359058f3a3001"
+      "bytes": 4759,
+      "sha256": "b60a0d6f9f9d9f20b1756ae69098560ee518ac287d5e4374ae2e19c1d6fca57c"
     },
     {
       "path": "docs/futures-cup-objective-pivot-20261007.md",
-      "bytes": 4235,
-      "sha256": "367c71c1efd249455e9d3a0aef8e69acc5b6adbfbc02fbe2133e5188f67a38c3"
+      "bytes": 4334,
+      "sha256": "91344945d88d1218852404569706f4aa8b5e2a265d9d0e75c936c32974ea6a70"
     },
     {
       "path": "docs/futures-cup-online-weights-20261007.md",
-      "bytes": 4875,
-      "sha256": "0f81aa46032f59d5b6fb9a6c1d112f5f9c8919dff54c586fcd76c670c1c29aae"
+      "bytes": 4974,
+      "sha256": "b8837831f818f121b1dfc38d79b0f89012220afc4f2046e43304fe6079daf71f"
     },
     {
       "path": "docs/futures-cup-open-audit-20261007.md",
-      "bytes": 3708,
-      "sha256": "0f2907617989079910f29d2e9e460c1b1ba36622ceea8ac7ccd79352862b2276"
+      "bytes": 3807,
+      "sha256": "7a26818a5eabc7206f8b1c9e4722c3cc2f8603a41de9dedab9338f2087df5559"
     },
     {
       "path": "docs/futures-cup-operator-final-verdict-20261007.md",
-      "bytes": 6254,
-      "sha256": "83673c7b3f4a9ac22d9bff9f9372e81a7487a0e09a28bfabe7556ae4e5a635e9"
+      "bytes": 6353,
+      "sha256": "0556cd0c79d53de8182c207b5cd35a55dfe5ccc5fc4df79996514bd5f354981c"
     },
     {
       "path": "docs/futures-cup-operator-selective-20261008.md",
-      "bytes": 3632,
-      "sha256": "6ce210fd783b3801fb911feb7ae21cdadf309920cf8643db6314235a93e65000"
+      "bytes": 3731,
+      "sha256": "fb275d93a89b06a4eafee7f8308b62b98197ada672a50da66b352bfdb41430ce"
     },
     {
       "path": "docs/futures-cup-operator-verdict-20261007.md",
-      "bytes": 5710,
-      "sha256": "bfe562563fc72275e2af84d76613ed3adaea391a8fdbfa38decc131760821ee2"
+      "bytes": 5809,
+      "sha256": "c2654f10ce09ad5cb14c12f90ef485c063a000b094193480432c5abcbb7bf793"
     },
     {
       "path": "docs/futures-cup-path-a-policy-20261007.md",
-      "bytes": 9146,
-      "sha256": "de81830f396f5b8d02c252b7dabbbc2d64e53d69a37112fb1dd415be517ee17c"
+      "bytes": 9245,
+      "sha256": "bb04d6feb29e79d6ab21e0902887c50ce36acd48fff3e727a36e1b1bb22a9814"
     },
     {
       "path": "docs/futures-cup-percontract-blocked-20261008.md",
-      "bytes": 3474,
-      "sha256": "95c89c53d34f1be5442ef4177467ae0d06a18daf596885a3bc1b20497b40d54d"
+      "bytes": 3573,
+      "sha256": "efcb847d7a186aae5bb6b02dd009113a4f2e866dcf9e81791d6bb75d01894230"
     },
     {
       "path": "docs/futures-cup-percontract-db-20261008.md",
-      "bytes": 4598,
-      "sha256": "6b8764bd792228da72574bd8f2eef40e9e401d485ecc09c296256ceac84c2e7b"
+      "bytes": 4697,
+      "sha256": "7b3b0739141618ce964a294dcb59cb5c06eafa0c86778e033bdd45db808ee990"
     },
     {
       "path": "docs/futures-cup-policy-20261007.md",
-      "bytes": 16243,
-      "sha256": "891e0a7a714f9711d5eca0d1c2563f714f9100c7a9092229f454ade85c7c8bbc"
+      "bytes": 16342,
+      "sha256": "669ef88919a4edf8df3d721d389278f240708a72ca55e0b01482368a2ef64a2d"
     },
     {
       "path": "docs/futures-cup-preexec-selfcheck-20261008.md",
-      "bytes": 2926,
-      "sha256": "863a797a38ff49da104696063c408bc6ec2107fad90e7096bb5800b49fec3acf"
+      "bytes": 3025,
+      "sha256": "31bcfef43664d53e98f9655c8fb0536e65ba1b5ccaf5423d9a13847b2315835b"
     },
     {
       "path": "docs/futures-cup-q5-pass-11of11-20261008.md",
-      "bytes": 6433,
-      "sha256": "650f269399028b7316c10ac3365aaa93847fae39bf5d611930bb5966765f4e8f"
+      "bytes": 6532,
+      "sha256": "9d83b2f1b965f93a8dda7adb4d080dadfb1dab180579ebdabfb203d2282a76ef"
     },
     {
       "path": "docs/futures-cup-rank-weight-20261008.md",
-      "bytes": 4146,
-      "sha256": "9df246b127acf10a8cd45dfbaafc0f0bc5cba1a344873f726e3d96f58752df3d"
+      "bytes": 4245,
+      "sha256": "b1d6a8523c12e025fc5b33a305efd666aa0c4c95273fada3c6f7d130c6209507"
     },
     {
       "path": "docs/futures-cup-ranking-preserved-20261008.md",
-      "bytes": 4616,
-      "sha256": "c596c4191d9e7591339a69f3ac51a27a967e75185badba127439370afaef66d3"
+      "bytes": 4715,
+      "sha256": "d2dc35062901ccfaeaf898a67200ff5249e6a3bf92f2afcd118d400f5d8af1f0"
     },
     {
       "path": "docs/futures-cup-ranking-threshold-20261007.md",
-      "bytes": 4543,
-      "sha256": "66e157d05e395486d17e1c978f5400a8cdf41ab243f71d388680a287546f2d92"
+      "bytes": 4642,
+      "sha256": "3da57de38363c61dec5fde8e0cecf78de65c9e0ae1da1c65e3954818018a2677"
     },
     {
       "path": "docs/futures-cup-real-verdict-20261008.md",
-      "bytes": 5576,
-      "sha256": "37d4d56e603acb68d01ac934903e2859fc36db95dd1345301ba5560d2be0909b"
+      "bytes": 5675,
+      "sha256": "4b3957be318cfb643cfa80afc2b96e788f5b5235a1dbbf28271a5708867e68f1"
     },
     {
       "path": "docs/futures-cup-regime-40of40-20261008.md",
-      "bytes": 6490,
-      "sha256": "029fb76cc38036ec62fcd4fb83bf7c2df1755950d1aee95151e5ef918b2c0e86"
+      "bytes": 6589,
+      "sha256": "0b06a33ab38f4a40049f7f83a392e4e63306c9f0be12a9e8fd472eca7759cd82"
     },
     {
       "path": "docs/futures-cup-reopen-rule-correction-20261007.md",
-      "bytes": 4215,
-      "sha256": "7729cad693d17946ece3ce309b0a1472a2d2b71c6875fc310ccd5c47610a8587"
+      "bytes": 4314,
+      "sha256": "626ea289ec432de803535d4ad729ba785cc85750d328114cebc6b0f98f011937"
     },
     {
       "path": "docs/futures-cup-research-inventory-20261007.md",
-      "bytes": 6911,
-      "sha256": "88a17fbd769a468ccc2ba8f597122420ef12cbda3102b227a6ab7a4ab1b7f22d"
+      "bytes": 7010,
+      "sha256": "9c882882ed4067fead37f8f166f616eb5c207724418060d39728cdea43b7b1c8"
     },
     {
       "path": "docs/futures-cup-roll-cost-measured-20261008.md",
-      "bytes": 4168,
-      "sha256": "cc2380c57028b78b59b121b0b9eda252f7d9db43d99ede8957edb7453f3afc98"
+      "bytes": 4267,
+      "sha256": "89e7d5c8111b2e70b4df39d8f416deac59ec4f9bdf2a7266263a7e0247c96b4d"
     },
     {
       "path": "docs/futures-cup-roll-gap-20261008.md",
-      "bytes": 4077,
-      "sha256": "556fd8cecddc68ed23aa5ecd64092946df8fa7b3c6960aa54d860a7a68e92d5f"
+      "bytes": 4176,
+      "sha256": "a435770586f51d6f4b6d4febf0eba634cb1f87bb4a3ef454a102a490f60ec187"
     },
     {
       "path": "docs/futures-cup-roll-test-passed-20261008.md",
-      "bytes": 5404,
-      "sha256": "4d0976aa7309e51ed33ab14fad811cca50fd1909290d248b1f1850f555e91fa4"
+      "bytes": 5503,
+      "sha256": "a2964a7f6febd7aaf1cb68210f3ffaa89000176704fad7dfbc25a6d5cde59634"
     },
     {
       "path": "docs/futures-cup-roll-yield-20261007.md",
-      "bytes": 4098,
-      "sha256": "c3ea81ae33346ed56e38eb7d42fd06fd7374d785218f7a75071eac5b64b825c0"
+      "bytes": 4197,
+      "sha256": "c22200edbf5f04efdff5516583a6c36c6ae04d4e5871fddce665011b358401b3"
     },
     {
       "path": "docs/futures-cup-roll-yield-refuted-20261007.md",
-      "bytes": 4574,
-      "sha256": "af76a5fb975b260894a7bd0593a25e7fa823d81cd1515a20a3628fa7e83135ed"
+      "bytes": 4673,
+      "sha256": "b830064dcf44e16b40f2af1914cd88dd131061c4e92ec0e1be41d089c97277af"
     },
     {
       "path": "docs/futures-cup-rootcause-math-20261008.md",
-      "bytes": 5038,
-      "sha256": "f4840b2383a0c742760926765f64bc1dcde3374879bb9e84ce47b04681c909e4"
+      "bytes": 5137,
+      "sha256": "82536b2eee8864afb0cf26481c6d74c19a3ebef3dca48213b44e7f79a2c76b25"
     },
     {
       "path": "docs/futures-cup-round2-close-20261008.md",
-      "bytes": 4524,
-      "sha256": "0e4527e7af09b769980b205bef47f3d7cda5f64e2c632263244c5dd53bb696d0"
+      "bytes": 4623,
+      "sha256": "0c6254292dc04308c782905e3389c9e28323b00e9a6a0f2599961db05aed41b8"
     },
     {
       "path": "docs/futures-cup-round3-close-20261008.md",
-      "bytes": 4928,
-      "sha256": "3df846f1a98410008bdff98bca27ce4ddd11126d32683980b8b60a64bd0e2a4f"
+      "bytes": 5027,
+      "sha256": "f9b7a2bae3938f05b28eab962f3ff936eecc480a2ab4a0aa876eb3268f950f7e"
     },
     {
       "path": "docs/futures-cup-rules-live-20261007.md",
-      "bytes": 6587,
-      "sha256": "5d72c05d2cdcad6f937993068a3dbe6009a0d65701513361e1677a811301abc6"
+      "bytes": 6686,
+      "sha256": "9398459fa1f3cfc44602c0eada24eddfdcf7a8ebd3491af321ab83f95f2e9428"
     },
     {
       "path": "docs/futures-cup-score-pivot-20261007.md",
-      "bytes": 5087,
-      "sha256": "8b4e3035f12aee8ba3e160e8d28c4c57f7a78a9d9dfdb0c84d2e89e0764602c0"
+      "bytes": 5186,
+      "sha256": "d8eef0742497dd13a1867c4bc769a86d2845c1fbca5120741b7e8e626d566d04"
     },
     {
       "path": "docs/futures-cup-spread-measured-20261008.md",
-      "bytes": 4422,
-      "sha256": "a99b6517b62785b39b837385600d0e1f527a85e5c055f9884eb0f30e09c171d1"
+      "bytes": 4521,
+      "sha256": "e5ae3e48f3bc00bf7b4c9bd89615c16ab01d97e04fba720c7fe2cef06baf4925"
     },
     {
       "path": "docs/futures-cup-spread-refuted-20261007.md",
-      "bytes": 4698,
-      "sha256": "a2d513b7cc89adc6c33cb99ade691293f3f9c219c4bf31c7ce92f9e205d9b0c0"
+      "bytes": 4797,
+      "sha256": "a86fb73bd9c0e66dd3ec00a3f1816064a0bdf71fd400c979d0a1560b6dede2ae"
     },
     {
       "path": "docs/futures-cup-substantive-success-20261008.md",
-      "bytes": 5396,
-      "sha256": "589ca7c4b703ac6ee6f69450e799c99aeb33ae047a86975114d3cca475c00fd2"
+      "bytes": 5495,
+      "sha256": "8ddb0667af5bb41867362c6bca19137ce873d3452697f770fac23fb0b31696b9"
     },
     {
       "path": "docs/futures-cup-trial-rehearsal-20261008.md",
-      "bytes": 3528,
-      "sha256": "a003d9703b2265f3b4c50aa24357b1aebebaf2d72569dd5e2dba85c60487fdd5"
+      "bytes": 3627,
+      "sha256": "f894f09602317835eafff41483f8f1280380ac5a6fac88379c1606a1f3066c98"
     },
     {
       "path": "docs/futures-cup-true-return-correction-20261008.md",
-      "bytes": 4387,
-      "sha256": "dbd46aadd0a70a6ff2b6f6af909e9deb799d3513f3762c2086591266bc0f371f"
+      "bytes": 4486,
+      "sha256": "7ee97860fea4185e67f8eeded1012718a9b6842b4ca6fcf9af39d46b0e9efd88"
     },
     {
       "path": "docs/futures-cup-tsmom-refuted-20261007.md",
-      "bytes": 4694,
-      "sha256": "9d00ce2489b484fd397f119a3c6e01ae7cdcead2aa357c30dc99293f0819760e"
+      "bytes": 4793,
+      "sha256": "f425b6fea24fd650ea2a42ece81b7c8978904a02d0f3224a2085ccb502693b43"
     },
     {
       "path": "docs/futures-cup-voltarget-20261008.md",
-      "bytes": 5359,
-      "sha256": "9ec4c93fa2e40acc02ad1c7e9d1f71d0dd7e8418247cd025096571b5abacd608"
+      "bytes": 5458,
+      "sha256": "e8a4944d0b1b38d37dad8444c65a5e90cfaa798fab4af57abf2450e720b56fac"
     },
     {
       "path": "docs/futures-cup-walkforward-65of65-20261008.md",
-      "bytes": 6594,
-      "sha256": "c5875788b9d7b4b480a8f917033f0421887e64e8e8efa5b3892bef6cd9433997"
+      "bytes": 6693,
+      "sha256": "140e132c1b8cdf3131fdf50ca31533f7f18092ad2281831854057f8eb6543e73"
     },
     {
       "path": "docs/futures-cup-yearly-8of9-20261008.md",
-      "bytes": 5271,
-      "sha256": "7e39da9b1915929175fa8c7dd9d665965c63f473aa017813190f8cf013151814"
+      "bytes": 5370,
+      "sha256": "0c4bddd54e8c872157e48870fb62b06289e8449a887c9a802b522992c6fd5432"
     },
     {
       "path": "docs/futures-cup-yuan-significance-20261008.md",
-      "bytes": 4471,
-      "sha256": "708eb86b60c3ec0aa8e430711f380b48671a1804704d7378837db13d74440fe9"
+      "bytes": 4570,
+      "sha256": "aeed5fe11c284355dd9d19ff3ce35d3e40e4976a2b50e5837377c41bfe7da3f0"
     },
     {
       "path": "docs/gap-analysis-20260922.md",
@@ -4290,13 +4295,13 @@
     },
     {
       "path": "docs/mc4-conclusion-ledger-20261214.jsonl",
-      "bytes": 19480,
-      "sha256": "2cbb3f8514453cb6c7530067e666941c7549ef0a597010d9fdf478b19d0393be"
+      "bytes": 22415,
+      "sha256": "8184116bd0f156ff2c405254265903dd4f1a9327cb9916e3052fb3b8d8b8eb59"
     },
     {
       "path": "docs/mc4-conclusion-ledger-20261214.md",
-      "bytes": 5947,
-      "sha256": "ebf71bc11e397446633c3ee86373f92a14d32752eee8436ca8451f4be1373cf4"
+      "bytes": 13898,
+      "sha256": "473156098f28294ec7dbf4052c74caa3376ca4f4bd8d293aa1a0d53da40c92a7"
     },
     {
       "path": "docs/mc4-contamination-audit-20261216.md",
@@ -21085,8 +21090,8 @@
     },
     {
       "path": "docs/audit-20261004/memory-and-goals.md",
-      "bytes": 32980,
-      "sha256": "c93a73256956af4c612e252e2d7932030f86655212ebe1bd48e96c6e8ec39c83"
+      "bytes": 32984,
+      "sha256": "8cc2ccbc9f08605919f04c855239c20d2ab6af5f2948dd00b3cacaba633ead62"
     },
     {
       "path": "docs/audit-20261004/res-lit-Q1-Q5-verbatim.md",
@@ -23360,8 +23365,8 @@
     },
     {
       "path": "docs/audit-20261031/decision-lists-20261031.md",
-      "bytes": 35565,
-      "sha256": "6426170241405a55a9f9ed8baa8192f6781a840a4251407a4d8e85699b39c340"
+      "bytes": 35590,
+      "sha256": "06d581a7b7662df255f29ec5badef0c29fdf88885926139f20b07e850ca984a8"
     },
     {
       "path": "docs/audit-20261031/defect-train-manifest-relpath-20261101.md",
@@ -25125,8 +25130,8 @@
     },
     {
       "path": "docs/handoff-20260925/INDEX.md",
-      "bytes": 20733,
-      "sha256": "43eda9a0ed5744298a8e4f63946a5c2b5fe1b7cd481d3da773aca1474feff5fd"
+      "bytes": 20613,
+      "sha256": "8b8ac1057939b48cdaaad97047db3765fa86a7de7093b2374506a32325ad40c7"
     },
     {
       "path": "docs/handoff-20260925/DIGEST/APPLY-G1.json",
@@ -30380,8 +30385,8 @@
     },
     {
       "path": "docs/thesis/FinAgent_thesis.md",
-      "bytes": 34133,
-      "sha256": "aac5b00f9ca5a5db4d4e87a7bd9cc89b2dc4dd0480fd7a2b417aa9fdfe8599e6"
+      "bytes": 34247,
+      "sha256": "44bd52625c3c7f5af356ad29e7af5e33c771a704473873153fe0dd5c2f11d4dc"
     },
     {
       "path": "docs/thesis/README.md",
@@ -35859,6 +35864,11 @@
       "sha256": "5eea52bc1f510d6a292f63e5d94b585c4134fe20be19051186a560417e53ce3f"
     },
     {
+      "path": "scripts/build_ledger_md.py",
+      "bytes": 4700,
+      "sha256": "4259fc44c97dbd99195b589ce8fe47b0caef1ff5893fc3851a2a6473749bcac1"
+    },
+    {
       "path": "scripts/build_research_catalog.py",
       "bytes": 1515,
       "sha256": "9c9efad855725552290aaadc6be4516f766042fe1859dc4f2a2a1cf73306d3ae"
@@ -36059,6 +36069,11 @@
       "sha256": "725961f8111390dd67f70d3d69321a8b71b722eaa3229dd9273c2ddaf0389513"
     },
     {
+      "path": "scripts/count_ledger.py",
+      "bytes": 1469,
+      "sha256": "53144931ca067cf42e7c2d852ea8f42bd2eae57320ce49f2f1347961c8ff48fb"
+    },
+    {
       "path": "scripts/critique_sampling.py",
       "bytes": 10562,
       "sha256": "12121b717c8dcbee8a7ebeab48fbf080d627a5548798143e1fa911a470d50f73"
@@ -36122,6 +36137,11 @@
       "path": "scripts/delivery_month_test.py",
       "bytes": 6464,
       "sha256": "c2fc7685a47e00ab1a742cacafc998a20795cd6e4ed8eb3144161f9083349572"
+    },
+    {
+      "path": "scripts/demo_coldstart.py",
+      "bytes": 2268,
+      "sha256": "b8cb87c99f8e32e4db9a4ce122dbf077d3526a3a7258abf3c31930610ca89d14"
     },
     {
       "path": "scripts/dim_audit_v3.py",
@@ -44514,6 +44534,6 @@
       "sha256": "1893132dfdd24f1af984cf89b0fc0b15a9dd1edb52b638dd10664f506d4113ad"
     }
   ],
-  "total_files": 8902,
-  "total_bytes": 148776825
+  "total_files": 8906,
+  "total_bytes": 148853249
 }

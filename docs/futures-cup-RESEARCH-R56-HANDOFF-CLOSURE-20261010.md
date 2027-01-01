@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 56（真实时间 2026-10-10 02:1x）：✅ **交接块 000645 落盘 + NOW 净减** + ⭐ **跨源检查做成设施**（#70 机械修法）
 
 > ⚠ 触发者 = goal 轮 46 ·⛔ 未下单 / ⛔ 未写生产库 · ⚠️ 未提交 git

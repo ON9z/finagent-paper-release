@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # 期货线 · 新窗口接手简报（⭐⭐⭐ 第一页必读）
 > ⭐ 写于 `2026-10-13 01:2x`（周二凌晨 · 夜盘时段）｜ ⭐ **取代** `futures-cup-HANDOFF-NEWWINDOW-20261012.md`（那份**已过时**：状态、基线、策略、期望全变）
 > ⭐ **权威链（按序读）**：**本页** → `docs/futures-cup-STATE.md`（唯一权威状态） → `docs/anchor/LATEST` → 最新交接块

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 262（真实时间 2026-10-11 06:5x）：🎯 **补上"授权（`mandate`）监测"——⭐ 它若冻结，⭐ 平仓会【直接失败】** ✗✗
 
 > ⚠ 触发者 = R261 的待办（⭐ "按 #291 找其它'依赖了却未监测'的状态" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 实跑验证 ✓✓
@@ -72,4 +74,4 @@
 ⭐ ② ⭐ **核对 RUNBOOK 是否已含执行者核查（⭐ 规则 ⑮）**（⭐ 入口文档 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[设施 19（⑦ 含授权核查）](C:/Users/<USER>/finagent/logs/tmp/_fcup_monday_check.py) · [R262](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R262-MANDATE-MONITORED-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：设施 19（⑦ 含授权核查） (link target not shipped) · R262 (link target not shipped)（⭐ 今日无真单 ✓）

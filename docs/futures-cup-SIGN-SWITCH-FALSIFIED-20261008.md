@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 符号切换假设否证 + 分段图景（2026-10-08 22:1x）
 
 > ⚠ 触发者 = 「继续研究」

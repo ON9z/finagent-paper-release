@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 下午盘开盘前检查清单（⚠️ 2026-10-09 14:10）
 
 > ⚠️ 用于 13:30 下午盘 与 21:00 夜盘 的**开盘前**快速核对 ✓

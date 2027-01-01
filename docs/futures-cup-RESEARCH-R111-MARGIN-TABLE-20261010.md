@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 111（真实时间 2026-10-10 11:5x）：⭐⭐⭐ **统一余量表：C 不是"更好"，而是"能活过赛期"的条件**
 
 > ⚠ 触发者 = goal 轮 101（⭐ 落实 #129：凡满足门槛必须报剩余自由度）·⛔ **我未下单**

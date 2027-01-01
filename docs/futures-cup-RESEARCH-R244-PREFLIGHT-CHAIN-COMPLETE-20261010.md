@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 244（真实时间 2026-10-10 21:5x）：✅✅ **执行前检查链【8 阶段全部自动化】—— 设施 19 成为一条命令的总闸**
 
 > ⚠ 触发者 = R243 的待办（⭐ "核对 ⑤⑧ 是否也自动化" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 实跑验证 ✓✓
@@ -73,4 +75,4 @@
 ⭐ ② ⭐ **把 8 阶段链画进 STATE**（⭐ 一屏 ✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[设施 19（**8 阶段全覆盖**）](C:/Users/<USER>/finagent/logs/tmp/_fcup_monday_check.py) · [R244](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R244-PREFLIGHT-CHAIN-COMPLETE-20261010.md)（⭐ 今日无真单 ✓）
+**产物**：设施 19（**8 阶段全覆盖**） (link target not shipped) · R244 (link target not shipped)（⭐ 今日无真单 ✓）

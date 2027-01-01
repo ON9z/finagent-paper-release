@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 240（真实时间 2026-10-10 19:5x）：🚨🚨🚨 **`rank` 字段随排序而变 ⇒ 重大口径陷阱（⭐ 登记表 #48）**
 
 > ⚠ 触发者 = #269（⭐ "找【外部权威】证据" ✓）⇒ ⭐ 读了平台 skill ＋ ⭐ 顺手做了排序对照 ✓✓
@@ -72,4 +74,4 @@
 ⭐ ② ⭐ **按 #270 扫其它"相对字段"**（⭐ `rankChange` · ⭐ `index` · ⭐ `position` ✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[口径登记表（**48 条** · 含 #48 `rank` 随排序而变）](C:/Users/<USER>/finagent/docs/futures-cup-CALIBER-REGISTRY.md) · [设施 17（已修）](C:/Users/<USER>/finagent/logs/tmp/_fcup_zero_trade_snapshot.py) · [R240](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R240-RANK-IS-SORT-DEPENDENT-20261010.md)（⭐ 今日无真单 ✓）
+**产物**：口径登记表（**48 条** · 含 #48 `rank` 随排序而变） (link target not shipped) · 设施 17（已修） (link target not shipped) · R240 (link target not shipped)（⭐ 今日无真单 ✓）

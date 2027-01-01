@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 成本模型【实测修正】+ 本轮验证汇总（2026-10-08 17:4x）
 
 > ⚠ 触发者 = 提醒轮（17:31）+ 你的「验证测试」要求

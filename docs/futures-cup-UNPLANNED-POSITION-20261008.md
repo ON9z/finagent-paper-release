@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔ 突发：通道【部分打通】⇒ **有 1 手未平持仓**（2026-10-08 14:3x）
 
 > ⚠ 触发者 = 目标轮 41（⚠ 目标已 blocked 后的新提醒轮）

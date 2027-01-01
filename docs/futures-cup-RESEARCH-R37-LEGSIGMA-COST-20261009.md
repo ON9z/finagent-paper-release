@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 37（真实时间 2026-10-09 23:0x）：⭐⭐ **决策级数字补齐**（逐腿 σ · **缓冲 6.55σ** · 破缓冲 **0.08%**）+ 成本模型**校准到 −0.3%** + ⚠️ 费率字段缺陷
 
 > ⚠ 触发者 = goal 轮 27（顾问 E-C）·⛔ 未下单 / ⛔ 未写生产库 · ⭐ 全程取数包装 + 窗内首末可用戳

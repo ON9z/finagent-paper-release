@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 183（真实时间 2026-10-11 06:0x）：🚨🚨🚨 **重磅：平台侧【自动交易授权】全开（全部合约 · 无手数/日委托限制 · 到 2036）**
 
 > ⚠ 触发者 = 找"本赛规则原文"时发现 `panda mandate` 命令（⭐ 顺手一查 ⇒ ⭐ **撞出大事** ✓✗）

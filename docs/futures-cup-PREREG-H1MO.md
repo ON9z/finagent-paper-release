@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐ 预注册 ✗：⭐ H1MO —— ⭐ 日内动量（⭐ 日盘首半小时 ✗）
 
 > 🚨⭐⭐⭐⭐⭐ ⭐ **本件已作废** ✗（⭐ 2026-10-17 01:4x ✗ · ⭐ 见 handoff §130 ✗）

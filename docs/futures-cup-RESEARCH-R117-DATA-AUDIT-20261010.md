@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 117（真实时间 2026-10-10 12:5x）：⭐⭐ **数据构造查明方向：⭐ 序列疑为"指数/加权连续"，⭐ 价格未被换月污染（回测成立）**
 
 > ⚠ 触发者 = goal 轮 106/117 续 ·⛔ **我未下单** · ⭐ 一手：库内元数据 + 持仓量检验 ✓

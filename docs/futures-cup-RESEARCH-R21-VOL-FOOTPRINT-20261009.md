@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 研究轮 21（2026-10-09 23:3x）：⭐ 波动结论的**独立信道复核**（RV 两半都过闸 · 成交仅边缘正向）
 
 > ⚠ 触发者 = goal 轮 10 · ⛔ 未下单 / ⛔ 未写生产库 / ⛔ 未改执行脚本

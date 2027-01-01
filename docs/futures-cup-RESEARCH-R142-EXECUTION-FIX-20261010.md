@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 142（真实时间 2026-10-10 17:3x）：✅ **执行轮 —— 修复 `layer1` 两处缺陷**（⭐ 用户已点头）+ ⭐ 重大推论
 
 > ⚠ 触发者 = 用户"**我全部点头**"（⭐ 批准修正后的优先级 ✓）·⛔ **未下单**（⭐ 周六休市 ✓）· ⭐ **已改代码**（⭐ 用户批准"修 `layer1` 的 `held` bug" ✓）

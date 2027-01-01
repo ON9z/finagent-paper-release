@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔ 本文档**已作废** —— 里面有一处被我自己推翻的算术错
 
 > ## ⚠ 作废声明（2026-10-08 03:0x）

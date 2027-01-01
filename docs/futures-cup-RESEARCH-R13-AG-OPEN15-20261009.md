@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 13（2026-10-09 22:1x）：`ag`（银）**开盘 15 分钟**接住外盘冲击 —— ⭐ 本线**第一个通过机制复核的方向型线索**（⚠️ 但不值钱）
 
 > ⚠ 触发者 = goal 轮 4 · ⛔ 未下单 / ⛔ 未写生产库 / ⛔ 未改执行脚本

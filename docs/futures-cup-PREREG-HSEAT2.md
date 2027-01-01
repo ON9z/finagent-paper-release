@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 预注册：席位的**方向持续性 ＋ 集中度**（H-SEAT2）—— ⛔ 跑前写死、事后不许改
 
 > ⭐ **文件**：`docs/futures-cup-PREREG-HSEAT2.md`（本线第 24 份预注册）

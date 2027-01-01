@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔⛔ 最终定案（第 30 轮）：真链的边只有主连版的 **27~66%**（2026-10-08 14:0x）
 
 > ⚠ 触发者 = 目标轮 30（⚠ 库扩到 **20 品种 / 208 合约**后重算）

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 策略 v8（⚠️ 成本确证版 · 2026-10-09 12:3x）
 
 > ⚠ 替代 v7。⭐ **v8 的增量 = 用【已确证的手续费率】重算所有因子** ⇒ ⭐ **再降一个因子** ✓

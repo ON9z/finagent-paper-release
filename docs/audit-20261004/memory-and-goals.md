@@ -266,7 +266,7 @@
 | 7 | 「分钟模型重训到准确率≥0.60时，提醒实施方案二（**模型置信度占60%权重**）」+「How to apply: …… 若达到，主动提醒用户」 | `memory/finagent-model-retrain-reminder.md:3,31,37` | **过期**：触发条件已永久不可达（两个模型都 `ENABLED=False` 下线），但该记忆是 `type: feedback`（会改变行为）**且未标过期** | `src/ml/predictor.py:31,38`；`finagent-ml-daily-decommission.md:3` |
 | 8 | 「- 记忆文件总数：**463**」 | `MEMORY-FULL-INDEX.md:7` | **过期**：实测 467（差 4），4 个新文件在生成时刻之后落盘；且该索引**不覆盖子目录**（`archive/` 等 3 个文件永不出现） | `gen_memory_index.py --check` ⇒ 467 |
 | 9 | 「记忆文件总数」口径本身 | `MEMORY-FULL-INDEX.md:4` 头注「覆盖 memory 目录下**全部** `*.md`」 | **标签与内容不符**：「**全部**」是绝对词，而实现是 `MEM.glob("*.md")`（**非递归**）⇒ 子目录不计 | `scripts/gen_memory_index.py:68-77` |
-| 10 | 「[**项目定位+认知**](finagent-goal-autonomy.md) — 自主交易+高盈利(合规优先)」 | `MEMORY-INDEX-B.md:97` | **标签与内容不符**：索引给的标签是「项目**定位**+**认知**」，而文件内容逐字是「**目标**」（`:11` 标题「# 目标：自主决策交易 + 高盈利」）⇒ ⭐ 正是用户说的「表述不准」的典型 | 对照 `finagent-goal-autonomy.md:11,13` |
+| 10 | 「**项目定位+认知** <!-- link target not shipped --> — 自主交易+高盈利(合规优先)」 | `MEMORY-INDEX-B.md:97` | **标签与内容不符**：索引给的标签是「项目**定位**+**认知**」，而文件内容逐字是「**目标**」（`:11` 标题「# 目标：自主决策交易 + 高盈利」）⇒ ⭐ 正是用户说的「表述不准」的典型 | 对照 `finagent-goal-autonomy.md:11,13` |
 | 11 | `MEMORY-INDEX-B.md:1` 标题「域知识钩子」 | `MEMORY-INDEX-B.md:1` | **结构性问题**：全仓唯一的**目标**条目被分进了「域知识」层，而 `MEMORY.md`（行为规则层）**没有任何目标类条目** ⇒ **目标不在默认必读层** | `grep -n "goal-autonomy\|终极目标\|最终目标" MEMORY.md` ⇒ **零命中** |
 | 12 | 「中国金融市场**超级**AI智能体」（README）vs「A 股量化 / 纸面交易系统」（RESUME） | `README.md:1` vs `docs/anchor/RESUME.md:15` | **含糊**：同一系统三份自述口径不同（全金融 vs A 股；「超级」是宣传词）| `README.md:3`；仓根 `CLAUDE.md:3` |
 | 13 | 「提拔=风险调整+统计显著（**非 30%/年目标**）」 | `docs/allocation-engine-backtest-plan.md:246,292` | **冲突（跨文件）**：同一仓 `src/simulation/target_manager.py:42` 的默认目标**仍是 30.0**，且 profile 区间写 `(50,80)`/`(25,30)` | 三处并列见 §2 (C-4) |

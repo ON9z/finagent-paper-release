@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # 🎯🎯🎯🎯🎯🎯🎯 σ 归一信号：⭐ **天然 OOS 更强 + 随机化 p=0.0000**（2026-10-08 22:4x）
 
 > ⚠ 触发者 = 「继续」

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 166（真实时间 2026-10-10 23:4x）：⭐⭐⭐ **设施 13 一上线就抓到"大规模重复劳动"**（⭐ 本线有 ~35 件设施，我只记得 ~12 件）
 
 > ⚠ 触发者 = R165 的"索引缺失"诊断（⭐ 依 #189 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 设施 13 首跑 ✓

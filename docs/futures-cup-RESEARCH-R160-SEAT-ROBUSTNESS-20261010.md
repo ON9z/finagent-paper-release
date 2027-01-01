@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 160（真实时间 2026-10-10 21:5x）：⭐⭐ **稳健性：混杂排除 + 分段稳定，但"趋势性"解释被证伪；意外收获可用品种 `SA`**
 
 > ⚠ 触发者 = R159 的五条保留（⭐ 逐条验证 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ E144 实跑 ✓

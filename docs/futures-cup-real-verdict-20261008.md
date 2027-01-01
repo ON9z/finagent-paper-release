@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔⛔ 真实可执行口径的终审：**信号是真的，但拿不到**（2026-10-08 02:4x）
 
 > ⚠ 触发者 = 目标轮 1 收口

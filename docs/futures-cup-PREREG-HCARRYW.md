@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 预注册：carry 的**数周持有版**（H-CARRYW）—— ⛔ 跑前写死、事后不许改
 
 > ⭐ **文件**：`docs/futures-cup-PREREG-HCARRYW.md`（本线第 26 份预注册）

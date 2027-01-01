@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 230（真实时间 2026-10-10 15:2x）：✅ **⑫ 必核清单逐条核对 ⇒ 抓到并修好最后一处"假权威"**
 
 > ⚠ 触发者 = R229 的待办（⭐ "逐条核对 ⑫ 列出的 13 处自称权威段落" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ ⑫ 全量输出 ＋ ⭐ 逐条判定 ✓✓
@@ -62,4 +64,4 @@
 ⭐ ② ⭐ **给"已验证"类段落加【验证日期 ＋ 适用性】**（⭐ 依 #260 ✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[RUNBOOK（227 行 · 假权威已清）](C:/Users/<USER>/finagent/docs/futures-cup-RUNBOOK-20261010.md) · [R230](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R230-FALSE-AUTHORITY-CLEARED-20261010.md)（⭐ 今日无真单 ✓）
+**产物**：RUNBOOK（227 行 · 假权威已清） <!-- link target not shipped --> · R230 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

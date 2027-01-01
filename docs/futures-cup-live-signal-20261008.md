@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 实时信号管线打通 + 一个重大市场事实（2026-10-08 15:4x）
 
 > ⚠ 触发者 = 目标轮 44

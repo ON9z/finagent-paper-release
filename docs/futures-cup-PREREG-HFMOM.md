@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 预注册：因子维度的动量择时 ＋ 2017 硬分段（H-FMOM）—— ⛔ 跑前写死
 
 > ⭐ **文件**：`docs/futures-cup-PREREG-HFMOM.md`（本线第 25 份预注册）

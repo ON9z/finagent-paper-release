@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 11（2026-10-09 22:2x）：**非农 = 第二个被确认的事件类** + 逐品种 FDR 重检（⭐ 我自己抓出**两个**方法学错误）
 
 > ⚠ 触发者 = goal 轮 2 · ⛔ 未下单 / ⛔ 未写生产库 / ⛔ 未改执行脚本

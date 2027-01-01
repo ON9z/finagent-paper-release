@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 49（真实时间 2026-10-10 01:0x）：⭐ v14 写入仓位纪律 + ⛔ 新闻/LLM 数据不可用 + ⭐ 发现 `futures_basis` 资产
 
 > ⚠ 触发者 = goal 轮 39 ·⛔ 未下单 / ⛔ 未写生产库 / ⛔ 未改任何脚本

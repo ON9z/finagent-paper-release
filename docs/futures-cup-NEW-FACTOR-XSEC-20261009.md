@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 新因子重大发现：横截面相对强弱【逆】（2026-10-09 02:4x）
 
 > ⚠ 触发者 = 你的「检查是否存在乱下否证」+「继续研究」

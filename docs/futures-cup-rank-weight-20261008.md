@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 排名加权把年化推到 +8.10%（IR 2.74）—— 但回撤也过 6%（2026-10-08 04:3x）
 
 > ⚠ 触发者 = 目标轮 7

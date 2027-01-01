@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 194（真实时间 2026-10-11 10:3x）：🚨🚨🚨 **dd 档是【单向棘轮】—— 20% 的分数只坏不好，永不可修复**
 
 > ⚠ 触发者 = R193 的待验问题（⭐ "权益回到 5M 之上时 dd 是否归零？" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 复用 R104 的逐位证明 ✓

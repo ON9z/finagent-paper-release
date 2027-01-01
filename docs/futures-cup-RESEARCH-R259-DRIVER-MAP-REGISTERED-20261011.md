@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 259（真实时间 2026-10-11 05:2x）：✅ **驱动来源表入册（⭐ 登记表 #52 ＋ ⭐ STATE §零·补四 ⑥）**
 
 > ⚠ 触发者 = R258 的待办（⭐ "把驱动来源表入册" ✓ · ⭐ 依 #288 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 逐处改 ＋ ⭐ 实跑校验 ✓✓
@@ -68,4 +70,4 @@
 ⭐ ② ⭐ **检查是否有"内部因素"类的缺失**（⭐ 目标点名"内部因素"⇒ ⭐ 我是否也有该类空白？✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[口径登记表（**52 条** · 含 #52 驱动来源表）](C:/Users/<USER>/finagent/docs/futures-cup-CALIBER-REGISTRY.md) · [STATE（454 行）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [R259](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R259-DRIVER-MAP-REGISTERED-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：口径登记表（**52 条** · 含 #52 驱动来源表） (link target not shipped) · STATE（454 行） (link target not shipped) · R259 (link target not shipped)（⭐ 今日无真单 ✓）

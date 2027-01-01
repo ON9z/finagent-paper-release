@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 数据资产盘点（2026-10-07）—— 用户问「目前有的和没有的、没考虑到的」
 
 > ⚠ 触发者 = 用户原话：「**学习决策，多个方面入手，目前有的和没有的，没考虑到的，等等**」

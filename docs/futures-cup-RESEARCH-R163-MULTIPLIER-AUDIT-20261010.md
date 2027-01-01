@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 163（真实时间 2026-10-10 22:5x）：⭐⭐⭐ **全池乘数审计：22 个里 10 个 ≠ 10**（⭐ 设计选择被【正确数字】重新确认）
 
 > ⚠ 触发者 = R162 的系统性追问（⭐ "`SA` 错了，别的呢？" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ `contract-spec` × 20 ＋ ⭐ 实测 σ ✓

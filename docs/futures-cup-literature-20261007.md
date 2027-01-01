@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐ 文献研究结果：三大因子的构造 + HP 在我手上**测不了**（2026-10-07 夜）
 
 > ⚠ 触发者 = 用户「**网络、文献、科研、开源社区、外网等！！！** 如果获取不了请你安装插件，我授权」

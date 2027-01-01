@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 26（2026-10-10 00:2x）：⭐⭐ **"板块 × 事件"波动矩阵** —— 机制分得很干净：**利率渠道 vs 全市场波动**
 
 > ⚠ 触发者 = goal 轮 15 · ⛔ 未下单 / ⛔ 未写生产库 / ⛔ 未改执行脚本

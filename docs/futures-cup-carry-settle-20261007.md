@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐ 逐合约结算价自建 carry：两个诚实结果（2026-10-07 夜）
 
 > ⚠ 触发者 = 「继续」+ 上一轮的闸门缺陷③（⭐ **坏点根源 = 主连拼接跳空**）

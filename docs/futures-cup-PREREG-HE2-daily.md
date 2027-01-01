@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 预注册 · H-E2【日频 库存变化/水平 × 期限结构】（2026-10-15 00:5x 写死 · 跑前）
 
 > ⚠️ **本件在任何日频数据被读入模型之前写死** ⇒ ⛔ 事后不许改判据（本仓硬规矩）

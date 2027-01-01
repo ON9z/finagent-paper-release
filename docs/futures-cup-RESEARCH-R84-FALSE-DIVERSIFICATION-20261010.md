@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 84（真实时间 2026-10-10 07:3x）：⭐⭐ **hc 与 rb 相关性 0.889 ⇒ 现状"3 腿分散"是【假分散】**（去掉任一钢腿 ⇒ 风险降 39%）
 
 > ⚠ 触发者 = goal 轮 75 ·⛔ **我未下单 / 未平仓 / 未改脚本** · ⭐ 例行账户检查（#100）**与上轮逐字段一致 ⇒ 无新下单** ✓

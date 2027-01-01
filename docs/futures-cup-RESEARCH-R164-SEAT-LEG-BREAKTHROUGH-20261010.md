@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 164（真实时间 2026-10-10 23:1x）：⭐⭐⭐⭐ **突破：`SM`（锰硅）是 140 轮来第一个【稳健、正净edge】的成分**
 
 > ⚠ 触发者 = R163 的修正表（⭐ 趋势组 ∩ σ 小的品种 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ E149 实跑 ＋ ⭐ 实时价差 ✓

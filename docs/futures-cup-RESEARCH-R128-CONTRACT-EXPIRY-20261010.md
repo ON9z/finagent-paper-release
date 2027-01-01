@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 128（真实时间 2026-10-10 14:4x）：⭐⭐⭐ **监测设施抓到【未考虑的操作性风险】：合约到期与换月**
 
 > ⚠ 触发者 = goal 轮 117 ·⛔ **我未下单** · ⭐ 一手：`panda contract-spec` + `ranking-config` + `settlements` ✓

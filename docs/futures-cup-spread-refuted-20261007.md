@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔ 跨品种价差被否证 + 「回撤极易、收益极难」这个形状的第三次复现
 
 > ⚠ 触发者 = 用户「**继续研究可部署的收益策略直至成功，检查是否什么因素没有考虑**」

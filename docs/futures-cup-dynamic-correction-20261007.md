@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔ 订正：我先前「静态否证」的**作用域**被我说大了（2026-10-07，用户批评后）
 
 > ⚠ 本文**取代**我在 `futures-cup-claims-audit-20261007.md` §六 的净结论第 1 条。

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 270（真实时间 2026-10-11 10:5x）：🎯 **拿到报告前预期 ⇒ USDA 是【明确利空意外】＋ ⭐ 差点重犯日期错**
 
 > ⚠ 触发者 = #299 的判据复核（⭐ "是否有可主动获取的新数据" ✓ ⇒ ⭐ **有**：⭐ 报告前预期 ＋ ⭐ 反应幅度 ✓）
@@ -84,5 +86,5 @@
 ⭐ ② ⭐ **把"报告后首日＝风险峰值"写进 §零·补四**（⭐ 第四条理由 ✓✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[R270 报告前预期与利空意外](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R270-EXPECTATION-VS-ACTUAL-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：R270 报告前预期与利空意外 (link target not shipped)（⭐ 今日无真单 ✓）
 ⭐ **外部来源**：[Meal Rallies $10, SBO Moves Lower（10-07）](https://walshtrading.com/meal-rallies-10-sbo-moves-lower/) · [USDA Finds Corn Nobody Else Could](https://www.agbull.com/usda-finds-corn-nobody-else-could-october-yield-jump-blindsides-most-of-the-trade/) · [Soybeans Pushing Higher Ahead USDA Reports](https://www.metatrader.com/zh/news/barchart/4373165-soybeans-pushing-higher-ahead-usda-reports) ✓

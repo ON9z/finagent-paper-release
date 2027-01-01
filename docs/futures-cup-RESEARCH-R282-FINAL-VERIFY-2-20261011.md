@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 282（真实时间 2026-10-11 16:5x）：✅✅ **最终验证（2/3）：⭐ 资产总表逐项实测 ⇒ ⭐ 零错误 ＋ ⭐ 加了"口径注"**
 
 > ⚠ 触发者 = R281 的收尾规划（⭐ "R282：核对资产总表的每一项" ✓）
@@ -68,4 +70,4 @@
 ⭐ ② ⭐ **核对 §四·补五 的执行清单**（⭐ 平台命令 ＋ ⭐ 失败处理 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[STATE（538 行 · 含口径注）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [R282 最终验证 2/3](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R282-FINAL-VERIFY-2-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：STATE（538 行 · 含口径注） (link target not shipped) · R282 最终验证 2/3 (link target not shipped)（⭐ 今日无真单 ✓）

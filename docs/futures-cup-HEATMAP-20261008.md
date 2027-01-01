@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 条件有效性热力图（⚠ 正面回应用户批评）（2026-10-08 22:0x）
 
 > ⚠ 触发者 = 你说「按逐年分层还不够细致，某几天某几周某几个月…什么市场因素、外部原因、内部原因」

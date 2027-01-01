@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 【预注册 · H-C 板块分野】（⭐ 2026-10-14 夜 · ⭐ 谷内 ✗）
 
 > ⚠️ 本件**必须在跑之前**写完 ✗ ⇒ ⭐ 跑完后 ⛔ **不得改判据** ✓

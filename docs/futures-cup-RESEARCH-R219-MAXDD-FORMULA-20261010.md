@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 219（真实时间 2026-10-10 09:4x）：✅ **设施 19 周一验证清单 ＋ ⭐ `maxDrawdown` 口径第三次独立验证**
 
 > ⚠ 触发者 = #247（⭐ "逐列全量重算" ✓）＋ ⭐ R218 的"待周一验证清单" ✓ ·⛔ **未下真单** · ⭐ 一手：⭐ 设施 19 实跑 ✓✓
@@ -60,4 +62,4 @@
 ⭐ ② ⭐ **补登记表 #40**（⭐ 加上"`1 − min(cumNav)` 公式 ＋ ⭐ 第三次验证 ✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[设施 19 周一验证清单](C:/Users/<USER>/finagent/logs/tmp/_fcup_monday_check.py) · [R219](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R219-MAXDD-FORMULA-20261010.md)（均 0 异常 · ⭐ 今日无真单 ✓）
+**产物**：设施 19 周一验证清单 <!-- link target not shipped --> · R219 <!-- link target not shipped -->（均 0 异常 · ⭐ 今日无真单 ✓）

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 口径纠正 + 日盘段反转：全部显著性检验通过（2026-10-08）
 
 > ⚠ 触发者 = 用户「**我准备休息了，希望早上看到有成功的、实质性结果**」

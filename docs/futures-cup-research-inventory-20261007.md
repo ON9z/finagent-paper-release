@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 数据源与知识盘点（2026-10-07 夜）—— ⚠ 回应「有的和没有的、没考虑到的」
 
 > ⚠ 触发者 = 用户「**学习期货相关内容，多个方面入手，目前有的和没有的，没考虑到的**」

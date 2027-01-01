@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 期货大赛研究线 · **八轮收口**（2026-10-09 21:3x · goal 轮 8/8）
 
 > ⚠ 触发者 = 用户「① 清剩余待办 ② 按【自审→网络/文献→二次思考→顾问→终判】持续研究 ③ 过已知教训的闸 ④ 有成成果就更新策略 ⑤ 一轮接一轮」

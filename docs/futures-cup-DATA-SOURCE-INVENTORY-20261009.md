@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 数据源总盘点（2026-10-09 00:2x）
 
 > ⚠ 触发者 = 你提醒「还有你之前找到的数据源」

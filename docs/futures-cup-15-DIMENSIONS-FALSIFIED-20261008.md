@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究汇总：14 类维度全部否证（2026-10-08 22:0x）
 
 > ⚠ 触发者 = 「继续研究 … 多因素」（⚠ 我已连续测多轮）

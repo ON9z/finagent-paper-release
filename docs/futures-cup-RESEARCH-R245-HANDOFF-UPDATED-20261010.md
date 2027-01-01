@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 245（真实时间 2026-10-10 22:2x）：✅ **交接块补齐六条理由 ＋ 两条命令 ＋ 三处旧数修正**
 
 > ⚠ 触发者 = R244 的待办（⭐ "把两条命令写进显眼处" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 逐处改 ＋ ⭐ 实跑校验 ✓✓
@@ -65,4 +67,4 @@
 ⭐ ② ⭐ **把"两条命令"写进 RUNBOOK 顶部**（⭐ 入口文档 ✓✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[块 000677（4,729 B · sha8 `26b618ec`）](C:/Users/<USER>/finagent/docs/anchor/handoff/000677.md) · [R245](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R245-HANDOFF-UPDATED-20261010.md)（⭐ 今日无真单 ✓）
+**产物**：块 000677（4,729 B · sha8 `26b618ec`） <!-- link target not shipped --> · R245 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

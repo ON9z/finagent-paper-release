@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 252（真实时间 2026-10-11 01:5x）：🎯🎯🎯 **封板风险 0.73% ＋ 最差事件全是宏观冲击 ＋ 修正 R250 的一处日期错**
 
 > ⚠ 触发者 = 目标点名的"外部因素（美联储、战争、政策）/ 局势"维度 ＋ ⭐ R251 的待办 ✓✓
@@ -87,4 +89,4 @@
 ⭐ ② ⭐ **给 E173/E174 加"跳过计数"**（⭐ 依 #282 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[R252 封板风险](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R252-LIMIT-LOCK-RISK-20261010.md) · [E174 脚本](C:/Users/<USER>/finagent/logs/tmp/_fcup_e174_limit_lock.py)（⭐ 今日无真单 ✓）
+**产物**：R252 封板风险 <!-- link target not shipped --> · E174 脚本 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

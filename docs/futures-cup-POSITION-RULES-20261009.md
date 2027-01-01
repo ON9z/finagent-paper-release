@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 层1 与层3 的【统一持仓规则】（⚠️ 解决冲突）
 
 > ⚠️ 2026-10-09 发现：⭐ **`fu` 既是层3 的品种，也在层1 轮换里** ⇒ ⚠️ **会同向冲突** ✓

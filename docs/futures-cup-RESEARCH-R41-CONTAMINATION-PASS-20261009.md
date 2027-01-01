@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 41（真实时间 2026-10-09 23:4x）：⭐⭐ **四条确认结论全部通过换月污染闸**（变化 0.2%~5.3%）+ 闸已加固（#57 生效）
 
 > ⚠ 触发者 = goal 轮 31 ·⛔ 未下单 / ⛔ 未写生产库

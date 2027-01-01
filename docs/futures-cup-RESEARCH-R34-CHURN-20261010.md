@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 34（2026-10-10 02:1x）：⭐⭐ **保险仓换手可省一半**（量化提案 · ⛔ 未执行）+ ⚠️ 一个"2 月陷阱"的自我修正
 
 > ⚠ 触发者 = goal 轮 24 ·⛔ **未下单 / 未改自动化**（⭐ 改 09:00 行为属你授权的操作范围 ⇒ ⭐ **等你点头**）

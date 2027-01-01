@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 193（真实时间 2026-10-11 10:1x）：⭐ **修正后的不对称：⭐ 亏损一次 5,000 元 ≈ 需赚 47 万元才抵平**（⭐ 且 dd 轴【已近饱和】）
 
 > ⚠ 触发者 = R192 的单位修正（⭐ 差 100 倍 ✓）+ ⭐ 本轮的量级自检（⭐ 外推越界 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ E167 ✓

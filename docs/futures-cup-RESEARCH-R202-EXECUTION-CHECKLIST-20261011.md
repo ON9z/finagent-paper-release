@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 202（真实时间 2026-10-11 14:0x）：✅ **执行清单（含失败处置）—— 并发现平台编排的【顺序问题】**
 
 > ⚠ 触发者 = R201 后的"执行清单还缺失败处置"（⭐ 而失败处置是**执行的一部分** ✓）·⛔ **未下真单** · ⭐ 依据：⭐ 平台 skill 逐条 ✓✓

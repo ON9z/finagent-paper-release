@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 78（真实时间 2026-10-10 06:2x）：✅ **订正块 000652 落盘**（撤回 000650 的 2,640 元）+ v14 §五·15 同步 + ⚠️ 一个文件守卫教训
 
 > ⚠ 触发者 = goal 轮 69 ·⛔ 未下单 / ⛔ 未写生产库

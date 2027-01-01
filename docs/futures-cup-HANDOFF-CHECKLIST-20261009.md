@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔⛔ 本件【已作废】（⚠️ 2026-10-09 22:24 · v13 前视）
 
 > ⛔ **本件的 §1~§5（v13 规则）已被推翻** —— ⭐ v13 的进场 (D−1) 21:00 比信号（CL 的 (D−1) 收盘 = 北京 D 05:00）**早 8 小时** ⇒ **前视**。

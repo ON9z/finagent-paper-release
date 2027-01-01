@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 58（真实时间 2026-10-10 02:3x）：⭐ **EDB 通路现已关闭**（权限失效）⇒ 前人 10-07 快照不可再生 + 官方文档给出**两个已确认 id**
 
 > ⚠ 触发者 = goal 轮 48（前人待办 #2：找 EDB id 字典）·⛔ 未下单 / ⛔ 未写生产库

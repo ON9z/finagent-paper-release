@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 126（真实时间 2026-10-10 14:2x）：⭐⭐ **本地数据盘点：115 张表，但期货可用的新源【只有一个】** ⇒ 本地已达上限
 
 > ⚠ 触发者 = goal 轮 115（⭐ R125 说"提升只能靠新信息源" ⇒ ⭐ 先盘点本地已有什么）·⛔ **我未下单** · ⭐ 一手：库内 115 表 ✓

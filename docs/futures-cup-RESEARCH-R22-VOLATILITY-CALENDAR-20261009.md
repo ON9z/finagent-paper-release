@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 22（2026-10-09 23:4x）：⭐⭐ **中国商品【波动日历】总表**（统一口径收口 · 4 个确认项）
 
 > ⚠ 触发者 = goal 轮 11 · ⛔ 未下单 / ⛔ 未写生产库 / ⛔ 未改执行脚本

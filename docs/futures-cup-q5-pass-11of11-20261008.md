@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 顾问 Q5 证伪检验通过 + 流动性过滤后 **11/11 年为正**（2026-10-08 晨）
 
 > ⚠ 触发者 = 用户「**我准备休息了，希望早上看到有成功的、实质性结果**」

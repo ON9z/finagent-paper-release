@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 150（真实时间 2026-10-10 19:1x）：✅ **口径登记表 + 两件设施**（⭐ 治本线最大系统性弱点）
 
 > ⚠ 触发者 = 我自己 R141 审计二/审计三的处方（⭐ #160"否证滞后 3~40 轮" ✓）·⛔ **未下真单** ✓

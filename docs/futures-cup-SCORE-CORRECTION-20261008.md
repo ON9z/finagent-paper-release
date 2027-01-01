@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔ 重要修正：评分引擎已给分，而我的"回撤项优化"假设错了（2026-10-08 21:3x）
 
 > ⚠ 触发者 = 提醒轮（21:31）+ 我查了 `ranking-me` 的**评分字段**

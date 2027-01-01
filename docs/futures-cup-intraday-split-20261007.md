@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 日内 / 隔夜分解：第一个**方向明确**的结果（⚠ 但 p=0.076 未过判据）
 
 > ⚠ 触发者 = 用户「**继续研究**」

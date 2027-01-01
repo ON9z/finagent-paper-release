@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 272（真实时间 2026-10-11 11:5x）：✅ **改动清单入册（⭐ 规则 3 处/设施 4 处/口径 2 处）＋ ⭐ 轻量监测：全绿无变化**
 
 > ⚠ 触发者 = R271 的待办（⭐ "加新增条目的改动清单 ＋ 轻量监测" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 逐处改 ＋ ⭐ 实跑 ✓✓
@@ -69,4 +71,4 @@
 ⭐ ② ⭐ **核实 P0（⭐ 与下一条 goal 的衔接）** ⇒ ⭐ 若本 goal 即将到期 ⇒ ⭐ **备好交接** ✓
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[STATE（503 行 · 含改动清单）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [R272](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R272-CHANGE-CHECKLIST-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：STATE（503 行 · 含改动清单） (link target not shipped) · R272 (link target not shipped)（⭐ 今日无真单 ✓）

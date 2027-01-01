@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 154（真实时间 2026-10-10 20:1x）：⭐⭐ **"日内平仓"的关闭理由【已失效】⇒ 合法重开**（⭐ 附一条自我修正）
 
 > ⚠ 触发者 = R153 末尾的新线索（⭐ 日内平仓可省 1,150 元 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ v14 L556 ✓

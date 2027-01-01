@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 188（真实时间 2026-10-11 08:1x）：✅ **设施 15：文档基础设施自检**（⭐ 首跑抓出五处问题 ✓）
 
 > ⚠ 触发者 = #215（⭐ "追加编辑后必须跑结构连续性检查" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 首跑 ＋ 复跑 ✓

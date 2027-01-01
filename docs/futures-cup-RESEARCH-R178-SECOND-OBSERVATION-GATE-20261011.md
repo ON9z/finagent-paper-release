@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 178（真实时间 2026-10-11 04:0x）：✅ **R177 结论入册 + 自动"第二观测"闸上线**（⭐ 单日横截面 ⇒ 必须复核才动 ✓）
 
 > ⚠ 触发者 = R177 的三条谨慎（⭐ 尤其"只有 2 个赛期日的数据" ✓）·⛔ **未下真单** · ⭐ v14 §五·29 ＋ RUNBOOK ＋ 设施 9 已更新 ✓

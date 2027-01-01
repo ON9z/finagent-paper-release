@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 43（真实时间 2026-10-10 00:0x）：⭐⭐ **稳健 σ 重估**（腿 `c` 缓冲 **8.90σ** · 破缓冲 0.08%）+ 换月日历 v2 + 命名根因
 
 > ⚠ 触发者 = goal 轮 33 ·⛔ 未下单 / ⛔ 未写生产库

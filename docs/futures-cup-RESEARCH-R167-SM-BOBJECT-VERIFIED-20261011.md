@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 167（真实时间 2026-10-11 00:0x）：⭐⭐⭐ **`SM` 的 edge 通过【B 对象法】—— 它活过了杀死顾问声明的同一个检验**
 
 > ⚠ 触发者 = 设施 13 抓出的"遗忘脚本" `_fcup_reconcile_hold.py` ✓✓ ·⛔ **未下真单** · ⭐ 一手：⭐ E150 实跑 ✓

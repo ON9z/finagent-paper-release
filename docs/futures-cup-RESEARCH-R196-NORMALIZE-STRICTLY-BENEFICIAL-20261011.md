@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 196（真实时间 2026-10-11 11:1x）：✅ **归一动作【严格有益】—— 它是止盈，且同时抬高缓冲、压低 σ**
 
 > ⚠ 触发者 = R195 的"归一当天会不会先创新低？"（⭐ 残余风险检查 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 持仓浮盈实测 ✓

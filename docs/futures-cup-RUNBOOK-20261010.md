@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 ## ✅⛔ 【2026-10-13 分段打印已修；AST 静态审计失败（噪声 434）⇒ 停止】（⭐ R1087~R1092）
 
 ## ✅⛔ 【2026-10-13 分段打印已修；AST 静态审计失败（噪声 434）⇒ 停止】（⭐ R1087~R1092）

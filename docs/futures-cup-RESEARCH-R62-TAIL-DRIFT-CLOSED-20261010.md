@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 62（真实时间 2026-10-10 03:1x）：⭐⭐ **尾盘漂移 → 夜盘：判死**（含"上界论证"）+ ⚠️ 夜盘戳陷阱**第 4 次复发**
 
 > ⚠ 触发者 = goal 轮 52 ·⛔ 未下单 / ⛔ 未写生产库 · ⭐ 30 品种 · 逐品种取数（⭐ #75 生效 · 全程流畅 ✓）

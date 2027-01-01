@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 期货大赛线：自动化接管说明（2026-10-09 20:4x · 新窗口 `session-bea36221…`）
 
 > ⚠ **为什么写这份**：DSH 提醒是**会话级**的 ⇒ ⛔ **本窗口一关，三条 cron 全部失效**。

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 预注册 **v2**：窗扫描族 ＋ 主规格（⭐ 2026-10-10 14:0x · ⛔ 未跑 ✓✓）
 
 > ⚠ **本件【取代】v1 的 §三 判据**（v1 = `futures-cup-PREREG-WINDOW-RETEST-20261010.md`）
@@ -108,7 +110,7 @@
 
 ## 七、✅✅✅ **【阳性对照闸：已跑 ⇒ 过闸】**（⭐ 2026-10-10 14:1x ✓✓✓）
 
-> ⭐ 实现 = [设施 36 · `_fcup_pipeline_v1.py`](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_pipeline_v1.py)（⭐ 只读 ✓ · ⭐ 窗切分 ＋ HAC-NW(5) ＋ **EDT 过滤** ✓）
+> ⭐ 实现 = 设施 36 · `_fcup_pipeline_v1.py` <!-- link target not shipped -->（⭐ 只读 ✓ · ⭐ 窗切分 ＋ HAC-NW(5) ＋ **EDT 过滤** ✓）
 
 | ⭐ 项 | ⭐ 值 | ⭐ 对照（⭐ 原文 R9）|
 |---|---|---|
@@ -137,7 +139,7 @@
    ⭐ **本条同时是一条【正面证据】**：⭐ 数据【干净】—— ⭐ 分钟连续、⛔ 无缺戳、⭐ **到点即止**（⭐ 夜盘止于 **02:29** · ⭐ 日盘止于 **14:59** ✓✓）
 ```
 
-**产物**：[设施 36](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_pipeline_v1.py) ＋ [逐小时诊断](file:///C:/Users/<USER>/finagent/logs/tmp/_probe_au_hours.py) · ⭐ 阳性对照 = ✅ 过闸
+**产物**：设施 36 <!-- link target not shipped --> ＋ 逐小时诊断 <!-- link target not shipped --> · ⭐ 阳性对照 = ✅ 过闸
 ⛔ **主检验仍未跑** · ⛔ 零下单 · ⛔ 零生产库写入 ✓
 
 ---
@@ -184,7 +186,7 @@
    ⇒ ⭐⭐ **故"窗选错"这条机制【仍然成立】**：⭐ **E10 确实是"换窗才看见"的效应** ✓
    ⚠️ **但"它在多重检验下显著"这句话【暂不能说】** —— ⭐ **要等正确族闸** ✗
 
-**产物**：[设施 37/38](file:///C:/Users/<USER>/finagent/logs/tmp/) · ⛔ **族闸【待重做】**
+**产物**：设施 37/38 <!-- link target not shipped --> · ⛔ **族闸【待重做】**
 ⛔ 主检验仍未跑 · ⛔ 零下单 · ⛔ 零生产库写入 ✓
 
 ---
@@ -192,7 +194,7 @@
 ## 九、🚨🚨🚨 **【族闸 v3 ＋ 阴性对照：⛔ 仍未校准 ⇒ 0.0010【不采信】】**（⭐ 2026-10-10 14:5x ✓✗）
 
 ### ⭐ 一、v3（⭐ 正确形状：⭐ 只随机化【事件标签】，⛔ 不搬数据 ✓）
-⭐ 实现 = [设施 39 `_fcup_family_gate_v3.py`](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_family_gate_v3.py)（⭐ 零假设 = ⭐ **"该日历位置无信息"** ✓）
+⭐ 实现 = 设施 39 `_fcup_family_gate_v3.py` <!-- link target not shipped -->（⭐ 零假设 = ⭐ **"该日历位置无信息"** ✓）
 ⭐ 数据：⭐ 完整日 **1,941**（⭐ 事件 **54**）｜ ⭐ 窗 **11** ｜ ⭐ 实测 **max|t| = 6.92**（⭐ 出自 `01:59→02:29` ✓）
 ⭐ **族级 p = 0.0010** ⇒ ⭐ 表面上 **✅ 过闸**
 
@@ -224,14 +226,14 @@
    ＋ ⭐ 它在 **11 个候选窗里一枝独秀**（⭐ 其余 10 个 \|t\| ≤ 1.8）✓✓
 ⇒ ⭐⭐ **"窗选错"机制【成立】**（⭐ E10 确属"换窗才看见"）｜ ⚠️ **但"过族闸"这句【仍不能说】** ✗
 
-**产物**：[设施 39](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_family_gate_v3.py)（⭐ 含内置阴性对照 ✓）· ⛔ **族闸【未校准】⇒ 待重做**
+**产物**：设施 39 <!-- link target not shipped -->（⭐ 含内置阴性对照 ✓）· ⛔ **族闸【未校准】⇒ 待重做**
 ⛔ 主检验仍未跑 · ⛔ 零下单 · ⛔ 零生产库写入 ✓
 
 ---
 
 ## 十、✅✅✅ **【族闸 v4：⭐ 已校准 ⇒ 通过双对照】**（⭐ 2026-10-10 15:0x ✓✓✓）
 
-> ⭐ 实现 = [设施 40 `_fcup_family_gate_v4.py`](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_family_gate_v4.py)
+> ⭐ 实现 = 设施 40 `_fcup_family_gate_v4.py` <!-- link target not shipped -->
 > ⭐ 修法 = ⭐ 采 v3 记的三条候选之 ②：⭐ **对 `\|r\|` 取 `log` 后再统计**（⭐ 压右尾 ⇒ ⭐ 零世界更易复现 ✓）
 
 | ⭐ 项 | ⭐ v4（⭐ `log\|r\|` 稳健化）| ⭐ v3（⭐ 未稳健化）|
@@ -257,7 +259,7 @@
    ⭐ 且 ⭐ **统计量须【尾部稳健】**（⭐ 本线用 `log` ⇒ ⭐ 有效 ✓）
 ```
 
-**产物**：[设施 40](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_family_gate_v4.py) · ⭐ **族闸 = ✅ 已校准**
+**产物**：设施 40 <!-- link target not shipped --> · ⭐ **族闸 = ✅ 已校准**
 ⛔ 主检验（⭐ 4 个预指定主规格）仍未跑 · ⛔ 零下单 · ⛔ 零生产库写入 ✓
 
 ---
@@ -296,7 +298,7 @@
    ⭐ 㭐 ㈡ ⭐ **"打乱数据" ⛔ ≠ "构造零世界"** ⇒ ⭐ 做置换前先问"**这把效应抹掉了吗**" ✓
 ⭐ **⑤ 一处数值修正**：⭐ 原文"4.03×"偏乐观 ⇒ ⭐ **log 口径 = 3.23× 为准** ✓
 
-**产物**：[设施 41](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_main_specs.py) · ⛔ **4 维重测【未完成】⇒ 待办**
+**产物**：设施 41 <!-- link target not shipped --> · ⛔ **4 维重测【未完成】⇒ 待办**
 ⛔ 零下单 · ⛔ 零生产库写入 ✓
 
 ---
@@ -348,7 +350,7 @@
    ⭐ · ⭐ **新维度 #96**：⭐ **成交量 → 次日波动**（⭐ t=+10.47/+11.26 · ⭐ 族闸 p=0.016 · ⭐ 双对照过 ✓）⇒ ⭐ 归 **A 档（测过 · 成立）**
    ⭐ · ⭐ 且 ⭐ **E10 的倍数 4.03× ⇒ 3.23×**（⭐ log 口径 ✓）
 
-**产物**：[设施 42](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_dims_v2.py) ＋ [设施 43](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_vol_only.py) · ⭐ 双对照全过 ✓✓
+**产物**：设施 42 <!-- link target not shipped --> ＋ 设施 43 <!-- link target not shipped --> · ⭐ 双对照全过 ✓✓
 ⛔ 零下单 · ⛔ 零生产库写入 ✓
 
 ---
@@ -387,5 +389,5 @@
    ⇒ ⭐⭐ **共同点：⭐ 都是"我先给了结论，⭐ 再用一把更严的尺子回头量"** ⇒ ⭐ **这说明那个"回头量"的动作【必须制度化】** ✓✓
 ```
 
-**产物**：[设施 44](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_cluster_se.py) · ⛔ **设施 43 结论已撤回**
+**产物**：设施 44 <!-- link target not shipped --> · ⛔ **设施 43 结论已撤回**
 ⛔ 零下单 · ⛔ 零生产库写入 ✓

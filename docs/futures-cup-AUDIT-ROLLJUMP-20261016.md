@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 期货线 · 换月跳价污染审计 ＋ 全轴层审计（2026-10-16 谷时间 · H-WINDOW 接手后第 1 轮）
 
 > ⭐ **权威仍是** `docs/anchor/NOW.md` → `docs/anchor/LATEST` → 那块 `handoff/NNNNNN.md`。本件是**当轮审计的落点**，供下一窗复核。

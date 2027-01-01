@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 267（真实时间 2026-10-11 09:2x）：🚨 **诚实修正：⭐ "20 件设施"是【编号虚高】⇒ ⭐ 实物只有 12 件**
 
 > ⚠ 触发者 = R266 的待办（⭐ "核对资产总表的数字与实物一致" ✓✓）·⛔ **未下真单** · ⭐ 一手：⭐ 逐文件 `Test-Path` ✓✓
@@ -70,4 +72,4 @@
 ⭐ ② ⭐ **核对总表其它数字**（⭐ 16 规则 · ⭐ 52 口径 · ⭐ 5 载体 ⇒ ⭐ 逐项验证 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[STATE（486 行 · 设施数已诚实修正）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [设施 15（⑦ 扫描表 +2 项）](C:/Users/<USER>/finagent/logs/tmp/_fcup_doc_health.py) · [R267](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R267-FACILITY-COUNT-CORRECTED-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：STATE（486 行 · 设施数已诚实修正） <!-- link target not shipped --> · 设施 15（⑦ 扫描表 +2 项） <!-- link target not shipped --> · R267 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

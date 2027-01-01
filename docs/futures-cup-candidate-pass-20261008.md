@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 主候选通过全部完整性检验：年化 +5.12% / IR 2.89 / 10-11 年为正（2026-10-08 04:1x）
 
 > ⚠ 触发者 = 目标轮 6 的收口检验

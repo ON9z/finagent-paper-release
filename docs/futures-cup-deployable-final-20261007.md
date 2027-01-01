@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔ 可部署收益策略研究：【终局裁定】（2026-10-07 夜）
 
 > ⚠ 触发者 = 用户「**继续研究可部署的收益策略直至成功，检查是否什么因素没有考虑**」

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 策略更新（v3 · 三因子）（2026-10-09 02:5x）
 
 > ⚠ 本文替代此前的 `FINAL-SPEC` 系列（⚠️ 那些只有两层）

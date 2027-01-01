@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 27（2026-10-10 00:4x）：⭐ **因果口径重测"交割月效应"** —— 结论相同、但**基础换掉了**（别人的那份建立在前视链上）
 
 > ⚠ 触发者 = goal 轮 16 ·⛔ 未下单 / ⛔ 未写生产库 · ⭐ 起因 = `NEGATION-EXTRAPOLATION-AUDIT` §四 缺口 2
@@ -42,5 +44,5 @@
 | # | 纪律 | 落地 |
 |---|---|---|
 | 1 | 全交易日口径（⛔ 每笔/每信号日）| ⭐ 本线全部结论均按【事件日/每日】统计 |
-| 2 | 因果对齐（⛔ 不许用信号收盘前的价）| ⭐ 机械设施 [`_fcup_align.py`](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_align.py)（`assert_flag_hits` 强制断言）|
+| 2 | 因果对齐（⛔ 不许用信号收盘前的价）| ⭐ 机械设施 `_fcup_align.py` <!-- link target not shipped -->（`assert_flag_hits` 强制断言）|
 | 3 | ⭐ 口径标注（两口径能差 7bps/日）| ⭐ E36 实测 · 本表再次印证 |

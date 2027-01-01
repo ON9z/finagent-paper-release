@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 29（2026-10-10 01:2x）：⛔ **利率 → 商品无传导** + ⭐ **本地 `policy_events` 表不可用**（给 A 线的数据警报）+ 三个自伤 bug
 
 > ⚠ 触发者 = goal 轮 19（用户点名"**政策**"维度）·⛔ 未下单 / ⛔ 未写生产库 / ⛔ 未改执行器

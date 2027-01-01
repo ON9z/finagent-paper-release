@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 255（真实时间 2026-10-11 03:2x）：✅ **外部事件链入 STATE §零·补四 ＋ 块更新（⭐ 含两处新抓到的过期项）**
 
 > ⚠ 触发者 = R254 的待办（⭐ "把 USDA ＋ 事件表 ＋ 跳空预估写进 STATE/块" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 逐处改 ＋ ⭐ 实跑校验 ✓✓
@@ -75,4 +77,4 @@
 ⭐ ② ⭐ **核对 RUNBOOK 是否也需加"财经日历"**（⭐ 入口文档 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[STATE（435 行 · 含 §零·补四 事件链）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [块 000677（4,514 B · sha8 `d31038a1`）](C:/Users/<USER>/finagent/docs/anchor/handoff/000677.md) · [R255](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R255-EVENT-CHAIN-REGISTERED-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：STATE（435 行 · 含 §零·补四 事件链） <!-- link target not shipped --> · 块 000677（4,514 B · sha8 `d31038a1`） <!-- link target not shipped --> · R255 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

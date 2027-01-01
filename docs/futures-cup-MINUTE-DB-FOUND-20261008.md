@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # 🎯🎯🎯🎯🎯 重大突破：⭐ 找到 FinAgent 的【1 分钟线库】（⚠ 补最大盲区）
 
 > ⚠ 触发者 = 你指出「tqsdk / FinAgent 的数据源你用了吗」+ 「这个做了吗」

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 151（真实时间 2026-10-10 19:3x）：🚨🚨 **换月成本实测：我低估了 3~35 倍**（⭐ `m` 一条腿的换月 = 缓冲的 3.5 倍）
 
 > ⚠ 触发者 = 弱口径 #17（⭐ 推断值 ⇒ ⭐ 本轮**实测** ✓）·⛔ **未下真单** · ⭐ 一手：⭐ `panda quote` × 6 对 ✓

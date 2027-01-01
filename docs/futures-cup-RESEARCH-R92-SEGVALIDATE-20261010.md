@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 92（真实时间 2026-10-10 08:5x）：⭐⭐ **C（低组合 RV 选日）四段全过** ⇒ 排除选择偏差
 
 > ⚠ 触发者 = goal 轮 83 ·⛔ **我未下单 / 未平仓** · ⭐ 例行检查：权益 **5,001,127.31** ⇒ **无新下单** ✓

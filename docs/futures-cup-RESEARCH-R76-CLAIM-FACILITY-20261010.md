@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 76（真实时间 2026-10-10 06:0x）：✅ **#92 机械化**（设施 7：`claim` 强制标注器 · 含阴性测试）+ v14 §五·16 防复发节
 
 > ⚠ 触发者 = goal 轮 67 ·⛔ 未下单 / ⛔ 未写生产库

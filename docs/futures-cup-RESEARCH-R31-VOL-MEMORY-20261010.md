@@ -1,6 +1,8 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 31（2026-10-10 01:4x）：⭐ **波动率的记忆长度 ≈ 2 个月**（物理/数学维度）+ ⭐ 与 E13 的**逐位复现**
 
-> ⚠ 触发者 = goal 轮 21 ·⛔ 未下单 / ⛔ 未写生产库 · ⭐ 全程用取数包装 [`_fcup_fetch`](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_fetch.py)
+> ⚠ 触发者 = goal 轮 21 ·⛔ 未下单 / ⛔ 未写生产库 · ⭐ 全程用取数包装 `_fcup_fetch` <!-- link target not shipped -->
 
 ## 一、⭐⭐ 三个测量（组合级 RV = 20 品种日盘段 RV 等权 · n=**2611 日** · 2016-2026）
 ### ② ⭐⭐ 记忆长度（本轮真结果）：log RV 自相关

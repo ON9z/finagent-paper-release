@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 65（真实时间 2026-10-10 03:5x）：⭐ **成本口径审计**（#79 落实）+ ⚠️ **审计自身的一个重复计算**（自查抓出）
 
 > ⚠ 触发者 = goal 轮 56 ·⛔ 未下单 / ⛔ 未写生产库 · ⭐ 53 个品种（⛔ 35 个缺规格/费率 ⇒ 不猜）

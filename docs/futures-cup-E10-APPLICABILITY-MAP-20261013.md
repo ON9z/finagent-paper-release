@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ E10 适用【时空维度】地图 ＋ 运用方案（⭐ 2026-10-13 ✗）
 
 > ⚠️ 依据用户指令 ②（⭐ 逐字 ✗）：⭐ "⭐ **未过全池的，而过某些的，并不是直接收束，

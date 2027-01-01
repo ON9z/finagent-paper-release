@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 239（真实时间 2026-10-10 19:2x）：✅ **两个口径陷阱入册（⭐ 47 条）＋ 纠正"rank 1"误读 ＋ 残余风险降级**
 
 > ⚠ 触发者 = R238 的待办（⭐ "把陷阱写进登记表 ＋ 修 rank 1 误读" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 逐处修 ＋ ⭐ 实跑校验 ✓✓
@@ -62,4 +64,4 @@
 ⭐ ② ⭐ **给设施 17 的输出加注**（⭐ 它打印"rank=1"会误导 ⚠️ ⇒ ⭐ 改为打印【真实 rank】✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[口径登记表（**47 条** · 含 #46 双义 ＋ #47 平台评分）](C:/Users/<USER>/finagent/docs/futures-cup-CALIBER-REGISTRY.md) · [STATE（379 行）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [R239](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R239-CALIBER-TRAPS-REGISTERED-20261010.md)（⭐ 今日无真单 ✓）
+**产物**：口径登记表（**47 条** · 含 #46 双义 ＋ #47 平台评分） <!-- link target not shipped --> · STATE（379 行） <!-- link target not shipped --> · R239 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

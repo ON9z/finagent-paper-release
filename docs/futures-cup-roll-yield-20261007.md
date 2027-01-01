@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 展期收益：第一个「落进政策预算」的候选（⚠ 但三条判据只过一条）
 
 > ⚠ 触发者 = 用户「**继续研究可部署的收益策略**」

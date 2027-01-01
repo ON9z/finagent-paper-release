@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 155（真实时间 2026-10-10 20:3x）：⭐ **数据路径查证：研究未失效，但暴露一次"猜路径"** + 分钟数据可用
 
 > ⚠ 触发者 = R154 要查分钟数据时**我猜错了路径**（⭐ 发现两库重名 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 全仓 grep ✓

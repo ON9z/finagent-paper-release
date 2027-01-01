@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 【预注册 · H-D OI 确认的动量】（⭐ 2026-10-14 夜 · ⭐ 谷内 ✗）
 
 > ⚠️ 本件**必须在跑之前**写完 ✗ ⇒ ⭐ 跑完后 ⛔ 不得改判据 ✓

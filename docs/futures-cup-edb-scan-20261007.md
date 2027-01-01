@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ EDB 外生因子盲筛：结果与一个**我自己埋的陷阱**（2026-10-07）
 
 > ⚠ 触发者 = 用户「**学习决策，多个方面入手，目前有的和没有的，没考虑到的**」

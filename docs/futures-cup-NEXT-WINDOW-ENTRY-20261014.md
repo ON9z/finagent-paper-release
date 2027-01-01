@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 期货线 · 【下一窗口入口】（⭐ 2026-10-14 02:41 立 ✗ · ⭐ 09:1x 追加更新 ✗）
 
 > ⭐ 读法 ✗：⭐ **先 `docs/anchor/NOW.md` ✗ ⇒ ⭐ 再 `docs/anchor/LATEST` 指向的块 ✗ ⇒ ⭐ 再读本件** ✓

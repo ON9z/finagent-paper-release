@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 95（真实时间 2026-10-10 09:2x）：✅ **研究成果收口进交接块 `000657`**（⭐ 四块链条完整）
 
 > ⚠ 触发者 = goal 轮 86 ·⛔ **我未下单 / 未平仓** · ⭐ 例行检查：权益 **5,001,127.31** · 浮动 640 · 持仓 hc/m/rb ⇒ **无新下单** ✓

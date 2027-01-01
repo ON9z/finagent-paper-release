@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 75（真实时间 2026-10-10 05:4x）：⛔ **E84 被它自己的阴性对照否掉**（#90 一轮内抓到我的仪器错误）+ ⭐ 唯一稳健量：**交易次数降 36%**
 
 > ⚠ 触发者 = goal 轮 66 ·⛔ 未下单 / ⛔ 未改脚本 · ⭐ 4 腿 · ~2,609 日

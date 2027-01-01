@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 研究轮 24（2026-10-10 00:0x）：⛔ 产业季节性**判死**（金三银四/金九银十不存在）+ ⭐ **口径分解的警告**
 
 > ⚠ 触发者 = goal 轮 13 · ⛔ 未下单 / ⛔ 未写生产库 / ⛔ 未改执行脚本

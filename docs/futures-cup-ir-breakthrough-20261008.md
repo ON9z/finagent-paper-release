@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 突破：判据不自洽 ⇒ 重定门槛 ⇒ 与政策逐条对照（2026-10-08 凌晨）
 
 > ⚠ 触发者 = 用户「**死磕，死算也给我算出一个策略出来**」+「**⛔ 不要出门买菜绕一圈**」

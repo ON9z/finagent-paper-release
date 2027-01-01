@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔ 更正：「16 类全部否证」是【乱下论断】—— 实测支持**条件有效性**（2026-10-08 22:0x）
 
 > ⚠ 触发者 = 你的批评：「16 类维度全部否证，不能说明在某些特定时间段…其不正确！请你认真思考！不要乱下否证」

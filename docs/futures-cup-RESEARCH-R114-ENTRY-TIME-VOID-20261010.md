@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 114（真实时间 2026-10-10 12:2x）：⭐⭐⭐ **入场时点在稳态下【无关】** ⇒ R113 的 +7,577 元是伪影（#132 立功）
 
 > ⚠ 触发者 = goal 轮 104（⭐ 落实 #132：改动涉及循环相位时必须测稳态）·⛔ **我未下单**

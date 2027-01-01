@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 研究轮 10（2026-10-09 22:1x）：**夜盘波动 → 次日日盘波动 = 第 2 个"成立"结果**；但它**不可部署**
 
 > ⚠ 触发者 = goal 轮 1（用户点名"逐时段/内部因素/数学物理金融/找本应是对却成伪证的"）

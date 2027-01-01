@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 85（真实时间 2026-10-10 07:4x）：⭐⭐ **反直觉结论：腿数越多风险越大**（最小两腿仍是单腿的 2.18 倍）
 
 > ⚠ 触发者 = goal 轮 76 ·⛔ **我未下单 / 未平仓** · ⭐ 例行检查：权益 **5,001,127.31** ⇒ **无新下单** ✓

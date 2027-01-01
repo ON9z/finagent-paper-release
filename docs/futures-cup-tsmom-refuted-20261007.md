@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔ 时间序列动量（标准 CTA）被干净否证 —— 但我发现了一个真缺口
 
 > ⚠ 触发者 = 用户「**继续研究可部署的收益策略直至成功，检查是否什么因素没有考虑**」

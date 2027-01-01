@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐⭐ 定案成功：真实年化 **+7.09%** · 真实回撤 **5.46%** · 11/11 年为正（2026-10-08 05:0x）
 
 > ⚠ 触发者 = 目标轮 9（⚠ 在纠正一处重大算术错后）

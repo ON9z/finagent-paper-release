@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 【期货线 · 新窗口接入文本】（生成于 2026-10-15 00:04，此后请以现场命令为准）
 
 ═══ 第 0 步（必须）═══

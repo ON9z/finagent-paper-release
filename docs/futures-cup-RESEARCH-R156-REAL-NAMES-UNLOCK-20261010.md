@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 156（真实时间 2026-10-10 20:4x）：⭐⭐⭐ **列真名带来两个重大解锁**（⭐ 含一个从未利用的维度）
 
 > ⚠ 触发者 = R155 的"列真名"下一步（⭐ 依 #176 + skill §6.5 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ `PRAGMA table_info` ✓

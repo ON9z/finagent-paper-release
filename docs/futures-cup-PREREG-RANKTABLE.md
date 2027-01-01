@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐ 【预注册·骨架】会员持仓排名表 —— H-RANKLINE
 
 > ⚠️⚠️ **本件是「骨架」，⛔ 尚不是可跑的预注册** ✗

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 新窗口接手简报（期货大赛线）—— 2026-10-10（周六）⭐ 一页读完即可执行
 
 > ⚠ 本文件 = **给【新开窗口】的入口**（⭐ 与 A 股线 ⛔ 不同线）· ⛔ **全程未下任何真单**（⭐ 至今零成交，`tradeCount`=5 全部为**仓外会话**所留）

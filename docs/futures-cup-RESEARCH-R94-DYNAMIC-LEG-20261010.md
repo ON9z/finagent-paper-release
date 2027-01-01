@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 94（真实时间 2026-10-10 09:1x）：⭐⭐ **动态选腿【不如】固定 `c`** —— 设计腿第 4 次被确认
 
 > ⚠ 触发者 = goal 轮 85 ·⛔ **我未下单 / 未平仓** · ⭐ 例行检查：权益 **5,001,127.31** ⇒ **无新下单** ✓

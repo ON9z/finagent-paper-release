@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 175（真实时间 2026-10-11 03:0x）：✅ **最终方案落进三份文档**（⭐ 策略 v14 §五·28 · ⭐ 口径登记表 32 条 · ⭐ RUNBOOK ✓）
 
 > ⚠ 触发者 = R174 的终局裁定（⭐ 选日无技巧 ✓）·⛔ **未下真单** · ⭐ 三份文档**校验均 0 异常** ✓

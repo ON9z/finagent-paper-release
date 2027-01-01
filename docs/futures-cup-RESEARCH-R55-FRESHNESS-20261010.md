@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 55（真实时间 2026-10-10 02:0x）：✅ v14 收口章节 + ⭐ **跨库数据新鲜度不一致**（商品落后 1~2 个交易日）
 
 > ⚠ 触发者 = goal 轮 45 ·⛔ 未下单 / ⛔ 未写生产库

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 完整交接缺口检查（⚠️ 逐项核 · 2026-10-09 22:2x）
 
 > ⚠ 触发者 = 用户「检查还有什么遗漏 还没有交接给新窗口」

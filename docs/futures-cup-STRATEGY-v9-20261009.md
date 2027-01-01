@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 策略 v9（⚠️ 能源系专一化版 · 2026-10-09 13:0x）
 
 > ## ⛔⛔⛔ 【本版已作废 · 见 v10】

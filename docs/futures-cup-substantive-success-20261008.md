@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 11 年 10 年为正 · 去掉最好的一年仍为正 —— 实质性成功结果（2026-10-08 晨）
 
 > ⚠ 触发者 = 用户「**我准备休息了，希望早上看到有成功的、实质性结果**」

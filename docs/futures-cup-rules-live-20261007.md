@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐ 赛事规则【实时复核】（2026-10-07，赛前一日）
 
 > ⚠ **为什么有这份**：`docs/evidence-20260919-futures-cup.md` 是 **09-19** 采的，已 18 天；

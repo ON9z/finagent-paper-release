@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 217（真实时间 2026-10-10 08:5x）：✅ **全池 σ 用 MAD 重算 ⇒ `c` 旧值精确正确，⭐ `hc`/`rb` 被低估 2.2 倍**
 
 > ⚠ 触发者 = #43 的待办（⭐ "本表旧 σ 值口径未统一 ⇒ 待用 MAD 全部重算" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 设施 18 ✓✓
@@ -59,4 +61,4 @@
 ⭐ ② ⭐ **用 `futures_minute` 聚合同一合约的日线**（⭐ 更严的 σ ⇒ ⭐ 排除残余跳空 ✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[设施 18 MAD 重算器](C:/Users/<USER>/finagent/logs/tmp/_fcup_sigma_mad.py) · [R217](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R217-SIGMA-FULL-RECALC-20261010.md) · [口径登记表（#28 已修正）](C:/Users/<USER>/finagent/docs/futures-cup-CALIBER-REGISTRY.md)（均 0 异常 · ⭐ 今日无真单 ✓）
+**产物**：设施 18 MAD 重算器 <!-- link target not shipped --> · R217 <!-- link target not shipped --> · 口径登记表（#28 已修正） <!-- link target not shipped -->（均 0 异常 · ⭐ 今日无真单 ✓）

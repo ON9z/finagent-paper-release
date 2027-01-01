@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 策略 v6（⚠️ 横截面降级 · 层3 是唯一主力）（2026-10-09 04:3x）
 
 > ⚠ 本文替代 v5。⭐ **v6 的修正 = 我把横截面因子从【主力】降为【辅助】**

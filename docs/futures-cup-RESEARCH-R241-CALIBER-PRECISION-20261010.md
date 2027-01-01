@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 241（真实时间 2026-10-10 20:2x）：🎯 **全字段 dump ⇒ 口径精确化（⭐ 并修正 #46 的细节）**
 
 > ⚠ 触发者 = R240 的待办（⭐ "扫其它相对字段" ✓ · ⭐ 依 #270 ✓）
@@ -84,4 +86,4 @@
 ⭐ ② ⭐ **把 #46 的细化 ＋ #48 写进 STATE §八·补**（⭐ 规则集中 ✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[R241 口径精确化](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R241-CALIBER-PRECISION-20261010.md)（⭐ 今日无真单 ✓）
+**产物**：R241 口径精确化 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

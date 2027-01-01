@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 209（真实时间 2026-10-10 05:1x）：✅ **假定分支全审计（⭐ STATE 9 条 ＋ RUNBOOK 6 条 ⇒ 全部合格）**
 
 > ⚠ 触发者 = #238（⭐ "凡文档里出现'若…则…'的假定分支，⭐ 必须逐条标注已核实/待核实" ✓）·⛔ **未下真单**

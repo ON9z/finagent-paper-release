@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 191（真实时间 2026-10-11 09:2x）：⭐⭐⭐ **量化的不对称：⭐ 亏损的代价是盈利收益的 ≈7.4 倍**
 
 > ⚠ 触发者 = "研究不要停"⇒ ⭐ **找一个还没量化的结构**（⭐ 计分轴的不对称 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ E163 ✓

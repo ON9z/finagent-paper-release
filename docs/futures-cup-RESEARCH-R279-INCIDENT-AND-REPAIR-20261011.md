@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 279（真实时间 2026-10-11 15:2x）：🚨🚨🚨 **我违反了自己的规则（第 4 次）—— ⭐ 用 shell 改仓库文件致乱码 ⇒ ⭐ 已修复**
 
 > ⚠ 触发者 = R278 的待办（⭐ "把 td 双证据 ＋ 竞争含义写进 STATE ＋ 登记表" ✓）
@@ -77,4 +79,4 @@
 ⭐ ② ⭐ **把"工具选择由对象决定"写进 §八·补**（⭐ 依 #309 ✓✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[STATE（529 行 · §二 含双证据）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [登记表（**53 条**）](C:/Users/<USER>/finagent/docs/futures-cup-CALIBER-REGISTRY.md) · [块 000677（**已修复** · 4,549 B）](C:/Users/<USER>/finagent/docs/anchor/handoff/000677.md) · [R279](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R279-INCIDENT-AND-REPAIR-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：STATE（529 行 · §二 含双证据） <!-- link target not shipped --> · 登记表（**53 条**） <!-- link target not shipped --> · 块 000677（**已修复** · 4,549 B） <!-- link target not shipped --> · R279 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

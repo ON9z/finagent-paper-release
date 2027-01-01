@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 107（真实时间 2026-10-10 11:1x）：⭐⭐⭐ **决定性结论：即使利润排第 1，也补不回回撤差** ⇒ "不交易"严格占优
 
 > ⚠ 触发者 = goal 轮 97 ·⛔ **我未下单** · ⭐ 基础：⭐ R104（dd 口径已证实）+ ⭐ R106（回撤 ≈ 累计手续费 ✓）

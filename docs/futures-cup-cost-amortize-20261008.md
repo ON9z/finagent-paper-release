@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔ 第三个算术错（已修）：成本必须【按持有期摊薄】（2026-10-08 14:0x）
 
 > ⚠ 触发者 = 目标轮 33

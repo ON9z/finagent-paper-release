@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ PandaAI 大赛 CLI 安装与授权 —— 完成报告（2026-10-08 17:0x）
 
 > ⚠ 触发者 = 用户指示「**完整读取官方指南，按文档自动执行本地安装和只读验证**」

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 研究轮 20（2026-10-09 23:2x）：⚠️ **独立信道不印证** ⇒ E29 的"10:00 数据日 ⇒ 能源系下跌"**降级**
 
 > ⚠ 触发者 = goal 轮 9 · ⛔ 未下单 / ⛔ 未写生产库 / ⛔ 未改执行脚本

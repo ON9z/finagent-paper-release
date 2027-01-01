@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 260（真实时间 2026-10-11 05:5x）：🎯 **"内部因素"类诊断 ⇒ 补上规则 ⑮ 执行者核查 ＋ 设施 19 ⑦ 持仓快照对比**
 
 > ⚠ 触发者 = R259 的待办（⭐ "检查是否有'内部因素'类的缺失" ✓）· ⭐ 方法沿用 #287 的【按出错对象分类诊断】✓✓
@@ -83,4 +85,4 @@
 ⭐ ② ⭐ **核对 RUNBOOK 是否已含执行者核查**（⭐ 入口文档 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[设施 19（含 ⑦ 执行者核查）](C:/Users/<USER>/finagent/logs/tmp/_fcup_monday_check.py) · [STATE（规则 15 条）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [R260](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R260-EXECUTOR-CHECK-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：设施 19（含 ⑦ 执行者核查） <!-- link target not shipped --> · STATE（规则 15 条） <!-- link target not shipped --> · R260 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 106（真实时间 2026-10-10 11:0x）：⭐⭐⭐ **日内平仓形态被否** + ⭐⭐ **重大结构发现：路径回撤 ≈ 累计手续费**
 
 > ⚠ 触发者 = goal 轮 96 ·⛔ **我未下单** · ⭐ 基础：R104 已证实的 dd 口径（⭐ 日结算权益相对**本金** ✓）

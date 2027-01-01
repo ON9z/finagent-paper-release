@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 期货大赛线 · **口径登记表**（⭐ 设施 11 · 治"假定了默认值而未先核实" ✓）
 
 > ⚠ **为什么有这张表**（⭐ 依 R141 审计二的裁定 ✓）：⭐ 本线 120+ 轮的纪律违反**集中在两个家族**

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 期货线 · 覆盖审计 ＋ 维度对账 ＋ 外部情报（2026-10-15 夜 · 谷内）
 
 > ⭐ **本件的来路**（⛔ 不是我自己拍脑袋 ✗）：⭐ 用户 7 条授权 ⇒ ⭐ 三个**只读**代理各做一件 ⇒ ⭐ 本件是**它们的落盘 ＋ 我的更正**

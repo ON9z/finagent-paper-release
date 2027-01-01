@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 112（真实时间 2026-10-10 12:0x）：⭐⭐ **必要性分级：只有 2 条必要条件**（1 手 + C）+ ⚠️ 发现 1 个真缺口
 
 > ⚠ 触发者 = goal 轮 102（⭐ 落实 #130：每个改进项都要问"不做它会怎样"）·⛔ **我未下单**

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ hikey / 同花顺金融数据 API（Fuyao）安装报告（2026-10-09 00:3x）
 
 > ⚠ 触发者 = 你给的文档 https://fuyao.aicubes.cn/docs/api-reference/overview/ + 「装 hikey」

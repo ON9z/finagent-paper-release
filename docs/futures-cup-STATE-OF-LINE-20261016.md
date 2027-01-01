@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 期货线 · 结论现状（2026-10-16 04:3x 更新 · 谷时间窗）
 
 > ⭐ **权威仍是** `docs/anchor/NOW.md` → `LATEST` → 那块 `handoff/NNNNNN.md`。本件是**给下一窗的一页式现状**。

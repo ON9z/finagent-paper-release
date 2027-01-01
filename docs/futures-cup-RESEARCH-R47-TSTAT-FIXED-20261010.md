@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 47（真实时间 2026-10-10 00:4x）：⭐⭐ **单元测试抓到"恒为零的 t"根因**（概念错误）+ ✅ **`ols_nw` 验证正确 ⇒ 历史结论全部站得住**
 
 > ⚠ 触发者 = goal 轮 37（落实 #63：助手函数要有阳性对照）·⛔ 未下单 / ⛔ 未写生产库

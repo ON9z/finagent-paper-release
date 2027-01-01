@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ MCP OAuth 的【最终真因】= authorize 路径错了（2026-10-08 17:2x）
 
 > ⚠ 触发者 = 你贴的授权 URL 报 **"页面不存在"**

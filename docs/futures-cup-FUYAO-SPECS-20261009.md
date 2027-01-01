@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ Fuyao 官方规格表落地（⚠ 修正我三个估算）（2026-10-09 01:0x）
 
 > ⚠ 触发者 = 你给 Fuyao 文档 + 「Fuyao 我有 key」

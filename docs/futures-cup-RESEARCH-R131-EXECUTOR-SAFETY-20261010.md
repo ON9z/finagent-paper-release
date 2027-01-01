@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 131（真实时间 2026-10-10 15:1x）：⭐⭐ **执行器安全检查：无交割风险** ⚠️ 但 `hc` 候选表止于 2027-01
 
 > ⚠ 触发者 = goal 轮 120 ·⛔ **我未下单 / 未改脚本**（⭐ 只读检查 ✓）· ⭐ 对象：`scripts/layer1_cycle_v2.py` ✓

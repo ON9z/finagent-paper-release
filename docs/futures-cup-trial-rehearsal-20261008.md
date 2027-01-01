@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 1 手试单路径已【预演通过】（⚠ 只差后端）（2026-10-08 13:2x）
 
 > ⚠ 触发者 = 目标轮 15

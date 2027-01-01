@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 280（真实时间 2026-10-11 15:5x）：✅ **规则 ⑲ 工具选择由对象决定 ＋ 轻量监测全绿（⭐ 收尾期 4/10）**
 
 > ⚠ 触发者 = R279 的待办（⭐ "把'工具选择由对象决定'写进 §八·补 ＋ 轻量监测" ✓ · ⭐ 依 #309 ✓）
@@ -76,4 +78,4 @@
 ⭐ ② ⭐ **全链核对**（⭐ sha8 · ⭐ 方案行 · ⭐ 载体 · ⭐ NOW/INDEX ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[STATE（535 行 · 规则 19 条）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [R280](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R280-RULE-19-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：STATE（535 行 · 规则 19 条） (link target not shipped) · R280 (link target not shipped)（⭐ 今日无真单 ✓）

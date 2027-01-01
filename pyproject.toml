@@ -1,6 +1,6 @@
 [project]
 name = "finagent"
-version = "0.2.4"
+version = "0.2.5"
 description = "Chinese Financial Market Super AI Agent — 中国金融市场智能操盘体"
 requires-python = ">=3.11"
 readme = "README.md"
@@ -9,36 +9,39 @@ authors = [{name = "FinAgent Developer"}]
 keywords = ["finance", "china", "a-shares", "quantitative", "ai-agent", "trading"]
 
 dependencies = [
-    # Data Acquisition
-    "akshare>=1.14.0",
-    # Data Processing
-    "pandas>=2.0",
-    "numpy>=1.24",
-    # Database
-    "sqlalchemy>=2.0",
-    # NLP (Chinese)
-    "jieba>=0.42",
-    # LLM Client
-    "openai>=1.0",
-    "httpx>=0.25",
-    "jinja2>=3.1",
-    # Configuration
-    "pyyaml>=6.0",
-    "python-dotenv>=1.0",
-    # CLI
+    # CLI and configuration (light core; no data/LLM libraries)
     "typer>=0.9",
     "rich>=13.0",
-    # Logging
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
     "structlog>=24.0",
-    # Scheduling
+    "sqlalchemy>=2.0",
     "schedule>=1.2",
 ]
 
 [project.optional-dependencies]
+# Data fetching / analysis: akshare, pandas, numpy, jieba, httpx
+data = [
+    "akshare>=1.14.0",
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "jieba>=0.42",
+    "httpx>=0.25",
+]
+# LLM clients / templating
+llm = [
+    "openai>=1.0",
+    "httpx>=0.25",
+    "jinja2>=3.1",
+]
 dev = [
     "pytest>=7.0",
     "pytest-cov",
     "faker",
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "jieba>=0.42",
+    "httpx>=0.25",
 ]
 # GPU-dependent, install separately
 nlp-gpu = [

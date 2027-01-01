@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 目标轮 23：逐合约源找到了但被限流 + 一个重要情报（2026-10-08 13:3x）
 
 > ⚠ 触发者 = 目标轮 23

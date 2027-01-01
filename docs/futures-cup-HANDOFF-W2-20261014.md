@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 【期货线 · 窗口交接】（⭐ 2026-10-14 23:55 ✗ · ⭐ 由本窗写 ✗）
 
 > ⚠️ ⭐ 权威仍是 ⭐ `docs/anchor/NOW.md` → ⭐ `LATEST` → ⭐ 那份 handoff ✗ ⇒ ⭐ 本件是**人读版**✓

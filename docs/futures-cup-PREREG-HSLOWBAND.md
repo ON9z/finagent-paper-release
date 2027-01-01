@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 预注册：慢信号复合 ＋ 缓冲带（H-SLOWBAND）—— ⛔ 跑前写死、事后不许改
 
 > ⭐ **文件** ✗：`docs/futures-cup-PREREG-HSLOWBAND.md` ✗（⭐ 本线第 30 份预注册 ✗）

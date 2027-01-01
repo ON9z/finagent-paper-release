@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 257（真实时间 2026-10-11 04:2x）：✅ **STATE 双处修正（⭐ "三条腿全部承压" ＋ ⭐ 规则 ⑭ 逐腿外部检查）**
 
 > ⚠ 触发者 = R256 的待办（⭐ "把修正写进 STATE §零·补四 ＋ §八·补" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 逐处改 ＋ ⭐ 实跑校验 ✓✓
@@ -74,4 +76,4 @@
 ⭐ ② ⭐ **补"外部类"规则**（⭐ 如：⭐ 品种级驱动来源表 · ⭐ 事件影响传导链 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[STATE（447 行 · 规则 14 条 · §零·补四 已修正）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [R257](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R257-STATE-CORRECTED-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：STATE（447 行 · 规则 14 条 · §零·补四 已修正） (link target not shipped) · R257 (link target not shipped)（⭐ 今日无真单 ✓）

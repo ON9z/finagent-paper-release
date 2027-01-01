@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 交接准备轮 287（真实时间 2026-10-10 07:5x）：📦 **新窗口对接就绪 —— ⭐ 抓到并修掉 4 处交接缺口**
 
 > ⚠ 触发者 = ⭐ **用户即将新开窗口**（⭐ "做好交接，确保对接无误，记忆等等" ✓✓）
@@ -75,4 +77,4 @@
 =====================================================================
 ```
 
-**产物**：[新窗口简报](C:/Users/<USER>/finagent/docs/futures-cup-NEWWINDOW-BRIEF-20261010.md) · [交接块 000677（4,750 B · sha8 `e3d5e07b`）](C:/Users/<USER>/finagent/docs/anchor/handoff/000677.md) · [STATE（555 行 · §三 三条禁令齐）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · ⛔ **本轮零交易** ✓
+**产物**：新窗口简报 (link target not shipped) · 交接块 000677（4,750 B · sha8 `e3d5e07b`） (link target not shipped) · STATE（555 行 · §三 三条禁令齐） (link target not shipped) · ⛔ **本轮零交易** ✓

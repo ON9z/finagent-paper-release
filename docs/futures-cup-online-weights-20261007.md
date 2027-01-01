@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐ 在线权重（exponential weights）实测 + 一个我自己的 bug 类（2026-10-07 夜）
 
 > ⚠ 依据 = 用户「**动态多策略合成与权重、动态多因子合成与权重**」+ 顾问第六次裁决 ✓

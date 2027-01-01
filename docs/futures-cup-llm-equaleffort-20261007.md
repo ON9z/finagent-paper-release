@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 决定性实验结论：LLM 的增量被**削减一半**（2026-10-07）
 
 > ⚠ 本文**取代** `futures-cup-llm-matched-20261007.md` §四 第 2 条（⚠ 那条说「动作空间不值钱」，

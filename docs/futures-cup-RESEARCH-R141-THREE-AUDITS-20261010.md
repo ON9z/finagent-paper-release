@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 141（真实时间 2026-10-10 17:2x）：⭐⭐⭐ **三项审计（验证维度 · 纪律违反 · 论下否证）**
 
 > ⚠ 触发者 = 用户指令（⭐ 先审计三项 ⇒ ⭐ 再执行已批准事项 ✓）·⛔ **本文件不含下单** ✓ · ⭐ 一手：全部来自本会话实测 ✓

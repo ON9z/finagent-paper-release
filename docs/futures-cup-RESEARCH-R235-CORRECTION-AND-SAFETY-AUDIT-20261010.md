@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 235（真实时间 2026-10-10 17:2x）：🚨 **纠正 R234 ＋ 一次完整的安全审计（⭐ 结论：仓内无自动下单）**
 
 > ⚠ 触发者 = #264 的处方（⭐ "来源不明 ⇒ 先全仓 grep" ✓）＋ ⭐ R234 的过强结论 ✓✗
@@ -77,4 +79,4 @@
 ⭐ ② ⭐ **给 `layer3_dryrun_all.py` 也加守卫**（⭐ 虽只 dry-run，⭐ 但一致性 ✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[R235 纠正＋安全审计](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R235-CORRECTION-AND-SAFETY-AUDIT-20261010.md)（⭐ 今日无真单 ✓）
+**产物**：R235 纠正＋安全审计 (link target not shipped)（⭐ 今日无真单 ✓）

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 274（真实时间 2026-10-11 12:5x）：🎯 **两条反向消息 ⇒ 修正跳空预估（⭐ 偏悲观 ⇒ 收窄）＋ ⭐ 但结论不变**
 
 > ⚠ 触发者 = R273 的待办（⭐ "轻量监测" ✓）＋ ⭐ **目标点名的"局势"维度** ⇒ ⭐ **查周末新消息** ✓✓
@@ -83,5 +85,5 @@
 ⭐ ② ⭐ **把两条反向消息写进 §零·补四**（⭐ 保持事件链完整 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[R274 反向消息与预估修正](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R274-COUNTER-EVIDENCE-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：R274 反向消息与预估修正 <!-- link target not shipped -->（⭐ 今日无真单 ✓）
 ⭐ **外部来源**：[晨报：假期经济表现温和 海外加息预期下调](https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/844797716141/index.phtml) · [银河晨报 10.8：增量政策加码](https://www.sohu.com/a/1085200172_122014422) · [Mysteel：国庆期间全国豆粕价格持稳](https://ncp.mysteel.com/a/26100712/56E841EB17A1C5EC.html) · [SMM：螺纹利润普遍亏损 100 元/吨以上](https://m.caijing.com.cn/article/202610/447197) ✓

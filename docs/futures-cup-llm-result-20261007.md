@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐ LLM 接入【第一次真实测量】—— 结果与限定（2026-10-07）
 
 > ⚠ 触发者 = 用户授权「接入LLM API或者本地部署」，并同时警告：

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 预注册 · H-HOMOG-SELECT【同质筛选】（2026-10-15 05:2x 写死 · 跑前）
 
 > ⚠️ **本件在跑之前写死** ⇒ ⛔ 事后不许改判据 ｜ ⭐ 本窗第 16 个预注册

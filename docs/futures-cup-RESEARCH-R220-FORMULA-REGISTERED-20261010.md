@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 研究轮 220（真实时间 2026-10-10 10:2x）：✅ **设施 19 入册 ＋ `1 − min(cumNav)` 公式进 STATE ＋ 一次"替换 vs 追加"的复发**
 
 > ⚠ 触发者 = R219 的待办（⭐ "把设施 19 写进 RUNBOOK/STATE ＋ 公式进 STATE" ✓）·⛔ **未下真单**

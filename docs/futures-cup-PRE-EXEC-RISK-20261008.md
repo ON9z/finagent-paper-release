@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 执行前最终风险复核（2026-10-08 19:3x · 距结算 1 小时）
 
 > ⚠ 触发者 = 提醒轮（19:31）

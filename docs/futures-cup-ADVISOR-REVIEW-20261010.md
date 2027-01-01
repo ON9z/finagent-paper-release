@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 顾问复核处置（2026-10-10 02:2x）：⭐⭐ **我的"两半闸"是主要自欺源**（功效仅 8%~28%）+ 8 条批评的逐条处置
 
 > ⚠ 触发者 = goal 轮 24 · 顾问 = 对抗性 subagent（⭐ 它**自己否掉了两条**自己的怀疑并如实报告）

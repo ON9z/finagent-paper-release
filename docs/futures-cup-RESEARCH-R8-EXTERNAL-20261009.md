@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 研究轮 8（2026-10-09 21:2x）：外部事件维度攻坚 + 层1 顺位**已改**
 
 > ⚠ 触发者 = 用户「**要继续攻外部事件维度**；**改不改层1 轮换顺位**」+ 授权「网络/文献/开源/插件」管线

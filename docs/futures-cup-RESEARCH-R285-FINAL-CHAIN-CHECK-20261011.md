@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 285（真实时间 2026-10-11 18:2x）：✅✅ **最终全链核对：⭐ 全绿 —— 交接就绪声明**
 
 > ⚠ 触发者 = R284 的收尾规划（⭐ "R285：最后核对全链" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 六件设施全跑 ✓✓
@@ -90,4 +92,4 @@
 ⭐ ② ⭐ **最后跑一次设施 15 ＋ ⭐ 16**（⭐ 确认存档未破坏 ✓）
 ⭐ ③ ⭐ **报"就绪 · ⭐ 待授权"** ⇒ ⭐ **goal 保持 active** ✓✓
 
-**产物**：[R285 最终全链核对](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R285-FINAL-CHAIN-CHECK-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：R285 最终全链核对 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

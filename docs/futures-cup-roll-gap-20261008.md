@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔ 重大发现：**16/16 合约都会在持有期内换月**（2026-10-08 13:3x）
 
 > ⚠ 触发者 = 目标轮 16（⚠ 执行前核验合约提示）

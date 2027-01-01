@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 120（真实时间 2026-10-10 13:2x）：⭐⭐ **"大幅波动日的次日"每笔边际收益高 12 倍**（但天数太少）+ ⚠️ 大部分是省费
 
 > ⚠ 触发者 = goal 轮 109（⭐ #138 的"制度边界"思路）·⛔ **我未下单** · ⭐ 一手：`c` 全样本 2,609 日 · 阈值 |z|≥2.5

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 16（2026-10-09 22:3x）：**月初效应**（⭐ 第 2 个过尺子者，但后半已死）+ 中国发布族试点 + 日历自造与校验
 
 > ⚠ 触发者 = goal 轮 7 · ⛔ 未下单 / ⛔ 未写生产库 / ⛔ 未改执行脚本

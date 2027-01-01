@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 157（真实时间 2026-10-10 20:5x）：⭐⭐⭐ **新维度画像 + 两个"伪证"被当场抓住**（⭐ 本线最重要的一课）
 
 > ⚠ 触发者 = R156 解锁的 `futures_member_ranking`（⭐ 1600 万行 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ `PRAGMA` + ⭐ 三次实跑 ✓

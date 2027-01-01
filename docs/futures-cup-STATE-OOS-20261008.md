@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 状态条件的 OOS + 近期验证（⚠ 严格三段）（2026-10-08 22:0x）
 
 > ⚠ 触发者 = 我上一轮定的下一步（⚠ 按"分层 + OOS + 近期"三关）

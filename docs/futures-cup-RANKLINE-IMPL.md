@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐ 【实施单】排名线 —— 下个会话（或谷时）第一件事
 
 > ⚠️ **本件是「实施单」⛔ 不是研究结果** ✗ —— 里面**没有任何收益数字**、**没有跑过任何检验**

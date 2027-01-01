@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 187（真实时间 2026-10-11 07:4x）：✅ **四轮平台发现固化入表（#33~#36）** ＋ ⚠️ 一次"误替换"被编号检查抓住
 
 > ⚠ 触发者 = R186 的"把平台规则登记进口径表" ✓ ·⛔ **未下真单** · ⭐ 登记表 **36 条 · 0 异常** ✓

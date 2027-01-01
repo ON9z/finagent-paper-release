@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐ `intraday_rev` 做深：⚠ 12 个检验、0 个过、但**方向全一致**（2026-10-07 夜）
 
 > ⚠ 触发者 = 用户「**穷尽所有方向直至成功，增加方向的复合排列组合权重＋动态调整**」

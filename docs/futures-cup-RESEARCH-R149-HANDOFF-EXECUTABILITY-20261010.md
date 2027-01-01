@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 149（真实时间 2026-10-10 18:5x）：⭐⭐⭐ **交接可执行性 —— 顾问+文献双证：守卫是"沉默的停机" ⇒ 已重构为单入口**
 
 > ⚠ 触发者 = 用户要求"⭐ **确保交接其他窗口后，也能执行、交易等行为操作**" ✓ ＋ ⭐ 三条待确认 ✓

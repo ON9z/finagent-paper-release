@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 下一步：可执行清单（2026-10-08 17:1x）
 
 > ⚠ 触发者 = 你问「平台"比赛注册"未完成：下一步」

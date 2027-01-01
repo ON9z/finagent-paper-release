@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 283（真实时间 2026-10-11 17:2x）：✅✅ **最终验证（3/3）：⭐ 端到端演练通过 ⇒ ⭐ 交接【可执行性】已实证**
 
 > ⚠ 触发者 = R282 的收尾规划（⭐ "R283：模拟接手者 ⇒ 只读块 ⇒ 按两条命令执行" ✓）
@@ -70,4 +72,4 @@
 ⭐ ② ⭐ **写"接手三步"的最终版**（⭐ 读什么 · ⭐ 跑什么 · ⭐ 等什么 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[R283 最终验证 3/3](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R283-FINAL-VERIFY-3-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：R283 最终验证 3/3 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

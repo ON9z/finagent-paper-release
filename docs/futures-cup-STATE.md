@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 期货大赛线 · **当前状态一页**（⭐ `docs/futures-cup-STATE.md`）
 
 > ⭐ **这份文件是"本线现在是什么状态"的【唯一权威】** ⇒ ⭐ 交接块只指向它 ⇒ ⭐ **块可以很短** ✓

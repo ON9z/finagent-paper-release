@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 130（真实时间 2026-10-10 15:0x）：⭐⭐ **涨跌停/封板风险：`c` 在 2,610 天里 0 天封板** ⇒ 可忽略
 
 > ⚠ 触发者 = goal 轮 119（⭐ 落实 #145 第二项：⭐ 不可成交性）·⛔ **我未下单** · ⭐ 一手：`c` 全样本日线 ✓

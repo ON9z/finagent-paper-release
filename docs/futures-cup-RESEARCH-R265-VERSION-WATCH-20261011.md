@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 265（真实时间 2026-10-11 08:2x）：✅ **规则 ⑯ 编辑分类 ＋ 设施 20 加"平台工具版本监测"**
 
 > ⚠ 触发者 = R264 的待办（⭐ "加规则 ⑯ ＋ 继续按 #291 扫" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 实跑验证 ✓✓
@@ -67,4 +69,4 @@
 ⭐ ② ⭐ **核对 RUNBOOK 是否已含执行者核查（⭐ 规则 ⑮）**（⭐ 入口文档 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[设施 20（规则 ＋ ⭐ 版本双监测）](C:/Users/<USER>/finagent/logs/tmp/_fcup_rule_watch.py) · [STATE（规则 16 条）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [R265](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R265-VERSION-WATCH-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：设施 20（规则 ＋ ⭐ 版本双监测） <!-- link target not shipped --> · STATE（规则 16 条） <!-- link target not shipped --> · R265 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

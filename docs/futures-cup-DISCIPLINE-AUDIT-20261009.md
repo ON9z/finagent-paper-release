@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 纪律自查（2026-10-09 23:0x）：二十多轮里**哪些纪律守住了、哪些反复犯**（⚠️ 含刚犯的第 4 次）
 
 > ⚠ 触发者 = 用户提问「上一个会话窗口的批评错误纪律还记得吗，检查这二十多轮是否犯」

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 40（真实时间 2026-10-09 23:3x）：⭐ **同窗口污染闸**（FOMC 瞬时 ✅ 通过 6.7%）+ ⛔⛔ **我的"闸"对空样本误判"通过"**
 
 > ⚠ 触发者 = goal 轮 30（顾问闸 · 同窗口版）·⛔ 未下单 / ⛔ 未写生产库

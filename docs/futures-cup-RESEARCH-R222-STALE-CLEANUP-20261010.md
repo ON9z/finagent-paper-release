@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 研究轮 222（真实时间 2026-10-10 11:2x）：✅ **清理演练留下的 3 处 A 类过期项（⭐ 含两处"已再纠正但旧文未标"）**
 
 > ⚠ 触发者 = R221 的待办（⭐ "复核 STATE §七/§八/§九 的剩余过期项" ✓）·⛔ **未下真单**

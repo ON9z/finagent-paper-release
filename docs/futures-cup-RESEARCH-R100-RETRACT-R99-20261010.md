@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 100（真实时间 2026-10-10 10:0x）：⚠️⚠️ **我给自己的"重大纠正"打假** —— v14 早就写对了（且已逐位验证）
 
 > ⚠ 触发者 = goal 轮 90 的后续 ·⛔ **我未下单** · ⭐ 本件**撤回 R99** ✓

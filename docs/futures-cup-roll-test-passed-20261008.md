@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 候选通过「跳空污染」证伪测试 —— 三条路径都过判据（2026-10-08 凌晨）
 
 > ⚠ 触发者 = 用户「**继续**」

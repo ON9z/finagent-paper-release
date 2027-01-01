@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 232（真实时间 2026-10-10 15:5x）：🚨 **STATE §九「下一步」整节过期 ⇒ 已重写（⭐ 最危险的一节 ✓✗）**
 
 > ⚠ 触发者 = R231 的待办（⭐ "复核 §七/§九 是否需标已不适用" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 逐节读 ＋ ⭐ 实跑校验 ✓✓
@@ -58,4 +60,4 @@
 ⭐ ② ⭐ **给"已验证"类段落加【验证日期 ＋ 适用性】**（⭐ 依 #260 ✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[STATE（351 行 · §九 已重写）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [R232](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R232-NEXT-STEP-REWRITTEN-20261010.md)（⭐ 今日无真单 ✓）
+**产物**：STATE（351 行 · §九 已重写） (link target not shipped) · R232 (link target not shipped)（⭐ 今日无真单 ✓）

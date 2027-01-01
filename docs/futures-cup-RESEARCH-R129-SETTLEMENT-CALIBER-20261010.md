@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 129（真实时间 2026-10-10 14:5x）：⭐⭐ **结算口径检验：dd 差 0.3%（无害）· σ 差 9.1%（偏保守）**
 
 > ⚠ 触发者 = goal 轮 118（⭐ 落实 #145：⭐ 列出指数序列忽略的现实约束）·⛔ **我未下单** · ⭐ 一手：分钟量加权 VWAP + 日线 ✓

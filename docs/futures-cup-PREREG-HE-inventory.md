@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 预注册 · H-E【交易所库存 × 期限结构】（2026-10-15 00:2x 写死 · 跑前）
 
 > ⚠️ **本件在【任何数据被读入模型之前】写死** ⇒ ⛔ 事后**不许**改判据（本仓硬规矩）

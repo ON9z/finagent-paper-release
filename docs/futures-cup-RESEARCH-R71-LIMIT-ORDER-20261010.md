@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 71（真实时间 2026-10-10 05:0x）：⭐⭐⭐ **最大成本杠杆：限价挂前收**（年化 ~2,640 元 ≈ 年成本的 96%）+ ⚠️ 四条边界 + ⭐ 一页裁决单
 
 > ⚠ 触发者 = goal 轮 62 ·⛔ 未下单 / ⛔ 未改脚本 · ⭐ 口径：限价 = **前一日收盘** · 方向 = **买**（开多）· 成交判据 = `当日最低 ≤ 限价`

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 145（真实时间 2026-10-10 18:0x）：⭐⭐⭐ **下单脚本【完整清单】：9 个能下真单**（⛔ 不是 5 个）
 
 > ⚠ 触发者 = goal 轮 128 收尾（⭐ `git status` 暴露未审计脚本 ⇒ ⭐ 遂做全仓 grep ✓）·⛔ **未下真单**（⭐ 今日订单为空 ✓）

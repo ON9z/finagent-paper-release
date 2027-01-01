@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 88（真实时间 2026-10-10 08:1x）：⛔⛔ **标准判据一轮就杀掉 R5'**（Δequity = **−10,449 元/年**）+ ✅ **R3 双量全过**
 
 > ⚠ 触发者 = goal 轮 79 ·⛔ **我未下单 / 未平仓** · ⭐ 例行检查：权益 **5,001,127.31** ⇒ **无新下单** ✓

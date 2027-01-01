@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 期货线 · 【当前策略 v3】（⭐ 2026-10-14 12:5x ✗）
 
 > ⚠️ ⭐ 本件是**策略陈述** ✗、⛔ 不是权威状态 ✗（⭐ 权威 = `docs/anchor/NOW.md` ＋ ⭐ 最新 handoff ✗）

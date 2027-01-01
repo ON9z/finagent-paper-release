@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔ 两个新维度都被否证（member ratio + carry）（2026-10-08 21:4x）
 
 > ⚠ 触发者 = 你要求「继续研究 … 多种因素」

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 72（真实时间 2026-10-10 05:1x）：⚠️ **我的预注册问错了问题**（#88）+ ⭐⭐ 正确答案仍**支持 R5**
 
 > ⚠ 触发者 = goal 轮 63 ·⛔ 未下单 / ⛔ 未改脚本 · ⭐ 5 腿 · 成交组 1,856~2,089 日 vs 未成交组 506~742 日

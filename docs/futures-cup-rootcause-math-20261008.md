@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 根因的精确定量：边被【成本吃一半 + 规模太小】(2026-10-08 03:3x)
 
 > ⚠ 触发者 = 目标轮 4

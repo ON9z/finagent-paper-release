@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 162（真实时间 2026-10-10 22:3x）：🚨🚨 **自我纠正：我假设了"乘数=10"，而 `SA` 是 20 ⇒ R160/R161 的 `SA` 数字全部错 2 倍**
 
 > ⚠ 触发者 = R161 的"待实测"（⭐ 实际去测 `SA` 的价差/规格 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ `quote` ＋ ⭐ `contract-spec` ✓

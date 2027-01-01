@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 主连拼接检验：**拼接不是问题**（2026-10-08 13:5x）
 
 > ⚠ 触发者 = 目标轮 19（⚠ 攻击上轮那个"仍未建模"）

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔ 日内形态因子全败 + `intraday_rev` 被证明**极不稳定**（2026-10-08 凌晨）
 
 > ⚠ 触发者 = 用户「**继续穷尽研究，死磕**」

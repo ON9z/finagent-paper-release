@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 169（真实时间 2026-10-11 00:4x）：🚨🚨 **`SM` 被【前视偏差】证伪 —— E150/R167 的 +54.3 bps 是假的**
 
 > ⚠ 触发者 = R168 的"`SM` 定级为有希望，未证实"⇒ ⭐ **我决定做完整回测** ✓✓ ·⛔ **未下真单** · ⭐ 一手：⭐ E153 实跑 ✓

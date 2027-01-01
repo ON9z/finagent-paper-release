@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐ 可复制交接（⭐ 直接粘给新对话窗口 ✗）
 
 ```

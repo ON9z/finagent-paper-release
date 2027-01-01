@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 策略定稿（S1 最终 · 2026-10-08 23:3x）
 
 > ⚠ 本文是【可执行规格的最终版】⇒ ⭐ **明天 10-09 09:00 起执行** ✓

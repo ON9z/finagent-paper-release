@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 173（真实时间 2026-10-11 02:2x）：⭐⭐⭐ **修正方案实测（前 10 日 + 跳事件日最好）＋ ⚠️ 一个必须加的对照**
 
 > ⚠ 触发者 = R172 的修正设计（⭐ 固定天数 ⇒ 无前视 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ E157 实跑 ✓

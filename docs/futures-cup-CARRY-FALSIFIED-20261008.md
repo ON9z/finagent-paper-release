@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔ carry 因子也否证（第三个维度）· 第 13 类维度（2026-10-08 21:5x）
 
 > ⚠ 触发者 = 「继续研究 … 多种因素」

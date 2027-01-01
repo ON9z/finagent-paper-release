@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 顾问 Q1 分层检验：**40 个格子无一为负**（2026-10-08 晨）
 
 > ⚠ 触发者 = 用户「**希望早上看到有成功的、实质性结果**」+ 顾问 Q1 的正路

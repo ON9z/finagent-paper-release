@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 124（真实时间 2026-10-10 14:0x）：⭐ **日历信号【不共线】但【增量不足】** ⇒ 按门槛关闭（⚠️ 我 #141 的预期错了）
 
 > ⚠ 触发者 = goal 轮 113（⭐ 落实 #141）·⛔ **我未下单** · ⭐ 一手：`c` 2,605 日 + 面板 RV ✓

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 263（真实时间 2026-10-11 07:2x）：🎯 **抓到"往返交易"盲点 ⇒ 用【单调累加器】`tradeCount` 兜住**
 
 > ⚠ 触发者 = R262 的待办（⭐ "继续按 #291 扫'依赖了却未监测'" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 实跑验证 ✓✓
@@ -76,4 +78,4 @@
 ⭐ ② ⭐ **继续按 #291 扫**（⭐ 平台版本 · ⭐ 合约参数 · ⭐ 交易所公告 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[设施 19（⑦ 四重探测）](C:/Users/<USER>/finagent/logs/tmp/_fcup_monday_check.py) · [R263](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R263-ROUNDTRIP-DETECTOR-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：设施 19（⑦ 四重探测） (link target not shipped) · R263 (link target not shipped)（⭐ 今日无真单 ✓）

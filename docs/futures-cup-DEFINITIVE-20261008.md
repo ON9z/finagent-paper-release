@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔⛔⛔ 定案（正确核 · 全部对齐）：**边是真的，但滑点余量为 0**（2026-10-08 12:5x）
 
 > ⚠ 触发者 = 目标轮 12

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 样本外检验 · 预注册模板（⭐ 第 69 条已内置 ✗ · 2026-10-15 立 ✗）
 
 > ⚠️ **用法** ✗：⭐ 复制本件 ⇒⭐⭐ ⭐ 改名 ⭐ `futures-cup-PREREG-<代号>.md`** ✗ ⇒⭐⭐ ⭐ **填空 ＋ ⭐ 删掉本行以上 ✗** ✓

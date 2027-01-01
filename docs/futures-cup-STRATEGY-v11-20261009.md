@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 策略 v11（⚠️ 波动率目标版 · 2026-10-09 16:4x）
 
 > ⚠ 替代 v10。⭐ **v11 的两项改进（⚠️ 均来自"还有什么层面"的审计）**

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 33（2026-10-10 02:0x）：⭐ **配对家族【池化】收口** —— 功效提升 47%，点估计为负 ⇒ **带限定关闭**
 
 > ⚠ 触发者 = goal 轮 23 ·⛔ 未下单 / ⛔ 未写生产库 · ⭐ 全程用取数包装

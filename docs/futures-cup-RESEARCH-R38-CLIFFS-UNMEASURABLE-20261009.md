@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 38（真实时间 2026-10-09 23:1x）：⭐⭐ **两道悬崖【无法测量】**（⭐ 一手证据：API 只服务第 1 页）⇒ 撤销全部线性插值数字
 
 > ⚠ 触发者 = goal 轮 28（顾问 E-A）·⛔ 未下单 / ⛔ 未写生产库

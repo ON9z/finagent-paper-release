@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 207（真实时间 2026-10-10 04:1x）：🚨 **"纠正的纠正"：⭐ R197 是对的，⭐ R199 我过度纠正了** ✗✗
 
 > ⚠ 触发者 = R206 的"更新期限表"（⭐ 顺手复核端点差 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 四合约报价复算 ✓

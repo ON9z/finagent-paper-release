@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 42（真实时间 2026-10-09 23:5x）：⭐ **权威日历下的换月效应：无系统性影响**（R27 结论在正确基础上确认）+ 三处自我订正/数据质量发现
 
 > ⚠ 触发者 = goal 轮 32 ·⛔ 未下单 / ⛔ 未写生产库

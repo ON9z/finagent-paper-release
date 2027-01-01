@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 策略 v4（⚠️ 撤回层 2 · 只剩两个真因子）（2026-10-09 03:0x）
 
 > ⚠ 本文**修正 v3**（⚠️ v3 把层 2 当作有效因子 ⇒ ⛔ **那是错的**）

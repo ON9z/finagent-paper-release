@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 > ## ⛔⛔ 订正（2026-10-08，同窗口后续）—— 本文标题里的「**日内**」是**错的**
 > ⚠ **① 口径已核（⭐ 我自己独立复算，⛔ 不是转述别人的）**：`futures_daily.open` = **前夜 21:00 夜盘开盘**。
 >    ⭐ 判据：16 品种 × 6 交易日 = **84 个样本**，按「**上一个交易日** 21:00」映射 ⇒ **76 条只与夜盘首根相等** ·

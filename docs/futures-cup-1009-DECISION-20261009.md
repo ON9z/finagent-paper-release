@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 10-09 交易日决策（⚠️ 不开新仓 · 照实说明）
 
 ## 一、⭐⭐⭐ 现状（⚠️ 08:0x 实测）

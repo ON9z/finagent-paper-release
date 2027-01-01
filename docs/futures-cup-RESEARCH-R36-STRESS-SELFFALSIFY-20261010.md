@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 36（2026-10-10 03:0x）：⛔ **自我否证** —— R35 的"压力态反转"线索在单独立项下**不成立**
 
 > ⚠ 触发者 = goal 轮 25（单独立项 · 预注册）·⛔ 未下单 / ⛔ 未写生产库

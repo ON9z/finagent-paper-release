@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔ 滑点平衡点：候选是【零余量】策略 —— 这是可部署性的终审（2026-10-08）
 
 > ⚠ 触发者 = 用户「**继续，没有部署，不要停下来**」

@@ -4,10 +4,10 @@
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#ライセンス)
 [![Verify](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.4-blue)
+![Release](https://img.shields.io/badge/release-v0.2.5-blue)
 ![Status](https://img.shields.io/badge/status-paper--trading%20prototype-orange)
 
-ライフサイクル： 研究リリース v0.2.4（2027-01-01、日付は UTC+8）。状態：凍結済み（正誤表のみ）。著者： Jiadong Lin（林嘉栋）、独立研究者。ご指摘は GitHub issues へ。
+ライフサイクル： 研究リリース v0.2.5（2027-01-01、日付は UTC+8）。状態：凍結済み（正誤表のみ）。著者： Jiadong Lin（林嘉栋）、独立研究者。ご指摘は GitHub issues へ。
 
 v0.2.1 の注記： データベース修正（`src/data/storage/database.py` の `init_db` / `drop_db` / `backup_db`、および `get_data_dir()` 経由の既定 DB パス）は v0.2.1 で導入され、以降のパッチでも維持されています。以下に記載する `finagent db init` / `db status` / `db backup` コマンドは v0.2.1 以降で利用可能で、v0.2.0 タグには含まれていません。
 
@@ -15,16 +15,18 @@ v0.2.1 の注記： データベース修正（`src/data/storage/database.py` �
 >
 > 何が面白いか。 より持ち出しやすい成果は 28 件の主張台帳（C01–C28）です。何を立証でき、何を立証できなかったか、範囲を限定して残した主張、測定系の交絡 2 件、撤回 1 件、未確認 2 件、を記録しています。記録は負の結果が中心です。
 
-対象読者：ペーパートレーディング研究用プロトタイプの LLM エージェント・オーケストレーションと監査型の主張台帳に関心のある読者。実取引システムではなく、データと API キーを自前で用意しないと動く製品にはなりません。リポジトリサイズは展開後約 149 MB（8,900 ファイル、圧縮時約 57 MB）。
+対象読者：ペーパートレーディング研究用プロトタイプの LLM エージェント・オーケストレーションと監査型の主張台帳に関心のある読者。実取引システムではなく、データと API キーを自前で用意しないと動く製品にはなりません。リポジトリサイズは展開後約 149 MB（8,904 ファイル、圧縮時約 57 MB）。
 
 ## 要点
 
-- **何か。** FinAgent アプリケーションコードの除染済み公開版：`src/` 配下 351 本の Python ファイル、`tests/` 465 本の Python ファイル + 2 フィクスチャ、`evals/` の評価コード、`scripts/` 1,788 本の Python ファイル、`docs/` 6,104 ファイルの研究アーカイブ、集計結果。
+- **何か。** FinAgent アプリケーションコードの除染済み公開版：`src/` 配下 351 本の Python ファイル、`tests/` 465 本の Python ファイル + 2 フィクスチャ、`evals/` の評価コード、`scripts/` 1,791 本の Python ファイル、`docs/` 6,104 ファイルの研究アーカイブ、集計結果。
 - **何ではないか。** 実売買システムではなく、証券会社との接続もなく、投資助言でもなく、alpha や優越性も主張しません。研究用の模擬口座 2 つは読み取り専用ガードで発注を禁止されています（`FAST_TRACK_READ_ONLY = True`）。`replay_*` 口座はシミュレーション再生専用です。
 - **台帳。** 裁定済み 28 件：保持 23 件（明示された範囲内。C28 は探索的と明記）、測定系の交絡 2 件（モデルではなく測定器側が結果を左右する。C01、C11）、撤回 1 件（C14）、未確認 2 件（Markdown 表では C02、C18）。代表例：C14 撤回（プログラム蒸留サンプル 158/164 件が学習銘柄コードを埋め込み）；C11 測定系の交絡（61 ファクター予備調査：弱い/未決 44、逆方向 6、測定不能 6、保留 5。台帳の「ハードゲート通過 0/61」は不引用）；C28 探索的（6 アームの銘柄選択比較で alpha は検出されず）。
 - **除外したもの。** 相場データベース、分足、生成ファクター、凍結評価タスク、モデル重み、認証情報、旧 `.git` 履歴。これらがなければ、パイプライン全体・ダッシュボード・数値評価は再現できません。旧認証情報がローテーション済みかは検証できず、済んだとも主張しません。
 
 まずここから： 5 分 → [主張台帳](#28-件の主張台帳c01c28) を読む。動かす → [クイックスタート](#クイックスタートと検証)。パッケージを監査 → `python -X utf8 verify.py`。
+
+![FinAgent 主張台帳の状態概要](assets/overview.svg)
 
 ## リポジトリ概要
 
@@ -40,7 +42,7 @@ v0.2.1 の注記： データベース修正（`src/data/storage/database.py` �
 
 ## 28 件の主張台帳（C01–C28）
 
-台帳（`docs/mc4-conclusion-ledger-20261214.md` / `.jsonl`、2026-12-14）は各主張に欠陥コード（D1–D18、D24）、証拠レベル（E1–E3）、判定ステータスを付けています。Markdown 表での内訳：
+台帳（`docs/mc4-conclusion-ledger-20261214.md` / `.jsonl`、2026-12-14）は各主張に欠陥コード（D1–D18、D24）、証拠レベル（E1–E3）、判定ステータスを付けています。Markdown 台帳は JSONL から `scripts/build_ledger_md.py` で生成し、状態の内訳は `scripts/count_ledger.py` が出力します：
 
 | ステータス | 件数 | ID |
 |---|---:|---|
@@ -56,7 +58,7 @@ v0.2.1 の注記： データベース修正（`src/data/storage/database.py` �
 - **C28 — 保持（探索的）。** 6 アームの銘柄選択比較（50 問）では alpha は検出されませんでした：base −0.907（49）、v8r −1.401（50）、p2f1 −0.789（49）、DeepSeek −0.816 CI [−2.71, 1.05]、i問財 +0.474 CI [−1.67, 2.47]、RankIC ≈ 0 で CI は 0 を含みます。数値は台帳の記載どおりで、台帳に単位の記載はありません。括弧内は n。欠陥 D13。台帳は n=10 日付・検出力不足と注記し、C28 を探索的へ格下げしています。
 - **C02 — Markdown 表の作成後に再検証。** Markdown 行は「未確認（有意でない）」（v1 0.774 対 0.677）。JSONL の監査ブロックが b=5、c=2、p=0.4531 を補い、「已复测(F1)」（F1 で再検証済み）として F1 0.935 対 0.677、b=8、c=0、p=0.0078、n=31 を記録し、リスクカバレッジの後退（0.839 対 0.968）も注記しています。新しい記録は JSONL です。論文が参照する照合メモ `docs/ledger_reconciliation.md` は本リリースに含まれません。
 
-注記：Markdown 表は後の監査ブロックの後に再生成されていないため、`.md` と `.jsonl` は一部の行で食い違います（C01、C02、C07、C10、C16、C27）。両方を読んでください。
+Markdown 台帳は `scripts/build_ledger_md.py` が JSONL から生成します。`scripts/count_ledger.py` は正規化した件数（28 主張：保持 23、測定系交絡 2、撤回 1、未確認 2。D24 行は欠陥登録で主張に含めない）を出力します。C02 は公開状態表では未確認と数えます（JSONL の監査ブロックには F1 再検証の記録があります）。
 
 ## アーキテクチャ
 
@@ -108,7 +110,7 @@ flowchart TD
 - `research/` に小さな vibe-coding pilot があります（`research/vibe_coding/`：README、`eval_vibe.py`、`run_api_baseline.py`、`specs.jsonl`、フィクスチャ）。
 - `evals/`（63 ファイル）：L0 の決定論的評価セット（`evals/README.md`、`evals/run.py`、`evals/tasks.jsonl`、32 タスク：tool_call 10、extract 8、classify 8、format 6）、MC4 exam v3/v4/v5 のコード、コントラクト・ルーラーとコントラクト形状評価、および生成スクリプト（61 ファクター予備調査スクリプトは `scripts/_mc4_factor_sweep.py`）。凍結リプレイフィクスチャ（`evals/replays/`）と A 株の価格・公告・銘柄対応を含む凍結タスクセットは除外されているため、`evals/README.md` の `--replay evals/replays/known_good.jsonl` の例は公開版では動きません。`--live` には自分の API キーが必要です。
 - `docs/` は大きな研究アーカイブ（6,104 ファイル、大半 Markdown、サブディレクトリ 102・トップレベル 46）で、MC4、LLM ライフサイクル監査、ファクター研究、過去の futures-cup メモを含みます。統一された最新マニュアルではないので、`docs/ARCHITECTURE.md`（2026-09-26 時点のスナップショット）、`docs/mc4-conclusion-ledger-20261214.md`、`docs/mc4-definitions-v2-20261216.md`、`docs/llm-lifecycle-paper-20261029/`、`docs/PRE_RELEASE-SECURITY.md` から入ってください。古いメモには置き換え済みの主張が含まれます。
-- `tests/` は Python ファイル 465 本（`test_*.py` 458、`conftest.py`、`__init__.py` 6）。`scripts/` は Python ファイル 1,788 本（元のトップレベルスクリプトを置いた `scripts/root_scripts/` を含む）。
+- `tests/` は Python ファイル 465 本（`test_*.py` 458、`conftest.py`、`__init__.py` 6）。`scripts/` は Python ファイル 1,791 本（元のトップレベルスクリプトを置いた `scripts/root_scripts/` を含む）。
 
 ## クイックスタートと検証
 
@@ -124,8 +126,8 @@ python -X utf8 verify.py
 {
   "ok": true,
   "package": "finagent",
-  "files": 8902,
-  "bytes": 148776825,
+  "files": 8906,
+  "bytes": 148853249,
   "errors": [],
   "error_count": 0
 }
@@ -133,10 +135,18 @@ python -X utf8 verify.py
 
 検査する内容：manifest ハッシュ、禁止ファイル種別・パス、認証情報・PII パターン。アプリケーション・テスト・評価は実行しません。合格はパッケージが無傷であることを意味するだけで、科学的主張が再現されたことではありません。
 
-アプリケーションを動かすには（Python >=3.11 と、ここに含まれないデータが必要）：
+アプリケーションを動かすには（Python >=3.11 と、ここに含まれないデータが必要）。目的に合わせてインストール方法を選んでください：
+
+| 読者 | インストール | 得られるもの |
+|---|---|---|
+| 台帳とドキュメントだけ読む | 何もしない | インストール不要 |
+| CLI を実行しスキーマを作る | `pip install -e .` | コア依存（typer、rich、pyyaml、python-dotenv、structlog、sqlalchemy、schedule） |
+| 相場データを取得する / ダッシュボードを使う | `pip install -e ".[data]"` | akshare、pandas、numpy、jieba、httpx を追加 |
+| LLM 層を使う | `pip install -e ".[llm]"` | openai、httpx、jinja2 を追加 |
+| テスト / フル開発 | `pip install -e ".[dev,data,llm]"` | pytest と data・llm 追加依存 |
 
 ```bash
-pip install -e .                  # または pip install -e ".[dev]"
+pip install -e .                  # 基本；追加依存は上の表を参照
 cp .env.example .env              # 自分の API キーを入力。.env はコミットしない
 # config/default.yaml の system.data_root を手元のデータディレクトリへ
 finagent db init                  # <data_root>/database/market_data.db に空のスキーマ（28 テーブル）を作成
@@ -147,6 +157,12 @@ python -m src.web_server          # ローカルダッシュボード http://loc
 ```
 
 相場 DB、分足、リプレイフィクスチャ、モデルファイル、判定/LLM の認証情報は含まれていません。これらがなければパイプライン全体、Web ダッシュボード、数値評価は再現できません。証券会社への接続はありません。
+
+相場データも API キーもない状態でのスモークテスト：`python scripts/demo_coldstart.py` は `FINAGENT_DATA_DIR`（または `--data-dir`）の下に 28 テーブルの空スキーマと少数の合成行を作成し、ダッシュボード起動コマンドを表示します。行は合成データで、ストレージ層が起動することの確認用であり、相場データではありません。
+
+`finagent schedule run-daily` は気軽に実行しないでください。自動スケジューリングは廃止済みですが、この手動入口はコードに残っており、パイプライン全体を再実行するため `web_server` のプロセス内スケジューラと重複する可能性があります（コマンドの docstring と台帳 A65 を参照）。
+
+メンテナンス：ファイルを変更したら必ず `MANIFEST.json` を再計算し、上記の `verify.py` の期待出力を更新してください。そうしないと CI の `verify.py` が失敗します（`scripts/` とリリース手順を参照）。
 
 データベースとメモリのベクトルストア。 `finagent db init` が `<system.data_root>/database/market_data.db` に空のスキーマ（28 テーブル）を作り、`finagent data fetch` などがデータ源から埋めます。`agent_memory.db` は `src/agent/memory.py` が初回利用時に作成 — SQLite ベースのベクトル記憶で、埋め込みは `sentence-transformers` の `paraphrase-multilingual-MiniLM-L12-v2`（384 次元）。sentence-transformers が無い場合は決定的な 384 次元ハッシュベクトル（`_simple_embed`）に退避します。ベクトルは `.npy` BLOB として保存されます。`minute_bars.db` と `replay.db` もローカル実行時の DB です（4 つとも同梱されていません）。
 
@@ -227,7 +243,7 @@ CLEL（2026-12-14）：正式に裁定された主張だけに ID が付きま�
 <details>
 <summary><b>Markdown 表と JSONL が一部の主張で食い違うのはなぜ？</b></summary>
 
-Markdown 表が後の監査ブロックの後に再生成されていないからです。例えば C02 は、Markdown が「未確認（有意でない）」、JSONL が F1 の再検証（0.935 対 0.677、b=8、c=0、p=0.0078、n=31）を記録し、リスクカバレッジ 0.839 対 0.968 の限定も注記しています。新しい記録は JSONL とし、両方を読んでください。
+Markdown 台帳は JSONL から `scripts/build_ledger_md.py` で生成し、`scripts/count_ledger.py` が正規化件数を出力します。C02 は公開状態表では「未確認（有意でない）」のままですが、JSONL の監査ブロックは F1 の再検証（0.935 対 0.677、b=8、c=0、p=0.0078、n=31）とリスクカバレッジ 0.839 対 0.968 の限定を記録しています。
 </details>
 
 <details>
@@ -261,7 +277,7 @@ Hunter（`main_paper`、5 万人民元＝CNY 50,000）が場中の高速取引�
   author  = {Lin, Jiadong},
   title   = {FinAgent: A Paper-Trading Research Prototype for Chinese Financial Markets},
   year    = {2026},
-  version = {0.2.4},
+  version = {0.2.5},
   url     = {https://github.com/ON9z/finagent-paper-release},
   note    = {Paper-trading research prototype; C01-C28 claims ledger; no alpha claim}
 }
@@ -284,4 +300,4 @@ Hunter（`main_paper`、5 万人民元＝CNY 50,000）が場中の高速取引�
 | [Factor Falsification](https://github.com/ON9z/factor-falsification-release) | A 株ファクター 42 事前指定セルの 10 ゲート検証：生存 0 | ファクター研究 |
 | [PandaAI Mining](https://github.com/ON9z/pandaai-mining-release) | PandaAI ファクター探索：5 ファクターのプール、alpha は主張しない | ファクター研究 |
 
-`-release` はこの研究プログラムの除染済み・バージョン付き公開リリースを表します。Factor Falsification の 2026-09-05 の旧スナップショットは[旧スナップショットリポジトリ](https://github.com/ON9z/factor-falsification)にアーカイブ済みで、`-release` リポジトリに置き換えられています。同著者の別プロジェクト：[agent-lessons](https://github.com/ON9z/hoh-lun-ong-gow) —— 長期的な AI エージェント協働の失敗モードとエンジニアリングガイドライン（アクティブ）。
+`-release` はこの研究プログラムの除染済み・バージョン付き公開リリースを表します。Factor Falsification の 2026-09-05 の旧スナップショットは[旧スナップショットリポジトリ](https://github.com/ON9z/factor-falsification-legacy)にアーカイブ済みで、`-release` リポジトリに置き換えられています。同著者の別プロジェクト：[agent-lessons](https://github.com/ON9z/hoh-lun-ong-gow) —— 長期的な AI エージェント協働の失敗モードとエンジニアリングガイドライン（アクティブ）。

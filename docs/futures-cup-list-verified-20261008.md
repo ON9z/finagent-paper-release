@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ A 路线清单【已验证】：15/16 腿可用 · 滑点中位 1.50 bps（2026-10-08 14:0x）
 
 > ⚠ 触发者 = 目标轮 38/39（⚠ 由"实测滑点"推出的连锁修正）

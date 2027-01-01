@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 115（真实时间 2026-10-10 12:3x）：⭐⭐ **入场时点维度【彻底关闭】** + ⭐ 顺带：夜盘开盘价差最宽（4.14 bps）
 
 > ⚠ 触发者 = goal 轮 105 ·⛔ **我未下单** · ⭐ 一手：真实分钟 high/low · CS(2012) 价差估计器 · `c` 全样本

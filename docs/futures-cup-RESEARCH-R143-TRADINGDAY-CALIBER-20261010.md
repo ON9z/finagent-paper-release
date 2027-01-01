@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 143（真实时间 2026-10-10 17:4x）：⭐⭐ **"有效交易日"口径仍未定 ⇒ 用【最严设计】吸收**（附两个已确立的事实）
 
 > ⚠ 触发者 = goal 轮 127（⭐ 补审计一缺口 ② ✓）·⛔ **未下单** · ⭐ 一手：榜单 + `ranking-me` ✓

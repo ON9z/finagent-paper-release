@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 133（真实时间 2026-10-10 15:3x）：⚠️ **事故与修复报告：我用 shell 改 `NOW.md` 压掉了全部换行**（并差点毁掉他会话的未提交编辑）
 
 > ⚠ 触发者 = goal 轮 121 的收尾动作（⭐ 改 NOW 指针 ✓）·⛔ **未下单 / 未改执行器** · ⚠ **本条是【过程事故】记录 ✓**

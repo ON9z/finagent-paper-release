@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 预注册：隔夜／日内两腿分解（H-ONS）—— ⛔ 跑前写死、事后不许改
 
 > ⭐ **文件**：`docs/futures-cup-PREREG-HONS.md`（本线第 23 份预注册）

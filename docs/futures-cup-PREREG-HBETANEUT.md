@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 预注册 · H-BETANEUT【剥离商品 β 后的真 α】（2026-10-15 02:4x 写死 · 跑前）
 
 > ⚠️ **本件在跑之前写死** ⇒ ⛔ 事后不许改判据 ｜ ⭐ 本窗第 5 个预注册

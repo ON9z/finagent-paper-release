@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 策略 v14（2026-10-09 21:4x）：**目标函数修正版** —— ⛔ 不是新的方向性策略
 
 > ⚠ 触发者 = goal 轮 4（E4 赛制结构）· ⭐ 本件**取代 v13 的"目标"部分**（⛔ v13 的规则与"已暂停"状态不变）
@@ -211,9 +213,9 @@
 | 设施 | 作用 | 触发时机 |
 |---|---|---|
 | `py_compile` 前置 | ⛔ 拦语法/引号事故（已拦 3+ 次）| **每次运行前** |
-| [`_fcup_align.py`](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_align.py) | 夜盘戳 `+1 天` 对齐 + 断言 | 任何事件研究 |
-| [`_fcup_guard.py`](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_guard.py) | 空结果**醒目告警**（⛔ 不许静默丢样本）| 任何取数循环 |
-| [`_doc_table_check.py`](file:///C:/Users/<USER>/finagent/logs/tmp/_doc_table_check.py) | markdown **表格结构校验**（0 异常才过）| **任何表格编辑后** |
+| `_fcup_align.py` <!-- link target not shipped --> | 夜盘戳 `+1 天` 对齐 + 断言 | 任何事件研究 |
+| `_fcup_guard.py` <!-- link target not shipped --> | 空结果**醒目告警**（⛔ 不许静默丢样本）| 任何取数循环 |
+| `_doc_table_check.py` <!-- link target not shipped --> | markdown **表格结构校验**（0 异常才过）| **任何表格编辑后** |
 | 逐年覆盖打印 | ⛔ 治"恰好某戳"陷阱（样本被静默清零）| 构造收益序列前 |
 
 ### 五·6 ⚠️ 仍未测/未决（照实 · ⛔ 不假装完备）

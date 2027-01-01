@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 146（真实时间 2026-10-10 18:1x）：⭐ **修正：能下真单的脚本 = 6 个**（⭐ 两个 "dryrun" 已逐行核实安全 ✓）
 
 > ⚠ 触发者 = R145 的待查项（⭐ #7/#8 "名字含 dryrun 但有 `order` 调用" ✓）·⛔ **未下真单** ✓

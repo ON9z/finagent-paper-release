@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 元口径显著性全过 + 回撤归因（⚠ 峰值回撤跨 3 个信号窗）（2026-10-08 12:1x）
 
 > ⚠ 触发者 = 目标轮 10

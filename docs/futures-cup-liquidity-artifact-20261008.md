@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔ 流动性分层：候选指向【流动性假象】—— 我自己的检验推翻了它（2026-10-08）
 
 > ⚠ 触发者 = 用户「**继续，想法、办法等千万不要仅限于顾问**」

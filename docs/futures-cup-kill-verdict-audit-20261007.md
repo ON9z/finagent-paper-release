@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 判死审计 + 持有期矩阵：我的越界被证实，且**暴露了致命的 β/α 混淆**
 
 > ⚠ 触发者 = 用户「**检查所有判死、之前伪证等是否不考虑其他因素，乱下判据**

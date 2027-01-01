@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔⛔ 本件【已被推翻】（2026-10-09 20:5x · ⚠️ 保留仅作错误记录）
 
 > ⛔ **我下面写的"两者不矛盾"是【错的】** —— ⭐ v13 有**前视**，我已经独立复现：

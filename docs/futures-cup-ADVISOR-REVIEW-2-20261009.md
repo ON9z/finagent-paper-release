@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 顾问第二轮复核处置（真实时间 2026-10-09 22:5x）：⭐⭐ **"两道悬崖"是本线最重要的战略发现**
 
 > ⚠ 顾问 = 对抗性 subagent（⭐ 两轮 · 均只读 · 五个 `_adv2_*.py` 临时脚本）· ⛔ 未下单 / ⛔ 未写生产库

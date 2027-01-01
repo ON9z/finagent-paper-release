@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 161（真实时间 2026-10-10 22:1x）：⭐⭐ **`SA` 验证：信号不稳，但【结构优势】成立** —— 换月次数 3→1
 
 > ⚠ 触发者 = R160 的下一步（⭐ `SA` 单品种验证 + 三轴对比 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ E145 实跑 ✓

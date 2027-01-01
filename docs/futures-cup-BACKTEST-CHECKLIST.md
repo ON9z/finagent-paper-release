@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 回测前自查清单（H-BACKTEST-CHECKLIST）
 
 > ⭐ **来源**：本窗（§22~§106）在期货 carry／库存因子上自查出的 **5 类静默缺陷** ＋ **55 条教训**

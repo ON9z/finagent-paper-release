@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 251（真实时间 2026-10-11 01:2x）：✅ **"周一平仓"已同步三载体（⭐ 含 5 处"周二"残留清除）**
 
 > ⚠ 触发者 = R250 的待办（⭐ "把周一平仓写进三载体" ✓ · ⭐ 依 #257 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 逐处改 ＋ ⭐ 实跑校验 ✓✓
@@ -59,4 +61,4 @@
 ⭐ ② ⭐ **继续找其它外生敞口**（⭐ 保证金追缴 · ⭐ 涨跌停 · ⭐ 交易所公告 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[STATE（400 行 · 时点＝周一）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [块 000677（4,515 B · sha8 `9df35496`）](C:/Users/<USER>/finagent/docs/anchor/handoff/000677.md) · [R251](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R251-MONDAY-CLOSE-SYNCED-20261010.md)（⭐ 今日无真单 ✓）
+**产物**：STATE（400 行 · 时点＝周一） <!-- link target not shipped --> · 块 000677（4,515 B · sha8 `9df35496`） <!-- link target not shipped --> · R251 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

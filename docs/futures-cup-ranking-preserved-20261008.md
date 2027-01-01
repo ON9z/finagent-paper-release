@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 决定性证据：复权**保留了横截面排序**（2026-10-08 14:1x）
 
 > ⚠ 触发者 = 目标轮 28

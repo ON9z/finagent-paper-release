@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 文献研究（二）：动态多策略合成 / LLM 实时调策略（2026-10-07 夜）
 
 > ⚠ 触发者 = 用户「**继续学习期货、量化、LLM、动态多策略—排列组合合成、权重等相关内容，

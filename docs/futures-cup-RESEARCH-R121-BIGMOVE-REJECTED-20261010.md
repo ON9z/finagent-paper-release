@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 121（真实时间 2026-10-10 13:3x）：⛔ **两个变体都不如纯 C**（逐窗胜率 24%/27%）⇒ ⚠️ 并**修正 R120 的"12 倍每笔"**
 
 > ⚠ 触发者 = goal 轮 110 ·⛔ **我未下单** · ⭐ 一手：`c` 2,610 日 · ⭐ 三个规则**天数相同 ⇒ 成本相同** ✓

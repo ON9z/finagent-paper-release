@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 目标轮 2 收口：三处时间口径更正 + 全部路走完（2026-10-08 03:1x）
 
 > ⚠ 触发者 = 目标轮 2

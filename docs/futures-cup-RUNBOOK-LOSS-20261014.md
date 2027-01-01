@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐ 🚨 【事故记录】RUNBOOK 被我自己覆盖（⭐ 2026-10-14）
 
 ## ⭐ 事故

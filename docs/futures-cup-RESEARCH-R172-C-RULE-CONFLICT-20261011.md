@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 172（真实时间 2026-10-11 02:0x）：🚨🚨🚨 **C 规则的前视掩盖了一个【合规冲突】—— "选低波动日"与"每月 ≥10 天"不可兼得**
 
 > ⚠ 触发者 = R146 的"按 #197 审计本线正面结论"（⭐ C 是两条必要条件之一 ✓✗）·⛔ **未下真单** · ⭐ 一手：⭐ E156 实跑 ✓

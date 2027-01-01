@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 闸门体系的**缺陷审计** + 清洗后重跑（2026-10-07 夜）
 
 > ⚠ 触发者 = 用户「**闸门要求是否存在缺陷，影响判断，测验等等**」

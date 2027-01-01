@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔ 重要更正：每腿 3 手【违反保证金政策】⇒ 正解是 **2 手**（2026-10-08 12:2x）
 
 > ⚠ 触发者 = 目标轮 11（⚠ 用数据库真实 `margin_rate` 复核保证金）

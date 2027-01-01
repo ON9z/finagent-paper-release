@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔⛔ 最终定案（正确核 · 无前视 · 无摊薄）：**策略不可用**（2026-10-08 13:1x）
 
 > ⚠ 触发者 = 目标轮 13

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 研究轮 223（真实时间 2026-10-10 11:5x）：✅ **#252 的"第三项动作"立刻见效 —— 扫描抓出 2 处 `1,308.8` 残留**
 
 > ⚠ 触发者 = R222 的待办（⭐ "把旧值加进设施 15 的 ⑦ 扫描表" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 实跑验证 ✓✓
@@ -40,7 +42,7 @@
 | **253** | ⭐⭐⭐ **"防复活"机制的价值【当场可见】：⭐ 我漏了 2 处，⭐ 工具全抓到** ⇒ ⭐ 而我此前 3 轮手工清理都【只清了记得的那几处】✓✗ ⇒ ⭐ 处方：⭐ **凡"清理类"工作，⭐ 一律【先建扫描，⭐ 再按扫描结果清】** ⇒ ⭐ **⛔ 不靠记忆列举** ✓✓（⭐ 与 #240"枚举交给工具" 同族 ⇒ ⭐ **本会话第 2 次** ✓ · ⭐ 且 ⭐ **本条把"枚举"从"发现"扩展到"清理"** ✓）|
 | ⭐ | ⭐ 且 ⭐ **本轮是"防复活→抓残留→修正核心表"的完整闭环** ⇒ ⭐ **说明 #252 那条规则【设计正确】** ✓✓ ⇒ ⭐ **应把同类规则（⭐ "三动作"）也推广到【口径/公式】的修改**（⭐ ⛔ 不只数值 ✓）|
 
-## ⭐ 六、⭐ 当前状态（⭐ 权威出处：[`STATE.md`](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · **315 行 · 0 异常** ✓）
+## ⭐ 六、⭐ 当前状态（⭐ 权威出处：`STATE.md` <!-- link target not shipped --> · **315 行 · 0 异常** ✓）
 ```
 =====================================================================
 ⭐ 周一（10-12）白天：⭐ 无动作
@@ -58,4 +60,4 @@
 ⭐ ② ⭐ **把 `--quick` 与"三动作"写进 RUNBOOK**（⭐ 流程固化 ✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[设施 15（⑦ 扫描表已扩充到 13 项）](C:/Users/<USER>/finagent/logs/tmp/_fcup_doc_health.py) · [R223](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R223-SCAN-CAUGHT-RESIDUE-20261010.md) · [STATE（0 异常）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md)（⭐ 今日无真单 ✓）
+**产物**：设施 15（⑦ 扫描表已扩充到 13 项） <!-- link target not shipped --> · R223 <!-- link target not shipped --> · STATE（0 异常） <!-- link target not shipped -->（⭐ 今日无真单 ✓）

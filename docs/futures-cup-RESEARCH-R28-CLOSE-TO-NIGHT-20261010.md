@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 研究轮 28（2026-10-10 00:5x）：回补第 1 项 —— ⭐ **"收盘→当夜"横截面窗**（从未测过）⇒ 三零 + 一条**已衰减的反转**
 
 > ⚠ 触发者 = goal 轮 17 · 落实 `NEGATION-EXTRAPOLATION-AUDIT` §三 的**回补清单**（"换窗能翻结论"这条教训 E10 之后只回补过 E8b）

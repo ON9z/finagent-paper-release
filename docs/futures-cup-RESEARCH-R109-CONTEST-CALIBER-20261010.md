@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 109（真实时间 2026-10-10 11:3x）：⭐⭐ **按【赛期口径】重估 C：风险轴稳健（92%），盈亏轴有噪声（71%）**
 
 > ⚠ 触发者 = goal 轮 99 ·⛔ **我未下单** · ⭐ 依据：R108 已确认赛期 = 2026-10-08 → 2027-03-31（≈**6 个月** ✓）

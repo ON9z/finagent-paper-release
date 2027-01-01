@@ -103,7 +103,7 @@ PIT 数据视图 → 信息提取 Agent → 候选生成 Agent
 
 确定性 Chair 按顺序调用角色；校验失败时把 violation 转为修正提示，最多 3 轮；超过上限记为失败，不伪造成功。
 
-![图 3-1 系统总体架构](figures/architecture.png)
+图 3-1 系统总体架构 (image not in package) <!-- link target not shipped -->
 
 ### 3.4 有限状态机与安全不变量
 
@@ -134,7 +134,7 @@ PIT 数据视图 → 信息提取 Agent → 候选生成 Agent
 
 `src/thesis/fsm.py` 实现了该迁移表并测试“无校验不得接受”“非法迁移必报错”。
 
-![图 3-2 编排有限状态机](figures/fsm.png)
+图 3-2 编排有限状态机 (image not in package) <!-- link target not shipped -->
 
 ### 3.5 反馈控制视角
 
@@ -147,7 +147,7 @@ PIT 数据视图 → 信息提取 Agent → 候选生成 Agent
 
 系统不追求“最优控制”，而追求**有界稳定**：在 K 轮内收敛到 0 违规，或明确失败；用收敛步数、触顶率、重复违规率衡量，而不是只看最终收益。
 
-![图 3-3 反馈控制回路](figures/control_loop.png)
+图 3-3 反馈控制回路 (image not in package) <!-- link target not shipped -->
 
 ### 3.6 与现有 FinAgent 的映射
 
@@ -210,7 +210,7 @@ PIT 数据视图 → 信息提取 Agent → 候选生成 Agent
 
 Dev 2024-01–2025-06、Test 2025-07–2026-06、Holdout 2026-07–2026-11；PIT、固定种子、每 **30** 个交易日抽样 1 天 × 10 只（v3 稀疏 pilot）。股票池只取沪深 A 股（60/68/00/30 开头），排除 ETF/基金/债券/北交所，避免 ETF 的成交额挤占流动性排名。预注册见 `docs/thesis/prereg.md`，冻结哈希见 `docs/thesis/freeze-v3.md`。
 
-![图 5-1 实验流程与数据切分](figures/experiment_flow.png)
+图 5-1 实验流程与数据切分 (image not in package) <!-- link target not shipped -->
 
 ### 5.2 评价指标
 

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 可达到的边界（精确）：年化 +5.12% / 回撤 4.83%（2026-10-08 04:0x）
 
 > ⚠ 触发者 = 目标轮 6

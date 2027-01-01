@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 201（真实时间 2026-10-11 13:3x）：✅ **系统对账完成：⭐ 乘数 9/9 · ⭐ 保证金率 · ⭐ 到期日 全部与平台一致**
 
 > ⚠ 触发者 = #229（⭐ "自己算的参数必须与平台权威字段对账" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ `contract-spec` 实测 ✓

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 242（真实时间 2026-10-10 20:5x）：✅ **登记表达 51 条 ＋ `positions` 全字段入册 ＋ 周二前置检查已验证**
 
 > ⚠ 触发者 = R241 的待办（⭐ "沉淀口径 ＋ 按 #271 对照列表/详情" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 原始 JSON dump ＋ ⭐ 三腿实测 ✓✓
@@ -72,4 +74,4 @@
 ⭐ ② ⭐ **给设施 19 加"逐腿 `closable`"检查**（⭐ 自动前置 ✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[口径登记表（**51 条**）](C:/Users/<USER>/finagent/docs/futures-cup-CALIBER-REGISTRY.md) · [R242](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R242-POSITIONS-FIELDS-20261010.md)（⭐ 今日无真单 ✓）
+**产物**：口径登记表（**51 条**） <!-- link target not shipped --> · R242 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

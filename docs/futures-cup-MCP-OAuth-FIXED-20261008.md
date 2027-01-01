@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ MCP OAuth 已打通（⚠ 只需你点一次授权）（2026-10-08 17:1x）
 
 > ⚠ 触发者 = 你报的 `No MCP server named "panda-trade"`（⚠ 两个错叠加）

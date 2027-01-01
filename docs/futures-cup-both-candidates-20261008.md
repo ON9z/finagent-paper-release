@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 两个候选都通过全部检验 —— 只剩【杠杆选择】（2026-10-08 04:5x）
 
 > ⚠ 触发者 = 目标轮 8

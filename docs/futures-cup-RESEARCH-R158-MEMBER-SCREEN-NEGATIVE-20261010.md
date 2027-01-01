@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 158（真实时间 2026-10-10 21:1x）：⭐⭐ **会员持仓维度的第一代筛查【阴性】**（⭐ 且这次是干净结果）
 
 > ⚠ 触发者 = R157 的"键已查清 ⇒ 跑正确筛查" ✓ ·⛔ **未下真单** · ⭐ 一手：⭐ E142 实跑 ✓

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 192（真实时间 2026-10-11 09:5x）：🚨🚨 **两个重大发现：⭐ 单位差 100 倍（我的错）＋ ⭐ `tradingModes = ['agent']`（⭐ 3 腿之谜的答案？）**
 
 > ⚠ 触发者 = R191 拟合对不上（⭐ 模型说名次 43.8 vs ⭐ 实测 141 ✓✗）⇒ ⭐ **去查根因** ·⛔ **未下真单** · ⭐ 一手：⭐ 字段全量 dump ✓

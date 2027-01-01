@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 期货线 · 【研究精华】（⭐ 2026-10-14 ✗ · ⭐ 09:5x 增补 ✗）
 
 > ⭐ 用途（⭐ 用户第 7 条"⭐ 总结经验、提取精华 ⭐"✗）：⭐ 把这几轮**真正学到的东西**压成一页 ✗

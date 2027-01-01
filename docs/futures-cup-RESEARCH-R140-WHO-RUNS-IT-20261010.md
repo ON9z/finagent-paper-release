@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 140（真实时间 2026-10-10 17:1x）：⭐⭐⭐ **"谁在跑下单脚本"的答案：⛔ 不是计划任务** ⇒ 手动/会话驱动
 
 > ⚠ 触发者 = goal 轮 126（⭐ 顾问建议第 2 条："查清谁在跑它们" ✓）·⛔ **我只读未改** ✓ · ⭐ 一手：`schtasks` 全量扫描 ✓

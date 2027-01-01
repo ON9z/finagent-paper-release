@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 层3 全证据终表（⚠️ 七把尺子全过 · 2026-10-09 04:0x）
 
 > ⚠ 本文是**层3（外盘领先）的最终定稿证据**（⚠️ 含 LLM 魔鬼代言人指出的全部检验）

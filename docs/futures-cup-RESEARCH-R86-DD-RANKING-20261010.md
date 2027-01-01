@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 86（真实时间 2026-10-10 07:5x）：⭐⭐ **按【赛制口径】（路径回撤）给腿排序** ⇒ **`c` 仍是第 1**（两口径一致）
 
 > ⚠ 触发者 = goal 轮 77 ·⛔ **我未下单 / 未平仓** · ⭐ 例行检查：权益 **5,001,127.31** · 保证金 9,086.90 ⇒ **无新下单** ✓

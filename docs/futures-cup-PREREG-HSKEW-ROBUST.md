@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 预注册：H-SKEW 的**稳健性体检**（H-SKEW-ROBUST）—— ⛔ 跑前写死
 
 > ⭐ **文件**：`docs/futures-cup-PREREG-HSKEW-ROBUST.md`（第 29 份）

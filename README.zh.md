@@ -4,10 +4,10 @@
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#许可)
 [![Verify](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.4-blue)
+![Release](https://img.shields.io/badge/release-v0.2.5-blue)
 ![Status](https://img.shields.io/badge/status-paper--trading%20prototype-orange)
 
-生命周期： 研究发布 v0.2.4（2027-01-01；日期口径 UTC+8）。已冻结，仅接受勘误。作者： Jiadong Lin（林嘉栋），独立研究者；勘误请走 GitHub issues。
+生命周期： 研究发布 v0.2.5（2027-01-01；日期口径 UTC+8）。已冻结，仅接受勘误。作者： Jiadong Lin（林嘉栋），独立研究者；勘误请走 GitHub issues。
 
 v0.2.1 说明： 数据库修复（`src/data/storage/database.py` 中的 `init_db` / `drop_db` / `backup_db`，以及默认数据库路径走 `get_data_dir()`）自 v0.2.1 引入，后续补丁保留。下文记录的 `finagent db init` / `db status` / `db backup` 命令自 v0.2.1 起可用，不在 v0.2.0 tag 中。
 
@@ -15,16 +15,18 @@ v0.2.1 说明： 数据库修复（`src/data/storage/database.py` 中的 `init_d
 >
 > 重点是什么？ 更有参考价值的是那份 28 条主张台账（C01–C28）：它记录了这个项目能证明什么、不能证明什么——部分主张只在限定范围内保留，两条仪器混淆（问题出在测量工具，而不是模型），一条撤回，两条未核。整份记录以负结果为主。
 
-适合谁：对 LLM 智能体编排、以及纸面交易研究原型的审计式主张台账感兴趣的读者。它不是实盘交易系统，没有自备数据和 API key 也跑不成完整产品。仓库体积约 149 MB（解压后 8,900 个文件；压缩约 57 MB）。
+适合谁：对 LLM 智能体编排、以及纸面交易研究原型的审计式主张台账感兴趣的读者。它不是实盘交易系统，没有自备数据和 API key 也跑不成完整产品。仓库体积约 149 MB（解压后 8,904 个文件；压缩约 57 MB）。
 
 ## 先看结论
 
-- **是什么。** FinAgent 应用代码的脱敏公开版：`src/` 下 351 个 Python 文件、`tests/` 465 个 Python 文件 + 2 个 fixture、`evals/` 评测代码、`scripts/` 1,788 个 Python 文件、`docs/` 6,104 个文件的研究档案，以及聚合结果。
+- **是什么。** FinAgent 应用代码的脱敏公开版：`src/` 下 351 个 Python 文件、`tests/` 465 个 Python 文件 + 2 个 fixture、`evals/` 评测代码、`scripts/` 1,791 个 Python 文件、`docs/` 6,104 个文件的研究档案，以及聚合结果。
 - **不是什么。** 不是实盘交易系统，不接券商，不是投资建议，也不声称 alpha 或优越性。两个研究用模拟账户被只读守卫禁止下单（`FAST_TRACK_READ_ONLY = True`）；`replay_*` 账户只用于模拟回放。
 - **台账。** 28 条裁决过的主张：23 条保留（限定范围内；C28 明确标为探索性）、2 条仪器混淆（C01、C11）、1 条撤回（C14）、2 条未核（Markdown 表里的 C02、C18）。关键案例：C14 撤回（158/164 条程序蒸馏样本硬编码训练股票代码）；C11 仪器混淆（61 因子预筛：44 弱/6 反向/6 不可测/5 待过闸；台账的“硬性闸门 0/61”不引用）；C28 探索性（六臂选股对比未检出 alpha）。
 - **排除了什么。** 行情数据库、分钟线、生成因子、冻结评测任务集、模型权重、凭据和旧 `.git` 历史。没有它们，完整流水线、网页仪表盘和数值评测都无法复现。旧凭据是否已轮换无法验证，也不声称已吊销。
 
 从这里开始： 5 分钟 → 读[主张台账](#28-条主张台账c01c28)；想运行 → [快速开始](#快速开始与验证)；想审计这个包 → `python -X utf8 verify.py`。
+
+![FinAgent 主张台账状态总览](assets/overview.svg)
 
 ## 仓库全貌
 
@@ -40,7 +42,7 @@ v0.2.1 说明： 数据库修复（`src/data/storage/database.py` 中的 `init_d
 
 ## 28 条主张台账（C01–C28）
 
-台账（`docs/mc4-conclusion-ledger-20261214.md` / `.jsonl`，日期 2026-12-14）为每条主张登记缺陷码（D1–D18、D24）、证据等级（E1–E3）和裁决状态。Markdown 表中的状态分布：
+台账（`docs/mc4-conclusion-ledger-20261214.md` / `.jsonl`，日期 2026-12-14）为每条主张登记缺陷码（D1–D18、D24）、证据等级（E1–E3）和裁决状态。Markdown 台账由 JSONL 经 `scripts/build_ledger_md.py` 生成；状态分布由 `scripts/count_ledger.py` 输出：
 
 | 状态 | 条数 | 编号 |
 |---|---:|---|
@@ -56,7 +58,7 @@ v0.2.1 说明： 数据库修复（`src/data/storage/database.py` 中的 `init_d
 - **C28——保留（探索性）。** 六臂选股对比（50 题）未检出 alpha：base −0.907（49）、v8r −1.401（50）、p2f1 −0.789（49）；DeepSeek −0.816，CI [−2.71, 1.05]；i问财 +0.474，CI [−1.67, 2.47]；RankIC 全≈0 且 CI 含 0。数字照录台账，台账未记单位；括号内为 n。缺陷 D13；台账注明 n=10 个日期、功效不足，并把 C28 降为探索性。
 - **C02——Markdown 表写成之后又复核过。** Markdown 行写“未核（不显著）”（v1 0.774 对 0.677）；JSONL 审计块补上 b=5、c=2、p=0.4531，并记录“已复测(F1)”：F1 0.935 对 0.677，b=8，c=0，p=0.0078，n=31，并注明风险提示覆盖回归（0.839 对 0.968）。以 JSONL 为较新的记录；论文引用的对账说明 `docs/ledger_reconciliation.md` 不在本次发布里。
 
-注意：Markdown 表在后续审计块之后没有重新生成，所以 `.md` 与 `.jsonl` 在少数行上不一致（C01、C02、C07、C10、C16、C27）。两个文件都要看。
+Markdown 台账由 `scripts/build_ledger_md.py` 从 JSONL 生成；`scripts/count_ledger.py` 输出统一计数（28 条主张：保留 23、仪器混淆 2、撤回 1、未核 2；D24 行是缺陷登记，不计入主张）。C02 按已发布的状态表计为未核，尽管 JSONL 审计块记录了 F1 复测。
 
 ## 架构
 
@@ -108,7 +110,7 @@ flowchart TD
 - `research/` 有一个小型 vibe-coding pilot（`research/vibe_coding/`：README、`eval_vibe.py`、`run_api_baseline.py`、`specs.jsonl`、fixtures）。
 - `evals/`（63 个文件）：L0 确定性评测集（`evals/README.md`、`evals/run.py`、`evals/tasks.jsonl`，32 条任务：tool_call 10、extract 8、classify 8、format 6）、MC4 exam v3/v4/v5 代码、契约判据（contract ruler）与契约形状评测、以及生成脚本（61 因子预筛脚本在 `scripts/_mc4_factor_sweep.py`）。冻结回放样本（`evals/replays/`）和含 A 股价格、公告或股票映射的冻结任务集已排除，所以 `evals/README.md` 里的 `--replay evals/replays/known_good.jsonl` 示例在发布版里跑不通；`--live` 需要你自己的 API key。
 - `docs/` 是很大的研究档案（6,104 个文件，多为 Markdown；102 个子目录，顶层 46 个），覆盖 MC4、LLM 生命周期审计、因子研究和历史 futures-cup 笔记。它不是一份统一的最新手册：建议从 `docs/ARCHITECTURE.md`（2026-09-26 快照）、`docs/mc4-conclusion-ledger-20261214.md`、`docs/mc4-definitions-v2-20261216.md`、`docs/llm-lifecycle-paper-20261029/`、`docs/PRE_RELEASE-SECURITY.md` 入手。部分旧笔记含已被取代的结论。
-- `tests/` 有 465 个 Python 文件（458 个 `test_*.py`、`conftest.py`、6 个 `__init__.py`）；`scripts/` 有 1,788 个 Python 文件（含原始根目录脚本所在的 `scripts/root_scripts/`）。
+- `tests/` 有 465 个 Python 文件（458 个 `test_*.py`、`conftest.py`、6 个 `__init__.py`）；`scripts/` 有 1,791 个 Python 文件（含原始根目录脚本所在的 `scripts/root_scripts/`）。
 
 ## 快速开始与验证
 
@@ -124,8 +126,8 @@ python -X utf8 verify.py
 {
   "ok": true,
   "package": "finagent",
-  "files": 8902,
-  "bytes": 148776825,
+  "files": 8906,
+  "bytes": 148853249,
   "errors": [],
   "error_count": 0
 }
@@ -133,10 +135,18 @@ python -X utf8 verify.py
 
 它检查 manifest 哈希、禁止的文件类型/路径、凭据与 PII 模式。它不运行应用、测试或评测；检查通过只表示这个包完整，不代表科学结论被复现。
 
-要运行应用（需要 Python >=3.11 和仓库里没有的数据）：
+要运行应用（需要 Python >=3.11 和仓库里没有的数据）。按目的选安装档位：
+
+| 读者 | 安装 | 得到什么 |
+|---|---|---|
+| 只读台账和文档 | 不装 | 无需安装 |
+| 运行 CLI、建表结构 | `pip install -e .` | 核心依赖（typer、rich、pyyaml、python-dotenv、structlog、sqlalchemy、schedule） |
+| 拉行情数据或看仪表盘 | `pip install -e ".[data]"` | 加装 akshare、pandas、numpy、jieba、httpx |
+| 用 LLM 层 | `pip install -e ".[llm]"` | 加装 openai、httpx、jinja2 |
+| 跑测试 / 完整开发 | `pip install -e ".[dev,data,llm]"` | 加装 pytest 及 data、llm 依赖 |
 
 ```bash
-pip install -e .                  # 或：pip install -e ".[dev]"
+pip install -e .                  # 基础档；附加依赖见上表
 cp .env.example .env              # 填入你自己的 API key；不要把 .env 提交进仓库
 # 编辑 config/default.yaml：system.data_root 指向你的本地数据目录
 finagent db init                  # 在 <data_root>/database/market_data.db 建空表结构（28 张表）
@@ -147,6 +157,12 @@ python -m src.web_server          # 本地仪表盘 http://localhost:8888
 ```
 
 行情数据库、分钟线、回放样本、模型文件和 judge/LLM 凭据都不在仓库里。没有它们，完整流水线、网页仪表盘和数值评测无法复现。仓库没有任何实盘券商连接。
+
+无行情数据、无 API key 的冒烟测试：`python scripts/demo_coldstart.py` 会在 `FINAGENT_DATA_DIR`（或 `--data-dir`）下建立 28 张表的空结构并插入少量合成行，然后打印启动仪表盘的命令。这些行是合成数据，只用来确认存储层能启动，不是行情数据。
+
+不要随手运行 `finagent schedule run-daily`：自动调度已退役，但这个手工入口仍在代码里，会重跑整条流水线，并可能与 `web_server` 的进程内调度器重复（见该命令 docstring 与台账 A65）。
+
+维护说明：任何文件改动都必须重算 `MANIFEST.json` 并更新上面 `verify.py` 的预期输出，否则 CI 的 `verify.py` 会失败（见 `scripts/` 与发版说明）。
 
 数据库与记忆向量库。 `finagent db init` 在 `<system.data_root>/database/market_data.db` 建立空表结构（28 张表）；`finagent data fetch` 等命令从数据源填充。`agent_memory.db` 由 `src/agent/memory.py` 首次使用时创建 —— SQLite 向量记忆，嵌入来自 `sentence-transformers` 的 `paraphrase-multilingual-MiniLM-L12-v2`（384 维）；没有 sentence-transformers 时退化为确定性的 384 维 hash 向量（`_simple_embed`）；向量以 `.npy` BLOB 存储。`minute_bars.db` 与 `replay.db` 同样是本地运行期数据库（四个库都不随仓库发布）。
 
@@ -227,7 +243,7 @@ CLEL（2026-12-14）：只有正式裁决的主张才有编号。每条带缺陷
 <details>
 <summary><b>为什么 Markdown 表和 JSONL 在部分主张上不一致？</b></summary>
 
-Markdown 表在后续审计块之后没有重新生成。例如 C02，Markdown 写“未核（不显著）”，而 JSONL 记录 F1 复测（0.935 对 0.677，b=8，c=0，p=0.0078，n=31），同时标注限定（风险提示覆盖 0.839 对 0.968）。以 JSONL 为较新的记录，两个文件都要看。
+Markdown 台账由 JSONL 经 `scripts/build_ledger_md.py` 生成，`scripts/count_ledger.py` 输出统一计数。C02 在已发布状态表里仍记“未核（不显著）”，而 JSONL 审计块记录 F1 复测（0.935 对 0.677，b=8，c=0，p=0.0078，n=31），同时标注限定（风险提示覆盖 0.839 对 0.968）。
 </details>
 
 <details>
@@ -261,7 +277,7 @@ Hunter（`main_paper`，5 万元）是盘中快速交易路径；Validator（`po
   author  = {Lin, Jiadong},
   title   = {FinAgent: A Paper-Trading Research Prototype for Chinese Financial Markets},
   year    = {2026},
-  version = {0.2.4},
+  version = {0.2.5},
   url     = {https://github.com/ON9z/finagent-paper-release},
   note    = {Paper-trading research prototype; C01-C28 claims ledger; no alpha claim}
 }
@@ -284,4 +300,4 @@ Hunter（`main_paper`，5 万元）是盘中快速交易路径；Validator（`po
 | [Factor Falsification](https://github.com/ON9z/factor-falsification-release) | 42 个预设 A 股因子单元的十道闸门验证：0 个存活 | 因子研究 |
 | [PandaAI Mining](https://github.com/ON9z/pandaai-mining-release) | PandaAI 因子挖掘探索：五因子池，不声称 alpha | 因子研究 |
 
-`-release` 后缀表示本研究计划的脱敏、带版本的公开发布。Factor Falsification 的更早快照（2026-09-05）已归档于[遗留快照仓库](https://github.com/ON9z/factor-falsification)，已被 `-release` 仓库取代。同一作者的其他工作：[agent-lessons](https://github.com/ON9z/hoh-lun-ong-gow) —— 长程 AI Agent 协作的失效模式与工程准则（活跃维护）。
+`-release` 后缀表示本研究计划的脱敏、带版本的公开发布。Factor Falsification 的更早快照（2026-09-05）已归档于[遗留快照仓库](https://github.com/ON9z/factor-falsification-legacy)，已被 `-release` 仓库取代。同一作者的其他工作：[agent-lessons](https://github.com/ON9z/hoh-lun-ong-gow) —— 长程 AI Agent 协作的失效模式与工程准则（活跃维护）。

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 226（真实时间 2026-10-10 13:2x）：✅ **方案行加"结构化前缀"⇒ 一致性可自动核对（⭐ 设施 15 现有 10 项）**
 
 > ⚠ 触发者 = #255（⭐ "关键词计数不能当证据 ⇒ 改用结构化标记" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 实跑验证 ✓✓
@@ -49,7 +51,7 @@
 | **256** | ⭐⭐⭐ **"结构化标记"把【无法自动化的检查】变成【可自动化的】**：⭐ #255 我认识到"关键词计数不可靠" ⚠️ **如果就此停手 ⇒ ⭐ 一致性只能靠人判** ✓✗ ⇒ ⭐ **而加一个固定前缀 ⇒ ⭐ 立刻可自动核对** ✓✓ ⇒ ⭐ 处方：⭐ **凡"某人需要人工判读"的检查，⭐ 先问"能否加一个【机器可识别的标记】？"** ✓✓（⭐ 与 #205/#243/#249 同族 ⇒ ⭐ **本会话第 6 次"纪律要工程化"，⭐ 但本条首次提出【加标记】这个具体手法** ✓）|
 | ⭐ | ⭐ 且 ⭐ **本轮 ② 的收获说明**：⭐ **自检器的价值会随【使用频率】上升** —— ⭐ 我越常改块，⭐ ② 就越常抓到我 ✓✓ |
 
-## ⭐ 六、⭐ 当前状态（⭐ 三载体一致 ＋ ⭐ 自动核对可用 ✓ · [`STATE.md`](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · 315 行）
+## ⭐ 六、⭐ 当前状态（⭐ 三载体一致 ＋ ⭐ 自动核对可用 ✓ · `STATE.md` <!-- link target not shipped --> · 315 行）
 ```
 =====================================================================
 ▶ 当前方案：⭐ **平光 3 腿 · 空仓（⛔ 不开 c2701）**
@@ -67,4 +69,4 @@
 ⭐ ② ⭐ **给设施 15 加 `--quick` 时也跑 ⑩**（⭐ 让快检覆盖方案一致性 ✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[设施 15（**10 项** ＋ `▶ 当前方案：` 核对）](C:/Users/<USER>/finagent/logs/tmp/_fcup_doc_health.py) · [STATE](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [块 000675（sha8 `31fdae0e`）](C:/Users/<USER>/finagent/docs/anchor/handoff/000675.md) · [R226](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R226-PLAN-TAG-20261010.md)（⭐ 今日无真单 ✓）
+**产物**：设施 15（**10 项** ＋ `▶ 当前方案：` 核对） <!-- link target not shipped --> · STATE <!-- link target not shipped --> · 块 000675（sha8 `31fdae0e`） <!-- link target not shipped --> · R226 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

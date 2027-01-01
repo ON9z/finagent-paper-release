@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 216（真实时间 2026-10-10 08:2x）：✅ **A12 解决：⭐ 三腿日 σ = 934 元（⭐ MAD 稳健 ✓）⇒ 风险数全面下修**
 
 > ⚠ 触发者 = 演练 A12（⭐ "三腿 σ 1,308.8 与单腿 190/197/349 不可调和" ✓✗）·⛔ **未下真单** · ⭐ 一手：⭐ MAD 稳健估计 ✓✓

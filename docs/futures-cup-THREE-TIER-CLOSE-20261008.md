@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 执行器升级：平仓【三层对策】（2026-10-08 19:0x）
 
 > ⚠ 触发者 = 提醒轮（19:01）+ 我发现的"今仓平仓"风险

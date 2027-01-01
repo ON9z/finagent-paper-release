@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 目标轮 3 收口：最后两个维度也否证，探索空间已穷尽（2026-10-08 03:2x）
 
 > ⚠ 触发者 = 目标轮 3

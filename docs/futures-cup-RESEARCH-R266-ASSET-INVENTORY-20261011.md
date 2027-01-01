@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 266（真实时间 2026-10-11 08:5x）：✅✅ **资产总表入 STATE §八·补三 —— 一个窗口接手只需看本表**
 
 > ⚠ 触发者 = R265 的待办（⭐ "RUNBOOK 同步 ＋ 继续扫" ✓）＋ ⭐ **目标要求的"确保交接后也能执行"** ✓✓
@@ -72,4 +74,4 @@
 ⭐ ② ⭐ **继续按 #291 扫**（⭐ 合约参数变更 · ⭐ 交易所公告 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[STATE（484 行 · 含 §八·补三 资产总表）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [RUNBOOK（244 行 · 含规则 ⑮⑯）](C:/Users/<USER>/finagent/docs/futures-cup-RUNBOOK-20261010.md) · [R266](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R266-ASSET-INVENTORY-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：STATE（484 行 · 含 §八·补三 资产总表） <!-- link target not shipped --> · RUNBOOK（244 行 · 含规则 ⑮⑯） <!-- link target not shipped --> · R266 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

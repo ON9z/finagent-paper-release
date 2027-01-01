@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 248（真实时间 2026-10-10 23:5x）：✅ **设施 15 增至 13 项（⭐ ⑬ 七种过期形态扫描）＋ 首跑零过期**
 
 > ⚠ 触发者 = R247 的待办（⭐ "把七种过期形态做成设施 15 的 ⑬" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 实跑 ＋ ⭐ 逐条判定 ✓✓
@@ -69,4 +71,4 @@
 ⭐ ② ⭐ **给设施 15 加 `--quick` 时也跑 ⑬**（⭐ 快检覆盖 ✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[设施 15（**13 项**）](C:/Users/<USER>/finagent/logs/tmp/_fcup_doc_health.py) · [R248](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R248-STALE-FORM-SCANNER-20261010.md)（⭐ 今日无真单 ✓）
+**产物**：设施 15（**13 项**） <!-- link target not shipped --> · R248 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

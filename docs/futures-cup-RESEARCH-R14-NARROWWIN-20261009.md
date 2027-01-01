@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 研究轮 14（2026-10-09 22:0x）：窄窗系统扫描（3 组 × 80 品种 × 双向）**全灭** + ⭐ "统计显著 ≠ 经济显著"的教科书案例
 
 > ⚠ 触发者 = goal 轮 5 · ⛔ 未下单 / ⛔ 未写生产库 / ⛔ 未改执行脚本

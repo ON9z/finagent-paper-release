@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # 附录 · 2026-10-16 02:0x 本窗细节（⭐ 供 `handoff/001500.md` 引用 · ⛔ 补 001499 的指针缺口）
 
 ## 1. ⭐ 为什么有本件

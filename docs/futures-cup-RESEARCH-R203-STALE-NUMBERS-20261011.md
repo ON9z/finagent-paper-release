@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 203（真实时间 2026-10-11 14:3x）：✅ **过期数字清扫（执行面文档）＋ 登记表 41 条 ＋ 交接演练已发起**
 
 > ⚠ 触发者 = R202 的"执行清单齐了，⭐ 但文档里的旧数字核对过吗？"（⭐ 顺手一扫 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 全文档扫描 ✓

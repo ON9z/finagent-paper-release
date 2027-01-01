@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 198（真实时间 2026-10-11 12:0x）：✅ **改进方案【端到端验证通过】—— `target-position` 支持具体合约**
 
 > ⚠ 触发者 = R197 的"新待办"（⭐ 确认 `target-position` 能否指定具体合约 ✓）·⛔ **只跑 dry-run** · ⭐ 一手：⭐ 实跑 ✓

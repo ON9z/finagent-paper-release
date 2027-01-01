@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 102（真实时间 2026-10-10 10:2x）：⭐ **dd 字段可以 > 0（盈利选手也有回撤）** ⇒ 修正 R99；⚠️ 但口径仍**未解**
 
 > ⚠ 触发者 = goal 轮 92 ·⛔ **我未下单** · ⭐ 一手：`panda.cmd ranking --sort-by netProfit`（⭐ 另一排序视角 ✓）

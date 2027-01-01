@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 289（真实时间 2026-10-10 12:2x）：🚨 **自动化审计 ⇒ 抓到"周一 09:00 会自动开仓"的常驻任务 ⇒ ⭐ 已按用户裁决删除**
 
 > ⚠ 触发者 = ⭐ 用户「**自动化任务交接了没？**」（⭐ 逐字 ✓）
@@ -81,7 +83,7 @@
 =====================================================================
 ```
 
-**产物**：[新窗口简报（**15 节** · 新增 §14 自动化）](C:/Users/<USER>/finagent/docs/futures-cup-NEWWINDOW-BRIEF-20261010.md) · [STATE（含"自动化"段）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · ⭐ **记忆条目已加"自动化"节** · ⛔ **本轮零交易** ✓
+**产物**：新窗口简报（**15 节** · 新增 §14 自动化） (link target not shipped) · STATE（含"自动化"段） (link target not shipped) · ⭐ **记忆条目已加"自动化"节** · ⛔ **本轮零交易** ✓
 
 ---
 

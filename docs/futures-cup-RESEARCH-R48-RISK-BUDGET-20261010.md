@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 48（真实时间 2026-10-10 00:5x）：⭐⭐ **仓位风险预算表** —— 缓冲只允许 **≤2 手**；⭐ 且**高 RV 态预警有效**
 
 > ⚠ 触发者 = goal 轮 38 ·⛔ 未下单 / ⛔ 未写生产库 · ⭐ 这是**波动发现第一次直接用于我们自己的账户**

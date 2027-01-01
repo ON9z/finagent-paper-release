@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 18（2026-10-09 22:5x）：⭐⭐ **确认第 3 个波动事件族 —— 中国 10:00 数据 ⇒ 黑色/工业波动放大**（内部因素！）
 
 > ⚠ 触发者 = 子代理交付 NBS 全量日历（含 `activity/industry/energy`）后的续轮 · ⛔ 未下单 / ⛔ 未写生产库 / ⛔ 未改执行脚本

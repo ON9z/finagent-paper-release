@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔⛔ 组合策略的训练/留出验证：**只在 2024–2026 有效**（2026-10-08）
 
 > ⚠ 触发者 = 用户「**继续，没有部署，不要停下来**」

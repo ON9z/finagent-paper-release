@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 137（真实时间 2026-10-10 16:2x）：⭐⭐⭐ **最终思考 —— 五项待裁决事项的明确建议**（⭐ 走完 思考→外部研究→二次思考 ✓）
 
 > ⚠ 触发者 = 用户指令（⭐ 对"待裁决清单"走完整流程 ✓）·⛔ **我未下单 / 未改执行器** · ⭐ 顾问意见（⭐ 运行中 ⇒ 到达后另附 ✓）

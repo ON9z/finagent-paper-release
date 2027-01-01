@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 254（真实时间 2026-10-11 02:5x）：✅ **周一跳空幅度可估（⭐ 集中在 `m`、有限）＋ 财经日历入设施 19**
 
 > ⚠ 触发者 = R253 的待办（⭐ "把财经日历写进执行前检查链" ✓）＋ ⭐ 顺带查跳空幅度 ✓
@@ -80,5 +82,5 @@
 ⭐ ② ⭐ **按 §八·补 的"规则冲突"检查给设施 19 的 8 段编号**（⭐ ⑥ 跳号 ⇒ ⭐ 应为 ⑥/⑦ ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[R254 跳空估算＋日历入册](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R254-GAP-ESTIMATE-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：R254 跳空估算＋日历入册 <!-- link target not shipped -->（⭐ 今日无真单 ✓）
 ⭐ **外部来源**：[Soybean Futures Drop With Chinese Demand Seen as Lacking](https://hk.marketscreener.com/news/soybean-futures-drop-with-chinese-demand-seen-as-lacking-daily-grain-highlights-ce785ddfdd8df62d) · [La soja y los cereales caen en Chicago](https://tn.com.ar/campo/2026/10/09/la-soja-y-los-cereales-caen-en-chicago-tras-estimaciones-sobre-la-cosecha-de-eeuu/) · [粕类油脂10月报](https://www.cjfco.com.cn/main/a/20261009/83286.shtml) · [广州期货：蛋白粕供需宽松](http://goodsfu.10jqka.com.cn/20261009/c680507075.shtml) ✓

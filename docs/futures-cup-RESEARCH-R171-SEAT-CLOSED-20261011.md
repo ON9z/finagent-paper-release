@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 171（真实时间 2026-10-11 01:2x）：⭐⭐⭐ **会员持仓维度【关闭】** ＋ ⭐⭐⭐ **一个重要反转：负面结论不受前视影响**
 
 > ⚠ 触发者 = R170 的下一步（⭐ "`SM` 用回归组+滚动阈值重测 ⇒ 若也不成立 ⇒ 维度关闭" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ E155 实跑 ✓

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 116（真实时间 2026-10-10 12:4x）：⭐⭐ **换月污染检验：无证据**（回测未被明显污染）+ ⚠️ 合约月份维度【数据不可及】
 
 > ⚠ 触发者 = goal 轮 106 ·⛔ **我未下单** · ⭐ 一手：库内探测 + `c` 全样本 2,609 日 ✓

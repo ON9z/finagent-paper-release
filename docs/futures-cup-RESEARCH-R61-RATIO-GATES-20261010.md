@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 61（真实时间 2026-10-10 03:0x）：⭐ H-B 三道闸 + ⚠️ **一个必须先纠正的符号反转**（分层均值 vs 条件系数）
 
 > ⚠ 触发者 = goal 轮 51 ·⛔ 未下单 / ⛔ 未写生产库 · ⭐ 已**落盘缓存**（`_fcup_nightratio_panel.csv` · 75,478 行 ⇒ ⛔ 后续不必重复取数）

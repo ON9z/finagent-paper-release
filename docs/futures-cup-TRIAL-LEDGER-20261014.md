@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 期货线 · 【诚实试验台账】（⭐ 2026-10-14 立 ✗ · ⭐ append-only ✗）
 
 > ⭐ 为什么必须有它（⭐ 外部研究打的重击 ✗）：⭐ Harvey/Liu/Zhu (2016, RFS) ⭐ 新因子需 ⭐ **t > 3.0** ✗

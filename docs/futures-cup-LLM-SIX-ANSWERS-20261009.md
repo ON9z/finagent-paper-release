@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ LLM 六问的【逐条回答】（⚠️ 含未验证项 · 2026-10-09）
 
 > ⚠️ 这是对 `logs/llm_energy_review.md` 六个问题的逐条回应。⭐ **已验证的写证据，未验证的照实标明** ✓

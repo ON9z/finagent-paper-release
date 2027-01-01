@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐ 真实往返记录（⭐ 成交价／滑点／保证金／手续费／结算 ✗）
 
 > ⭐ 由 ⭐ `logs/tmp/_fcup_roundtrip_log.py` ⭐ 从**平台权威源**汇总 ✗、⭐ ⛔ 非新尺子 ✓

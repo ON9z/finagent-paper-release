@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 层面审计 v4（⚠️ 找出【所有】没考虑的层面）
 
 > ⚠️ 2026-10-09 16:3x · ⭐ **按层面穷尽枚举**（⚠️ 不只是因子）✓

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 89（真实时间 2026-10-10 08:2x）：⭐⭐ **R34（月度控天）是【最强】执行提案**（Δequity **+8,249** · ΔmaxDD **+7,958** · 双量全过）
 
 > ⚠ 触发者 = goal 轮 80 ·⛔ **我未下单 / 未平仓** · ⭐ 例行检查：权益 **5,001,127.31** ⇒ **无新下单** ✓

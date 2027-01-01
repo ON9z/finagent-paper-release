@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 执行前最后自检：边界测试 + 陈旧数修正（2026-10-08 13:2x）
 
 > ⚠ 触发者 = 目标轮 22

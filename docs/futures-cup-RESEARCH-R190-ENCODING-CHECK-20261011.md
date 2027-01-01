@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 190（真实时间 2026-10-11 09:0x）：✅ **设施 16：编码健康检查（⭐ 全仓 12,184 文件体检 ⇒ 退出码 0）**
 
 > ⚠ 触发者 = R189 的 shell 事故（⭐ 依 #170：⭐ 同类事故第 2 次 ⇒ ⭐ **固化设施** ✓✓）·⛔ **未下真单** · ⭐ 一手：⭐ 首跑＋三次精化 ✓

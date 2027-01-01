@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 权威口径 v1：一张可比的表（2026-10-08 凌晨）
 
 > ⚠ 触发者 = 用户「**继续穷尽研究，死磕，死算也给我算出一个策略出来**」

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 新发现：时序反转信号（t = −13.17）+ 成本修正（2026-10-08 21:4x）
 
 > ⚠ 触发者 = 你要求「单一策略不足以应对市场变化」「专一化/量化/数学/金融…」

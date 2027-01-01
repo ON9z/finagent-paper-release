@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 250（真实时间 2026-10-11 00:5x）：🎯🎯🎯 **实质发现：⭐ 周末跳空尾部风险 ⇒ 平仓应【提前到周一】**
 
 > ⚠ 触发者 = 目标点名的"**外部因素（美联储、战争、政策）/ 局势**"维度 ✓✓
@@ -80,4 +82,4 @@
 ⭐ ② ⭐ **继续找其它【外生敞口】**（⭐ 如：⭐ 保证金追缴 · ⭐ 涨跌停 · ⭐ 交易所公告 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[R250 周末跳空量化](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R250-WEEKEND-GAP-RISK-20261010.md) · [E173 脚本](C:/Users/<USER>/finagent/logs/tmp/_fcup_e173_weekend_gap.py)（⭐ 今日无真单 ✓）
+**产物**：R250 周末跳空量化 <!-- link target not shipped --> · E173 脚本 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

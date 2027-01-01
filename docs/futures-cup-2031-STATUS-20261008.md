@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 20:31 状态：玉米预演【通过】· 距夜盘 29 分钟（2026-10-08）
 
 > ⚠ 触发者 = 提醒轮（20:31 · 距夜盘 21:00 **29 分钟**）

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 264（真实时间 2026-10-11 07:5x）：✅ **"取不到字段 ⇒ 报错"已入设施 19 ＋ ⭐ 一次【结构性编辑】的教训**
 
 > ⚠ 触发者 = R263 的待办（⭐ "把'取不到字段 ⇒ 报错'写进设施 19" ✓ · ⭐ 依 #293 ✓）
@@ -68,4 +70,4 @@
 ⭐ ② ⭐ **继续按 #291 扫"依赖未监测"**（⭐ 平台版本 · ⭐ 合约参数 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[设施 19（静默失败已消除）](C:/Users/<USER>/finagent/logs/tmp/_fcup_monday_check.py) · [R264](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R264-NO-SILENT-SKIP-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：设施 19（静默失败已消除） (link target not shipped) · R264 (link target not shipped)（⭐ 今日无真单 ✓）

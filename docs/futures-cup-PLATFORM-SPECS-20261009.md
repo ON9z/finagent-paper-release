@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔ 本件有一处【错】已被订正（⚠️ 22:24 · 见下）
 
 > ⛔ **maxDrawdown 不是单日跌幅** —— ⚠️ 我基于 10-08 一条记录（dailyReturn == maxDrawdown）下了错结论。

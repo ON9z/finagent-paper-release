@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔ 时序反转信号的【严格验证结果】：削弱 + 一个致命红旗（2026-10-08 21:5x）
 
 > ⚠ 触发者 = 我自己列的四个保留（⚠ 不做就是"乱下论断"）

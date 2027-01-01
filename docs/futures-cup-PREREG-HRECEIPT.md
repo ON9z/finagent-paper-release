@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 预注册：仓单/库存轴（H-RECEIPT）—— ⛔ 跑前写死、事后不许改
 
 > ⭐ **文件**：`docs/futures-cup-PREREG-HRECEIPT.md`（本线第 22 份预注册）

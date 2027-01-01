@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 271（真实时间 2026-10-11 11:2x）：✅ **规则 ⑰ 数据带时间戳 ＋ §零·补四 加第四条理由 ＋ 总表同步 17 条**
 
 > ⚠ 触发者 = R270 的待办（⭐ "加规则 ⑰ ＋ 把第四条理由写进 §零·补四" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 逐处改 ＋ ⭐ 实跑校验 ✓✓
@@ -76,4 +78,4 @@
 ⭐ ② ⭐ **轻量监测**（⭐ 设施 19/20 ✓）⇒ ⭐ 若无变化就报告"无变化" ✓
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[STATE（496 行 · 规则 17 条 · 四条理由）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [R271](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R271-RULE-17-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：STATE（496 行 · 规则 17 条 · 四条理由） (link target not shipped) · R271 (link target not shipped)（⭐ 今日无真单 ✓）

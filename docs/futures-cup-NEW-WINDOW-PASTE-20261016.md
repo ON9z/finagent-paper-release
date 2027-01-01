@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 ════════════════ 复制以下全部内容，粘进新对话窗口 ════════════════
 
 【交接】期货线 H→W 窗口已归档，请你接手继续。仓库 C:/Users/<USER>\finagent（Windows，分支 develop）。

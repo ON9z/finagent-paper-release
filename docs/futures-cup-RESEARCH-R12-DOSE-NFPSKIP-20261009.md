@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 研究轮 12（2026-10-09 22:4x）：`sc` 线索用**机制检验**判死 · 非农波动**传导到我们的腿**但"避让"**反而更差**
 
 > ⚠ 触发者 = goal 轮 3 · ⛔ 未下单 / ⛔ 未写生产库 / ⛔ 未改执行脚本

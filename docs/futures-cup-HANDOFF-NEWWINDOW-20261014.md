@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 期货线 · 新窗口交接（⭐ 2026-10-14 00:0x 立 ✗）
 
 > ⚠️ **本页为【期货线】唯一入口** ✗ ｜ ⚠️ 起草于 **2026-10-14 00:0x** ✓

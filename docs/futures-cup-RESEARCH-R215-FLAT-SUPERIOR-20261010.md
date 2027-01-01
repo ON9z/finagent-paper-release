@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 215（真实时间 2026-10-10 07:5x）：🎯🎯🎯 **方案改变：⭐ "全部平光（空仓）"【严格优于】"归一为 1 手"**
 
 > ⚠ 触发者 = 演练 B5（⭐ "从未论证为何必须持仓而不是空仓" ✓✗）＋ ⭐ R214（⭐ `td` 已解决 ⇒ 持仓不再必要 ✓✓）

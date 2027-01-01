@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 新因素：**长假跳空**（⚠ 我从未测过 · 今天正命中）（2026-10-08 17:0x）
 
 > ⚠ 触发者 = 用户指示「继续研究，检查是否有因素没考虑」

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 189（真实时间 2026-10-11 08:4x）：⭐⭐⭐ **建【一页状态】文件 ＋ 一次自伤事故（shell 改文件致中文双重编码）**
 
 > ⚠ 触发者 = 交接块反复超过 4 KB 软限（⭐ #202 三次未达标 ✓✗）·⛔ **未下真单** · ⭐ 一手：⭐ 全流程实跑 ✓

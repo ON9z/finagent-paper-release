@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 实测滑点：**2 bps 假设成立（0.72~2.90 bps）** + 一个致命的执行发现（2026-10-08 14:0x）
 
 > ⚠ 触发者 = 目标轮 38

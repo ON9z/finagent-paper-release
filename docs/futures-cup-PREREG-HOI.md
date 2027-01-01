@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 预注册：持仓量（OI）类信号（H-OI）—— ⛔ 跑前写死、事后不许改
 
 > ⭐ **文件** ✗：`docs/futures-cup-PREREG-HOI.md` ✗（⭐ 本线第 33 份预注册 ✗）

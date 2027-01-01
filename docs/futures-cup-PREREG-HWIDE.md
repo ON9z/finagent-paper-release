@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 预注册 · H-WIDE【扩池：carry ＋ 仓单 混合】（2026-10-15 03:1x 写死 · 跑前）
 
 > ⚠️ **本件在跑之前写死** ⇒ ⛔ 事后不许改判据 ｜ ⭐ 本窗第 12 个预注册

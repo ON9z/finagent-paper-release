@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 期货线 · 实盘首仓【预注册】（⭐ 2026-10-14 ✗ · ⭐ 用户令：转实地交易 ✓）
 
 > ⭐ 本件 = ⭐ 下单**之前**写死的规则 ✗ ｜ ⭐ 任何事后修改 ⭐ 必须另起一节并注明时间 ✓

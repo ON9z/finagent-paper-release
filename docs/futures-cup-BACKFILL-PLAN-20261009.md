@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ FinAgent 数据回补计划 + 分钟线自查（2026-10-09 00:1x）
 
 > ⚠ 触发者 = 你要求「检查刚才测试没考虑的因素」+「查看目前 FinAgent 数据回补计划」

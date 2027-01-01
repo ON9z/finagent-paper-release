@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 执行就绪：一把做完「平仓 → 建仓」（2026-10-08 16:3x）
 
 > ⚠ 触发者 = 目标轮 46（⚠ 16:31 提醒）

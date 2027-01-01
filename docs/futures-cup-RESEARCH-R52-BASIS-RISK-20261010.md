@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 52（真实时间 2026-10-10 01:3x）：⭐⭐ **基差组合的直接风险测量** ⇒ ⛔ 任何规模都不可部署（路径回撤是 254 倍缓冲）+ ⭐ **H2 也过闸**
 
 > ⚠ 触发者 = goal 轮 42 ·⛔ 未下单 / ⛔ 未写生产库 · ⭐ 口径：1 单位 = 每选中品种 1 手（**逐腿真实名义**）· 月频 · 剔换月 · 板块中性

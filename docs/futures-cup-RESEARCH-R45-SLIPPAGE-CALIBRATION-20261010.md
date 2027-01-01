@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 45（真实时间 2026-10-10 00:2x）：⭐⭐ **进场滑点常数【首次实测】** —— 假设 3.6bps vs 实测中位 4.01bps（吻合）
 
 > ⚠ 触发者 = goal 轮 35（顾问 D1：⭐ "5.47bps/腿 是唯一从未验证的常数"）·⛔ 未下单 / ⛔ 未写生产库

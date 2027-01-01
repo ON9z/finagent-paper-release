@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 非线性合成（ML）被否证 + 我又抓到「非重叠」的一个 bug（2026-10-07 夜）
 
 > ⚠ 触发者 = 用户「**要么没有找到算子**」⇒ ⭐ 我去试**最字面的一类算子：非线性/条件合成** ✓

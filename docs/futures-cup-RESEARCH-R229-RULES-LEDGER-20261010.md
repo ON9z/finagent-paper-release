@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 229（真实时间 2026-10-10 14:5x）：⭐⭐ **第 200 轮 · 规则集中入册 ＋ 设施 15 达 12 项**
 
 > ⚠ 触发者 = R228 的待办（⭐ "把规则写进 STATE §八" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 实跑验证 ✓✓
@@ -75,4 +77,4 @@
 ⭐ ② ⭐ **把设施 15 的 12 项写进 RUNBOOK**（⭐ 入口文档同步 ✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[设施 15（**12 项**）](C:/Users/<USER>/finagent/logs/tmp/_fcup_doc_health.py) · [STATE（333 行 · 含规则速查）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [R229](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R229-RULES-LEDGER-20261010.md)（⭐ 今日无真单 ✓）
+**产物**：设施 15（**12 项**） <!-- link target not shipped --> · STATE（333 行 · 含规则速查） <!-- link target not shipped --> · R229 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

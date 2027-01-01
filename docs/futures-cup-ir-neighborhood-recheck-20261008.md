@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔ 我的"H=3 候选"被自己的 IR 邻域检验推翻（2026-10-08 凌晨）
 
 > ⚠ 触发者 = 用户「**继续穷尽研究，死磕**」

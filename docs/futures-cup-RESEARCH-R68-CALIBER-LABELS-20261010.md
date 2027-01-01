@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 68（真实时间 2026-10-10 04:2x）：✅ **#82 回扫完成**（影响面 = **1 处**）+ ⭐ **#83 口径标签落地** + 一处对前人工作的确认
 
 > ⚠ 触发者 = goal 轮 59 ·⛔ 未下单 / ⛔ 未写生产库

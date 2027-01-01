@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 205（真实时间 2026-10-10 03:3x）：✅ **补演练 #23 的真缺口 —— `td` 的两分支方案（含成本核算）**
 
 > ⚠ 触发者 = R204 采纳的演练意见 #23（⭐ "三种口径都不断供【只覆盖执行当天】⇒ 未覆盖之后 58 天" ✓✗）

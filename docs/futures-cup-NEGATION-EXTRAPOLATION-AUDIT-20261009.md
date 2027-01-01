@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 否证/外推 自查（2026-10-10 00:3x）：三十余轮里我**是否乱下否证**、**是否下了"小学第一⇒高中第一"的判据**
 
 > ⚠ 触发者 = 用户「检查 30 多轮以来是否有像上一个窗口一样乱下否证，是否下了像小学第一高中一定第一的判据，不考虑其他因素、其他维度等等」

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 59（真实时间 2026-10-10 02:4x）：⭐⭐ **全维度三档状态表**（⭐ 落实 #73 · 可交接性关键件）
 
 > ⚠ 触发者 = goal 轮 49 ·⛔ 未下单 / ⛔ 未写生产库
@@ -179,7 +181,7 @@
 
 ---
 
-**产物**：[本表](C:/Users/<USER>/finagent/docs/futures-cup-DIMENSION-STATUS-3TIER-20261010.md) · 依据 [跨窗口审计报告](C:/Users/<USER>/finagent/docs/futures-cup-ROUND-AUDIT-20261010.md) §五/§六
+**产物**：本表 <!-- link target not shipped --> · 依据 跨窗口审计报告 <!-- link target not shipped --> §五/§六
 ⛔ 本节**只回填**（⭐ 全部结论来自既有文档 ＋ ⭐ 证据文件列在末列 ✓）· ⛔ 未做任何新实验 ✓
 
 ---
@@ -209,7 +211,7 @@
       ⛔ **不许"跑到一半 OOM 再静默缩样本"** ✗（⭐ 那是 #4 号记忆陷阱"判据粒度 ≠ 数据粒度"的表亲 ✓）
 ```
 
-**本节产物**：[设施 32 · `_fcup_axis_audit.py`](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_axis_audit.py)（⭐ 只读 · ⭐ 把用户点名词逐条对表 ✓）
+**本节产物**：设施 32 · `_fcup_axis_audit.py` <!-- link target not shipped -->（⭐ 只读 · ⭐ 把用户点名词逐条对表 ✓）
 ⛔ 本节**只立维度 ＋ 归档实测命中面** · ⛔ 未做任何新实验 ✓
 
 ---
@@ -252,7 +254,7 @@
 ⭐ ③ ⭐ **夜间成本地板仍未知**（⭐ 顾问指出"夜盘价差 2~5× 宽"⇒ ⭐ 未测 ✗）
 ```
 
-**本节产物**：[设施 42~48](file:///C:/Users/<USER>/finagent/logs/tmp/)（⭐ 全部只读 ✓）
+**本节产物**：设施 42~48 <!-- link target not shipped -->（⭐ 全部只读 ✓）
 ⛔ 本节**只回填**（⭐ 结论全部来自本会话实测 ＋ ⭐ 证据可复核 ✓）
 ⛔ 零下单 · ⛔ 零生产库写入 ✓
 
@@ -349,7 +351,7 @@
 | ⭐ API | ⭐ **12/12 调用成功**（⭐ 管线端到端跑通 ✓）|
 | ⭐ 缓存 | ⭐ `logs/tmp/_fcup_llm_dim_cache.json`（⭐ **重跑不重复烧调用** ✓）|
 | ⭐ 抽样 | ⭐ **确定性**（⭐ step=216 ⇒ ⭐ 可复现 ✓）|
-| ⭐ 器 | ⭐ [设施 51 `_fcup_llm_dim.py`](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_llm_dim.py)（⭐ `FCUP_LLM_N` 控样本量 ✓）|
+| ⭐ 器 | ⭐ 设施 51 `_fcup_llm_dim.py` <!-- link target not shipped -->（⭐ `FCUP_LLM_N` 控样本量 ✓）|
 
 ### ⚠️ 三、首测结果（⭐ n=12 ⇒ **不作判定** ✗）
 | ⭐ 判据 | ⭐ 结果 |
@@ -451,7 +453,7 @@
    ⭐ **四例独立探针【全部】指出了这一点**（⭐ 逐字见「一点零四」）⇒ ⭐ 其中一例诚实标注"**Q3 我非盲测**" ✓
 ⭐⭐ **处置（⭐ 已做 ＋ 待做）**：
    ⭐ **已做**：⭐ ① ⭐ 本警示块（⭐ 使"读到本文件"⛔ 不再等于"拿到答案" ✓）
-            ⭐ ② ⭐ 答案卡**已另存**在 [设施 64](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_agent_probe_v2.py) ／ [设施 65](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_agent_gradeprobe.py)（⭐ ⛔ 不进 docs ✓）
+            ⭐ ② ⭐ 答案卡**已另存**在 设施 64 (link target not shipped) ／ 设施 65 (link target not shipped)（⭐ ⛔ 不进 docs ✓）
    ⭐ **待做（⭐ v3）**：⭐ **把下面这批"答案"记录【迁出本文件】** ⇒ ⭐ 或 ⭐ 在题面里显式声明
       ⭐「⛔ **不要读 `DIMENSION-STATUS-3TIER` 文件**」⇒ ⭐ **依 M10-①「答案卡⛔ 不得放在被审计的同一文件里」** ✗
 🚨 **2026-10-10 21:1x 【照实更新：⭐ 只做到"一半"】**：
@@ -483,7 +485,7 @@
 ⭐ **修 v1 的【设计污染】**（⭐ v1 把答案卡写进【被审计的同一个文件】⇒ ⭐ agent 若先读即污染 ✗）
    ⇒ ⭐⭐ **v2：⭐ 答案卡【另存】在探针脚本内**，⭐ **题目只发提示词，⛔ 不落任何文件** ✓✓
 ⭐ **6 题答案卡**：⛔⛔ **已【迁出】本文件**（⭐ 依 M10-① ＋ ⭐ 四例独立探针的一致指认 ✓✓）
-   ⇒ ⭐ **原文现已【不在】本文件** ⇒ ⭐ 改存 ⭐ [设施 64 · `_fcup_agent_probe_v2.py`](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_agent_probe_v2.py)
+   ⇒ ⭐ **原文现已【不在】本文件** ⇒ ⭐ 改存 ⭐ 设施 64 · `_fcup_agent_probe_v2.py` (link target not shipped)
       （⭐ **⛔ 不在 `docs/`** ⇒ ⭐ 使「读到本文件」⛔ 不再等于「拿到答案」✓）
    ⇒ ⭐⭐⭐ **且本文件改为【哈希承诺】存证**（⭐ **保留可审计性**：⭐ 任何人可复算真值 ⇒ ⭐ 核 sha256 是否一致 ✓）
       | ⭐ 题 | ⭐ 真值 sha256（⭐ 前 8 位）|
@@ -898,7 +900,7 @@
 ```
 
 ### ⭐ 四、待办（⭐ 后续窗口接手 ✓）```
-⭐ ⓪ ⭐⭐ **逐品种版【已建好 · 待跑】**：[设施 54 `_fcup_llm_pervar.py`](file:///C:/Users/<USER>/finagent/logs/tmp/_fcup_llm_pervar.py)
+⭐ ⓪ ⭐⭐ **逐品种版【已建好 · 待跑】**：设施 54 `_fcup_llm_pervar.py` (link target not shipped)
       ⇒ ⭐ 落实用户点名的"**逐个品种**"＋ ⭐ 消除保留项 ㈡（"代理⛔ 非逐品种"）✓
       ⭐ 用法：⭐ `python -X utf8 logs/tmp/_fcup_llm_pervar.py --symbols hc,m,rb --n 40`（⭐ 默认就是三腿 ✓）
       ⭐ **M8 已内建自动拦**（⭐ n<30 ⇒ ⭐ 不报符号 ✓）＋ ⭐ **四判据内置**（⭐ IC ／ 置换 p ／ OOS ／ 阴性对照 ✓）

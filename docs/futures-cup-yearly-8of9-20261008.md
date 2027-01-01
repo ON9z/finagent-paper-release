@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 逐年 8/9 为正 + 滑点余量极大 —— 可部署定案收口（2026-10-08）
 
 > ⚠ 触发者 = 用户「**继续**」

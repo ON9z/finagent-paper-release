@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 算子研究的汇总裁决：**只有"波动缩放"有效**，其余全败（2026-10-07 夜）
 
 > ⚠ 触发者 = 用户「**要么没有找到算子，要么缺少了什么……此路必有可为**」

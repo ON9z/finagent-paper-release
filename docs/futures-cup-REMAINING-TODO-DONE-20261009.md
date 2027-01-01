@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 剩余待办完成报告（⚠️ 2026-10-09 19:4x）
 
 本轮（用户离开期间）完成的项目：

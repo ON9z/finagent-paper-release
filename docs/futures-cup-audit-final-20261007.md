@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 判死审计的最终结果：我找到的"显著"是**坏点造的假象**
 
 > ⚠ 触发者 = 用户「**检查所有判死、之前伪证等是否不考虑其他因素，乱下判据**」

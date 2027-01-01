@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 256（真实时间 2026-10-11 03:5x）：🚨 **修正 R254：⭐ 三条腿【全部】承压，⛔ 不是"集中在 `m`"**
 
 > ⚠ 触发者 = 目标点名的"外部因素/局势"维度 ⇒ ⭐ **把同一检查施加到另两条腿** ✓✓
@@ -78,5 +80,5 @@
 ⭐ ② ⭐ **把"外部检查逐腿做"加进 STATE §八·补 纪律**（⭐ 依 #286 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[R256 修正跳空预估](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R256-ALL-LEGS-UNDER-PRESSURE-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：R256 修正跳空预估 (link target not shipped)（⭐ 今日无真单 ✓）
 ⭐ **外部来源**：[钢材早报：旺季预期落空 钢材或二次探底](https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/844854775293/index.phtml) · [钢材周报：金九落空银十暗淡](https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/844802002300/index.phtml) · [钢材&铁矿石日报：产业格局偏弱](https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/844847016014/index.phtml) · [中州期货：铁水企稳](https://news.mysteel.com/a/26100909/25D56F2CC7B4F415.html) ✓

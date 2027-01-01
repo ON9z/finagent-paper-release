@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔ 顾问第七次裁决 + 两个检验：候选**未通过**（2026-10-08 凌晨）
 
 > ⚠ 触发者 = 用户「**继续穷尽研究，死磕**」+「**顾问**」+「**绝对不允许定案**」

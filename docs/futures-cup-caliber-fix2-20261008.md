@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 口径更正 2：`close/open` 实为 **21:00→15:00（含夜盘）**（2026-10-08 03:0x）
 
 > ⚠ 触发者 = 目标轮 2 · 用**新浪外盘实时接口**交叉验证

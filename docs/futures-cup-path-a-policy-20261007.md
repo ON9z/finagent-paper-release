@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐ 期货大赛【路径 A 执行政策】（2026-10-07 定，顾问第五次裁决）
 
 > ⚠ 本文是**决定**，⛔ 不是备忘。凡与旧口径冲突，以本文为准。

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 期货线 · 【今晚运行单】（⭐ 2026-10-14 21:00 后 ✗）
 
 > ⭐ 用法 ✗：⭐ 到点**照抄命令** ✗ ⇒ ⭐ 结果**按判据打勾** ✗ ⇒ ⭐ 收尾**照单执行** ✓

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 46（真实时间 2026-10-10 00:3x）：⭐⭐ **组合级 RV 可预测性 R²=0.51**（是单品种的 2 倍）+ 成交量倾斜**无增量**
 
 > ⚠ 触发者 = goal 轮 36（顾问 D4 + 成本边界复核）·⛔ 未下单 / ⛔ 未写生产库

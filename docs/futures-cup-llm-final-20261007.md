@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 第四次削减测试：`+0.06` 在四个对照下**稳定**（2026-10-07 定稿）
 
 > ⚠ 本文是 **LLM 这一层的定稿结论**。取代此前所有中间版本

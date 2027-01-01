@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 195（真实时间 2026-10-11 10:5x）：🚨🚨🚨 **最尖锐的风险陈述：⭐ 3 条腿【每天】都有约 50% 概率创新低 ⇒ 永久损害 20% 的分数**
 
 > ⚠ 触发者 = R194 的"棘轮" ＋ ⭐ 由它反推出【历史最低点】的确切数值 ·⛔ **未下真单** · ⭐ 一手：⭐ 复用已实测数据 ✓

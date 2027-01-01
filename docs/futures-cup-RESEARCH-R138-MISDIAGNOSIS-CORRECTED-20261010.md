@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 138（真实时间 2026-10-10 16:4x）：🚨🚨 **【重大误判修正】"多执行者"不是入侵，是【本仓自己的多层脚本】**
 
 > ⚠ 触发者 = **顾问批判审查**（⭐ 独立 subagent ✓，⭐ 且它**读了本仓代码** ✓）·⛔ **我未下单 / 未改执行器** · ⭐ 我**逐条复核**了它的指控 ✓

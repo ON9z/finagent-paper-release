@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 276（真实时间 2026-10-11 13:5x）：✅ **RUNBOOK 补齐规则 ⑰⑱ ⇒ ⭐ 四个载体全部同步（⭐ 进入收尾）**
 
 > ⚠ 触发者 = R275 的待办（⭐ "核对 RUNBOOK 是否需含规则 ⑱" ✓ · ⭐ 依改动清单 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 逐项核对 ＋ ⭐ 实跑 ✓✓
@@ -68,4 +70,4 @@
 ⭐ ② ⭐ **核对全链**（⭐ sha8 · ⭐ 方案行 · ⭐ 载体 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[RUNBOOK（248 行 · 含规则 ⑰⑱）](C:/Users/<USER>/finagent/docs/futures-cup-RUNBOOK-20261010.md) · [STATE（518 行）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [R276](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R276-ALL-CARRIERS-SYNCED-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：RUNBOOK（248 行 · 含规则 ⑰⑱） <!-- link target not shipped --> · STATE（518 行） <!-- link target not shipped --> · R276 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

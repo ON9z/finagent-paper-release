@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 预注册：实现偏度族（H-SKEW）—— ⛔ 跑前写死、事后不许改
 
 > ⭐ **文件**：`docs/futures-cup-PREREG-HSKEW.md`（第 28 份）

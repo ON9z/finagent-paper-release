@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 153（真实时间 2026-10-10 20:0x）：🚨🚨 **滚动成本 = 端点价差（与路径无关）⇒ 总成本 1,843 元 = 缓冲的 1.63 倍**
 
 > ⚠ 触发者 = R152 的追问（⭐ 逐对实测真实滚动路径 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ `panda quote` × 4 ✓

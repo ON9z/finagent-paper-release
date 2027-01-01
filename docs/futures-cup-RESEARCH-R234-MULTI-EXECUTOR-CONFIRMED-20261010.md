@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 234（真实时间 2026-10-10 16:5x）：🎯🎯🎯 **"3 腿来源"之谜解开：⭐ 是本仓【更早的会话】开的（⭐ 非平台自动交易）**
 
 > ⚠ 触发者 = R233 的发现（⭐ "MC-4 线正在运行" ⇒ ⭐ 想到"本仓可能有多条线" ✓✓）
@@ -65,4 +67,4 @@
 ⭐ ② ⭐ **检查【别的会话】是否还在活动**（⭐ 跑 `panda orders --date today` ＋ ⭐ 看仓内最新改动 ✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[R234 三腿来源解开](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R234-MULTI-EXECUTOR-CONFIRMED-20261010.md) · [块 000677](C:/Users/<USER>/finagent/docs/anchor/handoff/000677.md)（⭐ 今日无真单 ✓）
+**产物**：R234 三腿来源解开 <!-- link target not shipped --> · 块 000677 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

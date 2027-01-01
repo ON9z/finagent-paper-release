@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 决定性情报：我 45 轮的核心困惑解开了（2026-10-08 17:2x）
 
 > ⚠ 触发者 = 你要求「继续研究、外网、检查漏掉的因素」

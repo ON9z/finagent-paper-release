@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 269（真实时间 2026-10-11 10:2x）：✅✅ **全面监测：⭐ 全绿 —— 本线【就绪】，只等周一与你的裁决**
 
 > ⚠ 触发者 = R268 的待办（⭐ "核对其它数字 ＋ 继续扫" ✓）＋ ⭐ **一次完整的就绪核对** ✓✓
@@ -77,4 +79,4 @@
 ⭐ ② ⭐ **等你的裁决** ⇒ ⭐ 一旦给出 ⇒ ⭐ 按裁决更新方案并执行 ✓
 ⭐ ③ ⭐ **不再新增设施或规则**（⭐ 依 #279/#299 ✓✓）
 
-**产物**：[R269 就绪确认](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R269-ALL-GREEN-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：R269 就绪确认 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

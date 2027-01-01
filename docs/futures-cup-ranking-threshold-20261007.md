@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐ 期货大赛【入榜门槛】—— 我先前的一个前提被推翻（2026-10-07 晚，一手）
 
 > ⚠ 本文是**对已落盘判断的订正**，⛔ 不是补充说明。凡与本文冲突的旧说法，以本文为准。

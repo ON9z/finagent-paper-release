@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 286（真实时间 2026-10-11 18:5x）：📦 **最终存档 —— 第 256 轮收尾 ⇒ ⭐ 本线【就绪 · 待授权】**
 
 > ⚠ 触发者 = R285 的收尾规划（⭐ "R286：收尾存档" ✓）· ⭐ **本 goal 的最后一轮（⭐ 256/256 ✓）**
@@ -73,4 +75,4 @@
 =====================================================================
 ```
 
-**产物**：[STATE（550 行 · §九 收尾存档）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [块 000677（4,549 B）](C:/Users/<USER>/finagent/docs/anchor/handoff/000677.md) · [R286 最终存档](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R286-FINAL-ARCHIVE-20261011.md)（0 异常 · ⭐ **全程未下任何真单** ✓✓）
+**产物**：STATE（550 行 · §九 收尾存档） <!-- link target not shipped --> · 块 000677（4,549 B） <!-- link target not shipped --> · R286 最终存档 <!-- link target not shipped -->（0 异常 · ⭐ **全程未下任何真单** ✓✓）

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 39（真实时间 2026-10-09 23:2x）：⭐⭐ **权威换月日历**（会员排名重建）+ ⛔ **我的"换月检测器"根本不是换月检测器**
 
 > ⚠ 触发者 = goal 轮 29（顾问 D2）·⛔ 未下单 / ⛔ 未写生产库 · ⭐ 数据 = `futures_member_ranking`（**16,002,508 行** · 2020-07-20~2026-09-21 · 1500 交易日）

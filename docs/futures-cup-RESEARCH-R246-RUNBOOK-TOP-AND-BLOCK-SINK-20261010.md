@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 246（真实时间 2026-10-10 22:5x）：✅ **RUNBOOK 顶部加"两条命令" ＋ 块下沉到 4,376 B（⭐ 95% 以内 ✓）**
 
 > ⚠ 触发者 = R245 的待办（⭐ "两条命令写进 RUNBOOK 顶部 ＋ 块下沉" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 逐处改 ＋ ⭐ 实跑校验 ✓✓
@@ -65,4 +67,4 @@
 ⭐ ② ⭐ **把七种过期形态写进 STATE §八·补**（⭐ 规则集中 ✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[RUNBOOK（235 行 · 顶部两条命令）](C:/Users/<USER>/finagent/docs/futures-cup-RUNBOOK-20261010.md) · [块 000677（4,376 B · sha8 `4093cccc`）](C:/Users/<USER>/finagent/docs/anchor/handoff/000677.md) · [R246](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R246-RUNBOOK-TOP-AND-BLOCK-SINK-20261010.md)（⭐ 今日无真单 ✓）
+**产物**：RUNBOOK（235 行 · 顶部两条命令） <!-- link target not shipped --> · 块 000677（4,376 B · sha8 `4093cccc`） <!-- link target not shipped --> · R246 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 邻域弱点的机制解释：**信号是日频的**（2026-10-08 凌晨）
 
 > ⚠ 触发者 = 用户「**继续穷尽研究，死磕**」

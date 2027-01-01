@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 策略 v5（⚠️ 附证据等级 · 2026-10-09 03:1x）
 
 > ⚠ 本文替代 v4。⭐ **v5 的增量 = 给每个因子标注【证据等级】**（⚠️ 用 FinAgent 的权威尺子）

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐⭐ 交付项 (c) 完成：链路打到 **CTP 柜台**，柜台以数据条件拒单（2026-10-08 14:0x）
 
 > ⚠ 触发者 = 目标轮 37

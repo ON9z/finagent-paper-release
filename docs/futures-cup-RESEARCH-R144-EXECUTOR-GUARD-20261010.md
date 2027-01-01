@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 144（真实时间 2026-10-10 17:5x）：✅ **单执行者守卫已落地**（⭐ 默认拒绝 · ⭐ 干跑豁免 · ⭐ 授权留痕）
 
 > ⚠ 触发者 = 用户"**我全部点头**"（⭐ 批准"给 5 个脚本加守卫" ✓）·⛔ **未下真单**（⭐ 已核对今日订单为空 ✓）

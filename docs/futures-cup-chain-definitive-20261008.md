@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔⛔⛔ 第四次定案（最严格）：主连段收益**确实**与真实合约不一致（2026-10-08 13:5x）
 
 > ⚠ 触发者 = 目标轮 25

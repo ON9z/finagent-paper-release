@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 51（真实时间 2026-10-10 01:2x）：⭐⭐ **基差溢价的净收益裁定** —— 信号真、但**换手吃掉 78%** ⇒ ⛔ 不可部署
 
 > ⚠ 触发者 = goal 轮 41 ·⛔ 未下单 / ⛔ 未写生产库 · ⭐ 口径见脚本（多空各 20% · 等权 · 每腿 1 单位 · 名义 3 万元近似）

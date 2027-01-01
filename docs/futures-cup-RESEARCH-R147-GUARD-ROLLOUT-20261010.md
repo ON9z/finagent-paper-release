@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 147（真实时间 2026-10-10 18:2x）：✅ **守卫铺开 3/6**（⭐ 含夜盘肇事者 `futures_cup_min_exec.py`）
 
 > ⚠ 触发者 = goal 轮 129（⭐ 用户批准"其余脚本装守卫" ✓）·⛔ **未下真单**（⭐ 今日订单仍为空 ✓）

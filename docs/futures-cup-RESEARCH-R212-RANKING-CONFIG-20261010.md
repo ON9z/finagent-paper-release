@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 212（真实时间 2026-10-10 06:1x）：🚨 **`ranking-config` 全文揭示四条新事实 ⇒ 周一计划被修正**
 
 > ⚠ 触发者 = 查"月榜是否有独立奖励"（⭐ 一个我从未查过的维度 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ `ranking-config` 全文 dump ✓✓

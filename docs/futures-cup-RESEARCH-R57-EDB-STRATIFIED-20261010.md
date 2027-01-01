@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 57（真实时间 2026-10-10 02:2x）：⭐ **执行前人待办 #1** —— EDB 盲筛的**分母清理**（0/197 → **0/59**）+ 一条处方
 
 > ⚠ 触发者 = goal 轮 47 ·⛔ 未下单 / ⛔ 未写生产库 · ⭐ **纯再分析前人的一手产物**（⛔ 不重抓数据 · 遵循"先问谁已produced它"）

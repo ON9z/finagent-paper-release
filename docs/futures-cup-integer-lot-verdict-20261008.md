@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 整数手约束下的定案：**每腿 1 手 = 每腿等权**（2026-10-08）
 
 > ⚠ 触发者 = 目标轮 1：补齐"手数换算 / 保证金实算 / 实际约束"

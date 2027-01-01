@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 执行就绪 + 16 类维度全部否证（2026-10-08 21:5x）
 
 > ⚠ 触发者 = 「继续研究 … 检查没考虑的因素」

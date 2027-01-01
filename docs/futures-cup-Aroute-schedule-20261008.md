@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ A 路线排期可行性：**N=20 得 121 个有效日**（2026-10-08 13:2x）
 
 > ⚠ 触发者 = 目标轮 20（⚠ 我确实漏了这一步）

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 维度全景图：我测过什么、**没测过什么**（2026-10-08 23:0x）
 
 > ⚠ 触发者 = 你问「有什么维度你是没有考虑的」

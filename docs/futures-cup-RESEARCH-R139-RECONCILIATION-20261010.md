@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 139（真实时间 2026-10-10 17:0x）：⭐⭐⭐ **对账结果：既有本仓脚本，也有【仓外】下单** ⇒ 我 R138 过度纠正了
 
 > ⚠ 触发者 = goal 轮 125（⭐ 执行顾问建议的"按时间戳对账" ✓）·⛔ **我未下单** · ⭐ 一手：订单历史 + ⭐ **全仓 grep** ✓

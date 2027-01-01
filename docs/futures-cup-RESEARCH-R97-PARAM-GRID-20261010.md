@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 97（真实时间 2026-10-10 09:4x）：⭐⭐ **C 的参数网格（10/10 全正 · 8/10 胜随机）** + ⚠️ 反向检验"失败"反而给出更好的分解
 
 > ⚠ 触发者 = goal 轮 88 ·⛔ **我未下单 / 未平仓** · ⭐ 例行检查：权益 **5,001,127.31** ⇒ **无新下单** ✓

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # 清理记录（2026-10-08 17:3x）
 
 > ⚠ 触发者 = 我留下的侦察残留（⚠ 不该留着）

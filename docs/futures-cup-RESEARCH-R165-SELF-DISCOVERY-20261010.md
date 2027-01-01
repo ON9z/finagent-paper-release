@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 165（真实时间 2026-10-10 23:2x）：⭐⭐ **自我发现：这个"新维度"我在第 48 轮就碰过**（⭐ 采集器已定位）
 
 > ⚠ 触发者 = R164 的前置条件排查（⭐ "会员数据必须恢复" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 全仓 grep ＋ ⭐ 读旧脚本 ✓

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⚖️ 排名制下的仓位权衡 —— 数学结论支持「最小足迹」（2026-10-08 17:5x）
 
 > ⚠ 触发者 = 你要求「不要忘了多因素」「肯定有没考虑的」

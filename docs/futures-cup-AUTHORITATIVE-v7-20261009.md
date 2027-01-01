@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 权威交接（v7 · 2026-10-09 07:3x）
 
 > ⚠ **本文是唯一权威**（⚠️ v3~v6 是过程文档）

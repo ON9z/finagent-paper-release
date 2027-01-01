@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔ 重大发现：真链版的边**远小于主连版**（2026-10-08 14:0x）
 
 > ⚠ 触发者 = 目标轮 29（⚠ 后端瞬时 `up`，但**建库扩到 17 品种后重算**）

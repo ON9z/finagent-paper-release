@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 通道【已打通一次并成交】+ ⚠️ 遗留 1 手持仓（2026-10-08 14:4x）
 
 > ⚠ 触发者 = 目标轮 41（⚠ 目标 blocked 后的新提醒轮）

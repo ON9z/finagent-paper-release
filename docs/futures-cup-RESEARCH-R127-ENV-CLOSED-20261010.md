@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 127（真实时间 2026-10-10 14:3x）：⭐⭐ **最后一个候选源也关闭** ⇒ "数据瓶颈"判断被验证
 
 > ⚠ 触发者 = goal 轮 116 ·⛔ **我未下单** · ⭐ 一手：库内 `environment_research` + 面板 RV · `c` 2,595 日 ✓

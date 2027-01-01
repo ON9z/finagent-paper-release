@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 研究轮 15（2026-10-09 22:1x）：产业链 lead-lag **判死**（效应量比成本小 30~100 倍）
 
 > ⚠ 触发者 = goal 轮 6 · ⛔ 未下单 / ⛔ 未写生产库 / ⛔ 未改执行脚本
@@ -33,7 +35,7 @@
    其余一切都在**成本的 1/300 ~ 1/2** 之间 ⇒ ⭐ 这不是"我没找到"，而是 ⭐ **"公开日频/分钟数据上的方向 edge 已被套利到远低于成本"**。
 
 ## 三、⏳ 中国官方发布族（E23）状态
-⭐ **stats.gov.cn 可达、年度日程表可得**（CPI/PPI/PMI 09:30 · 工业/能源 10:00，⭐ 发布在**盘中** ⇒ 有干净的前后窗对照）⇒ ⭐ [E23 脚本已写好并通过语法检查](C:/Users/<USER>/finagent/logs/tmp/_fcup_e23_nbs.py)，**判据已预注册**（波动 HAC(5)+两半 · 方向标探索性 · Bonferroni · 尺子）。
+⭐ **stats.gov.cn 可达、年度日程表可得**（CPI/PPI/PMI 09:30 · 工业/能源 10:00，⭐ 发布在**盘中** ⇒ 有干净的前后窗对照）⇒ ⭐ E23 脚本已写好并通过语法检查 <!-- link target not shipped -->，**判据已预注册**（波动 HAC(5)+两半 · 方向标探索性 · Bonferroni · 尺子）。
 ⚠️ 11 年日程抓取子代理**仍在跑（已 ~8 分钟）** ⇒ ⭐ 本轮未跑；下轮**第一件事**：数据一到就跑；若仍未交付 ⇒ ⭐ 我自己逐年抓（索引页 `https://www.stats.gov.cn/sj/fbrc/ljxxfb/`）。
 
 ## 四、⚠️ 本轮自审（累计 25 条）

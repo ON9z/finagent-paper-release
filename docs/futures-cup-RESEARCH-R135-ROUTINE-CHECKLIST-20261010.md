@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 135（真实时间 2026-10-10 16:0x）：✅ **例行清单落地**（⭐ 接手即用 · 一页覆盖日/月/事件三类）
 
 > ⚠ 触发者 = goal 轮 123 ·⛔ **未下单** · ⭐ 新增文档：`docs/futures-cup-ROUTINE-CHECKLIST-20261010.md` ✓

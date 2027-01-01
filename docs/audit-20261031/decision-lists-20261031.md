@@ -285,7 +285,7 @@ print('rollback_mismatch', bad, 'deleted_interventions', con.execute(
 
 - 记忆目录：`C:/Users/<USER>/.claude/projects/C--Users-<USER>/memory/`
 - **「孤儿」判据**：顶层 `*.md`（排除 `MEMORY.md` / `MEMORY-FULL-INDEX.md` / `MEMORY-INDEX-B.md`）中，**文件名（含 `.md`）既不出现在 `MEMORY.md`、也不出现在 `MEMORY-FULL-INDEX.md`** 的那些。
-  - ⚠ 用「文件名整体子串」而**不是** markdown 链接目标 —— 因为 `MEMORY-FULL-INDEX.md` 是**纯名单**（反引号包文件名，不是 `[x](y.md)`），它自己的页头逐字写「本文件是它们的唯一索引」。若按严格链接目标算，FULL-INDEX 的链接目标数 = **0**，会把 450 个文件都误判成孤儿 `[实测]`。
+  - ⚠ 用「文件名整体子串」而**不是** markdown 链接目标 —— 因为 `MEMORY-FULL-INDEX.md` 是**纯名单**（反引号包文件名，不是 `x <!-- link target not shipped -->`），它自己的页头逐字写「本文件是它们的唯一索引」。若按严格链接目标算，FULL-INDEX 的链接目标数 = **0**，会把 450 个文件都误判成孤儿 `[实测]`。
 - 计数 `[实测]`（Python311 rc=0）：
 
 | 量 | 数 |

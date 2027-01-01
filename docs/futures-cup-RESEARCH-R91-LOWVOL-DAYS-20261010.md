@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 91（真实时间 2026-10-10 08:4x）：⭐⭐⭐ **按前一日 RV 选低波动日 ⇒ Δequity +23,649 元**（此前最优的 2 倍）+ ⭐ 波动发现首次产生分数收益
 
 > ⚠ 触发者 = goal 轮 82 ·⛔ **我未下单 / 未平仓** · ⭐ 例行检查：权益 **5,001,127.31** ⇒ **无新下单** ✓

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ A 路线三件套就绪（⚠ 后端一通即可执行）（2026-10-08 13:2x）
 
 > ⚠ 触发者 = 目标轮 14

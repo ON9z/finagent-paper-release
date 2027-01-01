@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 完整策略回测：⭐ 信号真，但**频率不足**（2026-10-08 22:5x）
 
 > ⚠ 触发者 = 「继续」

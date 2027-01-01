@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔ 板块层降噪：日内反转**完全消失** —— ⚠ 一个比"未过判据"更强的负面证据
 
 > ⚠ 触发者 = 用户「**继续研究，不要停下来直至可成功部署**」

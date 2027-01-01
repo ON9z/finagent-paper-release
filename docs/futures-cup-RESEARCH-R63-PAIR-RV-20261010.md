@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 63（真实时间 2026-10-10 03:2x）：⭐ 条件器（配对 RV 比价）**无效** · 但意外捞到新候选 **`j-jm`**（+82bps/笔 · t=3.0）
 
 > ⚠ 触发者 = goal 轮 53 ·⛔ 未下单 / ⛔ 未写生产库 · ⭐ 11 配对 · 7,724 笔 · ⭐ 复用面板缓存（⛔ 未重复取数）

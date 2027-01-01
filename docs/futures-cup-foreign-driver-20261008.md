@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔ 外盘驱动：顾问判据触发「原结果作废」（2026-10-08）
 
 > ⚠ 触发者 = 用户「**专一化也没救，并不是没救……肯定是还有什么你没有考虑的**」

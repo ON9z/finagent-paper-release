@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 134（真实时间 2026-10-10 15:4x）：✅ **设施 10 落地** —— 文件恢复前的自动守卫（并证实昨轮的"擦肩而过"是真的）
 
 > ⚠ 触发者 = goal 轮 122（⭐ 落实 #150）·⛔ **未下单 / 未改执行器** · ⭐ 新增 **设施 10** ✓

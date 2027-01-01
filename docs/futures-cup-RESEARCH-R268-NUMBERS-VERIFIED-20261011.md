@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 268（真实时间 2026-10-11 09:5x）：✅ **标记词表扩同义词 ＋ 总表数字逐项核对（⭐ 全部对得上，⭐ 但已限定口径）**
 
 > ⚠ 触发者 = R267 的待办（⭐ "加同义词 ＋ 核对其它数字" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 逐项实测 ✓✓
@@ -67,4 +69,4 @@
 ⭐ ② ⭐ **继续按 #291 扫**（⭐ 合约参数变更 · ⭐ 交易所公告 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[设施 15（⑦ 词表扩至 10 个）](C:/Users/<USER>/finagent/logs/tmp/_fcup_doc_health.py) · [STATE（486 行 · 口径已限定）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [R268](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R268-NUMBERS-VERIFIED-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：设施 15（⑦ 词表扩至 10 个） (link target not shipped) · STATE（486 行 · 口径已限定） (link target not shipped) · R268 (link target not shipped)（⭐ 今日无真单 ✓）

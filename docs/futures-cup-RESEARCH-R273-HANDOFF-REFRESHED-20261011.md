@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 273（真实时间 2026-10-11 12:2x）：✅✅ **交接块全面刷新（⭐ 4,511 B · ⭐ sha8 `53d83f83`）—— 覆盖 R255~R272 的全部新增**
 
 > ⚠ 触发者 = ⭐ **13 轮余量 ⇒ 最高价值动作 = ⭐ 让交接块【当前化】** ✓✓（⭐ 它上次更新在 R255 ✓）
@@ -71,4 +73,4 @@
 ⭐ ② ⭐ **核对 NOW/INDEX 指向 `000677`**（⭐ 链入口 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[块 000677（4,511 B · sha8 `53d83f83`）](C:/Users/<USER>/finagent/docs/anchor/handoff/000677.md) · [R273](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R273-HANDOFF-REFRESHED-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：块 000677（4,511 B · sha8 `53d83f83`） (link target not shipped) · R273 (link target not shipped)（⭐ 今日无真单 ✓）

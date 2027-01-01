@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 177（真实时间 2026-10-11 03:5x）：🚨🚨🚨 **口径 #4 破案："有效交易日"是【全局计数器】⇒ 合规压力消失**
 
 > ⚠ 触发者 = 用完整流程攻最后一个未定口径（⭐ #4 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 榜单多排序取样 ✓✓

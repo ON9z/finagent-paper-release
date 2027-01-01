@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 186（真实时间 2026-10-11 07:1x）：⭐⭐⭐ **平台自身工具独立确认方案 ＋ 找到更安全的执行路径**
 
 > ⚠ 触发者 = 读平台 skill 发现三个未用的服务端工具（⭐ `rollover` · ⭐ `close-all` · ⭐ `target-position` ✓）

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔⛔ 重大自我纠正：真实账户年化是 **+2.85%**（⛔ 不是 +5.12% / +8.10%）（2026-10-08 04:5x）
 
 > ⚠ 触发者 = 目标轮 9（⚠ 查 2025 负年时撞上）

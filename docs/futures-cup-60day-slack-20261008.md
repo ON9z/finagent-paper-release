@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 60 天门槛的余量：**可缺席到 10-19**（⚠ 但发现一个【规则结构性缺口】）（2026-10-08 12:0x）
 
 > ⚠ 触发者 = 用户第 1 条消息（**官方告知：数据重置中，暂时不能操作，时间未定**）

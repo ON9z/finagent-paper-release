@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 278（真实时间 2026-10-11 14:5x）：🎯🎯 **`tradingDays` 语义获【分布性证实】＋ ⭐ 一条新的竞争含义**
 
 > ⚠ 触发者 = R277 的待办（⭐ "若出现新消息 ⇒ 立即研究" ✓）＋ ⭐ **目标点名的"逐段时间/局势"维度** ✓✓
@@ -75,4 +77,4 @@
 ⭐ ② ⭐ **轻量监测**（⭐ 设施 19/20 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[E175 td 分布](C:/Users/<USER>/finagent/logs/tmp/_fcup_e175_td_distribution.py) · [R278 td 分布性证实](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R278-TD-DISTRIBUTION-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：E175 td 分布 <!-- link target not shipped --> · R278 td 分布性证实 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

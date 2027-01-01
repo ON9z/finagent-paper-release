@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 重大突破：持有 2 日把 IR 从 0.23 提到 **1.38**（2026-10-08 03:4x）
 
 > ⚠ 触发者 = 目标轮 5

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 自我审查：轮 23 的"复权污染"结论**也是过头了**（2026-10-08 13:4x）
 
 > ⚠ 触发者 = 目标轮 24

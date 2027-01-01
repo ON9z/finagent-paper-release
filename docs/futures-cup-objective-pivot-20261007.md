@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐ 思路转换：目标不是「提高收益」，是「**把回撤压到 1/3**」
 
 > ⚠ 本文是**设计决定**，⛔ 不是备忘。凡与本文冲突的旧口径，以本文为准。

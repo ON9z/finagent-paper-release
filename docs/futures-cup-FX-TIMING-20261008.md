@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 层 3 执行时序定论（⚠ 关键约束）（2026-10-08 23:2x）
 
 > ⚠ 触发者 = 我发现"21:00 用外盘"存在时序问题 ⇒ ⭐ **量化后定论** ✓

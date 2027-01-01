@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 98（真实时间 2026-10-10 09:5x）：⭐⭐ **C 单独已最优**（叠加第二信号全部变差）⇒ 时间维搜索收口
 
 > ⚠ 触发者 = goal 轮 89 ·⛔ **我未下单 / 未平仓** · ⭐ 例行检查：权益 **5,001,127.31** ⇒ **无新下单** ✓

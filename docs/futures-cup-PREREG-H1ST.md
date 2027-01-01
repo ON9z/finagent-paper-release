@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐ 预注册 ✗：⭐ H1ST —— ⭐ **首半小时**收益的预测力（⭐ 文献驱动 ✗）
 
 > ⭐ 立件 ✗：⭐ 2026-10-17 01:3x（⭐ 谷时 ✗）✗ ｜ ⭐ 状态 ✗：⭐ **未测** ✗（⭐ 判据先写死 ✗ · ⭐ 后果后见 ✓）

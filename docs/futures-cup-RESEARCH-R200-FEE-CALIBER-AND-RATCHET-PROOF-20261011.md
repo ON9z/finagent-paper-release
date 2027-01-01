@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 200（真实时间 2026-10-11 13:0x）：🚨🚨 **两处重大修正：⭐ 手续费高估 4.6 倍 ＋ ⭐ 棘轮被结算数据直接证实**
 
 > ⚠ 触发者 = #228 的"口径审计"（⭐ 查"11.18 元/手"是单边还是往返 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ `panda settlements` ✓✓

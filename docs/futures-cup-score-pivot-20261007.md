@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 战略转向：从「找 alpha」到「算分数」（2026-10-07 夜）
 
 > ⚠ 触发者 = 用户「**继续研究可部署的收益策略**」

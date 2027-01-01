@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 期货线 H-WINDOW · 下一窗口入口（2026-10-16 00:3x 写）
 
 > ⚠️ **权威仍是** `docs/anchor/NOW.md` → `LATEST` → 那块 `handoff/NNNNNN.md`。本件是**给下一窗口的入口摘要**（⭐ 更新到第 60 轮 ✗）。

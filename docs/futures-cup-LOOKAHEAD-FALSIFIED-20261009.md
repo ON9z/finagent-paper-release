@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔⛔ 前视证伪：v13 的收益 **91% 落在【信号条尚未收盘】的窗口**（2026-10-09 20:1x）
 
 > ⚠ 触发者 = 用户「① `docs/anchor/handoff/000624.md`（交接块）② `docs/futures-cup-HANDOFF-CHECKLIST-20261009.md`（核对单 · 可执行验证）」

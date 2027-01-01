@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 199（真实时间 2026-10-11 12:3x）：⭐⭐ **合约链的完整量化比较 ⇒ `c2701` 与 `c2703` 二选一**
 
 > ⚠ 触发者 = R198 后的"还有没有更省的起手？"（⭐ 顺手把 4 个候选全算 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 实测盘口 ＋ ⭐ 路径无关口径 ✓

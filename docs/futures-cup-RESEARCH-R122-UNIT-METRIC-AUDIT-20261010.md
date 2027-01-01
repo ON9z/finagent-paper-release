@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 122（真实时间 2026-10-10 13:4x）：⭐⭐ **"每笔指标"回扫** —— 只有 R120 一处出错（已修正），其余合法
 
 > ⚠ 触发者 = goal 轮 111（⭐ 落实 #140 的回扫）·⛔ **我未下单**

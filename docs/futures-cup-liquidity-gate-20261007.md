@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐ 流动性闸后的 `intraday_rev`：⚠ 仍是"只有一个 H 过"，⛔ 按纪律不许报
 
 > ⚠ 触发者 = 用户「**穷尽所有方向直至成功**」

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 预注册：250 日动量（H-MOM250）—— ⛔ 跑前写死、事后不许改
 
 > ⭐ **文件** ✗：`docs/futures-cup-PREREG-HMOM250.md` ✗（⭐ 本线第 32 份预注册 ✗）

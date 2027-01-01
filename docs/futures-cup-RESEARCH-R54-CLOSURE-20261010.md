@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 54（真实时间 2026-10-10 01:5x）：⭐⭐ **闭环** —— 唯一确认的方向信号**只能横截面变现**，而横截面被缓冲约束禁掉
 
 > ⚠ 触发者 = goal 轮 44 ·⛔ 未下单 / ⛔ 未写生产库 · ⭐ 18 个腿 × 2 变体（V1 多/平 · V2 多/空）· ⛔ 无前视（信号用当日收盘 · 次日日盘段成交）

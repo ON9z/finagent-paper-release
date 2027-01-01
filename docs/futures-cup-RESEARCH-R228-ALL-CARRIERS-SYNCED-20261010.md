@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 228（真实时间 2026-10-10 14:2x）：✅ **五载体全部同步 ＋ 设施 15 新增 ⑪ 载体同步核对（⭐ 11 项）**
 
 > ⚠ 触发者 = #257（⭐ "方案级变更要先【枚举载体清单】再逐个核对" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 实跑验证 ✓✓
@@ -68,4 +70,4 @@
 ⭐ ② ⭐ **把"三动作"、"体积规则"、"载体清单"写进 STATE §八**（⭐ 规则集中 ⇒ 收尾 ✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[设施 15（**11 项**）](C:/Users/<USER>/finagent/logs/tmp/_fcup_doc_health.py) · [策略 v14（已标注）](C:/Users/<USER>/finagent/docs/futures-cup-STRATEGY-v14-20261009.md) · [R228](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R228-ALL-CARRIERS-SYNCED-20261010.md)（⭐ 今日无真单 ✓）
+**产物**：设施 15（**11 项**） <!-- link target not shipped --> · 策略 v14（已标注） <!-- link target not shipped --> · R228 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔⛔⛔ 重大发现：`futures_daily` 是**复权主连**，且其日收益与真实合约**不一致**（2026-10-08 13:4x）
 
 > ⚠ 触发者 = 目标轮 23（⚠ 用 akshare 逐合约源做决定性对照）

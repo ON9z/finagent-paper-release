@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 108（真实时间 2026-10-10 11:2x）：⭐⭐⭐ **规则确认！`requiredTradingDays = 10/月 · 60/半年`** ⇒ 修正 R107
 
 > ⚠ 触发者 = goal 轮 98 ·⛔ **我未下单** · ⭐ 一手：`panda.cmd ranking-config --json`（⭐ **平台自己的周期配置** ✓✓）

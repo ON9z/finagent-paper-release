@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 79（真实时间 2026-10-10 06:3x）：⭐⭐ **RMT 因子中性化审计** ⇒ ⚠️ **基差发现是【区间依赖】的**（2021 前为负）
 
 > ⚠ 触发者 = goal 轮 70 ·⛔ 未下单 / ⛔ 未写生产库 · ⭐ 30 品种 · 1,894 日（2018-12 → 2026-09）

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⚠️ 第二个潜在阻塞点：**今仓平仓**（2026-10-08 18:3x）
 
 > ⚠ 触发者 = 提醒轮（18:31）我做的**防御性排查**

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔ 最终判定：自洽检验通过但策略**不可用**（2026-10-08 12:4x）
 
 > ⚠ 触发者 = 目标轮 11（⚠ 在撤回全部性能数字后，我做了**决定性自洽检验**）

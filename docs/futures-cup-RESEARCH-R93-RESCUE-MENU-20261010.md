@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 93（真实时间 2026-10-10 09:0x）：⭐⭐ **RV 过滤对现状 3 腿的风险处置菜单**（回撤 −72%，⚠️ 但**救不了**）
 
 > ⚠ 触发者 = goal 轮 84 ·⛔ **我未下单 / 未平仓** · ⭐ 例行检查：权益 **5,001,127.31** · 浮动 640 ⇒ **无新下单** ✓

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 交付项 (c) 打通到【平台服务端】：唯一卡点 = `account_not_ready`（2026-10-08 14:0x）
 
 > ⚠ 触发者 = 目标轮 35

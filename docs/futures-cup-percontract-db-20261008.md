@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 逐合约数据库开工 + 差异结构：**重尾，中位小、极值大**（2026-10-08 14:0x）
 
 > ⚠ 触发者 = 目标轮 26

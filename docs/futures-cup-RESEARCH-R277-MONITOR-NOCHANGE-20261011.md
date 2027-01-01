@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 277（真实时间 2026-10-11 14:2x）：✅ **轻量监测：⭐ 全绿 · ⭐ 无变化**（⭐ 收尾期第 1 轮）
 
 > ⚠ 触发者 = R276 的收尾规划（⭐ "R277~R280 轻量监测" ✓ · ⭐ 依 #299 停止判据 ✓）
@@ -61,4 +63,4 @@
 ⭐ ② ⭐ **若出现新消息 ⇒ ⭐ 立即研究**（⭐ 依停止判据的例外 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[R277 轻量监测全绿](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R277-MONITOR-NOCHANGE-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：R277 轻量监测全绿 (link target not shipped)（⭐ 今日无真单 ✓）

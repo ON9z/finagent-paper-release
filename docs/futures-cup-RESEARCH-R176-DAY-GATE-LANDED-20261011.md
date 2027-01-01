@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 176（真实时间 2026-10-11 03:2x）：✅ **执行缺口补齐 —— 天数闸落地（最终方案从"纸面"变"可执行"）**
 
 > ⚠ 触发者 = R175 落地后自查（⭐ "最终方案写好了，⭐ 但执行器做得到吗？" ✓）·⛔ **未下真单** · ⭐ 双路径已验证 ✓

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 261（真实时间 2026-10-11 06:2x）：🎯 **设施表分类诊断 ⇒ 补上设施 20 规则变更监测（⭐ 真空白 ✓✓）**
 
 > ⚠ 触发者 = R260 的待办（⭐ "把'按出错对象分类'推广到设施表" ✓ · ⭐ 依 #290 ✓）
@@ -74,4 +76,4 @@
 ⭐ ② ⭐ **核对 RUNBOOK 是否已含执行者核查（⭐ 规则 ⑮）**（⭐ 入口文档 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[设施 20 规则变更监测](C:/Users/<USER>/finagent/logs/tmp/_fcup_rule_watch.py) · [RUNBOOK（8 条命令）](C:/Users/<USER>/finagent/docs/futures-cup-RUNBOOK-20261010.md) · [R261](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R261-RULE-WATCH-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：设施 20 规则变更监测 (link target not shipped) · RUNBOOK（8 条命令） (link target not shipped) · R261 (link target not shipped)（⭐ 今日无真单 ✓）

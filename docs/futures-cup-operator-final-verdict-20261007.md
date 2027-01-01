@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔ 我又犯了一类错：把【两个不同的构造】当成【同一个东西量出相反结果】
 
 > ⚠ 触发者 = 用户「**继续研究……直至成功**」

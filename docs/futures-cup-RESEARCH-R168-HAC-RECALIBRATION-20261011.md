@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 168（真实时间 2026-10-11 00:2x）：⭐⭐⭐ **HAC 清醒剂：普通 OLS 高估 t 约 2 倍；`SM` 的【可交易版】只是【有希望，未证实】**
 
 > ⚠ 触发者 = `_fcup_fix_tstat.py` 的后半句"验证 `ols_nw`（⭐ 历史结论全靠它）" ✓✓ ·⛔ **未下真单** · ⭐ 一手：⭐ E151 实跑 ✓

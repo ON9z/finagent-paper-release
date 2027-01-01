@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 预注册 · H-DEPLOY【可部署形态：波动目标 ＋ 只多 ＋ 真实仓位】（2026-10-15 03:0x 写死 · 跑前）
 
 > ⚠️ **本件在跑之前写死** ⇒ ⛔ 事后不许改判据 ｜ ⭐ 本窗第 10 个预注册

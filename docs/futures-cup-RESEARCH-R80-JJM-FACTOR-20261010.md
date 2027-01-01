@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 80（真实时间 2026-10-10 06:4x）：⭐ **`j-jm` 因子中性化（补缺口）** —— 不是马甲 · 但仍在门槛之下
 
 > ⚠ 触发者 = goal 轮 71 ·⛔ 未下单 / ⛔ 未写生产库 · ⭐ 与 R64 同口径（win60/thr1.5/hold5/成本 20bps）· ⭐ 持仓 858 日 · 64 段

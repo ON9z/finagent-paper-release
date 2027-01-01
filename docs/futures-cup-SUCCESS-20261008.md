@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # 🎯🎯🎯🎯🎯🎯 决定性突破：**`tradingDays` 从 0 变成 1**（2026-10-08 21:2x）
 
 > ⚠ 触发者 = 自适应监测器第一次运行（⭐ 我随手加的 `tradingDays` 打印）

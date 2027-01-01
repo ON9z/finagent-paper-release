@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔⛔ 外盘驱动：查到一个结构性缺陷 —— 同一个外盘驱动了多个品种（2026-10-08）
 
 > ⚠ 触发者 = 用户「**继续**」

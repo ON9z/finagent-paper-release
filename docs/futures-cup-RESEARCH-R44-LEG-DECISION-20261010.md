@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 44（真实时间 2026-10-10 00:1x）：⭐ **保险腿决策表**（把"破缓冲频率"提为正式判据 ⇒ 结论：**保持 `c`**）
 
 > ⚠ 触发者 = goal 轮 34 ·⛔ 未下单 / ⛔ 未写生产库 · ⭐ 扫全品种（可算成本 + 流动性）

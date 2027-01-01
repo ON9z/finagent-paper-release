@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 70（真实时间 2026-10-10 04:4x）：⭐⭐ **保险腿 TCO 表 —— `c` 已是最优（成本与安全双轴）**
 
 > ⚠ 触发者 = goal 轮 61 ·⛔ 未下单 / ⛔ 未改脚本 · ⭐ 价差用 R45 实测（13 腿）· ⚠️ 未实测腿用保守 5.0bps

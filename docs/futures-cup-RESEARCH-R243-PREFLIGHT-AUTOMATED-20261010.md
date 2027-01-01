@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 243（真实时间 2026-10-10 21:2x）：✅ **`closable` 前置检查已【自动化】＋ 写进执行清单**
 
 > ⚠ 触发者 = R242 的待办（⭐ "把 `closable` 前置写进 §四·补五 ＋ 设施 19" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 实跑验证 ✓✓
@@ -69,4 +71,4 @@
 ⭐ ② ⭐ **核对设施 19 的 ⑤⑧ 是否也自动化**（⭐ 挂单检查 ＋ 复核 ✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[设施 19（含 `closable` 前置）](C:/Users/<USER>/finagent/logs/tmp/_fcup_monday_check.py) · [STATE（382 行）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [R243](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R243-PREFLIGHT-AUTOMATED-20261010.md)（⭐ 今日无真单 ✓）
+**产物**：设施 19（含 `closable` 前置） (link target not shipped) · STATE（382 行） (link target not shipped) · R243 (link target not shipped)（⭐ 今日无真单 ✓）

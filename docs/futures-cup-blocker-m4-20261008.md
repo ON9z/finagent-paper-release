@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 交付项 (c) 的唯一卡点已定位：**M4/M5**（2026-10-08 14:0x）
 
 > ⚠ 触发者 = 目标轮 34（⚠ 认真探后端，因为 (c) 全看它）

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 研究轮 23（2026-10-09 23:5x）：流动性因子**判死**（⚠️ 单位混用被"合理性"抓到）+ 波动日历**适用规模的量化** + 全局定时任务审计
 
 > ⚠ 触发者 = goal 轮 12 + 用户给的**四条权威指针**（v14 / 纪律审计 / 前视证据 / 自动化）· ⛔ 未下单 / ⛔ 未写生产库

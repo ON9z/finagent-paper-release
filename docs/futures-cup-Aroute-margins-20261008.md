@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 目标轮 18 收口：三件套 + 两个余量都已验证（2026-10-08 13:4x）
 
 > ⚠ 触发者 = 目标轮 18

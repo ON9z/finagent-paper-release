@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 合成算子研究：我漏了什么 + `rev_5` 拆解（2026-10-07 夜）
 
 > ⚠ 触发者 = 用户「**要么没有找到算子，要么缺少了什么……此路必有可为**」

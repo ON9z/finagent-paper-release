@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐ 本窗教训总表（H-LESSONS · 33 条）
 
 > ⭐ **来源**：期货 line 本轮自主研究窗口（§1~§73）**自己踩出来的**教训

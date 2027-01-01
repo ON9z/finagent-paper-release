@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 32（2026-10-10 01:5x）：⭐ **配对均值回归（相对价值）** —— 本线唯一未否掉的家族的**首次测试**：⚠️ **未检出（功效有限）**
 
 > ⚠ 触发者 = goal 轮 22 ·⛔ 未下单 / ⛔ 未写生产库 · ⭐ 全程用取数包装

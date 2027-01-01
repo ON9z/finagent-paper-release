@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 218（真实时间 2026-10-10 09:2x）：✅ **保证金率反解 ⇒ `m` 是 10%（⛔ 非 9%）＋ ⭐ 基数 = 昨结**
 
 > ⚠ 触发者 = #247（⭐ "每张表的每一列都要有全量重算的记录" ✓）⇒ ⭐ 本轮验**保证金率**这一列 ✓✓
@@ -51,4 +53,4 @@
 ⭐ ② ⭐ **重算"手续费"列**（⭐ 只有 `c` = 2.39 已知 ⇒ ⭐ `hc`/`m`/`rb` 待周一平仓后标定 ✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[R218 保证金率反解](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R218-MARGIN-RATE-20261010.md) · [反解器](C:/Users/<USER>/finagent/logs/tmp/_fcup_e172_margin_rate.py) · [口径登记表（#28 已修 `m` = 10%）](C:/Users/<USER>/finagent/docs/futures-cup-CALIBER-REGISTRY.md)（均 0 异常 · ⭐ 今日无真单 ✓）
+**产物**：R218 保证金率反解 <!-- link target not shipped --> · 反解器 <!-- link target not shipped --> · 口径登记表（#28 已修 `m` = 10%） <!-- link target not shipped -->（均 0 异常 · ⭐ 今日无真单 ✓）

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 期货线 · 【第二窗研究计划】（预注册 · 2026-10-14 23:3x · 谷内）
 
 > ⚠️ 本件是**计划** ✗：⭐ **判据与方法在跑之前写死** ✗ ⇒ ⭐ 跑完后⛔ **不得改判据** ✓

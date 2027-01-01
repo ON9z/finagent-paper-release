@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 227（真实时间 2026-10-10 13:5x）：🚨🚨🚨 **又一处致命矛盾：RUNBOOK 的"以本段为准"指向【已被取代】的撤回段**
 
 > ⚠ 触发者 = R226 后自查"RUNBOOK 是否也有失效段"（⭐ 一查：⭐ 有，⭐ 且它自称"以本段为准" ✗✗）
@@ -45,7 +47,7 @@
 | **257** | ⭐⭐⭐ **"同步载体"必须【先枚举全部载体】】,⛔ 不能凭印象** ✗✗：⭐ R224 我只同步了【交接块】⚠️ **而 RUNBOOK 里同样有"以本段为准"的失效段** ✓✗ ⇒ ⭐ **且它比交接块更危险**（⭐ 因为 ⭐ 它自称"入口文档"＋"以本段为准" ✓✗）⇒ ⭐ 处方：⭐ **凡"方案级变更"，⭐ 先【枚举载体清单】：⭐ STATE · ⭐ 交接块 · ⭐ RUNBOOK · ⭐ 策略 v14 · ⭐ NOW/INDEX** ⇒ ⭐ **逐个核对** ✓✓（⭐ 与 #254"三载体同步" 构成升级：⭐ **#254 说"要同步"，⭐ #257 说"清单必须完整且先枚举"** ✓）|
 | ⭐ | ⭐ 且 ⭐ **本轮再次证明【全文扫描】优于【凭记忆】**：⭐ 我用"章节扫描"（grep `^###`）⇒ ⭐ 一眼看出三个重叠的方案段 ✓✓（⭐ 与 #240/#253"枚举交给工具" 同族 ⇒ ⭐ **第 3 次** ✓）|
 
-## ⭐ 六、⭐ 当前状态（⭐ 三处主载体【现已同步】✓ · [`STATE.md`](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · 320 行）
+## ⭐ 六、⭐ 当前状态（⭐ 三处主载体【现已同步】✓ · `STATE.md` <!-- link target not shipped --> · 320 行）
 ```
 =====================================================================
 ▶ 当前方案：⭐ **平光 3 腿 · 空仓（⛔ 不开 c2701）**
@@ -63,4 +65,4 @@
 ⭐ ② ⭐ **把"载体清单"写进 STATE §八**（⭐ 规则集中 ✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[RUNBOOK（已修"以本段为准"）](C:/Users/<USER>/finagent/docs/futures-cup-RUNBOOK-20261010.md) · [STATE（320 行）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [R227](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R227-RUNBOOK-CONFLICT-FIXED-20261010.md)（⭐ 今日无真单 ✓）
+**产物**：RUNBOOK（已修"以本段为准"） <!-- link target not shipped --> · STATE（320 行） <!-- link target not shipped --> · R227 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

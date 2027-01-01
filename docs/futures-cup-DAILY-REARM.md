@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐ 每日运维：数据管线重挂（H-DAILY-REARM）
 
 > ⭐ **来源**：⭐ 本窗 §58 发现的缺口 ✗ —— ⭐ 10-16 的排程**拖了 25 轮才补上** ⚠️

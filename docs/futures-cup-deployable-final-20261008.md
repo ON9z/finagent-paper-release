@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 > ## ⛔⛔ 订正（2026-10-08，同窗口后续）—— **「可部署」这个标签【撤回】**
 > ⭐ 订正件：`docs/futures-cup-intra-reconcile-20261008.md`（⚠ 原文一字未删）
 > ⚠ **① 头条数字曾有两个版本**：本文第三节记留出 **+9.20% / 4.99% / IR 1.25**，

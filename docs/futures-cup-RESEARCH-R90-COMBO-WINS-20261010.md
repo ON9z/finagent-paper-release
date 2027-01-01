@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 90（真实时间 2026-10-10 08:3x）：⭐⭐⭐ **R34+R3 组合胜出**（Δequity **+11,469** · ΔmaxDD **+11,366**）+ ⭐ 选样检验通过
 
 > ⚠ 触发者 = goal 轮 81 ·⛔ **我未下单 / 未平仓** · ⭐ 例行检查：权益 **5,001,127.31** ⇒ **无新下单** ✓

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔⛔ 外盘驱动的最终裁定：**对齐无法验证 ⇒ 结论作废**（2026-10-08）
 
 > ⚠ 触发者 = 用户「**继续**」

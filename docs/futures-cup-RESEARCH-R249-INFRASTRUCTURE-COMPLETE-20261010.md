@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 249（真实时间 2026-10-11 00:2x）：✅ **13 条纪律冲突核对（⭐ 无矛盾，⭐ 去一处重复）⇒ 本线【基础设施完工】**
 
 > ⚠ 触发者 = R248 的待办（⭐ "核对 §八·补 13 条之间有无冲突" ✓ · ⭐ 依 #277 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 逐条对照 ✓✓
@@ -71,4 +73,4 @@
 ⭐ ② ⭐ **若你给出裁决 ⇒ ⭐ 按裁决更新方案** ✓
 ⭐ ③ ⭐ **交易日到来 ⇒ ⭐ 按两条命令执行** ✓
 
-**产物**：[STATE（392 行 · 12 条纪律）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [R249](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R249-INFRASTRUCTURE-COMPLETE-20261010.md)（⭐ 今日无真单 ✓）
+**产物**：STATE（392 行 · 12 条纪律） <!-- link target not shipped --> · R249 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

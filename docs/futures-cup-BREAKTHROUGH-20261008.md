@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # 🎯🎯🎯 重大突破：通道打通 + 找到真正规则（2026-10-08 21:0x）
 
 > ⚠ 触发者 = 提醒轮（20:38 设的）+ 21:00 夜盘执行

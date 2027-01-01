@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # 期货线 · 新窗口接手简报（⚠️⚠️ **已被取代 · 见下**）
 > ⛔⛔⛔ **本页已过时 —— 请改读 `docs/futures-cup-HANDOFF-NEWWINDOW-20261013.md`**
 > ⚠️ **本页哪些已失效**：账户状态（`totalScore` **71.8582 ⇒ 69.2719**）｜ 名次（198/1096 ⇒ **211/1116**）｜

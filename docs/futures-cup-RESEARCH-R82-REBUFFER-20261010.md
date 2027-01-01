@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 82（真实时间 2026-10-10 07:1x）：✅ 🚨 警报已进交接块（`000653`）+ ⭐ 按订正缓冲（**1,127.31**）重算承重倍数
 
 > ⚠ 触发者 = goal 轮 73 ·⛔ **我未下单** / ⛔ 未改脚本

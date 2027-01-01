@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐ 同动作空间对照的结论（2026-10-07）—— ⚠ 补上我上一轮结果的缺口
 
 > ⚠ 本文**取代** `futures-cup-llm-result-20261007.md` §三 的措辞（⚠ 那一节说"未证明判断更准"，

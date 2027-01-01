@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔⛔ 重大自我修正：整数手约束下的真实结果是 **+9.99% / 回撤 24.56%**（2026-10-08）
 
 > ⚠ 触发者 = 目标轮 1：补齐"手数换算 / 保证金实算 / 实际约束"

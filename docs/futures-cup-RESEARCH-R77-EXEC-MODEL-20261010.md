@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 77（真实时间 2026-10-10 06:1x）：⭐⭐ **干净执行价模型**（双对照均过）+ ⭐ R5' 的**诚实分解**
 
 > ⚠ 触发者 = goal 轮 68 ·⛔ 未下单 / ⛔ 未改脚本 · ⭐ 4 腿 · ~2,609 日 · ⭐ 全程用 `claim` 标注

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 152（真实时间 2026-10-10 19:4x）：⭐⭐ **换月成本重排"品种选择"：`c` 要滚 3 次，`hc`/`rb` 只滚 1 次**
 
 > ⚠ 触发者 = R151 的直接追问（⭐ 换月成本是否改变选腿 ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 逐合约探测报价 ✓

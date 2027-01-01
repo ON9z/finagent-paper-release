@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐ LLM 接入设计 —— ⛔ 先防失效模式，再谈增益（2026-10-07）
 
 > ⚠ 本文是**设计决定**。触发者 = 用户原话（逐字）：

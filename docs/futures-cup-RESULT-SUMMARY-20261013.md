@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 期货线 · 研究结论汇总（⭐ 2026-10-13 ✗ · ⭐ 一页读完 ✗）
 
 > ⚠️ 本页**取代**此前散落各处的期货研究结论 ✓ ｜ ⚠️ 权威状态仍在 `docs/futures-cup-STATE.md` ✗

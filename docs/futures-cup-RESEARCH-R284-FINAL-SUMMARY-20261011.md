@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 284（真实时间 2026-10-11 17:5x）：📋 **最终总结 —— 接手三步 ＋ ⭐ 本 goal 净产出 ＋ ⭐ 唯一阻塞**
 
 > ⚠ 触发者 = R283 的收尾规划（⭐ "R284：最终总结" ✓）·⛔ **未下真单** · ⭐ 一手：⭐ 全部结论均可追溯到实测 ✓✓
@@ -80,4 +82,4 @@
 ⭐ ② ⭐ **若你已给出裁决 ⇒ ⭐ 按裁决更新方案** ✓
 ⭐ ③ ⭐ **若无新情况 ⇒ ⭐ 报"全体就绪 · ⭐ 待授权"** ✓
 
-**产物**：[R284 最终总结](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R284-FINAL-SUMMARY-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：R284 最终总结 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 87（真实时间 2026-10-10 08:0x）：⭐⭐⭐ **判据对齐审计（#105 落地）** —— 本线**没有一个是"按分数"的判据**
 
 > ⚠ 触发者 = goal 轮 78 ·⛔ **我未下单 / 未平仓** · ⭐ 例行检查：权益 **5,001,127.31** · 浮动 640 · 保证金 9,086.90 · 持仓 hc/m/rb ⇒ **无新下单** ✓

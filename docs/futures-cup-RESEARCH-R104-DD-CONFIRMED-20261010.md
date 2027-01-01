@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 104（真实时间 2026-10-10 10:4x）：⭐⭐⭐ **dd 口径【决定性验证成功】** —— 逐位吻合到 4.06e-17 ⇒ 修 v14 纪律 2
 
 > ⚠ 触发者 = goal 轮 94 ·⛔ **我未下单** · ⭐ 一手：我方账户 2 日结算数据（`panda.cmd settlements` ✓）

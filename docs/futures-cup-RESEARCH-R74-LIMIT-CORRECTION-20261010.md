@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 74（真实时间 2026-10-10 05:3x）：⚠️⚠️ **纠正 R71/R72** —— 回退规则吃掉了限价的好处（`c` 净 **−0.66 bps**）
 
 > ⚠ 触发者 = goal 轮 65 ·⛔ 未下单 / ⛔ 未改脚本 · ⭐ 5 腿 · ~2,609 日

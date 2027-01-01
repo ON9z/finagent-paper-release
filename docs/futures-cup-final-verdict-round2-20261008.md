@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔⛔ 定案（三轮口径纠正后）：信号是真的，**但拿不到**（2026-10-08 03:0x）
 
 > ⚠ 触发者 = 目标轮 2

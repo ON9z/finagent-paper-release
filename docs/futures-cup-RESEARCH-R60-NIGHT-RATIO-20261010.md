@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 60（真实时间 2026-10-10 02:5x）：⭐⭐ **C 档清零第一批** —— ΔOI 判死；⭐ **昼夜 RV 比过闸**（ΔR²=+0.0419 · 单调）
 
 > ⚠ 触发者 = goal 轮 50 ·⛔ 未下单 / ⛔ 未写生产库 · ⭐ 数据：30 品种 · **75,478 行**（含夜盘 68,352）

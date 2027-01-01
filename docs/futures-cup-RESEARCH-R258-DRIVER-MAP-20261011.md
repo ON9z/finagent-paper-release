@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 258（真实时间 2026-10-11 04:5x）：🎯 **品种级驱动来源表**（⭐ 补上"外部类"规则的核心工具 ✓✓）
 
 > ⚠ 触发者 = #287（⭐ "规则表按出错对象分类 ⇒ 发现'外部类'只有 1 条" ✗✗）⇒ ⭐ **本轮把该类的核心工具建起来**
@@ -101,4 +103,4 @@
 ⭐ ② ⭐ **按 #288 找其它"每轮临时做"的检查**（⭐ 同样固化成表 ✓）
 ⭐ ③ ⭐ 等你的裁决 ✓
 
-**产物**：[R258 品种级驱动来源表](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R258-DRIVER-MAP-20261011.md)（⭐ 今日无真单 ✓）
+**产物**：R258 品种级驱动来源表 <!-- link target not shipped -->（⭐ 今日无真单 ✓）

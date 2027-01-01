@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ 研究轮 118（真实时间 2026-10-10 13:0x）：⭐⭐ **全库数据审计（88 品种）：价格整体干净 · ⚠️ OI 列不可靠 · ⚠️ 商品尾部滞后**
 
 > ⚠ 触发者 = goal 轮 107（⭐ 落实 #136）·⛔ **我未下单** · ⭐ 一手：`futures_daily` 全部 88 个品种 ✓

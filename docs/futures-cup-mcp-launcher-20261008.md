@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐ MCP 授权启动器（⚠ 一条命令，自动改路径 + 开浏览器）（2026-10-08 17:0x）
 
 > ⚠ 触发者 = 你连续两次卡在 `Authentication timeout`

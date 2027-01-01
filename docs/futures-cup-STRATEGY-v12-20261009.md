@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⛔⛔⛔ 已废弃（⚠️ 2026-10-09 20:0x）—— ⭐ **请用 v13**
 
 > ⛔ **本文件的③④⑤三层过滤【已被撤销】**（⚠️ 见 docs/futures-cup-STRATEGY-v13-20261009.md）

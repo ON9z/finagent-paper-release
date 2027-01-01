@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record; links are not maintained and some targets were not shipped.
+
 # ⭐⭐⭐⭐⭐ 研究轮 237（真实时间 2026-10-10 18:2x）：🚨 **§二 整节过期 —— 标题写"一切决策都卡在它"，⭐ 而它早已解决** ✗✗
 
 > ⚠ 触发者 = R236 的待办（⭐ "复查'待验/未证'类标注" ✓ · ⭐ 即 #266 的思路扩展 ✓）
@@ -65,4 +67,4 @@
 ⭐ ② ⭐ **转向"验证覆盖"**：⭐ 盘点哪些结论【还没有独立复核】（⭐ 而非继续清理 ✓）
 ⭐ ③ ⭐ 等交易日 / 等你的裁决 ✓
 
-**产物**：[STATE（374 行 · §二 阻塞已解除）](C:/Users/<USER>/finagent/docs/futures-cup-STATE.md) · [R237](C:/Users/<USER>/finagent/docs/futures-cup-RESEARCH-R237-BLOCKER-CLEARED-20261010.md)（⭐ 今日无真单 ✓）
+**产物**：STATE（374 行 · §二 阻塞已解除） <!-- link target not shipped --> · R237 <!-- link target not shipped -->（⭐ 今日无真单 ✓）
