@@ -55,6 +55,10 @@ def main():
         _cv=re.search(r'^version:\s*"([^"]+)"',(ROOT/'CITATION.cff').read_text(encoding='utf-8'),re.M)
         if _pv and _cv and _pv.group(1)!=_cv.group(1):
             errs.append(f'version mismatch pyproject={_pv.group(1)} citation={_cv.group(1)}')
+        _cli=(ROOT/'src'/'cli'/'app.py').read_text(encoding='utf-8')
+        _sv=re.search(r'^FALLBACK_VERSION\s*=\s*"([^"]+)"', _cli, re.M)
+        if _sv and _pv and _sv.group(1)!=_pv.group(1):
+            errs.append(f'CLI fallback version mismatch cli={_sv.group(1)} pyproject={_pv.group(1)}')
     except Exception as e:
         errs.append(f'version check failed {e}')
     mf={x['path']:x for x in m['files']}; af={x[0]:x for x in actual}

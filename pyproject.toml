@@ -1,6 +1,6 @@
 [project]
 name = "finagent"
-version = "0.2.5"
+version = "0.2.6"
 description = "Chinese Financial Market Super AI Agent — 中国金融市场智能操盘体"
 requires-python = ">=3.11"
 readme = "README.md"

@@ -16,7 +16,7 @@
     {
       "path": "CITATION.cff",
       "bytes": 367,
-      "sha256": "fdd36c738c0232bf34fd01a6080d065f6d56e32db7ed769424d93d862f4b2dcc"
+      "sha256": "d4aacb3415a536da92fb6178687c4cc71e1feff16af550c9a3016ef50778fdef"
     },
     {
       "path": "LICENSE",
@@ -35,33 +35,33 @@
     },
     {
       "path": "README.ja.md",
-      "bytes": 34457,
-      "sha256": "0370800b8d46fb0fbffe968843b041ceb7e1ea8566beb98ad846daf734beb980"
+      "bytes": 35054,
+      "sha256": "fe13e960592eeaf5db770d3ec2e85551dca54afd26948f324e4009dc2d9c9c81"
     },
     {
       "path": "README.md",
-      "bytes": 28416,
-      "sha256": "326d3af967dc92d4622790d8629a2fba5bce9747cb5baeb4409884ff2b538c27"
+      "bytes": 28890,
+      "sha256": "35a31be8c08e505c1402d5da81938e6d16b564aaba40a1bc0a498a618899e693"
     },
     {
       "path": "README.zh.md",
-      "bytes": 26577,
-      "sha256": "1fa69eb9bffa5497c8577d6cbdc9d4b1ad09303d79076285903400937e0f78da"
+      "bytes": 27024,
+      "sha256": "2d803f2cccb8eb7862dc98729e9deabe19ee158b60c9cbae803907282013ca39"
     },
     {
       "path": "pyproject.toml",
       "bytes": 1623,
-      "sha256": "968063faf1a90c462ae24311f2702341c6e2a27729409db5ed586145956a50a2"
+      "sha256": "bf4d2a41d416e1c4a4f4c01de15b4b813d01172b3b24b265ffcf08a5bd4bab93"
     },
     {
       "path": "verify.py",
-      "bytes": 4773,
-      "sha256": "0b2ec5eb49edb0e0bbd5c9f44f6bbf061f898b824ee78709cb09c473c125981f"
+      "bytes": 5071,
+      "sha256": "f1ab95b01b77ff8ef11276f153537018e373f5db644640d00e59508ab25d9d38"
     },
     {
       "path": ".github/workflows/verify.yml",
-      "bytes": 241,
-      "sha256": "58d61ec3176a28dc6145d179ded7a2e0f36e619abafa32730de94b48ffe80062"
+      "bytes": 299,
+      "sha256": "235cebe8da987c288351e32571d5084f1f4ac65c34b0fd2f3e8f659de0b562ec"
     },
     {
       "path": "assets/overview.svg",
@@ -35929,6 +35929,11 @@
       "sha256": "0939d52aa85d997298cf644d1636788fdccf658bd2ea6c17dfd8f234362b6bd9"
     },
     {
+      "path": "scripts/check_overview_svg.py",
+      "bytes": 1432,
+      "sha256": "4b9cade96479cc21aa8e23d4e9a7c5b2f07d3261b0022ed497fc801064eec1d5"
+    },
+    {
       "path": "scripts/check_pending.py",
       "bytes": 91092,
       "sha256": "e1699dd7e035822c8144e3203e481ea93c4dc9f76ac04ee55c6c2afd8615e64e"
@@ -41290,8 +41295,8 @@
     },
     {
       "path": "src/cli/app.py",
-      "bytes": 15799,
-      "sha256": "f92119f6fe1831c34259945dd40e5a28077f5a012bf2a1af12785fb2ef12cd97"
+      "bytes": 16139,
+      "sha256": "2992fd13a8d127e1abe4e45dbede7cc3de67bfe99e2a34eaf4bee8538d4a7f44"
     },
     {
       "path": "src/cli/benchmark_commands.py",
@@ -44534,6 +44539,6 @@
       "sha256": "1893132dfdd24f1af984cf89b0fc0b15a9dd1edb52b638dd10664f506d4113ad"
     }
   ],
-  "total_files": 8906,
-  "total_bytes": 148853209
+  "total_files": 8907,
+  "total_bytes": 148856855
 }

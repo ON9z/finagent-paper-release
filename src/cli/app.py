@@ -22,6 +22,17 @@ app = typer.Typer(
 
 console = Console()
 
+FALLBACK_VERSION = "0.2.6"
+
+
+def _package_version() -> str:
+    """Installed distribution version, falling back to FALLBACK_VERSION from a source tree."""
+    try:
+        from importlib.metadata import version as _dist_version
+        return _dist_version("finagent")
+    except Exception:
+        return FALLBACK_VERSION
+
 # --- Subcommand groups ---
 data_app = typer.Typer(help="Data pipeline: fetch, clean, view market data")
 app.add_typer(data_app, name="data")
@@ -328,7 +339,7 @@ def schedule_run_daily(
 @app.command()
 def version():
     """Show version info."""
-    console.print("[bold cyan]FinAgent[/bold cyan] v0.1.0")
+    console.print(f"[bold cyan]FinAgent[/bold cyan] v{_package_version()}")
     console.print("Chinese Financial Market AI Agent")
 
 

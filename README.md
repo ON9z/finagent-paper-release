@@ -4,10 +4,10 @@ English | [中文](README.zh.md) | [日本語](README.ja.md)
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#license)
 [![Verify](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.5-blue)
+![Release](https://img.shields.io/badge/release-v0.2.6-blue)
 ![Status](https://img.shields.io/badge/status-paper--trading%20prototype-orange)
 
-Lifecycle: research release v0.2.5 (2027-01-01; dates in UTC+8). Frozen, errata only. Author: Jiadong Lin (林嘉栋), independent researcher; please use GitHub issues for corrections.
+Lifecycle: research release v0.2.6 (2027-01-01; dates in UTC+8). Frozen, errata only. Author: Jiadong Lin (林嘉栋), independent researcher; please use GitHub issues for corrections.
 
 v0.2.1 note: the v0.2.1 patch introduced the 2027-01-01 database fix (`init_db` / `drop_db` / `backup_db` in `src/data/storage/database.py`, and the default database path via `get_data_dir()`); later patches keep it. The `finagent db init` / `db status` / `db backup` commands documented below work from v0.2.1 onward; they were not in the v0.2.0 tag.
 
@@ -15,11 +15,11 @@ v0.2.1 note: the v0.2.1 patch introduced the 2027-01-01 database fix (`init_db` 
 >
 > Why is it interesting? The more transferable part is the 28-claim conclusions ledger (C01–C28). It records what the programme could and could not establish: some claims retained only in a narrow scope, two instrument-confounded, one retracted, two unverified. The record is mostly negative.
 
-Who this is for: readers interested in LLM-agent orchestration and an audit-style claims ledger for a paper-trading research prototype. It is not a live trading system, and it is not a ready-to-run product without your own data and API keys. Repository size: about 149 MB unpacked (8,904 files; about 57 MB compressed).
+Who this is for: readers interested in LLM-agent orchestration and an audit-style claims ledger for a paper-trading research prototype. It is not a live trading system, and it is not a ready-to-run product without your own data and API keys. Repository size: about 149 MB unpacked (8,907 files; about 57 MB compressed).
 
 ## TL;DR
 
-- **What it is.** A sanitized public release of the FinAgent application code (351 Python files under `src/`), tests (465 Python files + 2 fixtures), evaluation code (`evals/`), scripts (1,791 Python files), a large documentation archive (`docs/`, 6,104 files), and aggregate results.
+- **What it is.** A sanitized public release of the FinAgent application code (351 Python files under `src/`), tests (465 Python files + 2 fixtures), evaluation code (`evals/`), scripts (1,792 Python files), a large documentation archive (`docs/`, 6,104 files), and aggregate results.
 - **What it is not.** Not a live trading system, not a broker integration, not investment advice, and not an alpha or superiority claim. The two research paper accounts are blocked from placing orders (`FAST_TRACK_READ_ONLY = True`); `replay_*` accounts are simulation-only replay accounts.
 - **The ledger.** 28 adjudicated claims: 23 retained (within a stated scope; C28 is explicitly exploratory), 2 instrument-confounded (the measuring instrument, not the model, explains the result; C01, C11), 1 retracted (C14), 2 unverified (C02 in the markdown table, C18). Headline cases: C14 retracted (158/164 program-distillation entries hard-coded training stock codes), C11 instrument-confounded (61-factor pre-screen: 44 weak/6 reverse/6 unmeasurable/5 pending; ledger's "0/61 hard-gate passes" is not cited), C28 exploratory (six-arm stock-selection comparison detected no alpha).
 - **What is excluded.** Market databases, minute bars, generated factors, frozen evaluation task sets, model weights, credentials, and the old `.git` history. Without them the full pipeline, dashboard, and numeric evaluations cannot be reproduced. Old credentials' rotation is not verified and not claimed.
@@ -110,7 +110,7 @@ Market regime detection, technical indicators and ATR stops, sector rotation, fu
 - `research/` holds a small vibe-coding pilot (`research/vibe_coding/`: README, `eval_vibe.py`, `run_api_baseline.py`, `specs.jsonl`, fixtures).
 - `evals/` (63 files): the L0 deterministic evaluation set (`evals/README.md`, `evals/run.py`, `evals/tasks.jsonl` — 32 tasks: tool_call 10, extract 8, classify 8, format 6), MC4 exam v3/v4/v5 code, the contract ruler and contract-shape evaluation, and generator scripts (the 61-factor pre-screen script is in `scripts/` as `_mc4_factor_sweep.py`). Frozen replay fixtures (`evals/replays/`) and frozen task datasets containing A-share prices, announcements, or stock mappings are excluded, so the `--replay evals/replays/known_good.jsonl` example in `evals/README.md` does not work as shipped; `--live` requires your own API keys.
 - `docs/` is a large research archive (6,104 files, mostly Markdown; 102 subdirectories, 46 at the top level) covering MC4, the LLM lifecycle audit, factor studies, and historical futures-cup notes. It is not one coherent current manual: start from `docs/ARCHITECTURE.md` (a 2026-09-26 snapshot), `docs/mc4-conclusion-ledger-20261214.md`, `docs/mc4-definitions-v2-20261216.md`, `docs/llm-lifecycle-paper-20261029/`, and `docs/PRE_RELEASE-SECURITY.md`. Some archived notes contain superseded claims.
-- `tests/` holds 465 Python files (458 `test_*.py`, `conftest.py`, 6 `__init__.py`); `scripts/` holds 1,791 Python files (including `scripts/root_scripts/` for the original top-level scripts).
+- `tests/` holds 465 Python files (458 `test_*.py`, `conftest.py`, 6 `__init__.py`); `scripts/` holds 1,792 Python files (including `scripts/root_scripts/` for the original top-level scripts).
 
 ## Quick start and verification
 
@@ -126,14 +126,14 @@ Expected output:
 {
   "ok": true,
   "package": "finagent",
-  "files": 8906,
-  "bytes": 148853209,
+  "files": 8907,
+  "bytes": 148856855,
   "errors": [],
   "error_count": 0
 }
 ```
 
-This checks manifest hashes, forbidden file types/paths, and credential/PII patterns. It does not run the application, tests, or evaluation; a passing check means the package is intact, not that the science has been replicated.
+This checks manifest hashes, forbidden file types/paths, and credential/PII patterns. It does not run the application, tests, or evaluation; a passing check means the package is intact, not that the science has been replicated. On the 2027-01-01 audit machine this took about 59 s for 8,907 files (time is machine-dependent). The helper `scripts/check_overview_svg.py` recomputes the chart counts from the ledger JSONL and is run in CI. Archived notes under `docs/` may contain placeholder machine paths such as `C:/Users/<USER>`; no real username is shipped.
 
 To run the application (requires Python >=3.11 and data not included here). Pick the install line for what you want to do:
 
@@ -158,7 +158,7 @@ python -m src.web_server          # local dashboard on http://localhost:8888
 
 The market databases, minute bars, replay fixtures, model files, and judge/LLM credentials are excluded. Without them, the full pipeline, web dashboard, and numeric evaluations cannot be reproduced. No live brokerage connection exists.
 
-Smoke test without market data or API keys: `python scripts/demo_coldstart.py` creates a 28-table schema with a few synthetic rows under `FINAGENT_DATA_DIR` (or `--data-dir`), then prints the dashboard command. The rows are synthetic and only show that the storage layer starts; they are not market data.
+Smoke test without market data or API keys: `python scripts/demo_coldstart.py` creates a 28-table schema with a few synthetic rows under `FINAGENT_DATA_DIR` (or `--data-dir`), then prints the dashboard command. Expected output: `demo database: ... (28 tables, synthetic rows in stock_daily)` followed by `start the dashboard: python -m src.web_server`. The rows are synthetic and only show that the storage layer starts; they are not market data.
 
 Do not run `finagent schedule run-daily` casually: automatic scheduling was retired, but this manual entry still exists and re-runs the whole pipeline, which can duplicate the in-process scheduler in `web_server` (see the command docstring and ledger A65).
 
@@ -277,7 +277,7 @@ Hunter (`main_paper`, CNY 50,000) is the intraday fast-trading path; Validator (
   author  = {Lin, Jiadong},
   title   = {FinAgent: A Paper-Trading Research Prototype for Chinese Financial Markets},
   year    = {2026},
-  version = {0.2.5},
+  version = {0.2.6},
   url     = {https://github.com/ON9z/finagent-paper-release},
   note    = {Paper-trading research prototype; C01-C28 claims ledger; no alpha claim}
 }

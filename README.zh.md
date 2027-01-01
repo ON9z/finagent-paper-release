@@ -4,10 +4,10 @@
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#许可)
 [![Verify](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.5-blue)
+![Release](https://img.shields.io/badge/release-v0.2.6-blue)
 ![Status](https://img.shields.io/badge/status-paper--trading%20prototype-orange)
 
-生命周期： 研究发布 v0.2.5（2027-01-01；日期口径 UTC+8）。已冻结，仅接受勘误。作者： Jiadong Lin（林嘉栋），独立研究者；勘误请走 GitHub issues。
+生命周期： 研究发布 v0.2.6（2027-01-01；日期口径 UTC+8）。已冻结，仅接受勘误。作者： Jiadong Lin（林嘉栋），独立研究者；勘误请走 GitHub issues。
 
 v0.2.1 说明： 数据库修复（`src/data/storage/database.py` 中的 `init_db` / `drop_db` / `backup_db`，以及默认数据库路径走 `get_data_dir()`）自 v0.2.1 引入，后续补丁保留。下文记录的 `finagent db init` / `db status` / `db backup` 命令自 v0.2.1 起可用，不在 v0.2.0 tag 中。
 
@@ -15,11 +15,11 @@ v0.2.1 说明： 数据库修复（`src/data/storage/database.py` 中的 `init_d
 >
 > 重点是什么？ 更有参考价值的是那份 28 条主张台账（C01–C28）：它记录了这个项目能证明什么、不能证明什么——部分主张只在限定范围内保留，两条仪器混淆（问题出在测量工具，而不是模型），一条撤回，两条未核。整份记录以负结果为主。
 
-适合谁：对 LLM 智能体编排、以及纸面交易研究原型的审计式主张台账感兴趣的读者。它不是实盘交易系统，没有自备数据和 API key 也跑不成完整产品。仓库体积约 149 MB（解压后 8,904 个文件；压缩约 57 MB）。
+适合谁：对 LLM 智能体编排、以及纸面交易研究原型的审计式主张台账感兴趣的读者。它不是实盘交易系统，没有自备数据和 API key 也跑不成完整产品。仓库体积约 149 MB（解压后 8,907 个文件；压缩约 57 MB）。
 
 ## 先看结论
 
-- **是什么。** FinAgent 应用代码的脱敏公开版：`src/` 下 351 个 Python 文件、`tests/` 465 个 Python 文件 + 2 个 fixture、`evals/` 评测代码、`scripts/` 1,791 个 Python 文件、`docs/` 6,104 个文件的研究档案，以及聚合结果。
+- **是什么。** FinAgent 应用代码的脱敏公开版：`src/` 下 351 个 Python 文件、`tests/` 465 个 Python 文件 + 2 个 fixture、`evals/` 评测代码、`scripts/` 1,792 个 Python 文件、`docs/` 6,104 个文件的研究档案，以及聚合结果。
 - **不是什么。** 不是实盘交易系统，不接券商，不是投资建议，也不声称 alpha 或优越性。两个研究用模拟账户被只读守卫禁止下单（`FAST_TRACK_READ_ONLY = True`）；`replay_*` 账户只用于模拟回放。
 - **台账。** 28 条裁决过的主张：23 条保留（限定范围内；C28 明确标为探索性）、2 条仪器混淆（C01、C11）、1 条撤回（C14）、2 条未核（Markdown 表里的 C02、C18）。关键案例：C14 撤回（158/164 条程序蒸馏样本硬编码训练股票代码）；C11 仪器混淆（61 因子预筛：44 弱/6 反向/6 不可测/5 待过闸；台账的“硬性闸门 0/61”不引用）；C28 探索性（六臂选股对比未检出 alpha）。
 - **排除了什么。** 行情数据库、分钟线、生成因子、冻结评测任务集、模型权重、凭据和旧 `.git` 历史。没有它们，完整流水线、网页仪表盘和数值评测都无法复现。旧凭据是否已轮换无法验证，也不声称已吊销。
@@ -110,7 +110,7 @@ flowchart TD
 - `research/` 有一个小型 vibe-coding pilot（`research/vibe_coding/`：README、`eval_vibe.py`、`run_api_baseline.py`、`specs.jsonl`、fixtures）。
 - `evals/`（63 个文件）：L0 确定性评测集（`evals/README.md`、`evals/run.py`、`evals/tasks.jsonl`，32 条任务：tool_call 10、extract 8、classify 8、format 6）、MC4 exam v3/v4/v5 代码、契约判据（contract ruler）与契约形状评测、以及生成脚本（61 因子预筛脚本在 `scripts/_mc4_factor_sweep.py`）。冻结回放样本（`evals/replays/`）和含 A 股价格、公告或股票映射的冻结任务集已排除，所以 `evals/README.md` 里的 `--replay evals/replays/known_good.jsonl` 示例在发布版里跑不通；`--live` 需要你自己的 API key。
 - `docs/` 是很大的研究档案（6,104 个文件，多为 Markdown；102 个子目录，顶层 46 个），覆盖 MC4、LLM 生命周期审计、因子研究和历史 futures-cup 笔记。它不是一份统一的最新手册：建议从 `docs/ARCHITECTURE.md`（2026-09-26 快照）、`docs/mc4-conclusion-ledger-20261214.md`、`docs/mc4-definitions-v2-20261216.md`、`docs/llm-lifecycle-paper-20261029/`、`docs/PRE_RELEASE-SECURITY.md` 入手。部分旧笔记含已被取代的结论。
-- `tests/` 有 465 个 Python 文件（458 个 `test_*.py`、`conftest.py`、6 个 `__init__.py`）；`scripts/` 有 1,791 个 Python 文件（含原始根目录脚本所在的 `scripts/root_scripts/`）。
+- `tests/` 有 465 个 Python 文件（458 个 `test_*.py`、`conftest.py`、6 个 `__init__.py`）；`scripts/` 有 1,792 个 Python 文件（含原始根目录脚本所在的 `scripts/root_scripts/`）。
 
 ## 快速开始与验证
 
@@ -126,14 +126,14 @@ python -X utf8 verify.py
 {
   "ok": true,
   "package": "finagent",
-  "files": 8906,
-  "bytes": 148853209,
+  "files": 8907,
+  "bytes": 148856855,
   "errors": [],
   "error_count": 0
 }
 ```
 
-它检查 manifest 哈希、禁止的文件类型/路径、凭据与 PII 模式。它不运行应用、测试或评测；检查通过只表示这个包完整，不代表科学结论被复现。
+它检查 manifest 哈希、禁止的文件类型/路径、凭据与 PII 模式。它不运行应用、测试或评测；检查通过只表示这个包完整，不代表科学结论被复现。2027-01-01 审计机实测 8,907 个文件约 59 秒（耗时随机器变化）。辅助脚本 `scripts/check_overview_svg.py` 从台账 JSONL 重算概览图计数，并在 CI 中运行。`docs/` 下的归档笔记可能含 `C:/Users/<USER>` 之类的占位机器路径；不随包发布真实用户名。
 
 要运行应用（需要 Python >=3.11 和仓库里没有的数据）。按目的选安装档位：
 
@@ -158,7 +158,7 @@ python -m src.web_server          # 本地仪表盘 http://localhost:8888
 
 行情数据库、分钟线、回放样本、模型文件和 judge/LLM 凭据都不在仓库里。没有它们，完整流水线、网页仪表盘和数值评测无法复现。仓库没有任何实盘券商连接。
 
-无行情数据、无 API key 的冒烟测试：`python scripts/demo_coldstart.py` 会在 `FINAGENT_DATA_DIR`（或 `--data-dir`）下建立 28 张表的空结构并插入少量合成行，然后打印启动仪表盘的命令。这些行是合成数据，只用来确认存储层能启动，不是行情数据。
+无行情数据、无 API key 的冒烟测试：`python scripts/demo_coldstart.py` 会在 `FINAGENT_DATA_DIR`（或 `--data-dir`）下建立 28 张表的空结构并插入少量合成行，然后打印启动仪表盘的命令。预期输出：`demo database: ... (28 tables, synthetic rows in stock_daily)`，随后是 `start the dashboard: python -m src.web_server`。这些行是合成数据，只用来确认存储层能启动，不是行情数据。
 
 不要随手运行 `finagent schedule run-daily`：自动调度已退役，但这个手工入口仍在代码里，会重跑整条流水线，并可能与 `web_server` 的进程内调度器重复（见该命令 docstring 与台账 A65）。
 
@@ -277,7 +277,7 @@ Hunter（`main_paper`，5 万元）是盘中快速交易路径；Validator（`po
   author  = {Lin, Jiadong},
   title   = {FinAgent: A Paper-Trading Research Prototype for Chinese Financial Markets},
   year    = {2026},
-  version = {0.2.5},
+  version = {0.2.6},
   url     = {https://github.com/ON9z/finagent-paper-release},
   note    = {Paper-trading research prototype; C01-C28 claims ledger; no alpha claim}
 }
