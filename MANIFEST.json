@@ -16,7 +16,7 @@
     {
       "path": "CITATION.cff",
       "bytes": 367,
-      "sha256": "df44cd2273ce53f9c1b57db8a3222b1f360a547cf5a3832fb13a5a7c8a7621b7"
+      "sha256": "8a15866723731dd9ae5fa8117a5b095ed69d604c5c407c935ebf2842e3ab5271"
     },
     {
       "path": "LICENSE",
@@ -25,18 +25,18 @@
     },
     {
       "path": "README.ja.md",
-      "bytes": 30540,
-      "sha256": "8bc28e5ce377c4b36de9691cfe0794e8f81332db5a2531cd1716724c20e799ac"
+      "bytes": 31093,
+      "sha256": "7eb428ef4b903cc85d8ccd038dbade91fc4fb085495c2413c05359e567bc82a9"
     },
     {
       "path": "README.md",
-      "bytes": 25252,
-      "sha256": "0af2fb36121ae92744c8d238b5db02997b3c3d56453a49369a7ea8e930de41ac"
+      "bytes": 25712,
+      "sha256": "b723666805897884502c4016c332d225d56ce0e60f25301c57f59a0b720b08f0"
     },
     {
       "path": "README.zh.md",
-      "bytes": 23652,
-      "sha256": "13d326b923dcc543805d7110b8232de2eb31c4d3459f89e95fe389feec8c383b"
+      "bytes": 24092,
+      "sha256": "829602def756952008d453331aa620c3b9972c3aca2d5f924171a4c772434fbd"
     },
     {
       "path": "pyproject.toml",
@@ -44505,5 +44505,5 @@
     }
   ],
   "total_files": 8900,
-  "total_bytes": 148752720
+  "total_bytes": 148754173
 }

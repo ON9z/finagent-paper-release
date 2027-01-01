@@ -4,10 +4,12 @@
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#许可)
 [![Verify](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.0-blue)
+![Release](https://img.shields.io/badge/release-v0.2.1-blue)
 ![Status](https://img.shields.io/badge/status-paper--trading%20prototype-orange)
 
-**生命周期：** 研究发布 v0.2.0（2026-12-31）—— 已冻结；除勘误外不再计划更新。**作者：** Jiadong Lin（林嘉栋），独立研究者 —— 勘误请走 GitHub issues。
+**生命周期：** 研究发布 v0.2.1（2027-01-01；日期口径 UTC+8）—— 已冻结；除勘误外不再计划更新。**作者：** Jiadong Lin（林嘉栋），独立研究者 —— 勘误请走 GitHub issues。
+
+**v0.2.1 说明：** 本补丁版包含 2027-01-01 的数据库修复（`src/data/storage/database.py` 中的 `init_db` / `drop_db` / `backup_db`，以及默认数据库路径走 `get_data_dir()`）。下文记录的 `finagent db init` / `db status` / `db backup` 命令自 v0.2.1 起可用，不在 v0.2.0 tag 中。
 
 > **这是什么？** FinAgent 是一个面向中国金融市场的分析与纸面交易研究原型，覆盖 A 股、基金、债券、指数和可转债。它包含行情数据管线、技术/市场状态分析、因子研究循环、LLM 编排层、向量记忆库、双账户纸面交易模拟器和本地网页仪表盘。系统只用模拟账户——**不接券商，也没有自动实盘下单路径**；另有一本手工实盘记录簿（`src/agent/live_track.py`），只记录人在券商终端录入的真实成交。
 >
@@ -121,7 +123,7 @@ python -X utf8 verify.py
   "ok": true,
   "package": "finagent",
   "files": 8900,
-  "bytes": 148752720,
+  "bytes": 148754173,
   "errors": [],
   "error_count": 0
 }
@@ -171,7 +173,7 @@ python -m src.web_server          # 本地仪表盘 http://localhost:8888
 | CI | 台账里记录的置信区间；“CI 含 0”表示区间跨过 0 |
 | CLEL | 结论台账（2026-12-14）：28 条裁决主张 C01–C28，含缺陷码、证据等级与状态 |
 | program-distillation（程序蒸馏） | 用老师模型产出的程序/过程来训练模型（C14 涉及 v9 程序蒸馏语料） |
-| face scores（四面得分） | MC4/exam 对比中四个评测面（A/B/C/D）的得分；依赖协议、提示词与 schema |
+| face scores（四面得分） | `scripts/_mc4_v8_eval.py` 里四个评测集的得分：A = 30 题多算子集（code 输出 schema）、B = dev40、C = OOD200、D = 复合干净两族 50；依赖协议、提示词与 schema |
 | `D1`–`D18`、`D24` | 台账的缺陷登记码（每个 ID 对应一种测量/设计缺陷；见 `docs/mc4-conclusion-ledger-20261214.md`） |
 | `E1`–`E3` | 台账记录的“证据等级”码（台账规则：证据等级 ≥ E3 才可保留） |
 | RankIC | 排序信息系数（因子得分与前向收益的秩相关），用于 C28 选股对比 |
@@ -245,7 +247,7 @@ Hunter（`main_paper`，5 万元）是盘中快速交易路径；Validator（`po
   author  = {Lin, Jiadong},
   title   = {FinAgent: A Paper-Trading Research Prototype for Chinese Financial Markets},
   year    = {2026},
-  version = {0.2.0},
+  version = {0.2.1},
   url     = {https://github.com/ON9z/finagent-paper-release},
   note    = {Paper-trading research prototype; C01-C28 claims ledger; no alpha claim}
 }

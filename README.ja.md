@@ -4,10 +4,12 @@
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#ライセンス)
 [![Verify](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.0-blue)
+![Release](https://img.shields.io/badge/release-v0.2.1-blue)
 ![Status](https://img.shields.io/badge/status-paper--trading%20prototype-orange)
 
-**ライフサイクル：** 研究リリース v0.2.0（2026-12-31）—— 凍結済み。正誤表（errata）以外の更新は予定していません。**著者：** Jiadong Lin（林嘉栋）、独立研究者 —— ご指摘は GitHub issues へ。
+**ライフサイクル：** 研究リリース v0.2.1（2027-01-01、日付は UTC+8）—— 凍結済み。正誤表（errata）以外の更新は予定していません。**著者：** Jiadong Lin（林嘉栋）、独立研究者 —— ご指摘は GitHub issues へ。
+
+**v0.2.1 の注記：** このパッチリリースには 2027-01-01 のデータベース修正（`src/data/storage/database.py` の `init_db` / `drop_db` / `backup_db`、および `get_data_dir()` 経由の既定 DB パス）が含まれます。以下に記載する `finagent db init` / `db status` / `db backup` コマンドは v0.2.1 以降で利用可能で、v0.2.0 タグには含まれていません。
 
 > **これは何か。** FinAgent は中国金融市場の分析とペーパートレーディング実験のための研究用プロトタイプです。A 株、投資信託、債券、指数、転換社債を対象に、相場データのパイプライン、テクニカル・レジーム分析、ファクター研究ループ、LLM オーケストレーション層、ベクトル記憶、2 口座のペーパートレーディング・シミュレーター、ローカルの Web ダッシュボードを備えています。取引するのは模擬口座だけで、**証券会社への接続も自動の実売買発注経路もありません**。人が証券会社の端末で入力した約定を記録する手入力の記録帳（`src/agent/live_track.py`）が別にあります。
 >
@@ -121,7 +123,7 @@ python -X utf8 verify.py
   "ok": true,
   "package": "finagent",
   "files": 8900,
-  "bytes": 148752720,
+  "bytes": 148754173,
   "errors": [],
   "error_count": 0
 }
@@ -171,7 +173,7 @@ python -m src.web_server          # ローカルダッシュボード http://loc
 | CI | 台帳に記録された信頼区間。「CI includes 0」は区間が 0 をまたぐことを意味します |
 | CLEL | 結論台帳（2026-12-14）：欠陥コード・証拠レベル・ステータス付きの裁定済み 28 件 C01–C28 |
 | program-distillation（プログラム蒸留） | 教師モデルの出力から得たプログラム/手順でモデルを訓練すること（C14 は v9 プログラム蒸留コーパス） |
-| face scores（四面スコア） | MC4/exam 比較で使う 4 つの評価面（A/B/C/D）のスコア。プロトコル・プロンプト・スキーマに依存 |
+| face scores（四面スコア） | `scripts/_mc4_v8_eval.py` の 4 つの評価セットのスコア：A = 30 問多演算子セット（code 出力スキーマ）、B = dev40、C = OOD200、D = 複合クリーン 2 族 50。プロトコル・プロンプト・スキーマに依存 |
 | `D1`–`D18`、`D24` | 台帳の欠陥登録コード（各 ID は 1 つの測定/設計上の欠陥に対応。`docs/mc4-conclusion-ledger-20261214.md` 参照） |
 | `E1`–`E3` | 台帳の「証拠レベル」コード（台帳の規則ではレベル ≥ E3 のみ保留可） |
 | RankIC | ランク情報係数（ファクタースコアと先渡リターンの順位相関）。C28 の銘柄選択比較で使用 |
@@ -245,7 +247,7 @@ Hunter（`main_paper`、5 万人民元＝CNY 50,000）が場中の高速取引�
   author  = {Lin, Jiadong},
   title   = {FinAgent: A Paper-Trading Research Prototype for Chinese Financial Markets},
   year    = {2026},
-  version = {0.2.0},
+  version = {0.2.1},
   url     = {https://github.com/ON9z/finagent-paper-release},
   note    = {Paper-trading research prototype; C01-C28 claims ledger; no alpha claim}
 }

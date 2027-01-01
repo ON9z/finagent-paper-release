@@ -4,10 +4,12 @@
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#license)
 [![Verify](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/finagent-paper-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.0-blue)
+![Release](https://img.shields.io/badge/release-v0.2.1-blue)
 ![Status](https://img.shields.io/badge/status-paper--trading%20prototype-orange)
 
-**Lifecycle:** research release v0.2.0 (2026-12-31) — frozen; no further updates are planned except errata. **Author:** Jiadong Lin (林嘉栋), independent researcher — please use GitHub issues for corrections.
+**Lifecycle:** research release v0.2.1 (2027-01-01; dates in UTC+8) — frozen; no further updates are planned except errata. **Author:** Jiadong Lin (林嘉栋), independent researcher — please use GitHub issues for corrections.
+
+**v0.2.1 note:** this patch release includes the 2027-01-01 database fix (`init_db` / `drop_db` / `backup_db` in `src/data/storage/database.py`, and the default database path via `get_data_dir()`). The `finagent db init` / `db status` / `db backup` commands documented below work from v0.2.1 onward; they were not in the v0.2.0 tag.
 
 > **What is this?** FinAgent is a research prototype for analysing Chinese financial markets and running paper-trading experiments. It covers A-share stocks, funds, bonds, indices, and convertible bonds: market-data pipelines, technical/regime analysis, a factor-research loop, an LLM orchestration layer, a vector memory store, a dual-account paper-trading simulator, and a local web dashboard. The system trades only simulated accounts — there is **no broker connection and no automated live order path**; a separate manual record book (`src/agent/live_track.py`) logs fills a human entered at a broker.
 >
@@ -121,7 +123,7 @@ Expected output:
   "ok": true,
   "package": "finagent",
   "files": 8900,
-  "bytes": 148752720,
+  "bytes": 148754173,
   "errors": [],
   "error_count": 0
 }
@@ -171,7 +173,7 @@ The market databases, minute bars, replay fixtures, model files, and judge/LLM c
 | CI | Confidence interval as recorded in the ledger; "CI includes 0" means the interval spans zero |
 | CLEL | The conclusions ledger (2026-12-14): 28 adjudicated claims C01–C28 with defect codes, evidence levels and statuses |
 | program-distillation | Training a model on programs/procedures generated from a teacher's outputs (C14 covers a v9 program-distillation corpus) |
-| face scores | Scores on the four evaluation faces (A/B/C/D) used in the MC4/exam comparison runs; they are protocol-, prompt- and schema-specific |
+| face scores | Scores on the four evaluation sets in `scripts/_mc4_v8_eval.py`: A = 30-question multi-operator set (code output schema), B = dev-40, C = OOD-200, D = 50-question compound clean two-family set; they are protocol-, prompt- and schema-specific |
 | `D1`–`D18`, `D24` | Defect-register codes in the ledger (each ID maps to one measurement/design defect; see `docs/mc4-conclusion-ledger-20261214.md`) |
 | `E1`–`E3` | Evidence-level codes recorded in the ledger (the ledger rule retains a claim only at level ≥ E3) |
 | RankIC | Rank information coefficient (rank correlation between a factor score and forward return) used in the C28 selection comparison |
@@ -245,7 +247,7 @@ Hunter (`main_paper`, CNY 50,000) is the intraday fast-trading path; Validator (
   author  = {Lin, Jiadong},
   title   = {FinAgent: A Paper-Trading Research Prototype for Chinese Financial Markets},
   year    = {2026},
-  version = {0.2.0},
+  version = {0.2.1},
   url     = {https://github.com/ON9z/finagent-paper-release},
   note    = {Paper-trading research prototype; C01-C28 claims ledger; no alpha claim}
 }
