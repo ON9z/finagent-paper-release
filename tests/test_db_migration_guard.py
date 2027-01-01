@@ -145,3 +145,51 @@ def test_empty_updates_is_refused(conn):
     with pytest.raises(ValueError):
         migrate_with_checks(conn, [], table="stocks",
                             expect_touched=0, bad_value_sql="SELECT 0")
+
+
+def test_database_init_backup_drop_roundtrip(tmp_path):
+    """`finagent db init` / `db backup` 依赖的三个函数存在且闭环（2027-01-01 修：
+    此前 db_commands 导入的 init_db/drop_db/backup_db 在 database.py 里根本不存在）。"""
+    import src.data.storage.database as db
+
+    dbf = tmp_path / "market.db"
+    db.init_db(str(dbf))
+    assert dbf.exists() and dbf.stat().st_size > 0
+    con = sqlite3.connect(str(dbf))
+    try:
+        tabs = {r[0] for r in con.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")}
+    finally:
+        con.close()
+    assert "stocks" in tabs, f"init_db 未建出表（实际 {sorted(tabs)[:8]}）"
+    assert len(tabs) >= 28, f"模型数 28 —— 实际建出 {len(tabs)} 张表"
+
+    out = tmp_path / "backup" / "backup.db"
+    db.backup_db(str(out))               # 不传 db_path：应使用当前活动引擎的路径
+    assert out.exists() and out.stat().st_size > 0
+    con = sqlite3.connect(str(out))
+    try:
+        tabs2 = {r[0] for r in con.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")}
+    finally:
+        con.close()
+    assert tabs2 == tabs, "备份与源库的表集合不一致"
+
+    db.drop_db(str(dbf))
+    assert not dbf.exists()
+    assert not P.Path(str(dbf) + "-wal").exists()
+
+
+def test_default_db_path_uses_config_not_redacted_placeholder(tmp_path, monkeypatch):
+    """默认 DB 路径走 config 的 system.data_root；仍是脱敏占位符时退到 FINAGENT_DATA_DIR，
+    绝不按字面量创建 `<EXCLUDED_DATA_ROOT>/...` 目录。"""
+    import src.utils.config_loader as cl
+    import src.data.storage.database as db
+
+    monkeypatch.setattr(cl, "get_data_dir", lambda: tmp_path / "root")
+    assert P.Path(db._default_db_path()) == (tmp_path / "root" / "database" / "market_data.db")
+
+    monkeypatch.setattr(cl, "get_data_dir", lambda: P.Path("<EXCLUDED_DATA_ROOT>"))
+    monkeypatch.setenv("FINAGENT_DATA_DIR", str(tmp_path / "envroot"))
+    assert P.Path(db._default_db_path()) == (
+        tmp_path / "envroot" / "database" / "market_data.db")

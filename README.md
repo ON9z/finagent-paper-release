@@ -7,6 +7,8 @@
 ![Release](https://img.shields.io/badge/release-v0.2.0-blue)
 ![Status](https://img.shields.io/badge/status-paper--trading%20prototype-orange)
 
+**Lifecycle:** research release v0.2.0 (2026-12-31) — frozen; no further updates are planned except errata. **Author:** Jiadong Lin (林嘉栋), independent researcher — please use GitHub issues for corrections.
+
 > **What is this?** FinAgent is a research prototype for analysing Chinese financial markets and running paper-trading experiments. It covers A-share stocks, funds, bonds, indices, and convertible bonds: market-data pipelines, technical/regime analysis, a factor-research loop, an LLM orchestration layer, a vector memory store, a dual-account paper-trading simulator, and a local web dashboard. The system trades only simulated accounts — there is **no broker connection and no automated live order path**; a separate manual record book (`src/agent/live_track.py`) logs fills a human entered at a broker.
 >
 > **Why is it interesting?** The more transferable part is the **28-claim conclusions ledger** (C01–C28). It records what the programme could and could not establish: some claims retained only in a narrow scope, two instrument-confounded, one retracted, two unverified. The record is deliberately negative.
@@ -119,7 +121,7 @@ Expected output:
   "ok": true,
   "package": "finagent",
   "files": 8900,
-  "bytes": 148736703,
+  "bytes": 148752720,
   "errors": [],
   "error_count": 0
 }
@@ -133,11 +135,16 @@ To run the application (requires Python >=3.11 and data not included here):
 pip install -e .                  # or: pip install -e ".[dev]"
 cp .env.example .env              # fill in your own API keys; never commit .env
 # edit config/default.yaml: system.data_root -> your local data directory
+finagent db init                  # create the empty SQLite schema (28 tables) at <data_root>/database/market_data.db
+finagent data fetch               # fill market data from the configured sources (network where available)
+finagent db status                # show table counts; `finagent db backup` writes <data_root>/backup.db
 finagent --help
 python -m src.web_server          # local dashboard on http://localhost:8888
 ```
 
 The market databases, minute bars, replay fixtures, model files, and judge/LLM credentials are excluded. Without them, the full pipeline, web dashboard, and numeric evaluations cannot be reproduced. No live brokerage connection exists.
+
+**Databases and the memory vector store.** `finagent db init` creates the empty schema (28 tables) at `<system.data_root>/database/market_data.db`; data-fetch commands fill it from the configured sources. `agent_memory.db` is created on first use by `src/agent/memory.py` — SQLite vector memory whose embeddings come from `sentence-transformers` `paraphrase-multilingual-MiniLM-L12-v2` (384-d), with a deterministic 384-d hash-vector fallback (`_simple_embed`) when sentence-transformers is unavailable; vectors are stored as `.npy` BLOBs. `minute_bars.db` and `replay.db` are local runtime databases as well (none of the four is shipped).
 
 ## What is excluded, and security
 
@@ -156,6 +163,18 @@ The market databases, minute bars, replay fixtures, model files, and judge/LLM c
 - **The ledger is not a complete audit.** 28 adjudicated claims vs the 4,373-card audit universe (26 claims had been entered at the 2026-12-14 audit; C27/C28 came later); unledgered docs are historical notes, not results.
 - **No reproduction outside the original machine**; numeric reproduction requires the excluded data and external model/API access.
 - Code is MIT; documentation is CC BY 4.0.
+
+## Glossary
+
+| Term | Meaning |
+|---|---|
+| CI | Confidence interval as recorded in the ledger; "CI includes 0" means the interval spans zero |
+| CLEL | The conclusions ledger (2026-12-14): 28 adjudicated claims C01–C28 with defect codes, evidence levels and statuses |
+| program-distillation | Training a model on programs/procedures generated from a teacher's outputs (C14 covers a v9 program-distillation corpus) |
+| face scores | Scores on the four evaluation faces (A/B/C/D) used in the MC4/exam comparison runs; they are protocol-, prompt- and schema-specific |
+| `D1`–`D18`, `D24` | Defect-register codes in the ledger (each ID maps to one measurement/design defect; see `docs/mc4-conclusion-ledger-20261214.md`) |
+| `E1`–`E3` | Evidence-level codes recorded in the ledger (the ledger rule retains a claim only at level ≥ E3) |
+| RankIC | Rank information coefficient (rank correlation between a factor score and forward return) used in the C28 selection comparison |
 
 ## FAQ
 
@@ -238,6 +257,8 @@ The manuscript is titled *FinAgent: A Paper-Trading Prototype for Chinese Financ
 
 Code is released under the MIT License; documentation is released under CC BY 4.0. See `LICENSE`.
 
+GitHub's sidebar shows **Other** for this repository because it is a dual license: MIT for code, CC BY 4.0 for documentation (single-license detectors cannot classify the combination).
+
 ## Related releases
 
 These four repositories are independent releases from one research programme. Counts are not pooled across them.
@@ -248,3 +269,5 @@ These four repositories are independent releases from one research programme. Co
 | [RAG Evaluation](https://github.com/ON9z/rag-evaluation-release) | Coverage is not answer correctness: a small RAG evaluation | LLM evaluation & measurement |
 | [Factor Falsification](https://github.com/ON9z/factor-falsification-release) | Ten-gate validation of 42 prespecified A-share factor cells: 0 survivors | Factor research |
 | [PandaAI Mining](https://github.com/ON9z/pandaai-mining-release) | PandaAI factor-mining exploration: five-factor pool, no alpha claim | Factor research |
+
+The `-release` suffix marks sanitized, versioned public releases of this research programme. An earlier 2026-09-05 snapshot of Factor Falsification is archived at [the legacy snapshot repository](https://github.com/ON9z/factor-falsification) and is superseded by the `-release` repository. Other work by the same author: [agent-lessons](https://github.com/ON9z/hoh-lun-ong-gow) — failure modes and engineering guidelines for long-horizon AI agent collaboration (active).

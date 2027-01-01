@@ -25,18 +25,18 @@
     },
     {
       "path": "README.ja.md",
-      "bytes": 27201,
-      "sha256": "e49791d29b4798ed4a9ccea842d30a2171fd17fc0211969dcf8978b1b9f508b4"
+      "bytes": 30540,
+      "sha256": "8bc28e5ce377c4b36de9691cfe0794e8f81332db5a2531cd1716724c20e799ac"
     },
     {
       "path": "README.md",
-      "bytes": 22418,
-      "sha256": "88e67970684aba9615e92d24e78966e3a316b7ec09dbb0d33e993602d57bb787"
+      "bytes": 25252,
+      "sha256": "0af2fb36121ae92744c8d238b5db02997b3c3d56453a49369a7ea8e930de41ac"
     },
     {
       "path": "README.zh.md",
-      "bytes": 21089,
-      "sha256": "22843f378deff221c527bf41a37da4040dd6d78e22359fd0b9f7fdc51f59c65a"
+      "bytes": 23652,
+      "sha256": "13d326b923dcc543805d7110b8232de2eb31c4d3459f89e95fe389feec8c383b"
     },
     {
       "path": "pyproject.toml",
@@ -4285,8 +4285,8 @@
     },
     {
       "path": "docs/mc4-conclusion-ledger-20261214.md",
-      "bytes": 5627,
-      "sha256": "c70920f67830e0043828a9788f36b0f6c394b750e263dc0f1e870a11a380e349"
+      "bytes": 5947,
+      "sha256": "ebf71bc11e397446633c3ee86373f92a14d32752eee8436ca8451f4be1373cf4"
     },
     {
       "path": "docs/mc4-contamination-audit-20261216.md",
@@ -30630,8 +30630,8 @@
     },
     {
       "path": "evals/README.md",
-      "bytes": 8873,
-      "sha256": "e0eef0fc46200799e17a085141923069c1b2fbc607cdfb6b63d12c0a830ac89e"
+      "bytes": 9201,
+      "sha256": "358f907379e751feadc2d00ce3cf8084d1ef3f0b5b2011b0223100b9b7512a6d"
     },
     {
       "path": "evals/_abstain_LR_20261023.py",
@@ -41585,8 +41585,8 @@
     },
     {
       "path": "src/data/storage/database.py",
-      "bytes": 4127,
-      "sha256": "3d22ceed8994dd3936c42f06cd7a23ab87578631f50601b173772f218791f220"
+      "bytes": 8171,
+      "sha256": "b2de285252940d58924bc4323bdc7005e0c7d7d2a2535bf4643fa620ef863f93"
     },
     {
       "path": "src/data/storage/models.py",
@@ -42085,8 +42085,8 @@
     },
     {
       "path": "src/utils/config_loader.py",
-      "bytes": 13808,
-      "sha256": "c62c3d040bb62fa0bcb3ecf12171d20acf745ca08381c3382b8f57ab894f9e7a"
+      "bytes": 14242,
+      "sha256": "632449de2e1414c892b83bfd30e6baf9874a942be1a1034e3262ff32d8b1b128"
     },
     {
       "path": "src/utils/constants.py",
@@ -42710,8 +42710,8 @@
     },
     {
       "path": "tests/test_db_migration_guard.py",
-      "bytes": 7192,
-      "sha256": "898a2e34a54232b498f736aec45c53b0f1de9c55339d10de260678fb01d845d6"
+      "bytes": 9347,
+      "sha256": "98d1aa777835e1dc4691929da991bbfc17aed823505fe53855fef1183e8eba30"
     },
     {
       "path": "tests/test_dead_factors_readonly_never_writes.py",
@@ -44505,5 +44505,5 @@
     }
   ],
   "total_files": 8900,
-  "total_bytes": 148736703
+  "total_bytes": 148752720
 }

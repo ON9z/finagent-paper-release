@@ -293,21 +293,29 @@ def get_data_dir() -> Path:
     """
     try:
         cfg = get_config()
+
+        def _real(v) -> bool:
+            # The shipped config keeps the redacted placeholder <EXCLUDED_DATA_ROOT>
+            # until the user edits system.data_root. Treat it as "unset" so the
+            # fallbacks (FINAGENT_DATA_DIR / ./data) apply instead of creating a
+            # literal directory named <EXCLUDED_DATA_ROOT>.
+            return bool(v) and "<EXCLUDED_DATA_ROOT>" not in str(v)
+
         # New-style: system.data_root
         data_root = cfg.get("system.data_root")
-        if data_root:
+        if _real(data_root):
             return Path(data_root)
         # Legacy: system.data_dir
         data_dir = cfg.get("system.data_dir")
-        if data_dir:
+        if _real(data_dir):
             return Path(data_dir)
         # Fall back to storage.database.market_db parent
         market_db = cfg.get("storage.database.market_db")
-        if market_db:
+        if _real(market_db):
             return Path(market_db).parent.parent
         # Fall back to database.path parent
         db_path = cfg.get("database.path")
-        if db_path:
+        if _real(db_path):
             return Path(db_path).parent
     except Exception:
         pass

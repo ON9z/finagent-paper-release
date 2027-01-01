@@ -7,6 +7,8 @@
 ![Release](https://img.shields.io/badge/release-v0.2.0-blue)
 ![Status](https://img.shields.io/badge/status-paper--trading%20prototype-orange)
 
+**生命周期：** 研究发布 v0.2.0（2026-12-31）—— 已冻结；除勘误外不再计划更新。**作者：** Jiadong Lin（林嘉栋），独立研究者 —— 勘误请走 GitHub issues。
+
 > **这是什么？** FinAgent 是一个面向中国金融市场的分析与纸面交易研究原型，覆盖 A 股、基金、债券、指数和可转债。它包含行情数据管线、技术/市场状态分析、因子研究循环、LLM 编排层、向量记忆库、双账户纸面交易模拟器和本地网页仪表盘。系统只用模拟账户——**不接券商，也没有自动实盘下单路径**；另有一本手工实盘记录簿（`src/agent/live_track.py`），只记录人在券商终端录入的真实成交。
 >
 > **重点是什么？** 更有参考价值的是那份 **28 条主张台账**（C01–C28）：它记录了这个项目能证明什么、不能证明什么——部分主张只在限定范围内保留，两条仪器混淆（问题出在测量工具，而不是模型），一条撤回，两条未核。整份记录以负结果为主。
@@ -119,7 +121,7 @@ python -X utf8 verify.py
   "ok": true,
   "package": "finagent",
   "files": 8900,
-  "bytes": 148736703,
+  "bytes": 148752720,
   "errors": [],
   "error_count": 0
 }
@@ -133,11 +135,16 @@ python -X utf8 verify.py
 pip install -e .                  # 或：pip install -e ".[dev]"
 cp .env.example .env              # 填入你自己的 API key；不要把 .env 提交进仓库
 # 编辑 config/default.yaml：system.data_root 指向你的本地数据目录
+finagent db init                  # 在 <data_root>/database/market_data.db 建空表结构（28 张表）
+finagent data fetch               # 从已配置的数据源拉取行情（可用网络时）
+finagent db status                # 看各表行数；`finagent db backup` 写 <data_root>/backup.db
 finagent --help
 python -m src.web_server          # 本地仪表盘 http://localhost:8888
 ```
 
 行情数据库、分钟线、回放样本、模型文件和 judge/LLM 凭据都不在仓库里。没有它们，完整流水线、网页仪表盘和数值评测无法复现。仓库没有任何实盘券商连接。
+
+**数据库与记忆向量库。** `finagent db init` 在 `<system.data_root>/database/market_data.db` 建立空表结构（28 张表）；`finagent data fetch` 等命令从数据源填充。`agent_memory.db` 由 `src/agent/memory.py` 首次使用时创建 —— SQLite 向量记忆，嵌入来自 `sentence-transformers` 的 `paraphrase-multilingual-MiniLM-L12-v2`（384 维）；没有 sentence-transformers 时退化为确定性的 384 维 hash 向量（`_simple_embed`）；向量以 `.npy` BLOB 存储。`minute_bars.db` 与 `replay.db` 同样是本地运行期数据库（四个库都不随仓库发布）。
 
 ## 排除了什么，以及安全说明
 
@@ -156,6 +163,18 @@ python -m src.web_server          # 本地仪表盘 http://localhost:8888
 - **台账不是完整审计。** 正式裁决 28 条主张，对照 4,373 张候选卡片的审计全集（2026-12-14 审计时已入台账 26 条，C27/C28 是后补的）；未入台账的文档是历史笔记，不是结果。
 - **不能脱离原机复现**；数值复现需要被排除的数据和外部模型/API 访问。
 - 代码 MIT，文档 CC BY 4.0。
+
+## 术语表
+
+| 术语 | 含义 |
+|---|---|
+| CI | 台账里记录的置信区间；“CI 含 0”表示区间跨过 0 |
+| CLEL | 结论台账（2026-12-14）：28 条裁决主张 C01–C28，含缺陷码、证据等级与状态 |
+| program-distillation（程序蒸馏） | 用老师模型产出的程序/过程来训练模型（C14 涉及 v9 程序蒸馏语料） |
+| face scores（四面得分） | MC4/exam 对比中四个评测面（A/B/C/D）的得分；依赖协议、提示词与 schema |
+| `D1`–`D18`、`D24` | 台账的缺陷登记码（每个 ID 对应一种测量/设计缺陷；见 `docs/mc4-conclusion-ledger-20261214.md`） |
+| `E1`–`E3` | 台账记录的“证据等级”码（台账规则：证据等级 ≥ E3 才可保留） |
+| RankIC | 排序信息系数（因子得分与前向收益的秩相关），用于 C28 选股对比 |
 
 ## 常见问题
 
@@ -238,6 +257,8 @@ Hunter（`main_paper`，5 万元）是盘中快速交易路径；Validator（`po
 
 代码采用 MIT License；文档采用 CC BY 4.0。详见 `LICENSE`。
 
+GitHub 侧栏把这个仓库的许可证显示为 **Other**，因为它是双许可：代码 MIT、文档 CC BY 4.0（单一许可证检测器无法归类这个组合）。
+
 ## 相关发布
 
 这四个仓库是同一个研究计划的独立发布；数字不能跨仓库合并。
@@ -248,3 +269,5 @@ Hunter（`main_paper`，5 万元）是盘中快速交易路径；Validator（`po
 | [RAG 评测](https://github.com/ON9z/rag-evaluation-release) | 检索覆盖不等于答案正确：一次小型 RAG 评测 | LLM 评测与测量 |
 | [Factor Falsification](https://github.com/ON9z/factor-falsification-release) | 42 个预设 A 股因子单元的十道闸门验证：0 个存活 | 因子研究 |
 | [PandaAI Mining](https://github.com/ON9z/pandaai-mining-release) | PandaAI 因子挖掘探索：五因子池，不声称 alpha | 因子研究 |
+
+`-release` 后缀表示本研究计划的脱敏、带版本的公开发布。Factor Falsification 的更早快照（2026-09-05）已归档于[遗留快照仓库](https://github.com/ON9z/factor-falsification)，已被 `-release` 仓库取代。同一作者的其他工作：[agent-lessons](https://github.com/ON9z/hoh-lun-ong-gow) —— 长程 AI Agent 协作的失效模式与工程准则（活跃维护）。

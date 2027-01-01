@@ -7,6 +7,8 @@
 ![Release](https://img.shields.io/badge/release-v0.2.0-blue)
 ![Status](https://img.shields.io/badge/status-paper--trading%20prototype-orange)
 
+**ライフサイクル：** 研究リリース v0.2.0（2026-12-31）—— 凍結済み。正誤表（errata）以外の更新は予定していません。**著者：** Jiadong Lin（林嘉栋）、独立研究者 —— ご指摘は GitHub issues へ。
+
 > **これは何か。** FinAgent は中国金融市場の分析とペーパートレーディング実験のための研究用プロトタイプです。A 株、投資信託、債券、指数、転換社債を対象に、相場データのパイプライン、テクニカル・レジーム分析、ファクター研究ループ、LLM オーケストレーション層、ベクトル記憶、2 口座のペーパートレーディング・シミュレーター、ローカルの Web ダッシュボードを備えています。取引するのは模擬口座だけで、**証券会社への接続も自動の実売買発注経路もありません**。人が証券会社の端末で入力した約定を記録する手入力の記録帳（`src/agent/live_track.py`）が別にあります。
 >
 > **何が面白いか。** より持ち出しやすい成果は **28 件の主張台帳**（C01–C28）です。何を立証でき、何を立証できなかったか——範囲を限定して残した主張、測定系の交絡 2 件、撤回 1 件、未確認 2 件——を記録しています。記録は意図的に「負の結果」の形をとっています。
@@ -119,7 +121,7 @@ python -X utf8 verify.py
   "ok": true,
   "package": "finagent",
   "files": 8900,
-  "bytes": 148736703,
+  "bytes": 148752720,
   "errors": [],
   "error_count": 0
 }
@@ -133,11 +135,16 @@ python -X utf8 verify.py
 pip install -e .                  # または pip install -e ".[dev]"
 cp .env.example .env              # 自分の API キーを入力。.env はコミットしない
 # config/default.yaml の system.data_root を手元のデータディレクトリへ
+finagent db init                  # <data_root>/database/market_data.db に空のスキーマ（28 テーブル）を作成
+finagent data fetch               # 設定済みデータ源から相場データを取得（ネットワーク利用可の環境で）
+finagent db status                # テーブル行数を表示。`finagent db backup` は <data_root>/backup.db を書き出す
 finagent --help
 python -m src.web_server          # ローカルダッシュボード http://localhost:8888
 ```
 
 相場 DB、分足、リプレイフィクスチャ、モデルファイル、判定/LLM の認証情報は含まれていません。これらがなければパイプライン全体、Web ダッシュボード、数値評価は再現できません。証券会社への接続はありません。
+
+**データベースとメモリのベクトルストア。** `finagent db init` が `<system.data_root>/database/market_data.db` に空のスキーマ（28 テーブル）を作り、`finagent data fetch` などがデータ源から埋めます。`agent_memory.db` は `src/agent/memory.py` が初回利用時に作成 — SQLite ベースのベクトル記憶で、埋め込みは `sentence-transformers` の `paraphrase-multilingual-MiniLM-L12-v2`（384 次元）。sentence-transformers が無い場合は決定的な 384 次元ハッシュベクトル（`_simple_embed`）に退避します。ベクトルは `.npy` BLOB として保存されます。`minute_bars.db` と `replay.db` もローカル実行時の DB です（4 つとも同梱されていません）。
 
 ## 除外したもの・セキュリティ
 
@@ -156,6 +163,18 @@ python -m src.web_server          # ローカルダッシュボード http://loc
 - **台帳は完全な監査ではありません。** 正式裁定 28 件に対し、候補カードの監査ユニバースは 4,373 枚です（2026-12-14 監査時点の台帳登録は 26 件、C27/C28 は後から追加）。台帳に入っていない文書は歴史的メモであり、結果ではありません。
 - **元のマシン以外では再現できません**。数値の再現には除外したデータと外部のモデル/API アクセスが必要です。
 - コードは MIT、文書は CC BY 4.0。
+
+## 用語集
+
+| 用語 | 意味 |
+|---|---|
+| CI | 台帳に記録された信頼区間。「CI includes 0」は区間が 0 をまたぐことを意味します |
+| CLEL | 結論台帳（2026-12-14）：欠陥コード・証拠レベル・ステータス付きの裁定済み 28 件 C01–C28 |
+| program-distillation（プログラム蒸留） | 教師モデルの出力から得たプログラム/手順でモデルを訓練すること（C14 は v9 プログラム蒸留コーパス） |
+| face scores（四面スコア） | MC4/exam 比較で使う 4 つの評価面（A/B/C/D）のスコア。プロトコル・プロンプト・スキーマに依存 |
+| `D1`–`D18`、`D24` | 台帳の欠陥登録コード（各 ID は 1 つの測定/設計上の欠陥に対応。`docs/mc4-conclusion-ledger-20261214.md` 参照） |
+| `E1`–`E3` | 台帳の「証拠レベル」コード（台帳の規則ではレベル ≥ E3 のみ保留可） |
+| RankIC | ランク情報係数（ファクタースコアと先渡リターンの順位相関）。C28 の銘柄選択比較で使用 |
 
 ## よくある質問
 
@@ -238,6 +257,8 @@ Hunter（`main_paper`、5 万人民元＝CNY 50,000）が場中の高速取引�
 
 コードは MIT License、文書は CC BY 4.0 です。詳細は `LICENSE` を参照してください。
 
+GitHub のサイドバーでライセンスが **Other** と表示されるのは、コード MIT・文書 CC BY 4.0 の二重ライセンスで、単一ライセンス検出器がこの組み合わせを分類できないためです。
+
 ## 関連リリース
 
 この 4 つのリポジトリは 1 つの研究プログラムからの独立したリリースです。数値はリポジトリ間で合算しません。
@@ -248,3 +269,5 @@ Hunter（`main_paper`、5 万人民元＝CNY 50,000）が場中の高速取引�
 | [RAG 評価](https://github.com/ON9z/rag-evaluation-release) | 検索カバレッジは回答の正しさではない：小規模 RAG 評価 | LLM 評価と測定 |
 | [Factor Falsification](https://github.com/ON9z/factor-falsification-release) | A 株ファクター 42 事前指定セルの 10 ゲート検証：生存 0 | ファクター研究 |
 | [PandaAI Mining](https://github.com/ON9z/pandaai-mining-release) | PandaAI ファクター探索：5 ファクターのプール、alpha は主張しない | ファクター研究 |
+
+`-release` はこの研究プログラムの除染済み・バージョン付き公開リリースを表します。Factor Falsification の 2026-09-05 の旧スナップショットは[旧スナップショットリポジトリ](https://github.com/ON9z/factor-falsification)にアーカイブ済みで、`-release` リポジトリに置き換えられています。同著者の別プロジェクト：[agent-lessons](https://github.com/ON9z/hoh-lun-ong-gow) —— 長期的な AI エージェント協働の失敗モードとエンジニアリングガイドライン（アクティブ）。

@@ -1,5 +1,7 @@
 # L0 评估集 —— 判据在前，模型在后
 
+> ⚠ **发布版说明（2027-01-01）**：`evals/replays/`（known_good / known_bad 录制样本）已按发布排除清单移除；因此下文 `python evals/run.py --replay evals/replays/known_good.jsonl` 在发布版里开箱不可用 —— 请自备 fixture，或用 `--live`（需要自己的 API key，会花钱）。
+
 **来源**：`docs/decision-llm-distillation-20260919.md` §二 L0。
 那份立案文档的第一条就是「**先建评估集**」，理由是：在这个仓库里**从来没有过**任何
 「LLM 输出质量」的判据 —— 于是「换个模型会不会更好」「蒸馏出来的小模型够不够格当辅助」
